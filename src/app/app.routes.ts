@@ -14,9 +14,15 @@ export const routes: Routes = [
   },
   {
     path: 'riftbound',
-    title: 'Riftbound • Fase de pensar',
+    title: 'Riftbound • Metagame y Guías',
     loadComponent: () =>
       import('./features/riftbound/riftbound.component').then((m) => m.RiftboundComponent)
+  },
+  {
+    path: 'riftbound/:slug',
+    title: 'Guía de Leyenda • Riftbound',
+    loadComponent: () =>
+      import('./features/riftbound/riftbound-detail.component').then((m) => m.RiftboundDetailComponent)
   },
   {
     path: 'magic',

@@ -1,0 +1,105 @@
+<div class="mobile-container">
+  <app-back-link link="/games" target="los juegos" />
+
+  <!-- Cabecera de la sección -->
+  <header class="section-header">
+    <h1 class="section-title">Riftbound · Metagame</h1>
+    <p class="section-description">
+      Leyendas más jugadas, planes de banquillo In/Out y claves por emparejamiento para torneos de Riftbound TCG.
+    </p>
+  </header>
+
+  <!-- Selector de Dominios de Riftbound -->
+  <div class="domain-switcher-row" role="tablist" aria-label="Filtrar por dominio de Riftbound">
+    @for (dom of domains; track dom.id) {
+      <button
+        type="button"
+        class="domain-tab-pill touch-target"
+        [class.active]="riftboundService.filterDomain() === dom.id"
+        (click)="setDomain(dom.id)"
+        role="tab"
+        [attr.aria-selected]="riftboundService.filterDomain() === dom.id"
+      >
+        @if (dom.id !== 'all') {
+          <span class="domain-indicator" [class]="'indicator-' + dom.id.toLowerCase()"></span>
+        }
+        <span class="domain-tab-title">{{ dom.label }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- Buscador en tiempo real -->
+  <div class="search-box">
+    <app-icon name="search" [size]="18" class="search-icon" />
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Buscar por leyenda, carta clave o battlefield (ej. Irelia, Time Warp...)"
+      [value]="riftboundService.searchQuery()"
+      (input)="onSearch($event)"
+      aria-label="Buscar arquetipos de Riftbound"
+    />
+  </div>
+
+  <!-- Filtro por estilo de mazo -->
+  <div class="archetype-chips" role="tablist" aria-label="Filtrar por estilo">
+    @for (filter of filters; track filter.id) {
+      <button
+        type="button"
+        class="chip-btn touch-target"
+        [class.active]="riftboundService.filterArchetype() === filter.id"
+        (click)="setFilter(filter.id)"
+        role="tab"
+        [attr.aria-selected]="riftboundService.filterArchetype() === filter.id"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Tabla de arquetipos: una fila por leyenda -->
+  <section class="decks-table" aria-label="Leyendas del metagame de Riftbound">
+    <div class="table-head" aria-hidden="true">
+      <span>Meta</span>
+      <span>Leyenda</span>
+    </div>
+    @for (deck of riftboundService.filteredDecks(); track deck.id) {
+      <a
+        class="deck-row"
+        [routerLink]="['/riftbound', deck.slug]"
+        [attr.aria-label]="'Abrir guía de banquillo de ' + deck.name"
+      >
+        <div class="row-pct-col">
+          <span class="row-pct tabular-nums">{{ deck.metaPercentage }}</span>
+          <span class="tier-tag" [class]="'tier-' + deck.tier">Tier {{ deck.tier }}</span>
+        </div>
+
+        <div class="row-main">
+          <h2 class="deck-name">{{ deck.name }}</h2>
+          <div class="row-meta">
+            <span class="type-tag">{{ deck.archetypeType }}</span>
+            <div class="domain-tags">
+              @for (domain of deck.domains; track domain) {
+                <span class="domain-pip" [class]="'domain-' + domain.toLowerCase()">{{ domain }}</span>
+              }
+            </div>
+          </div>
+          <p class="deck-keys">{{ deck.keyCards.slice(0, 3).join(' · ') }}</p>
+        </div>
+
+        <img [src]="deck.imageUrl" [alt]="deck.champion" class="row-thumb" loading="lazy" />
+        <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
+      </a>
+    } @empty {
+      <div class="empty-state">
+        <app-icon name="info" [size]="32" class="empty-icon" />
+        <h2 class="empty-title">Sin leyendas encontradas</h2>
+        @if (riftboundService.searchQuery()) {
+          <p class="empty-text">No hay mazos de Riftbound que coincidan con "{{ riftboundService.searchQuery() }}".</p>
+        } @else {
+          <p class="empty-text">No hay mazos para esta combinación de dominio y arquetipo.</p>
+        }
+      </div>
+    }
+  </section>
+</div>

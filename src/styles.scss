@@ -38,6 +38,14 @@
   --fmt-standard: #1b5fc1;
   --fmt-pioneer: #c25a00;
 
+  /* Dominios de Riftbound */
+  --dom-fury: #d93829;
+  --dom-calm: #178a56;
+  --dom-mind: #1e64c8;
+  --dom-body: #d96b16;
+  --dom-chaos: #7e3af2;
+  --dom-order: #c4930a;
+
   /* Estados del emparejamiento (1 · X · 2) */
   --mark-favorable: #0c7a45;
   --mark-even: #8a5a00;
@@ -278,6 +286,29 @@ input {
   &.mana-B { background: #14110f; color: #f4f5f2; }
   &.mana-R { background: #f58c7c; color: #14110f; }
   &.mana-G { background: #8fd49a; color: #14110f; }
+}
+
+/* Pastilla de dominio de Riftbound */
+.domain-pip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.4rem;
+  height: 20px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  border: 1.5px solid var(--text-primary);
+  color: #ffffff;
+
+  &.domain-fury { background: var(--dom-fury); }
+  &.domain-calm { background: var(--dom-calm); }
+  &.domain-mind { background: var(--dom-mind); }
+  &.domain-body { background: var(--dom-body); }
+  &.domain-chaos { background: var(--dom-chaos); }
+  &.domain-order { background: var(--dom-order); color: #14110f; }
 }
 
 /* Casilla 1 · X · 2: la firma del sistema.

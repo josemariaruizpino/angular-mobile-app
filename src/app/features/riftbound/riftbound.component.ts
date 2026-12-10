@@ -1,36 +1,50 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { RiftboundService } from '../../core/services/riftbound.service';
+import { RiftboundDomain } from '../../core/models/riftbound.model';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
 
 @Component({
   selector: 'app-riftbound',
   standalone: true,
-  imports: [BackLinkComponent],
-  template: `
-    <div class="mobile-container riftbound">
-      <app-back-link link="/games" target="los juegos" />
-      <h1 class="riftbound__title">Riftbound</h1>
-      <p class="riftbound__lede">Esta sección está en construcción. Muy pronto.</p>
-    </div>
-  `,
-  styles: `
-    .riftbound {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .riftbound__title {
-      font-size: 4rem;
-      font-weight: 800;
-      line-height: 0.9;
-      color: var(--text-primary);
-    }
-
-    .riftbound__lede {
-      color: var(--text-secondary);
-    }
-  `,
+  imports: [RouterLink, IconComponent, BackLinkComponent],
+  templateUrl: './riftbound.component.html',
+  styleUrl: './riftbound.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class RiftboundComponent {}
+export class RiftboundComponent {
+  readonly riftboundService = inject(RiftboundService);
+
+  readonly domains: readonly { id: RiftboundDomain | 'all'; label: string }[] = [
+    { id: 'all', label: 'Todos' },
+    { id: 'Calm', label: 'Calm' },
+    { id: 'Chaos', label: 'Chaos' },
+    { id: 'Fury', label: 'Fury' },
+    { id: 'Mind', label: 'Mind' },
+    { id: 'Order', label: 'Order' },
+    { id: 'Body', label: 'Body' }
+  ];
+
+  readonly filters = [
+    { id: 'all', label: 'Todos' },
+    { id: 'Aggro', label: 'Aggro' },
+    { id: 'Tempo', label: 'Tempo' },
+    { id: 'Midrange', label: 'Midrange' },
+    { id: 'Control', label: 'Control' },
+    { id: 'Combo', label: 'Combo' }
+  ];
+
+  onSearch(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.riftboundService.setSearch(input.value);
+  }
+
+  setFilter(filterId: string): void {
+    this.riftboundService.setFilter(filterId);
+  }
+
+  setDomain(domain: RiftboundDomain | 'all'): void {
+    this.riftboundService.setDomain(domain);
+  }
+}

@@ -1,0 +1,72 @@
+/* Escrito para navegadores antiguos (Android 4.4): sin variables CSS, sin grid, sin gap. */
+* { -webkit-box-sizing: border-box; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14110f; color: #f3ece4;
+  font-family: "Helvetica Neue", Roboto, Arial, sans-serif; -webkit-user-select: none; user-select: none; }
+button { font-family: inherit; }
+
+/* ---------- Panel ---------- */
+#panel { position: absolute; top: 0; left: 0; right: 0; bottom: 0; padding: 20px 24px; }
+.top { height: 112px; position: relative; }
+.clock { font-size: 52px; font-weight: 300; line-height: 1; letter-spacing: 1px; }
+.date { margin-top: 6px; font-size: 18px; color: #b8aa9a; }
+.date:first-letter { text-transform: uppercase; }
+/* Batería: solo se muestra si la APK (o el navegador) da el dato */
+.battery { display: none; margin-top: 8px; font-size: 16px; color: #b8aa9a; }
+.battery.show { display: block; }
+.batt { display: inline-block; position: relative; width: 30px; height: 14px; margin-right: 10px; vertical-align: middle;
+  border: 2px solid #b8aa9a; border-radius: 3px; padding: 1px; }
+.batt:after { content: ""; position: absolute; right: -6px; top: 2px; width: 3px; height: 6px; background: #b8aa9a; border-radius: 0 2px 2px 0; }
+.batt i { display: block; height: 100%; width: 50%; background: #f2b24c; border-radius: 1px; }
+.battery.low { color: #ff9b85; }
+.battery.low .batt { border-color: #ff9b85; }
+.battery.low .batt:after { background: #ff9b85; }
+.battery.low .batt i { background: #ff7a5c; }
+.battery.chg .batt i { background: #8fd18c; }
+.actions { position: absolute; top: 8px; right: 0; }
+.ghost { margin-left: 10px; padding: 14px 22px; font-size: 18px; color: #f3ece4;
+  background: transparent; border: 2px solid #4a4038; border-radius: 40px; }
+.ghost:active { background: #2a231e; }
+
+/* Batería sobre las fotos: blanca con sombra para que se lea sobre cualquier imagen */
+.frame-battery { position: absolute; left: 28px; bottom: 28px; margin: 0; padding: 6px 14px; color: #fff; font-size: 20px;
+  background: rgba(0,0,0,.5); border-radius: 20px; }
+.frame .batt { border-color: #fff; }
+.frame .batt:after { background: #fff; }
+.frame .battery.low { color: #ff9b85; }
+.frame .battery.low .batt { border-color: #ff9b85; }
+.frame .battery.low .batt:after { background: #ff9b85; }
+
+.tiles { position: absolute; top: 132px; left: 24px; right: 24px; bottom: 44px; overflow-y: auto; font-size: 0; }
+.tile { display: inline-block; vertical-align: top; width: 48.5%; margin: 0 1% 14px 0; height: 150px; padding: 18px;
+  text-align: left; font-size: 16px; color: #f3ece4; background: #221d19; border: 2px solid #2f2822; border-radius: 22px; }
+.tile .ico { display: block; font-size: 40px; line-height: 1; opacity: .55; }
+.tile .name { display: block; margin-top: 18px; font-size: 21px; font-weight: 500; }
+.tile .state { display: block; margin-top: 4px; font-size: 15px; color: #8d7f70; }
+.tile.on { background: #f2b24c; border-color: #f2b24c; color: #26190a; }
+.tile.on .ico { opacity: 1; }
+.tile.on .state { color: #5a3d12; }
+.tile.busy { opacity: .6; }
+.tile:active { -webkit-transform: scale(.97); transform: scale(.97); }
+.status { position: absolute; left: 24px; right: 24px; bottom: 14px; height: 20px; font-size: 14px; color: #8d7f70; }
+.status.err { color: #ff9b85; }
+
+/* El diseño base es vertical (2 columnas). Si la tablet se gira, 4 columnas. */
+@media (orientation: landscape) and (min-width: 801px) { .tile { width: 23.5%; } .clock { font-size: 52px; } }
+@media (max-width: 800px) { .clock { font-size: 44px; } }
+
+/* ---------- Marco de fotos ---------- */
+.frame { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 5;
+  opacity: 0; visibility: hidden; -webkit-transition: opacity 1s ease, visibility 0s linear 1s; transition: opacity 1s ease, visibility 0s linear 1s; }
+.frame.show { opacity: 1; visibility: visible; -webkit-transition: opacity 1s ease; transition: opacity 1s ease; }
+.slide { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0; background-size: cover; background-position: center;
+  -webkit-transition: opacity 2.5s ease; transition: opacity 2.5s ease; }
+.slide.vis { opacity: 1; }
+.frame-clock { position: absolute; right: 28px; bottom: 22px; font-size: 40px; font-weight: 300; color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+
+/* ---------- Arranque ---------- */
+.start { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 10; background: #14110f; text-align: center; }
+.start.hide { display: none; }
+.start-card { position: absolute; top: 50%; left: 0; right: 0; margin-top: -90px; }
+.start-title { font-size: 34px; font-weight: 300; margin-bottom: 28px; }
+#startBtn { padding: 20px 44px; font-size: 22px; color: #26190a; background: #f2b24c; border: 0; border-radius: 40px; }

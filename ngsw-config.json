@@ -31,7 +31,8 @@
     {
       "name": "card-images",
       "urls": [
-        "https://cards.mtggoldfish.com/**"
+        "https://cards.mtggoldfish.com/**",
+        "https://ddragon.leagueoflegends.com/**"
       ],
       "cacheConfig": {
         "maxSize": 100,

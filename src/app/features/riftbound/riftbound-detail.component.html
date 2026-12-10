@@ -1,0 +1,307 @@
+<div class="mobile-container">
+  @if (deck(); as currentDeck) {
+    <!-- Barra superior de navegación -->
+    <div class="detail-nav-bar">
+      <a
+        routerLink="/riftbound"
+        class="back-btn touch-target"
+        aria-label="Volver a lista de leyendas de Riftbound"
+      >
+        <app-icon name="arrow-left" [size]="20" />
+        <span>Todas las Leyendas</span>
+      </a>
+    </div>
+
+    <!-- Cabecera del mazo Hero -->
+    <header class="deck-hero-header">
+      <div class="hero-image-wrap">
+        <img
+          [src]="currentDeck.imageUrl"
+          [alt]="currentDeck.name"
+          class="hero-img"
+        />
+        <div class="hero-info">
+          <div class="hero-tags">
+            <span class="badge-type">Tier {{ currentDeck.tier }} · {{ currentDeck.archetypeType }}</span>
+            <div class="domain-tags">
+              @for (domain of currentDeck.domains; track domain) {
+                <span class="domain-pip" [class]="'domain-' + domain.toLowerCase()">{{ domain }}</span>
+              }
+            </div>
+            @if (currentDeck.decklistUrl) {
+              <a
+                [href]="currentDeck.decklistUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="external-deck-link"
+              >
+                Ver en {{ currentDeck.decklistSource || 'Fuente' }} ↗
+              </a>
+            }
+          </div>
+          <h1 class="hero-title">{{ currentDeck.name }}</h1>
+          <p class="hero-description">{{ currentDeck.description }}</p>
+        </div>
+      </div>
+
+      <!-- Ficha técnica de Riftbound: Leyenda, Runas y Battlefields -->
+      <div class="riftbound-meta-strip">
+        <div class="meta-cell meta-cell--ability">
+          <span class="meta-label">Habilidad de Leyenda</span>
+          <p class="meta-value">{{ currentDeck.legendAbility }}</p>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Runas</span>
+          <p class="meta-value">{{ currentDeck.runes }}</p>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Battlefields</span>
+          <p class="meta-value">{{ currentDeck.battlefields.join(' · ') }}</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pestañas de Navegación de la Guía -->
+    <nav class="guide-nav-tabs" role="tablist">
+      <button
+        type="button"
+        class="guide-tab-btn touch-target"
+        [class.active]="activeSection() === 'matchups'"
+        (click)="setActiveSection('matchups')"
+        role="tab"
+        [attr.aria-selected]="activeSection() === 'matchups'"
+      >
+        <span>Emparejamientos</span>
+        <span class="tab-count-badge tabular-nums">{{ currentDeck.matchups.length }}</span>
+      </button>
+
+      @if (currentDeck.proTips && currentDeck.proTips.length > 0) {
+        <button
+          type="button"
+          class="guide-tab-btn touch-target"
+          [class.active]="activeSection() === 'tips'"
+          (click)="setActiveSection('tips')"
+          role="tab"
+          [attr.aria-selected]="activeSection() === 'tips'"
+        >
+          <span>Consejos Clave</span>
+        </button>
+      }
+
+      @if (currentDeck.maybeboard && currentDeck.maybeboard.length > 0) {
+        <button
+          type="button"
+          class="guide-tab-btn touch-target"
+          [class.active]="activeSection() === 'maybeboard'"
+          (click)="setActiveSection('maybeboard')"
+          role="tab"
+          [attr.aria-selected]="activeSection() === 'maybeboard'"
+        >
+          <span>Maybeboard</span>
+        </button>
+      }
+    </nav>
+
+    <!-- SECCIÓN 1: EMPAREJAMIENTOS (MATCHUPS) -->
+    @if (activeSection() === 'matchups') {
+      <section class="matchups-section">
+        <!-- Buscador de emparejamientos rápido para móvil -->
+        <div class="matchup-search-box">
+          <app-icon name="search" [size]="16" class="search-icon" />
+          <input
+            type="search"
+            class="matchup-input"
+            placeholder="Buscar rival o carta (ej. Draven, Ornn, Adaptatron...)"
+            [value]="matchupQuery()"
+            (input)="onMatchupSearch($event)"
+            aria-label="Buscar emparejamiento específico"
+          />
+        </div>
+
+        <!-- Filtros de dificultad -->
+        <div class="difficulty-filters" role="tablist">
+          <button
+            type="button"
+            class="diff-filter-chip touch-target"
+            [class.active]="selectedDifficulty() === 'all'"
+            (click)="setDifficultyFilter('all')"
+          >
+            Todos ({{ currentDeck.matchups.length }})
+          </button>
+          <button
+            type="button"
+            class="diff-filter-chip touch-target chip-favorable"
+            [class.active]="selectedDifficulty() === 'favorable'"
+            (click)="setDifficultyFilter('favorable')"
+          >
+            Favorables
+          </button>
+          <button
+            type="button"
+            class="diff-filter-chip touch-target chip-even"
+            [class.active]="selectedDifficulty() === 'even'"
+            (click)="setDifficultyFilter('even')"
+          >
+            Igualados
+          </button>
+          <button
+            type="button"
+            class="diff-filter-chip touch-target chip-unfavorable"
+            [class.active]="selectedDifficulty() === 'unfavorable'"
+            (click)="setDifficultyFilter('unfavorable')"
+          >
+            Desfavorables
+          </button>
+        </div>
+
+        <!-- Selector horizontal de emparejamientos filtrados -->
+        <div class="matchup-tabs" role="tablist" aria-label="Seleccionar emparejamiento">
+          @for (m of filteredMatchups(); track m.vsDeckName; let idx = $index) {
+            <button
+              type="button"
+              class="matchup-tab-btn touch-target"
+              [class.active]="selectedMatchupIndex() === idx"
+              (click)="selectMatchup(idx)"
+              role="tab"
+              [attr.aria-selected]="selectedMatchupIndex() === idx"
+            >
+              <span class="diff-mark" [class]="'mark-' + m.difficulty" aria-hidden="true">{{ m.difficulty === 'favorable' ? '1' : m.difficulty === 'even' ? 'X' : '2' }}</span>
+              <span>vs {{ m.vsDeckName }}</span>
+            </button>
+          } @empty {
+            <div class="empty-chip-msg">Sin emparejamientos para "{{ matchupQuery() }}"</div>
+          }
+        </div>
+
+        <!-- Detalle del Matchup Activo -->
+        @if (currentMatchup(); as matchup) {
+          <article class="matchup-detail-card" aria-live="polite">
+            <div class="matchup-header">
+              <div>
+                <h2 class="vs-title"><span class="vs-prefix">Banquillo vs</span> {{ matchup.vsDeckName }}</h2>
+              </div>
+              <div class="matchup-status-badges">
+                @if (matchup.role) {
+                  <span class="role-pill">{{ matchup.role }}</span>
+                }
+                <span
+                  class="mark-1x2"
+                  [class]="'is-' + matchup.difficulty"
+                  role="img"
+                  [attr.aria-label]="'Emparejamiento ' + (matchup.difficulty === 'favorable' ? 'favorable' : matchup.difficulty === 'even' ? 'igualado' : 'desfavorable')"
+                >
+                  <span class="cell" [class.on]="matchup.difficulty === 'favorable'">1</span>
+                  <span class="cell" [class.on]="matchup.difficulty === 'even'">X</span>
+                  <span class="cell" [class.on]="matchup.difficulty === 'unfavorable'">2</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Tabla de Cambios: IN vs OUT -->
+            <div class="in-out-grid">
+              <div class="in-box">
+                <div class="box-header in-header">
+                  <span class="box-action-icon">+</span>
+                  <span class="box-title">Entran</span>
+                </div>
+                @if (matchup.inCards.length > 0) {
+                  <ul class="cards-change-list">
+                    @for (c of matchup.inCards; track c.cardName) {
+                      <li class="change-item">
+                        <div class="change-head">
+                          <span class="change-qty">+{{ c.quantity }}</span>
+                          <strong class="change-name">{{ c.cardName }}</strong>
+                        </div>
+                        @if (c.reason) {
+                          <p class="change-reason">{{ c.reason }}</p>
+                        }
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="no-changes-text">Sin cambios requeridos (mantener lista principal).</p>
+                }
+              </div>
+
+              <div class="out-box">
+                <div class="box-header out-header">
+                  <span class="box-action-icon">−</span>
+                  <span class="box-title">Salen</span>
+                </div>
+                @if (matchup.outCards.length > 0) {
+                  <ul class="cards-change-list">
+                    @for (c of matchup.outCards; track c.cardName) {
+                      <li class="change-item">
+                        <div class="change-head">
+                          <span class="change-qty-out">−{{ c.quantity }}</span>
+                          <strong class="change-name">{{ c.cardName }}</strong>
+                        </div>
+                        @if (c.reason) {
+                          <p class="change-reason">{{ c.reason }}</p>
+                        }
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="no-changes-text">Sin cambios requeridos (mantener lista principal).</p>
+                }
+              </div>
+            </div>
+
+            <!-- Consejos Tácticos de la Partida -->
+            @if (matchup.gameplayTips.length > 0) {
+              <div class="tips-box">
+                <h3 class="tips-title">Claves de la partida</h3>
+                <ul class="tips-list">
+                  @for (tip of matchup.gameplayTips; track tip) {
+                    <li>{{ tip }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </article>
+        }
+      </section>
+    }
+
+    <!-- SECCIÓN 2: CONSEJOS CLAVE -->
+    @if (activeSection() === 'tips') {
+      <section class="tips-master-section">
+        <h2 class="sub-title">Consejos Clave · {{ currentDeck.champion }}</h2>
+        <p class="section-subtext">Fundamentos estratégicos y gestión de recursos para dominar con {{ currentDeck.name }}:</p>
+        <div class="pro-tips-list">
+          @for (tip of currentDeck.proTips; track tip; let idx = $index) {
+            <div class="pro-tip-card">
+              <div class="tip-number">{{ idx + 1 }}</div>
+              <p class="tip-text">{{ tip }}</p>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- SECCIÓN 3: MAYBEBOARD & OPCIONES -->
+    @if (activeSection() === 'maybeboard') {
+      <section class="maybeboard-section">
+        <h2 class="sub-title">Maybeboard & Techs del Metagame</h2>
+        <p class="section-subtext">Cartas flexibles y ajustes de banquillo según el entorno local de Riftbound:</p>
+        <div class="maybe-cards-grid">
+          @for (card of currentDeck.maybeboard; track card.name) {
+            <app-card [title]="card.name">
+              <p class="maybe-note">{{ card.note }}</p>
+            </app-card>
+          }
+        </div>
+      </section>
+    }
+  } @else {
+    <div class="empty-state">
+      <app-icon name="info" [size]="36" class="empty-icon" />
+      <h2 class="empty-title">Leyenda no encontrada</h2>
+      <p class="empty-text">El mazo "{{ slug() }}" no existe en la base de datos de Riftbound.</p>
+      <a routerLink="/riftbound" class="btn-return touch-target">
+        Volver a Riftbound
+      </a>
+    </div>
+  }
+</div>

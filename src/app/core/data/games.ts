@@ -13,11 +13,10 @@ export const GAMES: readonly Game[] = [
   {
     id: 'riftbound',
     name: 'Riftbound',
-    description: 'Un nuevo juego de cartas. Muy pronto.',
+    description: 'Metagame, guías de leyendas y banquillos.',
     path: '/riftbound',
     logo: 'images/games/riftbound.png',
     icon: 'images/games/riftbound-icon.png',
-    tagline: 'League of Legends TCG',
-    comingSoon: true
+    tagline: 'League of Legends TCG'
   }
 ];

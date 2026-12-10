@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Panel de casa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#14110f">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Panel de control -->
+  <div id="panel">
+    <header class="top">
+      <div>
+        <div id="clock" class="clock">--:--</div>
+        <div id="date" class="date"></div>
+        <div class="battery">
+          <span class="batt"><i></i></span><span class="batt-text"></span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="photos" class="ghost" type="button">Fotos</button>
+        <button id="alloff" class="ghost" type="button">Apagar todo</button>
+      </div>
+    </header>
+    <div id="tiles" class="tiles"></div>
+    <div id="status" class="status"></div>
+  </div>
+
+  <!-- Marco de fotos -->
+  <div id="frame" class="frame">
+    <div id="slideA" class="slide"></div>
+    <div id="slideB" class="slide"></div>
+    <div class="battery frame-battery">
+      <span class="batt"><i></i></span><span class="batt-text"></span>
+    </div>
+    <div class="frame-clock"><span id="fclock">--:--</span></div>
+  </div>
+
+  <!-- Arranque: un toque activa la pantalla completa -->
+  <div id="start" class="start">
+    <div class="start-card">
+      <div class="start-title">Panel de casa</div>
+      <button id="startBtn" type="button">Tocar para empezar</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
