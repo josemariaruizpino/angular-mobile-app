@@ -1,0 +1,26 @@
+{
+  "_comment": "Añade aquí URLs de guías de Riftbound (CardsRealm, RiftMana, Riftbound.gg, blogs...) por slug de campeón y ejecuta `npm run riftbound:update`.",
+  "deckUrls": {
+    "irelia-blade-dancer": [
+      "https://riftmana.com/irelia-blade-dancer-deck-guide/"
+    ],
+    "kaisa-daughter-of-the-void": [
+      "https://riftbound.gg/decks/kaisa/"
+    ],
+    "kennen-heart-of-the-tempest": [
+      "https://riftbound.gg/decks/kennen/"
+    ],
+    "ornn-fire-below-the-mountain": [
+      "https://riftboundguide.com/ornn-deck-guide/"
+    ],
+    "reksai-void-burrower": [
+      "https://riftbound.zone/decks/reksai/"
+    ],
+    "ezreal-prodigal-explorer": [
+      "https://riftmana.com/ezreal-deck-guide/"
+    ],
+    "nasus-curator-of-the-sands": [
+      "https://riftboundguide.com/nasus-deck-guide/"
+    ]
+  }
+}

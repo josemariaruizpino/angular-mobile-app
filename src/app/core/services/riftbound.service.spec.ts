@@ -9,9 +9,33 @@ describe('RiftboundService', () => {
     service = TestBed.inject(RiftboundService);
   });
 
-  it('should be created and contain top Riftbound meta decks', () => {
+  it('should be created and contain top Riftbound meta decks through Tier 2', () => {
     expect(service).toBeTruthy();
-    expect(service.decks().length).toBeGreaterThanOrEqual(7);
+    expect(service.decks().length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('should ensure every Riftbound champion has at least 10 matchups', () => {
+    const decks = service.decks();
+    expect(decks.length).toBeGreaterThanOrEqual(20);
+    expect(decks.every((d) => d.matchups.length >= 10)).toBeTrue();
+  });
+
+  it('should include Tier 2 champions Rek\'Sai, Ezreal, and Nasus with full guides', () => {
+    const reksai = service.getDeckBySlug('reksai-void-burrower');
+    const ezreal = service.getDeckBySlug('ezreal-prodigal-explorer');
+    const nasus = service.getDeckBySlug('nasus-curator-of-the-sands');
+
+    expect(reksai).toBeDefined();
+    expect(reksai?.domains).toEqual(['Fury', 'Order']);
+    expect(reksai?.matchups.length).toBeGreaterThanOrEqual(3);
+
+    expect(ezreal).toBeDefined();
+    expect(ezreal?.domains).toEqual(['Chaos', 'Mind']);
+    expect(ezreal?.matchups.length).toBeGreaterThanOrEqual(3);
+
+    expect(nasus).toBeDefined();
+    expect(nasus?.domains).toEqual(['Calm', 'Mind']);
+    expect(nasus?.matchups.length).toBeGreaterThanOrEqual(3);
   });
 
   it('should find Irelia, Blade Dancer by slug with full matchups and tips', () => {

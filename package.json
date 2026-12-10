@@ -7,7 +7,10 @@
     "build": "ng build",
     "build:gh-pages": "ng build --configuration production --base-href=/angular-mobile-app/ && cp dist/angular-mobile-app/browser/index.html dist/angular-mobile-app/browser/404.html",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "riftbound:report": "python3 scripts/update_riftbound.py --report",
+    "riftbound:enrich": "python3 scripts/update_riftbound.py --enrich-matrix --min-matchups 10 --validate --report",
+    "riftbound:update": "python3 scripts/update_riftbound.py --scrape --enrich-matrix --min-matchups 10 --validate --report"
   },
   "private": true,
   "dependencies": {
