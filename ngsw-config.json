@@ -34,7 +34,8 @@
         "https://cards.mtggoldfish.com/**",
         "https://ddragon.leagueoflegends.com/**",
         "https://cmsassets.rgpub.io/**",
-        "https://static.dotgg.gg/**"
+        "https://static.dotgg.gg/**",
+        "https://api.lorcana.ravensburger.com/**"
       ],
       "cacheConfig": {
         "maxSize": 100,

@@ -1,4 +1,4 @@
-export type GameId = 'magic' | 'riftbound';
+export type GameId = 'magic' | 'riftbound' | 'cyberpunk' | 'lorcana';
 
 export interface Game {
   id: GameId;

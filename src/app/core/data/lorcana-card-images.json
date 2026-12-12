@@ -1,0 +1,587 @@
+{
+  "agustinmadrigalexceptionallykind": {
+    "name": "Agustin Madrigal - Exceptionally Kind",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/6_5881d87f0c76644c84cb563176da77d332afae8f.jpg",
+    "orientation": "portrait"
+  },
+  "akoodetemuti": {
+    "name": "Akood et Emuti",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/29_c1863d955ec413c114b564c25c237ff69df843d8.jpg",
+    "orientation": "portrait"
+  },
+  "aladdinbarrelingthrough": {
+    "name": "Aladdin - Barreling Through",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/123_d76508c76e78e45f3c22cd01376e9d0247727f5e.jpg",
+    "orientation": "portrait"
+  },
+  "aladdindoinghispart": {
+    "name": "Aladdin - Doing His Part",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/85_ef45f4f203ad290ffd10e8454b550ab146953811.jpg",
+    "orientation": "portrait"
+  },
+  "angelanightwarrior": {
+    "name": "Angela - Night Warrior",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/187_e06c7ed9431f69f68b3129ec101b33e3c2a6d57c.jpg",
+    "orientation": "portrait"
+  },
+  "angelexperiment624": {
+    "name": "Angel - Experiment 624",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/191_23a8bb61dde11e6f7940ef61d8ffb1f2308e7594.jpg",
+    "orientation": "portrait"
+  },
+  "angelsirensinger": {
+    "name": "Angel - Siren Singer",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/25_d1eaf89d900c5a7b62464741c2375a5a91e59afe.jpg",
+    "orientation": "portrait"
+  },
+  "aresgodofwar": {
+    "name": "Ares - God of War",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/104_be50ac9fb22a64cb564ba071e0009c715a2b162b.jpg",
+    "orientation": "portrait"
+  },
+  "arieletherealvoice": {
+    "name": "Ariel - Ethereal Voice",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/17_9a23d1c5002322039b67dfd18cba571473332bf9.jpg",
+    "orientation": "portrait"
+  },
+  "auroraholdingcourt": {
+    "name": "Aurora - Holding Court",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set9/6_f0adcc6403c345d3eed4d0feb17b99be5d7d25f4.jpg",
+    "orientation": "portrait"
+  },
+  "bestiesassemble": {
+    "name": "Besties, Assemble!",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/34_b9a805e70ed1e1d5c633c9197f07ee3774a60b96.jpg",
+    "orientation": "portrait"
+  },
+  "bobbyzimuruskispraycheesekid": {
+    "name": "Bobby Zimuruski - Spray Cheese Kid",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set9/78_a3194ef031eec39b10e08f8f24730797591f616e.jpg",
+    "orientation": "portrait"
+  },
+  "broadwaysturdyandstrong": {
+    "name": "Broadway - Sturdy and Strong",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/190_b66f07136372abd6e9a72c0c2552484335a5d325.jpg",
+    "orientation": "portrait"
+  },
+  "chernabogunnaturalforce": {
+    "name": "Chernabog - Unnatural Force",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/77_b172de0ee42231e882fe11ebcd1f9dba90c6bf53.jpg",
+    "orientation": "portrait"
+  },
+  "cheshirecatinexplicable": {
+    "name": "Cheshire Cat - Inexplicable",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/60_1b85e0c0de6462be1083080957c4240fb9c9e8e7.jpg",
+    "orientation": "portrait"
+  },
+  "circleoflife": {
+    "name": "Circle of Life",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set9/26_9c4fdfaaa46d5be868e25f85c9c6d1a867a6321b.jpg",
+    "orientation": "portrait"
+  },
+  "colorsofthewind": {
+    "name": "Colors of the Wind",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/64_4ae67a62c4588701ba78c2d196b593788d89072d.jpg",
+    "orientation": "portrait"
+  },
+  "copperonthescent": {
+    "name": "Copper - On the Scent",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/107_cc3661954e8c7052075d2addf74673b2fb195405.jpg",
+    "orientation": "portrait"
+  },
+  "dalereadyforhisshot": {
+    "name": "Dale - Ready for His Shot",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/22_97e9ea4db640170b3cc5c42d96c0364a948125c9.jpg",
+    "orientation": "portrait"
+  },
+  "darkwingduckcrimefighter": {
+    "name": "Darkwing Duck - Crime Fighter",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/174_28e79a2685457dc0b0ea7ee499941adacf71ad56.jpg",
+    "orientation": "portrait"
+  },
+  "darkwingduckshadowysuperhero": {
+    "name": "Darkwing Duck - Shadowy Superhero",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/187_aae51792a768ba385929130e5c437a57b038ed9f.jpg",
+    "orientation": "portrait"
+  },
+  "dashparrdodgeballdynamo": {
+    "name": "Dash Parr - Dodgeball Dynamo",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/114_147dd45e884d9728565a3ab0461fbabd04364bb3.jpg",
+    "orientation": "portrait"
+  },
+  "davidprotectivesnowboarder": {
+    "name": "David - Protective Snowboarder",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/9_76a662683bbadd680f431d9a2f89750bdbb26668.jpg",
+    "orientation": "portrait"
+  },
+  "demonascourgeofthewyvernclan": {
+    "name": "Demona - Scourge of the Wyvern Clan",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/55_151723f186d73ed6952e22783cac041e2acfd50a.jpg",
+    "orientation": "portrait"
+  },
+  "donkarnagedebonairpirate": {
+    "name": "Don Karnage - Debonair Pirate",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set14/88_109b3456e1d779be4a6566ea1f795103fabde790.jpg",
+    "orientation": "portrait"
+  },
+  "dumboninthwonderoftheuniverse": {
+    "name": "Dumbo - Ninth Wonder of the Universe",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set9/45_6e544899ae7ed6842b52197b317826cf8b241cbc.jpg",
+    "orientation": "portrait"
+  },
+  "dumbotheflyingelephant": {
+    "name": "Dumbo - The Flying Elephant",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set9/46_ffe52911a4dcb10027786847a8e05457b5e9022b.jpg",
+    "orientation": "portrait"
+  },
+  "eilonwyprincessofllyr": {
+    "name": "Eilonwy - Princess of Llyr",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/7_faed64adf621d58a75b274ce829053d5b429d823.jpg",
+    "orientation": "portrait"
+  },
+  "elinorrenowneddiplomat": {
+    "name": "Elinor - Renowned Diplomat",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/86_9851189608d9650dc922bd1cbc5b085cc15b4b28.jpg",
+    "orientation": "portrait"
+  },
+  "gastonsuperiorarcher": {
+    "name": "Gaston - Superior Archer",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/15_6679b94cd9d9b9cc537a68d8599ba8d8433080c0.jpg",
+    "orientation": "portrait"
+  },
+  "grandmotherwillowancientadvisor": {
+    "name": "Grandmother Willow - Ancient Advisor",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/13_029a39d6457c988e3c450a7e3c49417d9b3bbca8.jpg",
+    "orientation": "portrait"
+  },
+  "hadeslookingforadeal": {
+    "name": "Hades - Looking for a Deal",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/56_f953ad3207f4a7f3bb549511d48ddf33d3f8ea8f.jpg",
+    "orientation": "portrait"
+  },
+  "hamishhubertharristroublemakingtriplets": {
+    "name": "Hamish, Hubert & Harris - Troublemaking Triplets",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/70_df689a874789de6a6ac34364678d6bdb256bc12b.jpg",
+    "orientation": "portrait"
+  },
+  "hammpiggybank": {
+    "name": "Hamm - Piggy Bank",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/11_420c39bcc3a58562acc630f24dd6b173f9c5e7e8.jpg",
+    "orientation": "portrait"
+  },
+  "hehurledhisthunderbolt": {
+    "name": "He Hurled His Thunderbolt",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/197_ec1eb456aca1ae2049c4278e7e87adef27244bf5.jpg",
+    "orientation": "portrait"
+  },
+  "herculesmightyleader": {
+    "name": "Hercules - Mighty Leader",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/118_c1161fb30b9c1bcd95c1bd00d8e7fc4ae3e75daf.jpg",
+    "orientation": "portrait"
+  },
+  "herculesspectraldemigod": {
+    "name": "Hercules - Spectral Demigod",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/117_4e9858ac5f9ad17952668fe21e91cbf9982650b3.jpg",
+    "orientation": "portrait"
+  },
+  "incrediboybuddypine": {
+    "name": "Incrediboy - Buddy Pine",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/177_e4aa1089c87df07fc059313e48a7fc799193c4c3.jpg",
+    "orientation": "portrait"
+  },
+  "isisvanderchillicequeenofstcanard": {
+    "name": "Isis Vanderchill - Ice Queen of St. Canard",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/38_a6ebe48b26e5bf57f3defe1c20c0655b3557e98f.jpg",
+    "orientation": "portrait"
+  },
+  "jebidiahfarnsworthcookie": {
+    "name": "Jebidiah Farnsworth - Cookie",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/117_eb4232ab0e4551a55a6da4a72dbfa3a9aad98bc4.jpg",
+    "orientation": "portrait"
+  },
+  "juniorwoodchuckguidebook": {
+    "name": "Junior Woodchuck Guidebook",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/66_8aa876cfe4969537e6702cacf04067e8b4f6abe3.jpg",
+    "orientation": "portrait"
+  },
+  "launchpadtrustysidekick": {
+    "name": "Launchpad - Trusty Sidekick",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/177_3dbc20883aa210cf3865f73f7dd506638772f2f8.jpg",
+    "orientation": "portrait"
+  },
+  "lennytoybinoculars": {
+    "name": "Lenny - Toy Binoculars",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/79_ba260167ee75111504c3d3f73a2b5de220c531be.jpg",
+    "orientation": "portrait"
+  },
+  "lilobestexplorerever": {
+    "name": "Lilo - Best Explorer Ever",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set9/174_c0e0bda04ec895d21fd17276e75fb34350cd9df5.jpg",
+    "orientation": "portrait"
+  },
+  "lilosnowartist": {
+    "name": "Lilo - Snow Artist",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/2_753a968f144bd419bd33df7b359912c74318dad4.jpg",
+    "orientation": "portrait"
+  },
+  "lilostitchfunlovingfriends": {
+    "name": "Lilo & Stitch - Fun-Loving Friends",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/31_a807d4805fd8339ebcc67677dd5c52e205565ea6.jpg",
+    "orientation": "portrait"
+  },
+  "lionheartincumbentmayor": {
+    "name": "Lionheart - Incumbent Mayor",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set14/18_f1c38dea376c58393feea3977eb74e885b5ff95a.jpg",
+    "orientation": "portrait"
+  },
+  "liquidatoricedover": {
+    "name": "Liquidator - Iced Over",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/111_3b70b2d1d364c929ea542a35188fa9fbf1cbb31d.jpg",
+    "orientation": "portrait"
+  },
+  "lookatthisfamily": {
+    "name": "Look at This Family",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set4/28_23b29e8fe3177d1ccd3338082522426ee968e253.jpg",
+    "orientation": "portrait"
+  },
+  "luisamadrigalconfidentclimber": {
+    "name": "Luisa Madrigal - Confident Climber",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/60_46d26b2a3d9e1efa33893315aad34749c458a3af.jpg",
+    "orientation": "portrait"
+  },
+  "luisamadrigalpushingthrough": {
+    "name": "Luisa Madrigal - Pushing Through",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/62_d2f7d65db59922d5e253ea237f1b8560afbb956a.jpg",
+    "orientation": "portrait"
+  },
+  "maleficentmonstrousdragon": {
+    "name": "Maleficent - Monstrous Dragon",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set1/113_e2ea8e26356754aeef92582612bc084e642f91b1.jpg",
+    "orientation": "portrait"
+  },
+  "maliciousmeanandscary": {
+    "name": "Malicious, Mean, and Scary",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/97_9373b26c403245a4d79db6a88554d80d3536b666.jpg",
+    "orientation": "portrait"
+  },
+  "maxgoofcharttopper": {
+    "name": "Max Goof - Chart Topper",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set9/77_8169a2ef57d7bcf315417fc5102f987335064324.jpg",
+    "orientation": "portrait"
+  },
+  "maxgoofkaraokestar": {
+    "name": "Max Goof - Karaoke Star",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set14/89_deb713c59928ea0467b186bf1b92049b9001ee77.jpg",
+    "orientation": "portrait"
+  },
+  "maxgoofrebelliousteen": {
+    "name": "Max Goof - Rebellious Teen",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set9/75_ac9c11d215467f7b5983a62086e49034206408fd.jpg",
+    "orientation": "portrait"
+  },
+  "medallionweights": {
+    "name": "Medallion Weights",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set4/132_4f7c68e90c86d50323377e61764e4732bb56a5d2.jpg",
+    "orientation": "portrait"
+  },
+  "meilinleelosingcontrol": {
+    "name": "Meilin Lee - Losing Control",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/16_a2dd12a01c8eca1a95fbfa2f82df46f769b02637.jpg",
+    "orientation": "portrait"
+  },
+  "mickeymouseamberchampion": {
+    "name": "Mickey Mouse - Amber Champion",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/23_a41c6f05dcf3ec6424b3b0fd1eba13b9aba199d1.jpg",
+    "orientation": "portrait"
+  },
+  "mickeymousebestintown": {
+    "name": "Mickey Mouse - Best in Town",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set14/23_10cfb966424dea528f254438606a6c8a5e6e08cf.jpg",
+    "orientation": "portrait"
+  },
+  "mickeymouseexpeditionleader": {
+    "name": "Mickey Mouse - Expedition Leader",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/26_8e33cf54f21ad6156f4a1b66a8ce12c6aceca24e.jpg",
+    "orientation": "portrait"
+  },
+  "mikewazowskiheroicclimber": {
+    "name": "Mike Wazowski - Heroic Climber",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/18_d80fbe56a150d179ca2d6bad815b53da62c6b72e.jpg",
+    "orientation": "portrait"
+  },
+  "milothatchgettinghishandsdirty": {
+    "name": "Milo Thatch - Getting His Hands Dirty",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/82_c3106e9692931d91482b246f4ac7f30ff7fb51c3.jpg",
+    "orientation": "portrait"
+  },
+  "morphlittleimitator": {
+    "name": "Morph - Little Imitator",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/57_cdb46a0a151a524a01007e18799a15297cf12a5a.jpg",
+    "orientation": "portrait"
+  },
+  "mowglimancub": {
+    "name": "Mowgli - Man Cub",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/19_536ca4c600928a45bc8095a3badf0ded88cbfcb6.jpg",
+    "orientation": "portrait"
+  },
+  "mrsincrediblesuperstretchy": {
+    "name": "Mrs. Incredible - Super Stretchy",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/49_f655cea17908facc55ac503ebac9875fe46a4ae6.jpg",
+    "orientation": "portrait"
+  },
+  "mushustealthydragon": {
+    "name": "Mushu - Stealthy Dragon",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/97_1dd87ef6c68d2c98c3b01637d1a27bfd5fb074f9.jpg",
+    "orientation": "portrait"
+  },
+  "nakomawaitingoutthestorm": {
+    "name": "Nakoma - Waiting Out the Storm",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/6_2e8be3b6067a6230c7c39dce65e3dcc990e2dc8d.jpg",
+    "orientation": "portrait"
+  },
+  "nanistagemanager": {
+    "name": "Nani - Stage Manager",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/20_d23cb3a64139443a152201acc69f2aa15201ec6c.jpg",
+    "orientation": "portrait"
+  },
+  "ohanameansfamily": {
+    "name": "Ohana Means Family",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/32_1c1943b16c06c96d2dd26be08816cf7082a30544.jpg",
+    "orientation": "portrait"
+  },
+  "olafsnowmanofaction": {
+    "name": "Olaf - Snowman of Action",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/122_5cdd5035b134f8a357da111a4ae5357146d488b0.jpg",
+    "orientation": "portrait"
+  },
+  "omnidroidultimateiteration": {
+    "name": "Omnidroid - Ultimate Iteration",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/196_3e7d0ff852139c7fedc24e529eae67af1485a2e7.jpg",
+    "orientation": "portrait"
+  },
+  "omnidroidv10": {
+    "name": "Omnidroid - V.10",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/190_97914082651786dedd0e0de57a96577f4857d49f.jpg",
+    "orientation": "portrait"
+  },
+  "omnidroidv8": {
+    "name": "Omnidroid - V.8",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/173_d9c44bbfcaddba99c48d8d7c2fe549a0422bae32.jpg",
+    "orientation": "portrait"
+  },
+  "omnidroidv9": {
+    "name": "Omnidroid - V.9",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/184_cfcb63bc134d6cf994f2cbdf74f3ad87945b6265.jpg",
+    "orientation": "portrait"
+  },
+  "peterpantinkerbellfastfriends": {
+    "name": "Peter Pan & Tinker Bell - Fast Friends",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/60_887057a9f7e1bb30bfcc93222966d02c4cc7a94f.jpg",
+    "orientation": "portrait"
+  },
+  "petrify": {
+    "name": "Petrify",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/66_9bb1f1f4ddb1a49c8a1760543f604bfbc2af01c5.jpg",
+    "orientation": "portrait"
+  },
+  "plutofriendlypooch": {
+    "name": "Pluto - Friendly Pooch",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set3/18_f6a73bdd2986dedfc8ed1358f96cda3aa36a3636.jpg",
+    "orientation": "portrait"
+  },
+  "pocahontasguidingthetribe": {
+    "name": "Pocahontas - Guiding the Tribe",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/12_5733e5f146b516c8be9c8f30c9f057ca0bc0ec96.jpg",
+    "orientation": "portrait"
+  },
+  "pocahontaspeacekeeper": {
+    "name": "Pocahontas - Peacekeeper",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/22_e196eff470b7530713f5aac72742ec590514ec07.jpg",
+    "orientation": "portrait"
+  },
+  "princephillipvanquisheroffoes": {
+    "name": "Prince Phillip - Vanquisher of Foes",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set4/87_c35a33e91a8afc77a7e5254d2c0efaa351d78479.jpg",
+    "orientation": "portrait"
+  },
+  "rafikimysticalfighter": {
+    "name": "Rafiki - Mystical Fighter",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set3/54_0c28da289205b40362be9844bf4a847d6d884f29.jpg",
+    "orientation": "portrait"
+  },
+  "ragingstorm": {
+    "name": "Raging Storm",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/28_442af4c97e4283ec89194170368098cf5360ed61.jpg",
+    "orientation": "portrait"
+  },
+  "randallboggsenviouscoworker": {
+    "name": "Randall Boggs - Envious Coworker",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/123_2580a504093bf4dbc04875e03c6f8aebc378314d.jpg",
+    "orientation": "portrait"
+  },
+  "rapunzeltowerdefender": {
+    "name": "Rapunzel - Tower Defender",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/80_fc794daabd8619965e63813d742551832fcaaf12.jpg",
+    "orientation": "portrait"
+  },
+  "redalert": {
+    "name": "Red Alert",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/135_fdec7a9559734bab9c0155bd924560bc1546374d.jpg",
+    "orientation": "portrait"
+  },
+  "scroogemcduckghostlyebenezer": {
+    "name": "Scrooge McDuck - Ghostly Ebenezer",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/104_a2d5888471f07a25f86b34892f35c84abbeec969.jpg",
+    "orientation": "portrait"
+  },
+  "scroogescountinghouseebenezersoffice": {
+    "name": "Scrooge's Counting House - Ebenezer's Office",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/134_71b29616c0464fe11dceac2b59a50778b7e17a37.jpg",
+    "orientation": "landscape"
+  },
+  "stitchcarefreesnowboarder": {
+    "name": "Stitch - Carefree Snowboarder",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/7_42f319b1e8e9747f0b21732d8c05354a4d0d0935.jpg",
+    "orientation": "portrait"
+  },
+  "stitchcarefreesurfer": {
+    "name": "Stitch - Carefree Surfer",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set1/21_c9313d800707f408e740502a15578f53314c125a.jpg",
+    "orientation": "portrait"
+  },
+  "stitchprotectoroffrogs": {
+    "name": "Stitch - Protector of Frogs",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/180_c6b8f58693d9bfa53073dd2c2e9deb60169233bd.jpg",
+    "orientation": "portrait"
+  },
+  "strengthofaragingfire": {
+    "name": "Strength of a Raging Fire",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set2/201_7e0d4fcdf2a77fa9922d772a31db2b44d518035e.jpg",
+    "orientation": "portrait"
+  },
+  "strikeagoodmatch": {
+    "name": "Strike a Good Match",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set3/96_ec559733a807e04dd7ec07239c6ecc4c158c3800.jpg",
+    "orientation": "portrait"
+  },
+  "sulleybooscarebuddies": {
+    "name": "Sulley & Boo - Scare Buddies",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/29_dcc88e064a75fd559313192857bf43fd0a76c7e0.jpg",
+    "orientation": "portrait"
+  },
+  "sulleythenewboss": {
+    "name": "Sulley - The New Boss",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/24_56e41871d37e4a1fa20821f8e2bdbe97a6c383d5.jpg",
+    "orientation": "portrait"
+  },
+  "svenleapingreindeer": {
+    "name": "Sven - Leaping Reindeer",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/60_f21a436d5622a2f70b2e9a04e089f7370088f03a.jpg",
+    "orientation": "portrait"
+  },
+  "syndromeoutforrevenge": {
+    "name": "Syndrome - Out for Revenge",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/172_c17cbe64a2e77ecfa26ceadade7ab857f900de71.jpg",
+    "orientation": "portrait"
+  },
+  "thehorsemanstrikes": {
+    "name": "The Horseman Strikes!",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/29_398cd26320fd1903d8291e0e2f7d36cba2c72eb8.jpg",
+    "orientation": "portrait"
+  },
+  "thequeendeviousdisguise": {
+    "name": "The Queen - Devious Disguise",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/90_26f01e33a995504dfe25f388a69f28de01ff7eb7.jpg",
+    "orientation": "portrait"
+  },
+  "thequeenregalmonarch": {
+    "name": "The Queen - Regal Monarch",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set2/27_0f4b8cb575f4c1733c10e9e508bfb3f58395513b.jpg",
+    "orientation": "portrait"
+  },
+  "theterrorthatflapsinthenight": {
+    "name": "The Terror That Flaps in the Night",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/197_5fa163ed23edd53f1e90a30fd397993f64bd40d1.jpg",
+    "orientation": "portrait"
+  },
+  "thomaswideeyedrecruit": {
+    "name": "Thomas - Wide-Eyed Recruit",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/1_aa6b6ac1610c03573b33eb0d5956c867ee36acaf.jpg",
+    "orientation": "portrait"
+  },
+  "tiggerbouncingalltheway": {
+    "name": "Tigger - Bouncing All the Way",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/37_770b9917e407a5c86a0ca591a909447bd796ce3a.jpg",
+    "orientation": "portrait"
+  },
+  "tinkerbellfancyfootwork": {
+    "name": "Tinker Bell - Fancy Footwork",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/106_373c1685d19f7fd5de1daf89f6ea66b093cc04f0.jpg",
+    "orientation": "portrait"
+  },
+  "todallalone": {
+    "name": "Tod - All Alone",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/87_0b238952ecada204aff5850d7d18c0b95ec89898.jpg",
+    "orientation": "portrait"
+  },
+  "todcleverfox": {
+    "name": "Tod - Clever Fox",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/81_503baee0d5930c9644c9b62f1714b4c3194bf3ac.jpg",
+    "orientation": "portrait"
+  },
+  "towitheraflower": {
+    "name": "To Wither a Flower",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/101_48a1cc7ad039377b42f08fd06db7e3b3bc2cdf4f.jpg",
+    "orientation": "portrait"
+  },
+  "ursuladeceiver": {
+    "name": "Ursula - Deceiver",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set3/90_8aa9e56603c8fc0d2576cf26339f41169b064481.jpg",
+    "orientation": "portrait"
+  },
+  "ursulavanessa": {
+    "name": "Ursula - Vanessa",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set4/25_873e1ce5bae12e748caba45fa68bd467b0e7fba8.jpg",
+    "orientation": "portrait"
+  },
+  "violetparratwitsend": {
+    "name": "Violet Parr - At Wits' End",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set12/178_1b1d2f0e310ed38e5776caf328bdf0e67328e883.jpg",
+    "orientation": "portrait"
+  },
+  "violetparrsuperresilient": {
+    "name": "Violet Parr - Super Resilient",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/176_9bf4a1557513ecfa80484c9d0b39815afcaf2263.jpg",
+    "orientation": "portrait"
+  },
+  "vixeyexpertfisher": {
+    "name": "Vixey - Expert Fisher",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/46_a2e783f19b3b1ffba152235544645b7184cf1bfc.jpg",
+    "orientation": "portrait"
+  },
+  "vixeyforestfriend": {
+    "name": "Vixey - Forest Friend",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/86_5fdc740c56e5a416861aabde0e4d29cd03718ebe.jpg",
+    "orientation": "portrait"
+  },
+  "webbysdiary": {
+    "name": "Webby's Diary",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set10/31_73d58b96719b6dd8168045b526f9ba756d80a611.jpg",
+    "orientation": "portrait"
+  },
+  "whiterabbitlateagain": {
+    "name": "White Rabbit - Late Again",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set11/89_7711c75e2e200b32e7346a6c6af5dad5e74a8c17.jpg",
+    "orientation": "portrait"
+  },
+  "worldsgreatestcriminalmind": {
+    "name": "World's Greatest Criminal Mind",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set2/31_236198576f6839b76352fd19785040bbe1b710c4.jpg",
+    "orientation": "portrait"
+  },
+  "youbrokemysmolder": {
+    "name": "You Broke My Smolder",
+    "url": "https://api.lorcana.ravensburger.com/images/en/set13/201_a68e37f2c39b61f438bdb5b1d9814420ff7c6d76.jpg",
+    "orientation": "portrait"
+  }
+}

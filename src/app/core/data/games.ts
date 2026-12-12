@@ -18,5 +18,23 @@ export const GAMES: readonly Game[] = [
     logo: 'images/games/riftbound.png',
     icon: 'images/games/riftbound-icon.png',
     tagline: 'League of Legends TCG'
+  },
+  {
+    id: 'cyberpunk',
+    name: 'Cyberpunk',
+    description: 'Arquetipos de Night City, Legends, listas y banquillos.',
+    path: '/cyberpunk',
+    logo: 'images/games/cyberpunk.png',
+    icon: 'images/games/cyberpunk-icon.png',
+    tagline: 'Cyberpunk Trading Card Game'
+  },
+  {
+    id: 'lorcana',
+    name: 'Lorcana',
+    description: 'Core Constructed, mazos campeones, listas y mulligan.',
+    path: '/lorcana',
+    logo: 'images/games/lorcana.png',
+    icon: 'images/games/lorcana-icon.png',
+    tagline: 'Disney Lorcana TCG'
   }
 ];
