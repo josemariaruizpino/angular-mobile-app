@@ -1,0 +1,632 @@
+{
+  "6thstreetrecruits": {
+    "name": "6th Street Recruits",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-006.webp",
+    "orientation": "portrait"
+  },
+  "adamsmasherenderoflegends": {
+    "name": "Adam Smasher: Ender of Legends",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-001.webp",
+    "orientation": "portrait"
+  },
+  "adrenalineconverter": {
+    "name": "Adrenaline Converter",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-059.webp",
+    "orientation": "portrait"
+  },
+  "afterpartyatlizzies": {
+    "name": "Afterparty at Lizzie's",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-065.webp",
+    "orientation": "portrait"
+  },
+  "allislost": {
+    "name": "All is Lost",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-027.webp",
+    "orientation": "portrait"
+  },
+  "altcunninghammotherofdaemons": {
+    "name": "Alt Cunningham: Mother of Daemons",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-042.webp",
+    "orientation": "portrait"
+  },
+  "altcunninghamsoulkillerarchitect": {
+    "name": "Alt Cunningham: Soulkiller Architect",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-106.webp",
+    "orientation": "portrait"
+  },
+  "animalswrecker": {
+    "name": "Animals Wrecker",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-007.webp",
+    "orientation": "portrait"
+  },
+  "arasakaemergencyradioport": {
+    "name": "Arasaka Emergency Radioport",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-023.webp",
+    "orientation": "portrait"
+  },
+  "augmentednegotiators": {
+    "name": "Augmented Negotiators",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-043.webp",
+    "orientation": "portrait"
+  },
+  "bonnieandclyde": {
+    "name": "Bonnie and Clyde",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-029.webp",
+    "orientation": "portrait"
+  },
+  "bootlegblacksapphireshow": {
+    "name": "Bootleg Black Sapphire Show",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-066.webp",
+    "orientation": "portrait"
+  },
+  "calibertotentanzstopdog": {
+    "name": "Caliber: Totentanz's Top Dog",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-044.webp",
+    "orientation": "portrait"
+  },
+  "carnageatthecolosseum": {
+    "name": "Carnage at the Colosseum",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-030.webp",
+    "orientation": "portrait"
+  },
+  "chromefang": {
+    "name": "Chrome Fang",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-008.webp",
+    "orientation": "portrait"
+  },
+  "chromereverie": {
+    "name": "Chrome Reverie",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-131.webp",
+    "orientation": "portrait"
+  },
+  "corporatesurveillance": {
+    "name": "Corporate Surveillance",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-097.webp",
+    "orientation": "portrait"
+  },
+  "corposecurity": {
+    "name": "Corpo Security",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-076.webp",
+    "orientation": "portrait"
+  },
+  "cyberpsychosis": {
+    "name": "Cyberpsychosis",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-067.webp",
+    "orientation": "portrait"
+  },
+  "delamaincab": {
+    "name": "Delamain Cab",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-112.webp",
+    "orientation": "portrait"
+  },
+  "delamainrideshareai": {
+    "name": "Delamain: Rideshare AI",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-111.webp",
+    "orientation": "portrait"
+  },
+  "detonate": {
+    "name": "Detonate",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-031.webp",
+    "orientation": "portrait"
+  },
+  "dexterdeshawnonelastchance": {
+    "name": "Dexter DeShawn: One Last Chance",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/theheistretailstarte-002.webp",
+    "orientation": "portrait"
+  },
+  "dontfearthereaper": {
+    "name": "(Don't Fear) The Reaper",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-098.webp",
+    "orientation": "portrait"
+  },
+  "dumdummaelstromtriggerman": {
+    "name": "Dum Dum: Maelstrom Triggerman",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-036.webp",
+    "orientation": "portrait"
+  },
+  "dyingnightvspistol": {
+    "name": "Dying Night: V's Pistol",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-128.webp",
+    "orientation": "portrait"
+  },
+  "emergencyatlus": {
+    "name": "Emergency Atlus",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-077.webp",
+    "orientation": "portrait"
+  },
+  "evelynparkerbeautifulenigma": {
+    "name": "Evelyn Parker: Beautiful Enigma",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-107.webp",
+    "orientation": "portrait"
+  },
+  "evelynparkerschemingsiren": {
+    "name": "Evelyn Parker: Scheming Siren",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-113.webp",
+    "orientation": "portrait"
+  },
+  "fieldoperator": {
+    "name": "Field Operator",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-078.webp",
+    "orientation": "portrait"
+  },
+  "floorit": {
+    "name": "Floor It",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-132.webp",
+    "orientation": "portrait"
+  },
+  "foolonthehill": {
+    "name": "Fool on the Hill",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-099.webp",
+    "orientation": "portrait"
+  },
+  "gorillaarms": {
+    "name": "Gorilla Arms",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-060.webp",
+    "orientation": "portrait"
+  },
+  "gorotakemurahandsunclean": {
+    "name": "Goro Takemura: Hands Unclean",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/eos1-041.webp",
+    "orientation": "portrait"
+  },
+  "gorotakemuralosinghisway": {
+    "name": "Goro Takemura: Losing His Way",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/embracingpowerretail-017.webp",
+    "orientation": "portrait"
+  },
+  "hackedcorpo": {
+    "name": "Hacked Corpo",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-114.webp",
+    "orientation": "portrait"
+  },
+  "hanakoarasakadaughteroftheemperor": {
+    "name": "Hanako Arasaka: Daughter of the Emperor",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-072.webp",
+    "orientation": "portrait"
+  },
+  "heywoodripperdoc": {
+    "name": "Heywood Ripperdoc",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-047.webp",
+    "orientation": "portrait"
+  },
+  "industrialassembly": {
+    "name": "Industrial Assembly",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-033.webp",
+    "orientation": "portrait"
+  },
+  "jackedinvoodooboy": {
+    "name": "Jacked-In Voodoo Boy",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-115.webp",
+    "orientation": "portrait"
+  },
+  "jackiewellesmamasfavorite": {
+    "name": "Jackie Welles: Mama's Favorite",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-073.webp",
+    "orientation": "portrait"
+  },
+  "jackiewellespouroneoutforme": {
+    "name": "Jackie Welles: Pour One Out For Me",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/eos1-050.webp",
+    "orientation": "portrait"
+  },
+  "jackiewellesrideordiechoom": {
+    "name": "Jackie Welles: Ride or Die Choom",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-048.webp",
+    "orientation": "portrait"
+  },
+  "johnnysilverhandneverstopfighting": {
+    "name": "Johnny Silverhand: Never Stop Fighting",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-011.webp",
+    "orientation": "portrait"
+  },
+  "johnnysilverhandrockingrenegade": {
+    "name": "Johnny Silverhand: Rocking Renegade",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-003.webp",
+    "orientation": "portrait"
+  },
+  "judyalvarezbraindancemaestro": {
+    "name": "Judy Álvarez: Braindance Maestro",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-108.webp",
+    "orientation": "portrait"
+  },
+  "judyalvareznothingtodoubt": {
+    "name": "Judy Álvarez: Nothing to Doubt",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-116.webp",
+    "orientation": "portrait"
+  },
+  "kerryeurodyneaxeattitudeaudience": {
+    "name": "Kerry Eurodyne: Axe, Attitude, Audience",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-037.webp",
+    "orientation": "portrait"
+  },
+  "kerryeurodynethelastrockerboy": {
+    "name": "Kerry Eurodyne: The Last Rockerboy",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-012.webp",
+    "orientation": "portrait"
+  },
+  "kiroshioptics": {
+    "name": "Kiroshi Optics",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-061.webp",
+    "orientation": "portrait"
+  },
+  "lalloronaghostofthepast": {
+    "name": "La Llorona: Ghost of the Past",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-013.webp",
+    "orientation": "portrait"
+  },
+  "leselemens": {
+    "name": "Les Élémens",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-133.webp",
+    "orientation": "portrait"
+  },
+  "livewiththeaftermath": {
+    "name": "Live with the Aftermath",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-068.webp",
+    "orientation": "portrait"
+  },
+  "lizzywizzydelicateweapon": {
+    "name": "Lizzy Wizzy: Delicate Weapon",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-117.webp",
+    "orientation": "portrait"
+  },
+  "maelstromgoons": {
+    "name": "Maelstrom Goons",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-049.webp",
+    "orientation": "portrait"
+  },
+  "maelstromzealots": {
+    "name": "Maelstrom Zealots",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-079.webp",
+    "orientation": "portrait"
+  },
+  "mamanbrigittespiritofdeath": {
+    "name": "Maman Brigitte: Spirit of Death",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-118.webp",
+    "orientation": "portrait"
+  },
+  "mandibularupgrade": {
+    "name": "Mandibular Upgrade",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-062.webp",
+    "orientation": "portrait"
+  },
+  "mantisblades": {
+    "name": "Mantis Blades",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-025.webp",
+    "orientation": "portrait"
+  },
+  "maxtacav": {
+    "name": "MaxTac AV",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-080.webp",
+    "orientation": "portrait"
+  },
+  "maxtacheavy": {
+    "name": "MaxTac Heavy",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-081.webp",
+    "orientation": "portrait"
+  },
+  "maxtacsquadron": {
+    "name": "MaxTac Squadron",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-082.webp",
+    "orientation": "portrait"
+  },
+  "maxtacsuppressionteam": {
+    "name": "MaxTac Suppression Team",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-050.webp",
+    "orientation": "portrait"
+  },
+  "memoryrelapse": {
+    "name": "Memory Relapse",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-100.webp",
+    "orientation": "portrait"
+  },
+  "meredithstoutstonecoldcorpo": {
+    "name": "Meredith Stout: Stone Cold Corpo",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-014.webp",
+    "orientation": "portrait"
+  },
+  "minotaur": {
+    "name": "Minotaur",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/embracingpowerretail-003.webp",
+    "orientation": "portrait"
+  },
+  "mistyolszewskimenderofbrokenspirits": {
+    "name": "Misty Olszewski: Mender of Broken Spirits",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-119.webp",
+    "orientation": "portrait"
+  },
+  "moddedkusanagi": {
+    "name": "Modded Kusanagi",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-120.webp",
+    "orientation": "portrait"
+  },
+  "moddedmuramasa": {
+    "name": "Modded Muramasa",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-121.webp",
+    "orientation": "portrait"
+  },
+  "moxinciters": {
+    "name": "Mox Inciters",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-122.webp",
+    "orientation": "portrait"
+  },
+  "mt0d12flathead": {
+    "name": "MT0D12 Flathead",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/theheistretailstarte-015.webp",
+    "orientation": "portrait"
+  },
+  "netwatchnetdriver": {
+    "name": "NetWatch Netdriver",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-129.webp",
+    "orientation": "portrait"
+  },
+  "nocturneop55n1": {
+    "name": "Nocturne OP55 N1",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-134.webp",
+    "orientation": "portrait"
+  },
+  "offdutymalfini": {
+    "name": "Offduty Malfini",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-051.webp",
+    "orientation": "portrait"
+  },
+  "overtheedge": {
+    "name": "Over the Edge",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-034.webp",
+    "orientation": "portrait"
+  },
+  "overwatchpanamsgift": {
+    "name": "Overwatch: Panam's Gift",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-093.webp",
+    "orientation": "portrait"
+  },
+  "padremanofthecross": {
+    "name": "Padre: Man of the Cross",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-074.webp",
+    "orientation": "portrait"
+  },
+  "peaceoffering": {
+    "name": "Peace Offering",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-101.webp",
+    "orientation": "portrait"
+  },
+  "pepenajarroworkingdoubles": {
+    "name": "Pepe Najarro: Working Doubles",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-086.webp",
+    "orientation": "portrait"
+  },
+  "placidevoodoosentinel": {
+    "name": "Placide: Voodoo Sentinel",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-123.webp",
+    "orientation": "portrait"
+  },
+  "psychosquad": {
+    "name": "Psycho Squad",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-124.webp",
+    "orientation": "portrait"
+  },
+  "pyramidsong": {
+    "name": "Pyramid Song",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-135.webp",
+    "orientation": "portrait"
+  },
+  "rebootoptics": {
+    "name": "Reboot Optics",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-136.webp",
+    "orientation": "portrait"
+  },
+  "riotshield": {
+    "name": "Riot Shield",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-094.webp",
+    "orientation": "portrait"
+  },
+  "ritawheelernostupidquestions": {
+    "name": "Rita Wheeler: No Stupid Questions",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-125.webp",
+    "orientation": "portrait"
+  },
+  "riverwarddetectiveonthehunt": {
+    "name": "River Ward: Detective on the Hunt",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-039.webp",
+    "orientation": "portrait"
+  },
+  "rocknrockerboy": {
+    "name": "Rockn' Rockerboy",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-052.webp",
+    "orientation": "portrait"
+  },
+  "rogueamendiarespreemsolo": {
+    "name": "Rogue Amendiares: Preem Solo",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-040.webp",
+    "orientation": "portrait"
+  },
+  "rogueamendiaresqueenoftheafterlife": {
+    "name": "Rogue Amendiares: Queen of the Afterlife",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-126.webp",
+    "orientation": "portrait"
+  },
+  "roycepsychoontheedge": {
+    "name": "Royce: Psycho on the Edge",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-004.webp",
+    "orientation": "portrait"
+  },
+  "ruthlesslowlife": {
+    "name": "Ruthless Lowlife",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-017.webp",
+    "orientation": "portrait"
+  },
+  "saburoarasakastubbornpatriarch": {
+    "name": "Saburo Arasaka: Stubborn Patriarch",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/eos1-047.webp",
+    "orientation": "portrait"
+  },
+  "safetyoverride": {
+    "name": "Safety Override",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-069.webp",
+    "orientation": "portrait"
+  },
+  "sandayuodahanakosguardian": {
+    "name": "Sandayu Oda: Hanako's Guardian",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-088.webp",
+    "orientation": "portrait"
+  },
+  "sandevistan": {
+    "name": "Sandevistan",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-095.webp",
+    "orientation": "portrait"
+  },
+  "satoriswordofsaburo": {
+    "name": "Satori: Sword of Saburo",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-026.webp",
+    "orientation": "portrait"
+  },
+  "saulbrightstormrider": {
+    "name": "Saul Bright: Stormrider",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-089.webp",
+    "orientation": "portrait"
+  },
+  "screwlovelornfool": {
+    "name": "Screw: Lovelorn Fool",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-018.webp",
+    "orientation": "portrait"
+  },
+  "secondhandbombus": {
+    "name": "Secondhand Bombus",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-053.webp",
+    "orientation": "portrait"
+  },
+  "shatteredmemories": {
+    "name": "Shattered Memories",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-035.webp",
+    "orientation": "portrait"
+  },
+  "sketchyripper": {
+    "name": "Sketchy Ripper",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-054.webp",
+    "orientation": "portrait"
+  },
+  "swordwisehuscle": {
+    "name": "Swordwise Huscle",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-019.webp",
+    "orientation": "portrait"
+  },
+  "synapseburnout": {
+    "name": "Synapse Burnout",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-102.webp",
+    "orientation": "portrait"
+  },
+  "takecontrol": {
+    "name": "Take Control",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-103.webp",
+    "orientation": "portrait"
+  },
+  "tbugamateurphilosopher": {
+    "name": "T-Bug: Amateur Philosopher",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-055.webp",
+    "orientation": "portrait"
+  },
+  "tetratronicrippler": {
+    "name": "Tetratronic Rippler",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-130.webp",
+    "orientation": "portrait"
+  },
+  "theheist": {
+    "name": "The Heist",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-070.webp",
+    "orientation": "portrait"
+  },
+  "therelicexperimentalbiochip": {
+    "name": "The Relic: Experimental Biochip",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-063.webp",
+    "orientation": "portrait"
+  },
+  "threemouthsonedesire": {
+    "name": "Three Mouths, One Desire",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-137.webp",
+    "orientation": "portrait"
+  },
+  "towerfall": {
+    "name": "Towerfall",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-138.webp",
+    "orientation": "portrait"
+  },
+  "trustnoone": {
+    "name": "Trust No One",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-139.webp",
+    "orientation": "portrait"
+  },
+  "tygerswhisper": {
+    "name": "Tyger's Whisper",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-090.webp",
+    "orientation": "portrait"
+  },
+  "unlikelybond": {
+    "name": "Unlikely Bond",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-140.webp",
+    "orientation": "portrait"
+  },
+  "valentinostreetracer": {
+    "name": "Valentino Street Racer",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-091.webp",
+    "orientation": "portrait"
+  },
+  "vcorporateexile": {
+    "name": "V: Corporate Exile",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/eos1-053.webp",
+    "orientation": "portrait"
+  },
+  "viktorvektordropyourillusions": {
+    "name": "Viktor Vektor: Drop Your Illusions",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-057.webp",
+    "orientation": "portrait"
+  },
+  "viktorvektorsitdownandrelax": {
+    "name": "Viktor Vektor: Sit Down and Relax",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/eos1-040.webp",
+    "orientation": "portrait"
+  },
+  "viktorvektoryoumightfeelalittlepinch": {
+    "name": "Viktor Vektor: You Might Feel a Little Pinch",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-058.webp",
+    "orientation": "portrait"
+  },
+  "vroamerofthebadlands": {
+    "name": "V: Roamer of the Badlands",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-020.webp",
+    "orientation": "portrait"
+  },
+  "vstreetkid": {
+    "name": "V: Streetkid",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-005a.webp",
+    "orientation": "portrait"
+  },
+  "wegottalivetogether": {
+    "name": "We Gotta Live Together",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-104.webp",
+    "orientation": "portrait"
+  },
+  "westbrooknetrunner": {
+    "name": "Westbrook Netrunner",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-127.webp",
+    "orientation": "portrait"
+  },
+  "wildinthestreets": {
+    "name": "Wild in the Streets",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-105.webp",
+    "orientation": "portrait"
+  },
+  "yorinobuarasakaembracingdestruction": {
+    "name": "Yorinobu Arasaka: Embracing Destruction",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/eos1-034.webp",
+    "orientation": "portrait"
+  },
+  "yorinobuarasakasteeldragon": {
+    "name": "Yorinobu Arasaka: Steel Dragon",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-022.webp",
+    "orientation": "portrait"
+  },
+  "zetatechfaceplate": {
+    "name": "Zetatech Faceplate",
+    "url": "https://static.dotgg.gg/cyberpunk/cards/wnc-064.webp",
+    "orientation": "portrait"
+  }
+}

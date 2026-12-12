@@ -82,6 +82,22 @@
   --game-color: var(--fmt-modern);
 }
 
+.game-card--cyberpunk {
+  --game-color: #eab308;
+
+  .game-card__logo {
+    background: #111216;
+  }
+}
+
+.game-card--lorcana {
+  --game-color: #7c3aed;
+
+  .game-card__logo {
+    background: #14192e;
+  }
+}
+
 /* Placa clara fija: ambos logos se ven igual de bien en modo claro y oscuro */
 .game-card__logo {
   flex: none;

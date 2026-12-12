@@ -25,6 +25,30 @@ export const routes: Routes = [
       import('./features/riftbound/riftbound-detail.component').then((m) => m.RiftboundDetailComponent)
   },
   {
+    path: 'cyberpunk',
+    title: 'Cyberpunk • Metagame y Guías',
+    loadComponent: () =>
+      import('./features/cyberpunk/cyberpunk.component').then((m) => m.CyberpunkComponent)
+  },
+  {
+    path: 'cyberpunk/:slug',
+    title: 'Guía de Arquetipo • Cyberpunk TCG',
+    loadComponent: () =>
+      import('./features/cyberpunk/cyberpunk-detail.component').then((m) => m.CyberpunkDetailComponent)
+  },
+  {
+    path: 'lorcana',
+    title: 'Lorcana • Core Constructed',
+    loadComponent: () =>
+      import('./features/lorcana/lorcana.component').then((m) => m.LorcanaComponent)
+  },
+  {
+    path: 'lorcana/:slug',
+    title: 'Guía de Mazo • Disney Lorcana',
+    loadComponent: () =>
+      import('./features/lorcana/lorcana-detail.component').then((m) => m.LorcanaDetailComponent)
+  },
+  {
     path: 'magic',
     title: 'Inicio • MinimalApp',
     loadComponent: () =>

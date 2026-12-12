@@ -1,0 +1,281 @@
+<div class="mobile-container">
+  @if (deck(); as currentDeck) {
+    <div class="detail-nav-bar">
+      <a
+        routerLink="/lorcana"
+        class="back-btn touch-target"
+        aria-label="Volver a lista de mazos de Disney Lorcana"
+      >
+        <app-icon name="arrow-left" [size]="20" />
+        <span>Todos los Mazos</span>
+      </a>
+    </div>
+
+    <header class="deck-hero-header">
+      <div class="hero-image-wrap">
+        <img [src]="currentDeck.imageUrl" [alt]="currentDeck.name" class="hero-img" />
+        <div class="hero-info">
+          <div class="hero-tags">
+            <span class="badge-type">Tier {{ currentDeck.tier }} · {{ currentDeck.archetypeType }}</span>
+            <div class="ink-tags">
+              @for (ink of currentDeck.inks; track ink) {
+                <span class="ink-pip" [class]="'ink-' + ink.toLowerCase()">{{ ink }}</span>
+              }
+            </div>
+            @if (currentDeck.decklistUrl) {
+              <a
+                [href]="currentDeck.decklistUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="external-deck-link"
+              >
+                Ver en {{ currentDeck.decklistSource || 'Lorcana.gg' }} ↗
+              </a>
+            }
+          </div>
+          <h1 class="hero-title">{{ currentDeck.name }}</h1>
+          <p class="hero-description">{{ currentDeck.description }}</p>
+        </div>
+      </div>
+
+      <div class="lorcana-meta-strip">
+        <div class="meta-cell">
+          <span class="meta-label">Plan de Partida (20 Lore)</span>
+          <p class="meta-value">{{ currentDeck.gameplan }}</p>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Balance de Tinta</span>
+          <p class="meta-value">
+            {{ totalCardCount() - currentDeck.decklist.uninkableCount }} entintables · {{ currentDeck.decklist.uninkableCount }} no entintables (Uninkable)
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="guide-nav-tabs" role="tablist">
+      <button
+        type="button"
+        class="guide-tab-btn touch-target"
+        [class.active]="activeSection() === 'decklist'"
+        (click)="setActiveSection('decklist')"
+        role="tab"
+        [attr.aria-selected]="activeSection() === 'decklist'"
+      >
+        <span>Lista de Cartas</span>
+        <span class="tab-count-badge tabular-nums">{{ totalCardCount() }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="guide-tab-btn touch-target"
+        [class.active]="activeSection() === 'matchups'"
+        (click)="setActiveSection('matchups')"
+        role="tab"
+        [attr.aria-selected]="activeSection() === 'matchups'"
+      >
+        <span>Emparejamientos</span>
+        <span class="tab-count-badge tabular-nums">{{ currentDeck.matchups.length }}</span>
+      </button>
+
+      @if (currentDeck.proTips && currentDeck.proTips.length > 0) {
+        <button
+          type="button"
+          class="guide-tab-btn touch-target"
+          [class.active]="activeSection() === 'tips'"
+          (click)="setActiveSection('tips')"
+          role="tab"
+          [attr.aria-selected]="activeSection() === 'tips'"
+        >
+          <span>Consejos Clave</span>
+        </button>
+      }
+
+      @if (currentDeck.maybeboard && currentDeck.maybeboard.length > 0) {
+        <button
+          type="button"
+          class="guide-tab-btn touch-target"
+          [class.active]="activeSection() === 'maybeboard'"
+          (click)="setActiveSection('maybeboard')"
+          role="tab"
+          [attr.aria-selected]="activeSection() === 'maybeboard'"
+        >
+          <span>Techs / Ajustes</span>
+        </button>
+      }
+    </nav>
+
+    <!-- SECCIÓN 1: LISTA DE CARTAS -->
+    @if (activeSection() === 'decklist') {
+      <app-lorcana-decklist
+        [deckTitle]="currentDeck.name"
+        [decklist]="currentDeck.decklist"
+        [decklistUrl]="currentDeck.decklistUrl"
+        [decklistSource]="currentDeck.decklistSource"
+        [eventBadge]="currentDeck.eventBadge"
+      />
+    }
+
+    <!-- SECCIÓN 2: EMPAREJAMIENTOS Y MULLIGAN -->
+    @if (activeSection() === 'matchups') {
+      <section class="matchups-section">
+        <div class="matchup-search-box">
+          <app-icon name="search" [size]="16" class="search-icon" />
+          <input
+            type="search"
+            class="matchup-input"
+            placeholder="Buscar rival o carta (ej. Songs, Royalty, Evasive...)"
+            [value]="matchupQuery()"
+            (input)="onMatchupSearch($event)"
+            aria-label="Buscar emparejamiento específico"
+          />
+        </div>
+
+        <div class="difficulty-filters" role="tablist">
+          <button type="button" class="diff-filter-chip touch-target" [class.active]="selectedDifficulty() === 'all'" (click)="setDifficultyFilter('all')">
+            Todos ({{ currentDeck.matchups.length }})
+          </button>
+          <button type="button" class="diff-filter-chip touch-target" [class.active]="selectedDifficulty() === 'favorable'" (click)="setDifficultyFilter('favorable')">
+            Favorables
+          </button>
+          <button type="button" class="diff-filter-chip touch-target" [class.active]="selectedDifficulty() === 'even'" (click)="setDifficultyFilter('even')">
+            Igualados
+          </button>
+          <button type="button" class="diff-filter-chip touch-target" [class.active]="selectedDifficulty() === 'unfavorable'" (click)="setDifficultyFilter('unfavorable')">
+            Desfavorables
+          </button>
+        </div>
+
+        <div class="matchup-tabs" role="tablist" aria-label="Seleccionar emparejamiento">
+          @for (m of filteredMatchups(); track m.vsDeckName; let idx = $index) {
+            <button
+              type="button"
+              class="matchup-tab-btn touch-target"
+              [class.active]="selectedMatchupIndex() === idx"
+              (click)="selectMatchup(idx)"
+              role="tab"
+              [attr.aria-selected]="selectedMatchupIndex() === idx"
+            >
+              <span class="diff-mark" [class]="'mark-' + m.difficulty" aria-hidden="true">{{ m.difficulty === 'favorable' ? '1' : m.difficulty === 'even' ? 'X' : '2' }}</span>
+              <span>vs {{ m.vsDeckName }}</span>
+            </button>
+          } @empty {
+            <div class="empty-chip-msg">Sin emparejamientos para "{{ matchupQuery() }}"</div>
+          }
+        </div>
+
+        @if (currentMatchup(); as matchup) {
+          <article class="matchup-detail-card" aria-live="polite">
+            <div class="matchup-header">
+              <h2 class="vs-title"><span class="vs-prefix">Mulligan & Plan vs</span> {{ matchup.vsDeckName }}</h2>
+              <div class="matchup-status-badges">
+                @if (matchup.role) {
+                  <span class="role-pill">{{ matchup.role }}</span>
+                }
+                <span class="mark-1x2" [class]="'is-' + matchup.difficulty" role="img" [attr.aria-label]="'Emparejamiento ' + matchup.difficulty">
+                  <span class="cell" [class.on]="matchup.difficulty === 'favorable'">1</span>
+                  <span class="cell" [class.on]="matchup.difficulty === 'even'">X</span>
+                  <span class="cell" [class.on]="matchup.difficulty === 'unfavorable'">2</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="in-out-grid">
+              <div class="in-box">
+                <div class="box-header in-header">
+                  <span class="box-action-icon">★</span>
+                  <span class="box-title">Prioridad en Mulligan</span>
+                </div>
+                <ul class="cards-change-list">
+                  @for (c of matchup.inCards; track c.cardName) {
+                    <li class="change-item" [appLorcanaCardHover]="c.cardName">
+                      <div class="change-head">
+                        <span class="change-qty">{{ c.quantity }}×</span>
+                        <strong class="change-name">{{ c.cardName }}</strong>
+                      </div>
+                      @if (c.reason) {
+                        <p class="change-reason">{{ c.reason }}</p>
+                      }
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <div class="out-box">
+                <div class="box-header out-header">
+                  <span class="box-action-icon">◈</span>
+                  <span class="box-title">Ideal para Tintero (Inkwell)</span>
+                </div>
+                <ul class="cards-change-list">
+                  @for (c of matchup.outCards; track c.cardName) {
+                    <li class="change-item" [appLorcanaCardHover]="c.cardName">
+                      <div class="change-head">
+                        <span class="change-qty-out">{{ c.quantity }}×</span>
+                        <strong class="change-name">{{ c.cardName }}</strong>
+                      </div>
+                      @if (c.reason) {
+                        <p class="change-reason">{{ c.reason }}</p>
+                      }
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+
+            @if (matchup.gameplayTips.length > 0) {
+              <div class="tips-box">
+                <h3 class="tips-title">Claves de la partida</h3>
+                <ul class="tips-list">
+                  @for (tip of matchup.gameplayTips; track tip) {
+                    <li>{{ tip }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </article>
+        }
+      </section>
+    }
+
+    <!-- SECCIÓN 3: CONSEJOS CLAVE -->
+    @if (activeSection() === 'tips') {
+      <section class="tips-master-section">
+        <h2 class="sub-title">Consejos Clave · {{ currentDeck.name }}</h2>
+        <p class="section-subtext">Fundamentos de gestión de tinta, mulligan y carrera de Lore:</p>
+        <div class="pro-tips-list">
+          @for (tip of currentDeck.proTips; track tip; let idx = $index) {
+            <div class="pro-tip-card">
+              <div class="tip-number">{{ idx + 1 }}</div>
+              <p class="tip-text">{{ tip }}</p>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- SECCIÓN 4: TECHS / AJUSTES -->
+    @if (activeSection() === 'maybeboard') {
+      <section class="maybeboard-section">
+        <h2 class="sub-title">Ajustes & Cartas Flexibles</h2>
+        <p class="section-subtext">Cartas clave cuyo número de copias conviene ajustar según tu entorno local:</p>
+        <div class="maybe-cards-grid">
+          @for (card of currentDeck.maybeboard; track card.name) {
+            <div [appLorcanaCardHover]="card.name">
+              <app-card [title]="card.name">
+                <p class="maybe-note">{{ card.note }}</p>
+              </app-card>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  } @else {
+    <div class="empty-state">
+      <app-icon name="info" [size]="36" class="empty-icon" />
+      <h2 class="empty-title">Mazo no encontrado</h2>
+      <p class="empty-text">El arquetipo "{{ slug() }}" no existe en la base de datos de Disney Lorcana.</p>
+      <a routerLink="/lorcana" class="btn-return touch-target">Volver a Lorcana</a>
+    </div>
+  }
+
+  <app-lorcana-card-preview />
+</div>
