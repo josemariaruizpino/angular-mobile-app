@@ -22,8 +22,11 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import datetime
 import html
 import json
+import math
+import os
 import re
 import ssl
 import sys
@@ -36,12 +39,44 @@ from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DECKS_JSON_PATH = ROOT_DIR / "src" / "app" / "core" / "data" / "riftbound-decks.json"
+CARD_IMAGES_JSON_PATH = ROOT_DIR / "src" / "app" / "core" / "data" / "riftbound-card-images.json"
 SOURCES_JSON_PATH = ROOT_DIR / "scripts" / "riftbound_sources.json"
+POST_BAN_CUTOFF = "2026-11-23"
 
 VALID_DOMAINS = {"Fury", "Calm", "Mind", "Body", "Chaos", "Order"}
 VALID_TIERS = {"S", "A", "B"}
 VALID_ARCHETYPES = {"Aggro", "Tempo", "Midrange", "Control", "Combo"}
 VALID_DIFFICULTIES = {"favorable", "even", "unfavorable"}
+
+# Banlist oficial de Riftbound TCG Estándar (efectiva 23 Nov 2026)
+BANNED_STANDARD_KEYS = {
+    # 15 cartas baneadas
+    "rivenbrokenblade",
+    "nocturnehorrifying",
+    "zhonyashourglass",
+    "stellacornherder",
+    "rhasathesunderer",
+    "brynhirthundersong",
+    "dazzlingaurora",
+    "aurora",
+    "baitedhook",
+    "ekkorecurrent",
+    "stackeddeck",
+    "stackdeck",
+    "stealthypursuer",
+    "calledshot",
+    "dravenvanquisher",
+    "fightorflight",
+    "scrapheap",
+    # 7 battlefields baneados
+    "emperorsdais",
+    "starspring",
+    "thearenasgreatest",
+    "aspirantsclimb",
+    "thedreamingtree",
+    "obeliskofpower",
+    "reaversrow",
+}
 
 # Base de conocimiento táctica de cartas reales de Riftbound para construir
 # planes IN/OUT coherentes cuando no hay tabla explícita en una guía web.
@@ -826,7 +861,13 @@ USER_AGENT = (
 )
 
 
-def fetch_url(url: str, timeout: int = 12) -> str | None:
+def _build_ssl_context() -> ssl.SSLContext:
+    if os.path.exists("/etc/ssl/cert.pem"):
+        return ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+    return ssl.create_default_context()
+
+
+def fetch_url(url: str, timeout: int = 15) -> str | None:
     req = urllib.request.Request(
         url,
         headers={
@@ -835,7 +876,7 @@ def fetch_url(url: str, timeout: int = 12) -> str | None:
             "Accept-Language": "en-US,en;q=0.9,es;q=0.8",
         },
     )
-    ctx = ssl.create_default_context()
+    ctx = _build_ssl_context()
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
             raw = resp.read()
@@ -1034,6 +1075,483 @@ def scrape_configured_sources(
 
 
 # ============================================================================
+# RIFTWATCH.GG SYNC (Alternativa abierta a RiftDecks, sin Cloudflare)
+# ============================================================================
+
+def champion_to_riftwatch_slug(champion: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", champion.lower().replace("'", "")).strip("-")
+
+
+def fetch_dotgg_catalog() -> tuple[dict[str, str], set[str], dict[str, dict[str, str]]]:
+    """
+    Descarga el catálogo completo de cartas de Riftbound desde api.dotgg.gg (incluye Radiance RAD).
+    Devuelve:
+      - card_types: norm_name -> 'units' | 'spells' | 'gears' | 'battlefields' | 'runes' | 'legend'
+      - banned_keys: set de norm_name marcados como baneados en la API
+      - dotgg_images: norm_name -> {'name', 'url', 'orientation'}
+    """
+    raw = fetch_url("https://api.dotgg.gg/cgfw/getcards?game=riftbound", timeout=20)
+    if not raw:
+        return {}, set(), {}
+    try:
+        payload = json.loads(raw)
+    except json.JSONDecodeError:
+        return {}, set(), {}
+
+    if not isinstance(payload, list):
+        return {}, set(), {}
+
+    card_types: dict[str, str] = {}
+    banned_keys: set[str] = set()
+    dotgg_images: dict[str, dict[str, str]] = {}
+
+    type_map = {
+        "unit": "units",
+        "champion": "units",
+        "spell": "spells",
+        "gear": "gears",
+        "battlefield": "battlefields",
+        "rune": "runes",
+        "legend": "legend",
+    }
+
+    for card in payload:
+        if not isinstance(card, dict):
+            continue
+        raw_types = card.get("type") or []
+        if isinstance(raw_types, str):
+            raw_types = [raw_types]
+        types_lower = [str(t).lower() for t in raw_types]
+
+        mapped = None
+        for tl in types_lower:
+            if tl in type_map:
+                mapped = type_map[tl]
+                break
+
+        is_banned = card.get("banned") in (True, 1, "1", "true", "True")
+        img = str(card.get("image") or "")
+        if img and not img.startswith("http"):
+            img = f"https://static.dotgg.gg/riftbound/cards/{img.lstrip('/')}"
+        orientation = "landscape" if "battlefield" in types_lower else "portrait"
+
+        for cand in (card.get("name"), card.get("name_normal")):
+            if not cand:
+                continue
+            norm = normalize_name(str(cand))
+            if not norm:
+                continue
+            if mapped and norm not in card_types:
+                card_types[norm] = mapped
+            if is_banned:
+                banned_keys.add(norm)
+            if img and norm not in dotgg_images:
+                dotgg_images[norm] = {
+                    "name": str(card.get("name") or cand),
+                    "url": img,
+                    "orientation": orientation,
+                }
+
+    return card_types, banned_keys, dotgg_images
+
+
+def fetch_riftwatch_tournaments() -> dict[str, dict[str, Any]]:
+    """Extrae todos los torneos de https://riftwatch.gg/tournaments/ con fecha, tier y número de jugadores."""
+    body = fetch_url("https://riftwatch.gg/tournaments/", timeout=20)
+    if not body:
+        return {}
+    tournaments: dict[str, dict[str, Any]] = {}
+    pattern = re.compile(
+        r'data-tier="([^"]+)"[^>]*data-date="([^"]+)"[^>]*data-name="([^"]+)"[^>]*'
+        r'data-count="([^"]+)"[^>]*><a[^>]*href="/tournaments/([^/]+)/"(.*?)</a>',
+        re.S,
+    )
+    for m in pattern.finditer(body):
+        tier, date_str, name, count_str, slug, inner = m.groups()
+        pl_match = re.search(r"(\d+)\s*players", inner, re.I)
+        players = int(pl_match.group(1)) if pl_match else 0
+        tournaments[slug] = {
+            "slug": slug,
+            "name": html.unescape(name).strip(),
+            "date": date_str.strip(),
+            "tier": tier.strip(),
+            "players": players,
+            "lists": int(count_str) if count_str.isdigit() else 0,
+        }
+    return tournaments
+
+
+def parse_riftwatch_champion_lists(
+    body: str, tournaments_map: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """
+    Extrae las listas de torneo de https://riftwatch.gg/decks/<champ>/lists/
+    enriquecidas con nombre de torneo, fecha, número de jugadores y posición (#rank).
+    """
+    entries: list[dict[str, Any]] = []
+    seen_hrefs: set[str] = set()
+
+    # Dividir por cabeceras de torneo: href="/tournaments/<slug>/"
+    t_matches = list(re.finditer(r'href="/tournaments/([^/]+)/"[^>]*>(.*?)</a>', body, re.S))
+    for i, tm in enumerate(t_matches):
+        t_slug = tm.group(1)
+        t_title = strip_html(tm.group(2))
+        block_start = tm.end()
+        block_end = t_matches[i + 1].start() if i + 1 < len(t_matches) else len(body)
+        block = body[block_start:block_end]
+
+        t_meta = tournaments_map.get(t_slug, {})
+        date_m = re.search(r"(20\d\d-\d\d-\d\d)", t_slug)
+        t_date = t_meta.get("date") or (date_m.group(1) if date_m else "")
+        t_name = t_meta.get("name") or t_title or t_slug
+        t_players = int(t_meta.get("players", 0))
+        t_tier = t_meta.get("tier", "")
+
+        for dm in re.finditer(r'<a[^>]*href="(/decks/[^"]+/)"[^>]*>(.*?)</a>', block, re.S):
+            href = dm.group(1)
+            if href in seen_hrefs:
+                continue
+            # Solo listas individuales de torneo (contienen fecha YYYY-MM-DD-rank)
+            slug_m = re.search(r"-(20\d\d-\d\d-\d\d)-(\d+)/$", href)
+            if not slug_m:
+                continue
+            seen_hrefs.add(href)
+            entry_date = t_date or slug_m.group(1)
+            rank = int(slug_m.group(2))
+            inner_txt = strip_html(dm.group(2))
+            # Extraer nombre de jugador y record si aparecen (ej. "#7 MCNUTT 6-2-0")
+            rec_m = re.search(r"\b(\d+-\d+(?:-\d+)?)\b", inner_txt)
+            record = rec_m.group(1) if rec_m else ""
+            player = re.sub(r"#\d+", "", inner_txt)
+            if record:
+                player = player.replace(record, "")
+            player = re.sub(r"\s+", " ", player).strip()
+
+            entries.append(
+                {
+                    "href": href,
+                    "url": f"https://riftwatch.gg{href}",
+                    "txt_url": f"https://riftwatch.gg{href}deck.txt",
+                    "tournament_slug": t_slug,
+                    "tournament_name": t_name,
+                    "tier": t_tier,
+                    "date": entry_date,
+                    "players": t_players,
+                    "rank": rank,
+                    "player": player,
+                    "record": record,
+                }
+            )
+    return entries
+
+
+def score_riftwatch_entry(entry: dict[str, Any], min_date: str = POST_BAN_CUTOFF) -> float:
+    """
+    Puntúa una lista de torneo priorizando:
+      1. Eventos post-banlist (>= 2026-11-23).
+      2. Buen resultado / Top Cut (#1, Top 4, Top 8, Top 16, Top 32).
+      3. Alto número de jugadores (500+ Showdowns / Regionales > 250+ > 150+),
+         sin permitir que una mala posición (#100+) supere a un Top 8 de un evento de 200+ jugadores.
+      4. Fecha reciente.
+    """
+    date_str = entry.get("date", "2026-01-01")
+    players = int(entry.get("players", 0))
+    rank = max(1, int(entry.get("rank", 999)))
+
+    is_post_ban = date_str >= min_date
+    score = 10000.0 if is_post_ban else 0.0
+
+    # Resultado: factor principal junto al tamaño del torneo
+    if rank == 1:
+        score += 650.0
+    elif rank == 2:
+        score += 580.0
+    elif rank <= 4:
+        score += 510.0
+    elif rank <= 8:
+        score += 430.0
+    elif rank <= 16:
+        score += 320.0
+    elif rank <= 32:
+        score += 210.0
+    elif rank <= 64:
+        score += 90.0
+    else:
+        score -= min(250.0, (rank - 64) * 1.2)
+
+    # Tamaño del torneo (escala logarítmica + extra por Top Cut en eventos masivos)
+    if players > 0:
+        score += math.log2(max(players, 16)) * 28.0
+        if rank <= 32:
+            if players >= 400:
+                score += 110.0
+            elif players >= 200:
+                score += 60.0
+            elif players >= 100:
+                score += 30.0
+        # Bonus por porcentaje de campo superado (top 5%, top 10%, etc.)
+        pct_finish = 1.0 - min(1.0, (rank - 1) / max(players, 32))
+        score += pct_finish * 140.0
+
+    # Recencia relativa al corte post-ban
+    try:
+        d = datetime.date.fromisoformat(date_str)
+        ref = datetime.date.fromisoformat(min_date)
+        score += (d - ref).days * 6.0
+    except ValueError:
+        pass
+
+    return score
+
+
+def parse_riftwatch_deck_txt(
+    raw_text: str,
+    deck: dict[str, Any],
+    card_types: dict[str, str],
+    banned_keys: set[str],
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """
+    Parsea un archivo deck.txt de Riftwatch y clasifica MainDeck en units/spells/gears.
+    Devuelve (decklist_dict, lista_de_cartas_baneadas_detectadas).
+    """
+    result: dict[str, Any] = {
+        "legend": deck["name"],
+        "champion": deck.get("decklist", {}).get("champion", deck["champion"]),
+        "units": [],
+        "spells": [],
+        "gears": [],
+        "battlefields": [],
+        "runes": [],
+        "sideboard": [],
+    }
+    section_map = {
+        "legend": "legend",
+        "champion": "champion",
+        "maindeck": "maindeck",
+        "main deck": "maindeck",
+        "units": "units",
+        "spells": "spells",
+        "gear": "gears",
+        "gears": "gears",
+        "battlefields": "battlefields",
+        "runes": "runes",
+        "sideboard": "sideboard",
+    }
+
+    current_section = "maindeck"
+    banned_found: list[str] = []
+    all_banned = BANNED_STANDARD_KEYS | banned_keys
+
+    for line in raw_text.splitlines():
+        clean = line.strip()
+        if not clean or clean.startswith("#"):
+            continue
+        header_key = re.sub(r"[\(\)\d\s:/]+$", "", clean.lower()).strip()
+        if header_key in section_map:
+            current_section = section_map[header_key]
+            continue
+
+        m = re.match(r"^(\d+)\s*x?\s+(.+)$", clean)
+        if not m:
+            continue
+        qty = int(m.group(1))
+        name = m.group(2).strip()
+        norm = normalize_name(name)
+
+        if norm in all_banned:
+            banned_found.append(name)
+
+        if current_section == "legend":
+            result["legend"] = name
+        elif current_section == "champion":
+            result["champion"] = name
+        elif current_section == "maindeck":
+            bucket = card_types.get(norm, "units")
+            if bucket not in ("units", "spells", "gears"):
+                bucket = "units"
+            result[bucket].append({"name": name, "quantity": qty})
+        else:
+            result[current_section].append({"name": name, "quantity": qty})
+
+    main_total = sum(
+        c["quantity"] for sec in ("units", "spells", "gears") for c in result[sec]
+    )
+    if main_total < 30 or len(result["battlefields"]) == 0 or len(result["runes"]) == 0:
+        return None, banned_found
+
+    return result, banned_found
+
+
+def sync_riftwatch_decklists(
+    decks: list[dict[str, Any]],
+    target_slug: str | None = None,
+    min_date: str = POST_BAN_CUTOFF,
+) -> tuple[int, dict[str, dict[str, str]]]:
+    """
+    Sincroniza las listas de torneo recientes (post-banlist, sin cartas baneadas)
+    desde https://riftwatch.gg/ priorizando eventos grandes y buenos resultados.
+    """
+    print("  [Riftwatch] Descargando catálogo de cartas (DotGG) y torneos...")
+    card_types, dotgg_banned, dotgg_images = fetch_dotgg_catalog()
+    tournaments_map = fetch_riftwatch_tournaments()
+    print(
+        f"  [Riftwatch] Catálogo: {len(card_types)} tipos de cartas, "
+        f"{len(dotgg_banned)} baneadas en API, {len(tournaments_map)} torneos indexados."
+    )
+
+    targets = [d for d in decks if not target_slug or d["slug"] == target_slug]
+    updated = 0
+
+    def process_deck(deck: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None, dict[str, Any] | None, str]:
+        rw_slug = champion_to_riftwatch_slug(deck["champion"])
+        lists_url = f"https://riftwatch.gg/decks/{rw_slug}/lists/"
+        body = fetch_url(lists_url, timeout=20)
+        if not body:
+            return deck, None, None, f"no se pudo leer {lists_url}"
+
+        entries = parse_riftwatch_champion_lists(body, tournaments_map)
+        if not entries:
+            return deck, None, None, "sin listas de torneo encontradas"
+
+        # Ordenar por puntuación (post-ban, jugadores, posición, recencia)
+        ranked = sorted(entries, key=lambda e: score_riftwatch_entry(e, min_date), reverse=True)
+
+        # Probar los mejores candidatos hasta encontrar uno 100% legal sin cartas baneadas
+        skipped_banned = 0
+        for candidate in ranked[:12]:
+            txt = fetch_url(candidate["txt_url"], timeout=15)
+            if not txt:
+                continue
+            dl, banned_found = parse_riftwatch_deck_txt(txt, deck, card_types, dotgg_banned)
+            if banned_found:
+                skipped_banned += 1
+                continue
+            if dl is None:
+                continue
+            return deck, dl, candidate, f"OK (descartadas {skipped_banned} con baneadas)"
+
+        return deck, None, None, f"ninguna lista legal entre top 12 ({skipped_banned} tenían baneadas)"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(process_deck, targets))
+
+    for deck, dl, entry, status in results:
+        if dl and entry:
+            deck["decklist"] = dl
+            deck["battlefields"] = [b["name"] for b in dl["battlefields"]]
+            deck["runes"] = " · ".join(f"{r['quantity']} {r['name']}" for r in dl["runes"])
+            deck["decklistUrl"] = entry["url"]
+            deck["decklistSource"] = "Riftwatch"
+            pl_part = f" ({entry['players']} jugadores)" if entry["players"] > 0 else ""
+            player_part = f" · {entry['player']}" if entry["player"] else ""
+            deck["decklistEvent"] = (
+                f"{entry['tournament_name']}{pl_part} · #{entry['rank']}{player_part} · {entry['date']}"
+            )
+            updated += 1
+            print(
+                f"  [OK] {deck['champion']:<12} -> #{entry['rank']:<3} {entry['tournament_name']}"
+                f"{pl_part} ({entry['date']}) [{status}]"
+            )
+        else:
+            print(f"  [SKIP] {deck['champion']:<12} -> {status}")
+
+    return updated, dotgg_images
+
+
+def sync_card_images(
+    decks: list[dict[str, Any]],
+    dotgg_images: dict[str, dict[str, str]] | None = None,
+) -> int:
+    """
+    Sincroniza src/app/core/data/riftbound-card-images.json combinando:
+      1. api.riftcodex.com (CDN oficial de Riot cmsassets.rgpub.io, preferido por calidad WebP).
+      2. api.dotgg.gg (static.dotgg.gg, cubre el set Radiance RAD y cartas nuevas).
+    """
+    existing: dict[str, dict[str, str]] = {}
+    if CARD_IMAGES_JSON_PATH.exists():
+        with CARD_IMAGES_JSON_PATH.open("r", encoding="utf-8") as f:
+            existing = json.load(f)
+
+    # Recolectar todos los nombres de cartas usados en decklists y matchups
+    needed_names: dict[str, str] = {}
+    for d in decks:
+        dl = d.get("decklist")
+        if dl:
+            for nm in [dl.get("legend", ""), dl.get("champion", "")]:
+                if nm:
+                    needed_names[normalize_name(nm)] = nm
+            for sec in ("units", "spells", "gears", "battlefields", "runes", "sideboard"):
+                for c in dl.get(sec, []):
+                    needed_names[normalize_name(c["name"])] = c["name"]
+        for c in d.get("keyCards", []) + d.get("sideboardCards", []) + d.get("battlefields", []):
+            needed_names[normalize_name(c)] = c
+
+    missing_keys = [k for k in needed_names if k not in existing]
+    if not missing_keys:
+        print(f"  [Imágenes] Cobertura 100% ya presente ({len(existing)} cartas en caché).")
+        return 0
+
+    print(f"  [Imágenes] Buscando {len(missing_keys)} cartas nuevas en Riftcodex + DotGG...")
+    if dotgg_images is None:
+        _, _, dotgg_images = fetch_dotgg_catalog()
+
+    # Consultar Riftcodex solo si faltan cartas
+    riftcodex_images: dict[str, dict[str, str]] = {}
+    page = 1
+    while page <= 25:
+        raw = fetch_url(f"https://api.riftcodex.com/cards?page={page}&size=100", timeout=15)
+        if not raw:
+            break
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            break
+        items = data.get("items", [])
+        if not items:
+            break
+        for card in items:
+            cname = card.get("name", "")
+            media = card.get("media") or {}
+            img_url = media.get("image_url", "")
+            if not cname or not img_url:
+                continue
+            norm = normalize_name(cname)
+            if norm not in riftcodex_images:
+                sep = "&" if "?" in img_url else "?"
+                opt_url = f"{img_url}{sep}w=372&fm=webp&q=80" if "cmsassets.rgpub.io" in img_url else img_url
+                ctype = (card.get("classification") or {}).get("type", "").lower()
+                riftcodex_images[norm] = {
+                    "name": cname,
+                    "url": opt_url,
+                    "orientation": "landscape" if ctype == "battlefield" else "portrait",
+                }
+        if page >= int(data.get("pages", 1)):
+            break
+        page += 1
+
+    added = 0
+    still_missing: list[str] = []
+    for k in missing_keys:
+        if k in riftcodex_images:
+            existing[k] = riftcodex_images[k]
+            added += 1
+        elif k in dotgg_images:
+            existing[k] = dotgg_images[k]
+            added += 1
+        else:
+            still_missing.append(needed_names[k])
+
+    if added > 0:
+        with CARD_IMAGES_JSON_PATH.open("w", encoding="utf-8") as f:
+            json.dump(dict(sorted(existing.items())), f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(f"  [Imágenes] +{added} imágenes guardadas en {CARD_IMAGES_JSON_PATH} (total: {len(existing)}).")
+    if still_missing:
+        print(f"  [WARN] {len(still_missing)} cartas sin imagen encontrada: {still_missing}")
+    return added
+
+
+# ============================================================================
 # VALIDACIÓN Y REPORTE
 # ============================================================================
 
@@ -1070,7 +1588,97 @@ def validate_decks(decks: list[dict[str, Any]]) -> list[str]:
             for c in m.get("outCards", []):
                 if c.get("role") != "out" or not isinstance(c.get("quantity"), int):
                     errors.append(f"{prefix}.matchups[{j}].outCards: formato inválido en {c}")
+
+        dl = d.get("decklist")
+        if dl is not None:
+            for sec in ("units", "spells", "gears", "battlefields", "runes", "sideboard"):
+                if not isinstance(dl.get(sec), list):
+                    errors.append(f"{prefix}.decklist: sección '{sec}' inválida o ausente")
+                else:
+                    for card in dl[sec]:
+                        if not isinstance(card.get("name"), str) or not isinstance(card.get("quantity"), int):
+                            errors.append(f"{prefix}.decklist.{sec}: carta inválida {card}")
+                        elif normalize_name(card["name"]) in BANNED_STANDARD_KEYS:
+                            errors.append(f"{prefix}.decklist.{sec}: carta BANEADA detectada '{card['name']}'")
+
+        for bf in d.get("battlefields", []):
+            if normalize_name(bf) in BANNED_STANDARD_KEYS:
+                errors.append(f"{prefix}.battlefields: battlefield BANEADO detectado '{bf}'")
+        for kc in d.get("keyCards", []) + d.get("sideboardCards", []):
+            if normalize_name(kc) in BANNED_STANDARD_KEYS:
+                errors.append(f"{prefix}: carta BANEADA detectada '{kc}'")
     return errors
+
+
+def parse_plaintext_decklist(raw_text: str, deck: dict[str, Any]) -> dict[str, Any]:
+    """
+    Parsea una lista en texto plano exportada desde RiftDecks / Piltover Archive / Mobalytics.
+    Admite encabezados (Legend, Champion, Units, Spells, Gear, Battlefields, Runes, Sideboard)
+    y líneas con formato '3 Defiant Dance' o '3x Defiant Dance'.
+    """
+    result: dict[str, Any] = {
+        "legend": deck["name"],
+        "champion": deck.get("keyCards", [deck["champion"]])[0],
+        "units": [],
+        "spells": [],
+        "gears": [],
+        "battlefields": [],
+        "runes": [],
+        "sideboard": [],
+    }
+    section_map = {
+        "legend": "legend",
+        "champion": "champion",
+        "chosen champion": "champion",
+        "units": "units",
+        "unit": "units",
+        "creatures": "units",
+        "main deck": "units",
+        "mainboard": "units",
+        "spells": "spells",
+        "spell": "spells",
+        "gear": "gears",
+        "gears": "gears",
+        "equipment": "gears",
+        "battlefields": "battlefields",
+        "battlefield": "battlefields",
+        "runes": "runes",
+        "rune": "runes",
+        "sideboard": "sideboard",
+        "side deck": "sideboard",
+    }
+
+    current_section = "units"
+    for line in raw_text.splitlines():
+        clean = line.strip()
+        if not clean or clean.startswith("#"):
+            continue
+        header_key = re.sub(r"[\(\)\d\s:/]+$", "", clean.lower()).strip()
+        if header_key in section_map:
+            current_section = section_map[header_key]
+            continue
+
+        m = re.match(r"^(\d+)\s*x?\s+(.+?)(?:\s*\([A-Z0-9\-]+\))?$", clean)
+        if not m:
+            continue
+        qty = int(m.group(1))
+        name = m.group(2).strip()
+        if current_section == "legend":
+            result["legend"] = name
+        elif current_section == "champion":
+            result["champion"] = name
+        else:
+            result[current_section].append({"name": name, "quantity": qty})
+
+    if not result["battlefields"]:
+        result["battlefields"] = [{"name": b, "quantity": 1} for b in deck.get("battlefields", [])]
+    if not result["runes"]:
+        for part in deck.get("runes", "").split("·"):
+            m = re.match(r"^\s*(\d+)\s*x?\s+(.+)$", part.strip())
+            if m:
+                result["runes"].append({"name": m.group(2).strip(), "quantity": int(m.group(1))})
+
+    return result
 
 
 def print_report(decks: list[dict[str, Any]], min_target: int) -> None:
@@ -1095,8 +1703,11 @@ def main() -> int:
     parser.add_argument("--report", action="store_true", help="Muestra tabla de cobertura de matchups por campeón")
     parser.add_argument("--validate", action="store_true", help="Valida el esquema JSON de todos los mazos")
     parser.add_argument("--scrape", action="store_true", help="Descarga y extrae guías de scripts/riftbound_sources.json")
+    parser.add_argument("--sync-riftwatch", action="store_true", help="Sincroniza listas de torneos recientes (post-banlist) desde riftwatch.gg")
+    parser.add_argument("--sync-card-images", action="store_true", help="Sincroniza imágenes de cartas nuevas desde Riftcodex y DotGG")
     parser.add_argument("--url", type=str, help="URL de una guía individual a importar")
-    parser.add_argument("--deck", type=str, help="Slug del campeón destino para --url (ej. nasus-curator-of-the-sands)")
+    parser.add_argument("--import-decklist", type=str, help="Ruta a archivo .txt (o '-' para stdin/pbpaste) con la lista copiada de riftdecks.com")
+    parser.add_argument("--deck", type=str, help="Slug del campeón destino para --url o --import-decklist (ej. irelia-blade-dancer)")
     parser.add_argument("--enrich-matrix", action="store_true", help="Sincroniza recíprocos y completa enfrentamientos contra el top del meta")
     parser.add_argument("--min-matchups", type=int, default=10, help="Mínimo de enfrentamientos objetivo por campeón (default: 10)")
     parser.add_argument("--overwrite", action="store_true", help="Permite sobrescribir matchups existentes al importar desde URL")
@@ -1111,6 +1722,22 @@ def main() -> int:
         decks: list[dict[str, Any]] = json.load(f)
 
     modified = False
+
+    if args.import_decklist:
+        if not args.deck:
+            print("[ERROR] Debes indicar --deck <slug> junto a --import-decklist", file=sys.stderr)
+            return 2
+        target = next((d for d in decks if d["slug"] == args.deck), None)
+        if not target:
+            print(f"[ERROR] No existe ningún campeón con slug '{args.deck}'", file=sys.stderr)
+            return 2
+        if args.import_decklist == "-":
+            raw_list = sys.stdin.read()
+        else:
+            raw_list = Path(args.import_decklist).read_text(encoding="utf-8")
+        target["decklist"] = parse_plaintext_decklist(raw_list, target)
+        print(f"[OK] {args.deck}: decklist importada correctamente.")
+        modified = True
 
     if args.url:
         if not args.deck:
@@ -1127,6 +1754,16 @@ def main() -> int:
             print(f"[OK] {args.deck}: +{added} matchups importados desde {args.url}")
             if added > 0:
                 modified = True
+
+    dotgg_images_cache: dict[str, dict[str, str]] | None = None
+    if args.sync_riftwatch:
+        synced, dotgg_images_cache = sync_riftwatch_decklists(decks, target_slug=args.deck)
+        print(f"Sincronización Riftwatch finalizada: {synced} listas actualizadas.")
+        if synced > 0:
+            modified = True
+
+    if args.sync_card_images or (args.sync_riftwatch and not args.dry_run):
+        sync_card_images(decks, dotgg_images=dotgg_images_cache)
 
     if args.scrape:
         added = scrape_configured_sources(decks, SOURCES_JSON_PATH, overwrite=args.overwrite)
@@ -1160,7 +1797,17 @@ def main() -> int:
     elif modified and args.dry_run:
         print("[DRY-RUN] Cambios simulados correctamente (archivo no modificado).")
 
-    if args.report or not any([args.validate, args.scrape, args.enrich_matrix, args.url]):
+    if args.report or not any(
+        [
+            args.validate,
+            args.scrape,
+            args.enrich_matrix,
+            args.url,
+            args.import_decklist,
+            args.sync_riftwatch,
+            args.sync_card_images,
+        ]
+    ):
         print_report(decks, args.min_matchups)
 
     return 0

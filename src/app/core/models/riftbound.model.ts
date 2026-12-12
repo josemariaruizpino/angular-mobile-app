@@ -6,6 +6,22 @@ export type RiftboundTier = 'S' | 'A' | 'B';
 
 export type RiftboundArchetype = 'Aggro' | 'Tempo' | 'Midrange' | 'Control' | 'Combo';
 
+export interface DecklistCard {
+  name: string;
+  quantity: number;
+}
+
+export interface RiftboundDecklist {
+  legend: string;
+  champion: string;
+  units: DecklistCard[];
+  spells: DecklistCard[];
+  gears: DecklistCard[];
+  battlefields: DecklistCard[];
+  runes: DecklistCard[];
+  sideboard: DecklistCard[];
+}
+
 export interface RiftboundDeck {
   id: string;
   slug: string;
@@ -24,8 +40,10 @@ export interface RiftboundDeck {
   author?: string;
   decklistUrl?: string;
   decklistSource?: string;
+  decklistEvent?: string;
   keyCards: string[];
   sideboardCards: string[];
+  decklist?: RiftboundDecklist;
   maybeboard?: MaybeboardCard[];
   proTips?: string[];
   matchups: MatchupPlan[];

@@ -311,6 +311,24 @@ input {
   &.domain-order { background: var(--dom-order); color: #14110f; }
 }
 
+/* Indicador interactivo de carta con vista previa (hover escritorio / tap móvil) */
+.has-card-preview {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+
+  &:hover {
+    background-color: var(--surface-hover);
+
+    .card-label,
+    .change-name {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
 /* Casilla 1 · X · 2: la firma del sistema.
    Tres casillas de boleto; la cruz roja marca el pronóstico. */
 .mark-1x2 {

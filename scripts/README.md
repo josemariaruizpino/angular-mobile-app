@@ -15,6 +15,18 @@ npm run riftbound:enrich
 npm run riftbound:update
 ```
 
+## Importar una lista de cartas copiada desde RiftDecks
+
+Como `riftdecks.com` está protegido por Cloudflare, puedes copiar cualquier lista en texto plano desde tu navegador y pegarla directamente en un campeón en 1 segundo:
+
+```bash
+# Desde el portapapeles de macOS (pbpaste):
+pbpaste | python3 scripts/update_riftbound.py --deck irelia-blade-dancer --import-decklist -
+
+# O desde un archivo .txt:
+python3 scripts/update_riftbound.py --deck irelia-blade-dancer --import-decklist lista.txt
+```
+
 ## Importar una guía concreta desde internet
 
 Si encuentras una guía nueva para cualquier campeón (CardsRealm, RiftMana, Riftbound.gg, blogs, etc.):

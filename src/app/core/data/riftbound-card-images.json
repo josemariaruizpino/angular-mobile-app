@@ -1,0 +1,1553 @@
+{
+  "abandon": {
+    "name": "Abandon",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/89929cfa4417c99576477793529c6808af145919-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "abandonedhall": {
+    "name": "Abandoned Hall",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7447b04d1e78192509e89e5ff3556368ea5c471a-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "acceptablelosses": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b2b470bab1ae511ab9de0b1ce576e2050532a081-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "adaptatron": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a3ddb00a2a872eaceb96469739531414aa27455d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "againsttheodds": {
+    "name": "Against the Odds",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4c4ab0c838854ccd5d5399a045835876450287e8-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "akalideadlyweapon": {
+    "name": "Akali, Deadly Weapon",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/92d8ad4bc4724da89f32348f290600f632f24e9e-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "akalirogueassassin": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0d53b477ed43fb9bbed84858443a606b2b51a2b5-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "akalisilent": {
+    "name": "Akali, Silent",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f1a4d73853194a3dde02c51b083d197af89d2bda-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "akshan": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f9e79f88463c1d516b9f1b053661937676e0e1f4-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "alphastrike": {
+    "name": "Alpha Strike",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/154940caa774fd8219625cf051ddcb230ffc7f02-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "altarofblood": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a17e5bb639866671772dc514a6096a5863712f71-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "altartounity": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2392529560dc9af72596c6fc65b4c0356bbc44d1-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "anglerbeast": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/68872e2119146768f8fa113376876fa64699297d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "anofferyoucantrefuse": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-101.webp",
+    "orientation": "portrait"
+  },
+  "arise": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/346f4698fea2878dde88470c1793047140c981e3-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ashefocused": {
+    "name": "Ashe - Focused",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ebc033772f2005b7f39ba87ba9ea35f43df0da7a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "aspiringengineer": {
+    "name": "Aspiring Engineer",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5d61995ae384bcee56838beb0eb6d83bf5faefad-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "astralheron": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b1ce87efc9a1a7e2438c53e034a7f92caaa67ed6-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "avalanche": {
+    "name": "Avalanche",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-079.webp",
+    "orientation": "portrait"
+  },
+  "aziremperorofthesands": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0472274c49f6540858758ebf9bd2f107a601541a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "azirsovereign": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/088970936fc800bd2c4b36636734e16c83e1c8f9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "backoff": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a0e7f7fa55ae618f94fe48920f92406ddd7e3512-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "bandlescoutsacademy": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-157.webp",
+    "orientation": "landscape"
+  },
+  "baronnashor": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/59946969e8d21869c3ffe801a3ffbdd8165a873f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "battlepreparations": {
+    "name": "Battle Preparations",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-032.webp",
+    "orientation": "portrait"
+  },
+  "bedevilingstranger": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-107.webp",
+    "orientation": "portrait"
+  },
+  "bellowsbreath": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f0ae1c4bb788f6fadc251c9d9b36f3f92eef4c56-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "bewitchingspirit": {
+    "name": "Bewitching Spirit",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a771917dea98b137c3f4a13e4967dccf9ee445e5-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "bfsword": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/97cd20e414c7282abb18cf7691eb1a5a2435af90-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "bilgewatertracker": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-003.webp",
+    "orientation": "portrait"
+  },
+  "blackrosedignitary": {
+    "name": "Black Rose Dignitary",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b63912e07914c3ef7e2bcdb95d5521fc26c880f2-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "blackrosesanctum": {
+    "name": "Black Rose Sanctum",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-159.webp",
+    "orientation": "landscape"
+  },
+  "bladeoftheexile": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-150.webp",
+    "orientation": "portrait"
+  },
+  "blightedbattleaxe": {
+    "name": "Blighted Battleaxe",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a6425462180dc6bc3396397cd491c0abae58f616-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "blitzcrank": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/654dcc4aef0a0b5a0c6e928d7aae397a52c3ab17-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "blitzcrankimpassive": {
+    "name": "Blitzcrank - Impassive",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/654dcc4aef0a0b5a0c6e928d7aae397a52c3ab17-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "bloodmoney": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0062fe2a96fc94bd8d85c01607a48e8619ed4e20-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "bloodrush": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/931b77b9ab56c3abc85686be4d2452c450f9b3e0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "bodyrune": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3313c73c5b31daa482073bfefbf4d2255a89d7d0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "bootsofswiftness": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a8a8e977f7427227adac69b5d2db07f643d0df09-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "brittlesteel": {
+    "name": "Brittle Steel",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2264ab788558ec69b1b6ed3e03ce69a3f63bdbb7-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "brutalizer": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3a0de7eec3de501f79f33c09b43c7fe42721d10d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "burnaway": {
+    "name": "Burn Away",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-124.webp",
+    "orientation": "portrait"
+  },
+  "calltoglory": {
+    "name": "Call to Glory",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ced53bc3fb15f263471067fc3868295b09e62a07-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "calmrune": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "carriondredger": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/84d8b6d7a9cab2b78a465a8e0caf597f3ef5a175-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "cemeteryattendant": {
+    "name": "Cemetery Attendant",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6bbbe6923105c53fc6b2a44430db940e009609b6-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "chakramdancer": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/29abe06f1c16a9eed622a5060330116268b73b8c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "challenge": {
+    "name": "Challenge",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f5c1aeaee373c481b7ea2a638cd6f9e815ac105d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "chaosrune": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "charm": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/62ae564505db8fcba70605eac2083ac2d4397b5a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "cleave": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/95d476a1e88ff547fb846149619177bc7e3cea9f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "clockworkkeeper": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/417e606418349bb25d4b07d460fa043ad85f2778-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "clotharmor": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fe02bf01609ff2e6cc6fa8fbd578fd596ab5cb84-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "concertposter": {
+    "name": "Concert Poster",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-116.webp",
+    "orientation": "portrait"
+  },
+  "consultthepast": {
+    "name": "Consult the Past",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/198d950d3933972273ec714e9264cbd563ea6920-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "culltheweak": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/49338a4b31727c6ef50e7dbc54e7004dcd2b6f4c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "daringporo": {
+    "name": "Daring Poro",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/41dee7ec46124c261352595cfbd8a6d38d32b947-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "dariustrifarian": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bf7a4900fd2296972c1305a4707c23860bb0522e-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "deadlyflourish": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/81195df7122beaba38ebc8b8212ceb0e7593afe9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "deathgrip": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/695304200c6fd3b287bd319ac564d31936b23d66-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "decreeoffocus": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3f9a1b209cfd6097bac6fa9aec57531e300ef511-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "decreeofinsight": {
+    "name": "Decree of Insight",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/da019355562b207814be6aec55bccf415bd416df-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "decreeofrage": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/320d9f52a4f22fa3405bb9da82c4d02451d7c133-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "decreeofstrength": {
+    "name": "Decree of Strength",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/12106889f9f76914421f38e8958a248462637a22-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "decreeofunity": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/220161ac48f1307e4d74c372d549fea18829a86b-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "defiantdance": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f5bc5c9e321830337998a2b85e4fec3cd8251c9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "defy": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4989bfcc4bd7be77051f0c2c349a981ba9c273e0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "disarmingrake": {
+    "name": "Disarming Rake",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/523732db17d8cf3c7c55f57c5dfb397b73e2b116-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "discipline": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b9613970b505e3ad6abe2d51d091778314a7d48-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "diviningshells": {
+    "name": "Divining Shells",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f2b626602f5db047b96cf9112474d42bf5b483e7-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "docksidelockup": {
+    "name": "Dockside Lock-Up",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-136.webp",
+    "orientation": "portrait"
+  },
+  "doransblade": {
+    "name": "Doran's Blade",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/53fc0c307c83871c9755a496764ef7d6aa11f510-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "doransshield": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/49a24d4c6d770ed233c4a69bf8d87385bfc997d8-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "dragonform": {
+    "name": "Dragon Form",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ded9b54d93d7c3ade8a1d65c8ac66a13d1246329-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "dravenaudacious": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8247622cbe90eadada8d0660ea31d146b1207a87-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "dravengloriousexecutioner": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b01b2d0454ceeffdc106c4c64a390b275ebf390b-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "dravenshowboat": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ff8f818d7f59b549af9067e9956f25aec706587c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "duskroselab": {
+    "name": "Dusk Rose Lab",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fa81c474ff29b9d2c42dd4e64a5789bf793e5221-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "eclipse": {
+    "name": "Eclipse",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9fcef3d1d7de3c219aabcab88d0550c9d8cd4311-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "edgeofnight": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b3e385162bf3566618bb58b7a866eef846beefba-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ekkorevolutionary": {
+    "name": "Ekko - Revolutionary",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-021.webp",
+    "orientation": "portrait"
+  },
+  "elderdragon": {
+    "name": "Elder Dragon",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fcf578e447d4e2785c8b25f3c39928b98e7b44ca-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "elnukherd": {
+    "name": "Elnuk Herd",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-081.webp",
+    "orientation": "portrait"
+  },
+  "embermonk": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0441f70a7acc377d8cbe08559b7a2fc3139c903b-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "engarde": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/03c0ec7eaa5957a62869dad2a0ce40913fc874a9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "escapedgrayback": {
+    "name": "Escaped Grayback",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/253d782f8f6d4056eebecf9617e6858fdb2e712d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "evelynn": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-153.webp",
+    "orientation": "portrait"
+  },
+  "evelynnagonysembrace": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-153.webp",
+    "orientation": "portrait"
+  },
+  "evelynnentrancing": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1cea41a2b9c3de59a1c95ceacc59950be1d01907-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "eyeoftheherald": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc3e26e0e4ff94de360f1163c41641daf81c1900-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ezrealprodigalexplorer": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d0e143d9edbc14971b2a7b463b3c25b2b6a0c098-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ezrealprodigy": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fd4beecca19d4e84ead0852acce83d4c34ac1b4c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "faithfulmanufactor": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b41107b7456a2a38d203983b1e504e3789d6b6ea-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "fallingstar": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9cf2d2e59e1bf839cdf5c2a77e95f5d1e871788f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ferrousforerunner": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b2873a352c0158a677255894cec458d1c17709f7-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "findyourcenter": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cd9d798b496fdce133c5b0106d636a230b6e7ebe-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "fioragrandduelist": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37064aa79c13316b5dd28f0a2b054821a43f6650-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "fioravictorious": {
+    "name": "Fiora - Victorious",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/24d4d1997e6a5b145412e402fc69399d590ecda0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "fioraworthy": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7339e76b7796242a15e97cfddbe04c32d5a05063-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "firstmate": {
+    "name": "First Mate",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/85e2b436ea482d53563cc5fa955f2a867ee6c32f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "fizztrickster": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6d1c6615fb6ef5fb520a35b2ce76f8feee9167dc-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "flash": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4d9cc1c13b75933e509e642213f13359350cd3f9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "forbiddingwaste": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/83dbc88d462da85be9398c790e88ff13da8637d4-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "forgeofthefluft": {
+    "name": "Forge of the Fluft",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6ad10353e7fc1337d8cc79086f8eaac1c75f5598-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "forgottenmonument": {
+    "name": "Forgotten Monument",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b0c98558fccd68c9ac93cd5b3412c31c68b5ace9-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "fortifiedposition": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/45363bbd907f4f3717868cb04b3cfed814b3bb32-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "frigidjewel": {
+    "name": "Frigid Jewel",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f1a6c28649bf4478b4728379b6d548058739f0e9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "frozenfortress": {
+    "name": "Frozen Fortress",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b5e33fdb4ddc8c73e03bca648862fc080aa8bbcf-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "furyrune": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "gardensofbecoming": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0497a44ab302ea055b6f1f0d00a36c8023ed2344-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "gemjammer": {
+    "name": "Gem Jammer",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9f487e8a76e6e6b9f2e32de0c9c147be42f49e59-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "getexcited": {
+    "name": "Get Excited!",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2906c932c482af17fbb2979a8c42a6992f95d6a6-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "glascmixologist": {
+    "name": "Glasc Mixologist",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7422fee71796aa61f8d9691d07654b901fc20f2-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "gravesblastingthrough": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-085.webp",
+    "orientation": "portrait"
+  },
+  "grimapothecary": {
+    "name": "Grim Apothecary",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/af548bbfc856e306c5feefb34eb6bd9a4e442904-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "groveofthegodwillow": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1574863000ab23d69cbd388a32b1a09f29f78d5f-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "guardianangel": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d09a797345659a1853d6d12910cf3c634990ea0c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "guards": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1dc4fef81d018c6cf14f0344b51ebcdec968aab9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "gust": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/dfd3b161ab76ba0c5d503384f1289b3395434b10-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "gutterguardian": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-103.webp",
+    "orientation": "portrait"
+  },
+  "halloflegends": {
+    "name": "Hall of Legends",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3b6438877bd2bd95e7a3a8921ddf6bca26d3fd95-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "handhammer": {
+    "name": "Hand Hammer",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/524fedb9116db0eb62380c03e0853c342c53daeb-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "hardbargain": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2b09887a6e0d2f109aefea62ca6744488794c233-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "heartofdarkice": {
+    "name": "Heart of Dark Ice",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/73d8251c3bd8f7cd77010e9628515cd7fa462386-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "heishoshelloftheworld": {
+    "name": "Heisho, Shell of the World",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/075d4b78c065a96845ac978c86af3a3349cb5501-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "heraldofspring": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5bf7ba27b809d22296deb755b6f5324ac46a5a20-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "hexdrinker": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7fdd555cbf9ef8c4ff8bd3ba38d187842de563d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "hextechray": {
+    "name": "Hextech Ray",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1e7d12693822c38377ddc8f15db23e2f9b6d560a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "hiddenblade": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0437ab8a0b67f43ef5483a103bbae9e57fd05822-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "holdem": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-070.webp",
+    "orientation": "portrait"
+  },
+  "honestbroker": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b3cc9bb93888f6f276f674baa16a0e53c724ae99-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "hunkerdown": {
+    "name": "Hunker Down",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-034.webp",
+    "orientation": "portrait"
+  },
+  "hunterscircle": {
+    "name": "Hunters' Circle",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-163.webp",
+    "orientation": "landscape"
+  },
+  "huntingdog": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-119.webp",
+    "orientation": "portrait"
+  },
+  "hush": {
+    "name": "Hush",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-041.webp",
+    "orientation": "portrait"
+  },
+  "icathianrain": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8df37f633d3da734f3f2d85808a7cb9eadec1b04-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "imperialdecree": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc6ab617f1ce20c82ed76dc6446d42d416c08b34-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "inferna": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5db9d66fc22887e8686a13ffdfe480106cbd3b35-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "invigoratingbloom": {
+    "name": "Invigorating Bloom",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-035.webp",
+    "orientation": "portrait"
+  },
+  "ireliabladedancer": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/656ef2d1724b818e9e737ec5dcce923de067a316-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ireliafervent": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/45d83debda443f1bf88e1cf7123eb8b844143124-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "irresistiblefaefolk": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6834e4b00a22dd6d7476d36884b43cf59b60c611-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "jaggedcutlass": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/22aae23e1ac1797beb50f3f735becfe65b51ee02-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "jannasavior": {
+    "name": "Janna - Savior",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/191f04059bbfd69dfe63d36010586597bb3549b2-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "jhinmurderousartist": {
+    "name": "Jhin - Murderous Artist",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8da724a842cf61cb24c3c02dd99adc93a9222e06-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kaisadaughterofthevoid": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a576472c7bb00f475882ac814e1d8f9be233b402-744x1040.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kaisaevolutionary": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc4ee60eaedd5c56a9222fd07482b6a86b11baa4-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kaisasurvivor": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a14d1be8f014a331f60885013d81a1a8f5c8c076-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "karthuseternal": {
+    "name": "Karthus - Eternal",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/df3497ce6a602da554813340f572240675c7f0e2-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kaylejustified": {
+    "name": "Kayle, Justified",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0fec986bfca86382c61770575ed20e1799b6b830-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kennenheartofthetempest": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0eab83392b310417d2630d50a3bfee3dd02b31c4-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kennenkeeperofbalance": {
+    "name": "Kennen, Keeper of Balance",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/446ff54c091b07627f826952f45ee40e9976d040-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kennenstormofshuriken": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2f27c99f3df2940940dddd65105e5e42bbeeab3d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "khazix": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ac07031af5b35881d781b7a7d7b78c59a0fb2cd4-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "khazixmutatinghorror": {
+    "name": "Kha'Zix - Mutating Horror",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8306abc5ffce45add8c75c2e215162b2d1aed320-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kibarrier": {
+    "name": "Ki Barrier",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/10fa1b5646489adb8ae70ff41a63ff856d8f20d1-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "kiburst": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-028.webp",
+    "orientation": "portrait"
+  },
+  "kinkouinitiate": {
+    "name": "Kinkou Initiate",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/358c56479ff4a02df622827092265fe4e8373fc2-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ksantecourageous": {
+    "name": "K'Sante - Courageous",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-086.webp",
+    "orientation": "portrait"
+  },
+  "lacerate": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f21bbd09545d949f095756281e5506128eb4809d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "lastrites": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6cfab85030bff454262794e4fa12f11b5dc45a74-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "leblancdeceiver": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c17d29602d61d6702372fec4db44c6fb2a29e8a2-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "leblanceverywhereatonce": {
+    "name": "LeBlanc - Everywhere At Once",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a0389576206b1e750a0852c6ff46efd2646d47da-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "leblancfragmented": {
+    "name": "LeBlanc - Fragmented",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ee9f8d7a65e57c1d907edd4e5df2a3ea6966bff9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "lecturingyordle": {
+    "name": "Lecturing Yordle",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/62e22370dac35c18de21efbfce9c86ca821e9105-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "legionrearguard": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/aedece01c7792c689050460db1670e6b9b15b61f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "lifefromstone": {
+    "name": "Life from Stone",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-029.webp",
+    "orientation": "portrait"
+  },
+  "lightningrush": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/22375e0d2d1a49cb0eb7e31aebf3e73a2e0bba55-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "lilliabashfulbloom": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7e1554365120c5042947aef8bcac48a07445e9f3-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "lilliafaefawn": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/65d0af5361b335a7e65c7aa03a099fc0de3431e6-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "liltinglullaby": {
+    "name": "Lilting Lullaby",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/272b71b493575e38ff8888ec187cd33e54c0eacc-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "lingeringanimus": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-005.webp",
+    "orientation": "portrait"
+  },
+  "lonelyporo": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f5ab933035b7a6d6bb1d35c10c13f58c7fbf3398-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "longsword": {
+    "name": "Long Sword",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/48d798bf93afd1ef139dcafc6cd8705742b93169-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "lucianmerciless": {
+    "name": "Lucian - Merciless",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bc192b6e22e7a277c53f035809c59db4548a0fd5-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "lucianpurifier": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/450cfb71b8890904d48b37a24bbdc78f8d849614-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "maskofforesight": {
+    "name": "Mask of Foresight",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/03824709acbb4151d13b083a842c4702a3e61221-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "masteryitempered": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a21feb3555825392fdb98f868840db3827ad0389-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "masteryiunstoppable": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8a6d46d701eebaff0850a5b7400816517006d7e9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "masteryiwujubladesman": {
+    "name": "Master Yi - Wuju Bladesman",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8231ced23eaf22ca3bf62ec8cb86b83a3e222da6-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "masteryiwujumaster": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ed9af55066593b4ee738b9529b847f2f738078e0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "mindrune": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33df1c56c6e76f9cb783c19161f16fcdbdc20f98-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "mindsplitter": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8753058698cff6455da6cccd13a7fe901a164051-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "minefield": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/46614658b08563f07cc81a4f4fa4ec8a067710b9-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "mirrorimage": {
+    "name": "Mirror Image",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a7ef8a09c0297cd796c4e2dee15922745ede7417-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "momentarycompanion": {
+    "name": "Momentary Companion",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-095.webp",
+    "orientation": "portrait"
+  },
+  "monasteryofhirana": {
+    "name": "Monastery of Hirana",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8767d9ed30e2873d3fa1045f973be229da56175d-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "mordekaiserdominating": {
+    "name": "Mordekaiser - Dominating",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-137.webp",
+    "orientation": "portrait"
+  },
+  "namiheadstrong": {
+    "name": "Nami - Headstrong",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c65521065700f308689608fc6c4fa8963f3264c0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "nasusascended": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4d9e9cc17be6aebf33ee1db42b515ad87ba8ee8c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "nasuscuratorofthesands": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f26a25c5fddba7da788455c3d82b85c5abc7a2eb-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "navoriscout": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/038625518f5b46f5217d300d9dc9fbf507c4ae09-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "nidaleecatform": {
+    "name": "Nidalee - Cat Form",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0e51e39dfe4f922b2c8c9bff785d170350e9b803-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "notsofast": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e576fefdce72ad862a7e374bf8c0fd509f359da9-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "noxianemissary": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0720c25776670ef32dcc504b14378890991798be-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "noxushopeful": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c3bb6f4cb58feeb50e396d12ec9865c5434025af-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "noxussaboteur": {
+    "name": "Noxus Saboteur",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b78f0c822cb984db24ac3f1956cc8c10f8f88b22-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "onslaught": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6a1ef90c64e07b3f561e34c8d43ff5f64db925d8-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "orderrune": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "oriannaexquisite": {
+    "name": "Orianna - Exquisite",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-042.webp",
+    "orientation": "portrait"
+  },
+  "ornnblacksmith": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/77b48a28f48f26714f4bcf860379945a2d7186aa-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ornnfirebelowthemountain": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ed58d654034d545e54c85d836f3a6552772dd75b-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ornnsforge": {
+    "name": "Ornn's Forge",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e228948bc7a6d8ee858fbc0bed3d93a53f467097-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "overzealousfan": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/922d7f337fbf14f0d62d43f69ca2a1e7480dd022-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "packedamphitheater": {
+    "name": "Packed Amphitheater",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-164.webp",
+    "orientation": "landscape"
+  },
+  "packofwonders": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a0830f326c49abe7fb1d3c9787e7ce5d7b776eec-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "patchedporobot": {
+    "name": "Patched Porobot",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7667d7e0c902782c38221e9326d1bb98181ec17f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "perfectexecution": {
+    "name": "Perfect Execution",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb13c46f8c3872678b87f68891d9f4a416ba8080-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "pickpocket": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ebf54af997e53079e1a476feb0411d1791b20f7e-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "pillagedarmory": {
+    "name": "Pillaged Armory",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-073.webp",
+    "orientation": "portrait"
+  },
+  "pitcrew": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8023223b55adc44bafe1f8c5f305d3dde6f6d114-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "pitrookie": {
+    "name": "Pit Rookie",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ec19eeaee85c7e5669387a3f6ccb7718f5a0f570-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "plunderingporo": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4ff9e6c73f67b505e50ec2f5f513292fe5b20b95-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "poppyparagon": {
+    "name": "Poppy - Paragon",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef8a8434e1a4c4262dd97213741a4b126cb1449b-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "porosnax": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8caaa64513b5ba57d676c7b2b9ee64af61711539-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "portableportal": {
+    "name": "Portable Portal",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-087.webp",
+    "orientation": "portrait"
+  },
+  "poutyporo": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d541bf3bcb5aa3ad0d48d87f5753569b72ac426f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "powernexus": {
+    "name": "Power Nexus",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/653db9a5f2aead0191c8d61da3d1876fb894b545-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "punchfirst": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d124efad90ff61d4ac29ee69fe71e48a7cd6ece2-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "pykedocksidebutcher": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e0ce05148d7368070bcc8c0a43f66ece0834653a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "pykereturned": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2eaa5396b1cac9b245bde5a56b87314f8ae76a38-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "rake": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/523732db17d8cf3c7c55f57c5dfb397b73e2b116-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "rakelstake": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-165.webp",
+    "orientation": "landscape"
+  },
+  "rampage": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3c85ae2c6bd5b2644651564fad0f86ad19c5709a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ravenbloomconservatory": {
+    "name": "Ravenbloom Conservatory",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6d820754b197eb5fb2af7567b7a7573e9a076e51-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "ravenbloomstudent": {
+    "name": "Ravenbloom Student",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b98b1ff793b6eb263957258742cc83d50fda6537-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "rebuke": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c8e1ad72e9d562f9267c1512f29e9c04dc5cc15f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "recklessinnovator": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-105.webp",
+    "orientation": "portrait"
+  },
+  "reksaibreacher": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/999e2d25ea32da971e7b99b6e75558286c17949e-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "reksaivoidburrower": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2db78549c30d8f9012af797fe075c4dc2355ec5d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "relentlesspursuit": {
+    "name": "Relentless Pursuit",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/48754730486abefdb56221d0760b9c963aae7c09-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "rengarpouncing": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e24eb3fb835c4762479da5608b018785ef22e02c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "rengarpridestalker": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b3d3085f62aee993b9f5b80d4659a88439da83be-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "rengartrophyhunter": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1f16f5b1f980106057606a2faa3cce64fa4850e7-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "repulse": {
+    "name": "Repulse",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ca56ad44ec24db67e10a4ee18f5c7f3756c83d94-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "retreat": {
+    "name": "Retreat",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71ecf6c06d3110a81ac0f01c726c06921f479a13-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ridethewind": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/864d9f8992db7f9a9e795d9438d941ca564ddde7-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "riftherald": {
+    "name": "Rift Herald",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4da94f3af92222bebe7be49197ef8d840772d73d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "riposte": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/07af52eada661904b467ca118c2715435f0a3b00-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "risenaltar": {
+    "name": "Risen Altar",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/47402ed9d5eebb9e38176315bdaf1a556845eef7-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "rivendeserter": {
+    "name": "Riven - Deserter",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-114.webp",
+    "orientation": "portrait"
+  },
+  "rivenshattered": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8c16a53ee243e468f3c337de4354668665f3b386-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "riventheexile": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-149.webp",
+    "orientation": "portrait"
+  },
+  "rockfallpath": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a1bde66bccf2786e7c0b9d44fcdcdaa6b59f0328-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "ruinedmonastery": {
+    "name": "Ruined Monastery",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-166.webp",
+    "orientation": "landscape"
+  },
+  "ruinedrex": {
+    "name": "Ruined Rex",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/05fc9613bd3a3c3c5002ff1d7d665b37fd18dcb7-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "ruinrunner": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08abcf17d3356325b0c1b83a78a87be855e5a71a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sabotage": {
+    "name": "Sabotage",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/70f186b85fd224ee23dcf64957f0fab835d28040-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sacrifice": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/139153ae4b4f786442018c09765c67e35515df24-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "safetyinspector": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/499e65eb2d35e2bd774ea7fe2a70672234f71e90-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "salvage": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9bdbac358e7c9415c1354b6d1f6888dcf9c5519b-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sandswepttomb": {
+    "name": "Sandswept Tomb",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d77c607878d6815e02796f8bfa8a5696ad5f1a7d-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "scuttlecrab": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8c9a251b2deb21716fba0ac83c6aac96563fa19d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sealofdiscord": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/dd8433e77e46ca77aaf0be35d1774218d9a2f037-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sealoffocus": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/288c300c4e4cb10ecfe6c3cbb543d0636b306852-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sealofstrength": {
+    "name": "Seal of Strength",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/415644b2798348e3d7198ec900cc40aaa4eb8bdf-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "seatofpower": {
+    "name": "Seat of Power",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b9db30f8eedd5e5463a0fceaeaf90069bce39ae-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "settbrawler": {
+    "name": "Sett, Brawler",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/075f83adf06b41c42c78addd11cfc73fbdb8aabb-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "settkingpin": {
+    "name": "Sett - Kingpin",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bd43f1dcef824b66f1af994b59b961fc3705f9c3-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "setttheboss": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b132becb843b2cf418cb110ead64758f49f51554-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "shadowscall": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5a9a81d353131fc275313e737d55ca6e2661dce6-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "shadowtemple": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/635a3a0b724a2cfc11938ecbc1d8abddd89d3436-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "shadyspectacles": {
+    "name": "Shady Spectacles",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e49461109a4116c22af9206719f53fb73aee36d0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "shepherdsheirloom": {
+    "name": "Shepherd's Heirloom",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fadd95487f164f60c9ad08a457f11170c6afa420-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "shimmeringswimmer": {
+    "name": "Shimmering Swimmer",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-014.webp",
+    "orientation": "portrait"
+  },
+  "showstopper": {
+    "name": "Showstopper",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c9b6f7a7cca1589fb53276f74ac8bc547b31e5ec-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "shurikenflip": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bac1ecff92d022e99a3696ad00d020530a1a09e7-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sigilofthestorm": {
+    "name": "Sigil of the Storm",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b795e7a2af421aabc01dc6f35c0b5d547fe3c0e-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "singularity": {
+    "name": "Singularity",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/792edce1a64d4a92740aa3fa240e21e161513944-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "siphoningstrike": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b28e4a0681eee9b19c29770a5f167e1e68c78cf-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "skyfallofareion": {
+    "name": "Skyfall of Areion",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bea8390beb651502413cf644319c8ca6a8db1102-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "skysplitter": {
+    "name": "Sky Splitter",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/01faae468720dd5bf5e3fe12ba56c01af70263be-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "smite": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f46252e8c65a2eb3f476ea51f214af7651d0622d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "smokeandmirrors": {
+    "name": "Smoke and Mirrors",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/38886634ee8646707d9c26020f977f14c934a4c0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "smokescreen": {
+    "name": "Smoke Screen",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/06c34457afd09b828ee0b2862ed51eb31004d888-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sneakydeckhand": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f95b6aac293d8e477192281df47d8466da502bf-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "soaringscout": {
+    "name": "Soaring Scout",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/75b6ce420888035b566c3795cabe0999a9a918b0-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "soulgorger": {
+    "name": "Soulgorger",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/439c4fa7c8c47cba41df8bce3fe3c8068d297382-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "soulsword": {
+    "name": "Soul Sword",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/519361230cb8554cdf0f5dd795e115ffbb5bb932-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "spectralmatron": {
+    "name": "Spectral Matron",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c8aebd03c8722d485ebfc38774488778c756ff5c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "spinningaxe": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4e0328034e605d000e23ac5e820d233f0e3b520-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "spriteburst": {
+    "name": "Sprite Burst",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4427ceffae1c3e7b012167461ce7c080bb2c1fe4-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "spritefountain": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fcb3ea3e8f829b8dc845fbf49080552d635bb47b-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "spritequeen": {
+    "name": "Sprite Queen",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/64b7debe0dd3d7b644f627eba562187bc45dd313-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "stalwartgoatherd": {
+    "name": "Stalwart Goatherd",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-083.webp",
+    "orientation": "portrait"
+  },
+  "stalwartporo": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c4a5d7178e783c3975749271b6df333a82a2328a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "starcrossed": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0bfa45e6e86dfc256de0163f96273b761e9592fb-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "startippedpeak": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/05adde1d8ab40e2a2f832a89ac5c9174ee78796f-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "steelpaws": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/79d9b6583ed8e7d5a1486f1c15b66b19fb7f69a5-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "steraksgage": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/df16e6b668fc6771ff657512deba1bf48363e23a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "stupefy": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/837a5976192bbf8bdb4086429802167548ecc119-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "sunkentemple": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/06f6d17929d19000006cf281d013ecbe1543af0e-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "switcheroo": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a4338f495feff5eee46d5349b5fded5e35e76176-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "tailcloakedmatriarch": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/91a04e2131245c81c2eac486e63925592b0e253a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "targonspeak": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6ff1b34ad231645910f670496e1662de0b545a44-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "tastyfaefolk": {
+    "name": "Tasty Faefolk",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/65f69ca9a1087deb12e91fb6fdee7b6efd0c088f-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "temporalbreach": {
+    "name": "Temporal Breach",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7c670dc3d997c52b90d67043989b53c67a72f4c4-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "thecandlelitsanctum": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f14fe78f2b7f3909eadb07bce24bd582e190653d-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "theempyrean": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-060.webp",
+    "orientation": "portrait"
+  },
+  "thegoodstuff": {
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-106.webp",
+    "orientation": "portrait"
+  },
+  "theharrowing": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6914034f56dd50ab37df26e3541c997479bb5a6d-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "thelist": {
+    "name": "The List",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f35b49faeb444071445662c9af13710c00a4569c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "thermobeam": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/88661e852b864491e6d7f5f087caf4263f61c361-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "theruination": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f1fea5bfad864f8d58b1b55b04de951285f6ad4e-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "thesyren": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cafdd212b542243e10e5fac587616ab77e3d9cf1-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "thousandtailedwatcher": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b20e5644c33924a58e0497dd9f7db19723147003-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "thresholdofthegray": {
+    "name": "Threshold of the Gray",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5521aac82f036f1070326c743a9f653955d67bb9-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "thrillofthehunt": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2753c2b3ea4fd55e5225a4451a29736b5c3434a8-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "tideturner": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bad355dba8b32d1fba33dc3924cad6a34b61b5af-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "timewarp": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b97bbcf3cf6cb6e5f4baaa1bfbb85dc860eb950b-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "tombraiderbarbara": {
+    "name": "Tomb-Raider Barbara",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/31d0c16ecaa0bd8522d13d6dd5d940be8111f118-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "tornadowarrior": {
+    "name": "Tornado Warrior",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f9b2ffecc997670713bffd3168e5578b5fb7a014-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "travelingmerchant": {
+    "name": "Traveling Merchant",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b7dbebe2bf5691391c8e4146e478b8bd2ac40aef-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "treasurehoard": {
+    "name": "Treasure Hoard",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb39bf9f8c30d1ed756ba1b83c975a89d3635159-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "treasurehunter": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c4e1bf257379b4612a1c58f0480480d9b698196c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "treasuretrove": {
+    "name": "Treasure Trove",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/682f5ee828ede4dbaf428cd0666db64ee8bae722-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "tricksytentacles": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7e1e77df44c076599fa780f7fd01a4550f67af45-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "trifariancaptain": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/19ad6a0e743b56021b9651a2105034a488e172e8-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "trifarianwarcamp": {
+    "name": "Trifarian War Camp",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3788cf718e716e35a7fa20ec1dc56991644e6484-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "trinityforce": {
+    "name": "Trinity Force",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e8b64985389e5792afc2a2fe0dc23ae7590d7709-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "tryndamerebarbarian": {
+    "name": "Tryndamere - Barbarian",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/124c93495c927be1baea03fdacf6c7b283cf8b6c-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "turntodust": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4986c0c2fea96d9a88d736789d604374a64d03fb-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "twilightshroud": {
+    "name": "Twilight Shroud",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0bd93298503d6b1b2f6faf7e97ab494e6e26db76-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "uncheckedpower": {
+    "name": "Unchecked Power",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c44cd1f6f41144c770ac79f10e5ae75f0c6d6435-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "undertitan": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/aa3bd795a1fa015b42bf64a2d588f527342c2a15-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "unsunghero": {
+    "name": "Unsung Hero",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2a227ef7494af6409000c13c4f3d1094cec3a3a8-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "unyieldingspirit": {
+    "name": "Unyielding Spirit",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9afea96ec04ce0c2ee76c4affbf4e6df470e7647-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "valleyofidols": {
+    "name": "Valley of Idols",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4191aa2fda9e754a7f5421edc94bd829f5795650-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "vanguardarmory": {
+    "name": "Vanguard Armory",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4f4d735ff77ea599307e142196338d438fcedc05-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "vanguardcaptain": {
+    "name": "Vanguard Captain",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f0c9ddb2af7a0d4991938cf1e3058eb0f5d2e357-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "veiledtemple": {
+    "name": "Veiled Temple",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f2b38874a09b3e3df3fe584ea77e84aa5423e37-1039x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "vexapathetic": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f13b0216c5d805400bb64cf26cd119acfc6c5ca-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "vexcheerless": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e9025578c7b5845a1a9c9a83e045bcbe71a76e71-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "vexgloomist": {
+    "name": "Vex - Gloomist",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/653e9b8fc4989bba59aa7ade4e0c33ffd5596e5a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "vexthegloomist": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/653e9b8fc4989bba59aa7ade4e0c33ffd5596e5a-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "viktorheraldofthearcane": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/913236dabf1e4f71650bbba46870fff8163e2eff-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "viktorleader": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ab390d6d074c3f07abba000cc166faa1796ec464-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "vilemaw": {
+    "name": "Vilemaw",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb6dde0284f9ef84cbc9c0f07d2e7aac2fe6f919-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "vilemawslair": {
+    "name": "Vilemaw's Lair",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f374b90a0bec11a5f423e7d4ebd869ab1a146471-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "vipeacekeeper": {
+    "name": "Vi - Peacekeeper",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/51610bbdecd77b15f58b9a968611e536ebdf445e-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "voidgate": {
+    "name": "Void Gate",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/14a52a367fd41fd84745e050e62d1f281f733467-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "voidrush": {
+    "name": "Void Rush",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ce606f096ae76485cd8dd3cc337629b510f0d1e7-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "voidseeker": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5b64b63c6be58ff3c33c7fb3c2dcb168d64e287e-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "wagesofpain": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/aef5c891bd6f7cbc3a97b1e01688868316599929-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "watchfulsentry": {
+    "name": "Watchful Sentry",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d84da2c62b1e218a0a74b227c49ce8a953918ebd-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "windswepthillock": {
+    "name": "Windswept Hillock",
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/aba557a4053fd76c6aa95b2b907ec682bad70d9f-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  },
+  "windwall": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/72c4dbe48d06916c847dab40340e5f05228fadfe-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "xinzhaovigilant": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ec694ac53a49fd4419434cb144daaaf0f38da574-744x1039.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "portrait"
+  },
+  "zaunwarrens": {
+    "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/458ee40086c77b43b98c2decbaf33a4aa2359bb9-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
+    "orientation": "landscape"
+  }
+}

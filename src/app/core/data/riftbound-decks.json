@@ -14,15 +14,15 @@
     ],
     "archetypeType": "Tempo",
     "legendAbility": "Al elegir una unidad aliada, puedes agotar a Irelia y pagar 1 Runa (Calm o Chaos) para enderezar (Ready) esa unidad.",
-    "runes": "6x Calm Rune · 6x Chaos Rune",
+    "runes": "6 Calm Rune · 6 Chaos Rune",
     "battlefields": [
-      "Obelisk of Power",
+      "Abandoned Hall",
       "Sunken Temple",
-      "The Dreaming Tree"
+      "Targon's Peak"
     ],
-    "author": "RiftMana / Mobalytics",
-    "decklistUrl": "https://riftmana.com",
-    "decklistSource": "RiftMana",
+    "author": "RiftMana / Mobalytics · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/budapest-showdown-2026-11-28-2/",
+    "decklistSource": "Riftwatch",
     "description": "Arquetipo Tempo / \"Protect the Queen\" de altísimo techo de habilidad. Combina trucos de combate baratos, movilidad entre battlefields y efectos de Ready mediante la habilidad de Leyenda para dominar los combates con Irelia, Fervent.",
     "keyCards": [
       "Irelia, Fervent",
@@ -32,7 +32,7 @@
       "Ride the Wind",
       "Not So Fast",
       "Tideturner",
-      "Stellacorn Herder",
+      "Astral Heron",
       "Draven, Audacious",
       "Guardian Angel",
       "Boots of Swiftness"
@@ -45,11 +45,11 @@
       "Wind Wall",
       "Flash",
       "Sneaky Deckhand",
-      "Stellacorn Herder"
+      "Astral Heron"
     ],
     "maybeboard": [
       {
-        "name": "Zhonya's Hourglass",
+        "name": "Guardian Angel",
         "note": "Protección extra frente a removal masivo cuando Guardian Angel se queda corto."
       },
       {
@@ -96,7 +96,7 @@
             "reason": "Permite esquivar sus trucos de combate, Spinning Axe y Rebuke rivales."
           },
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 1,
             "role": "in",
             "reason": "Cuerpo sólido que bloquea bien y estabiliza la mesa media."
@@ -124,7 +124,7 @@
         ],
         "gameplayTips": [
           "Nunca regales combates favorables a Draven: cada combate que gana le roba una carta por su habilidad de Leyenda.",
-          "Usa Ride the Wind y Fight or Flight para esquivar sus unidades fuertes y conquistar los battlefields vacíos.",
+          "Usa Ride the Wind y Flash para esquivar sus unidades fuertes y conquistar los battlefields vacíos.",
           "Guarda Rebuke para sus turnos de presión con Ferrous Forerunner o Darius, Trifarian."
         ]
       },
@@ -174,7 +174,7 @@
         ],
         "gameplayTips": [
           "No te metas en una guerra de desgaste larga: su habilidad de Leyenda le da economía infinita en hechizos.",
-          "Presiona dos battlefields en paralelo usando movilidad para rodear The Dreaming Tree.",
+          "Presiona dos battlefields en paralelo usando movilidad para rodear Grove of the God-Willow.",
           "Guarda siempre una respuesta (Defy o Hard Bargain) para cortar el turno de Time Warp o proteger a Irelia de Icathian Rain."
         ]
       },
@@ -210,7 +210,7 @@
             "reason": "Irrelevante contra unidades equipadas de alto Poder (Might)."
           },
           {
-            "cardName": "Fight or Flight",
+            "cardName": "Flash",
             "quantity": 1,
             "role": "out",
             "reason": "Menor valor frente a tableros con múltiples unidades enderezadas como Pit Crew."
@@ -249,7 +249,7 @@
             "cardName": "Rebuke",
             "quantity": 1,
             "role": "in",
-            "reason": "Detiene turnos explosivos con Rhasa the Sunderer o Nocturne, Horrifying."
+            "reason": "Detiene turnos explosivos con Vex, Apathetic o Pyke, Returned."
           },
           {
             "cardName": "Hard Bargain",
@@ -260,7 +260,7 @@
         ],
         "outCards": [
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 2,
             "role": "out",
             "reason": "Demasiado lento frente a los giros de tempo de Kennen."
@@ -279,7 +279,7 @@
           }
         ],
         "gameplayTips": [
-          "Emparejamiento exigente: vigila constantemente su pila de descarte (Trash) para anticipar cuándo Rhasa the Sunderer entra barato.",
+          "Emparejamiento exigente: vigila constantemente su pila de descarte (Trash) para anticipar cuándo Vex, Apathetic entra barato.",
           "Respeta Assault 2 de su Leyenda cuando juegue cartas desde fuera de la mano (Lightning Rush, cartas boca abajo).",
           "Evita bajar a Irelia sin respaldo de Not So Fast o Flash: un Gust bien tirado te destruye el ritmo."
         ]
@@ -316,7 +316,7 @@
             "reason": "Vex juega defensivo y rara vez sobreextiende agresivamente."
           },
           {
-            "cardName": "Fight or Flight",
+            "cardName": "Flash",
             "quantity": 1,
             "role": "out",
             "reason": "Sus trucos como Back Off castigan movimientos telegrafiados."
@@ -395,7 +395,7 @@
             "reason": "Frena sus oleadas de Sprites y evita que puntúe 2 puntos por turno."
           },
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 1,
             "role": "in",
             "reason": "Bloqueador sólido que sobrevive a sus trucos baratos."
@@ -479,7 +479,7 @@
         ],
         "gameplayTips": [
           "El mirror lo gana quien mejor gestione las runas abiertas: el primer jugador en gastar todo su maná suele ser castigado.",
-          "Nunca dejes a tu Irelia, Fervent en un battlefield sin protección frente a Fight or Flight o Gust.",
+          "Nunca dejes a tu Irelia, Fervent en un battlefield sin protección frente a Flash o Gust.",
           "Responde siempre al último truco en la pila en vez de apresurarte a disparar tu habilidad de Leyenda."
         ]
       },
@@ -577,7 +577,7 @@
         ],
         "outCards": [
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 2,
             "role": "out",
             "reason": "Demasiado lento o menos eficiente frente a la presión temprana de Lucian."
@@ -627,7 +627,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Adaptatron es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -643,7 +643,7 @@
             "reason": "Frena turnos explosivos de conquista y castiga atacantes pesados."
           },
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 2,
             "role": "in",
             "reason": "Cuerpo resistente que bloquea bien y recarga mano."
@@ -680,7 +680,7 @@
             "reason": "Frena turnos explosivos de conquista y castiga atacantes pesados."
           },
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 2,
             "role": "in",
             "reason": "Cuerpo resistente que bloquea bien y recarga mano."
@@ -754,7 +754,7 @@
             "reason": "Frena turnos explosivos de conquista y castiga atacantes pesados."
           },
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 2,
             "role": "in",
             "reason": "Cuerpo resistente que bloquea bien y recarga mano."
@@ -799,7 +799,7 @@
         ],
         "outCards": [
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 2,
             "role": "out",
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra Nasus."
@@ -873,7 +873,7 @@
         ],
         "outCards": [
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Astral Heron",
             "quantity": 2,
             "role": "out",
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra LeBlanc."
@@ -964,7 +964,148 @@
           "Post-banquillo, Adaptatron es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Irelia, Blade Dancer",
+      "champion": "Irelia, Fervent",
+      "units": [
+        {
+          "name": "Evelynn, Entrancing",
+          "quantity": 1
+        },
+        {
+          "name": "Orianna, Exquisite",
+          "quantity": 1
+        },
+        {
+          "name": "Scuttle Crab",
+          "quantity": 3
+        },
+        {
+          "name": "Tideturner",
+          "quantity": 2
+        },
+        {
+          "name": "Vex, Apathetic",
+          "quantity": 2
+        }
+      ],
+      "spells": [
+        {
+          "name": "Battle Preparations",
+          "quantity": 1
+        },
+        {
+          "name": "Charm",
+          "quantity": 2
+        },
+        {
+          "name": "Defiant Dance",
+          "quantity": 3
+        },
+        {
+          "name": "Defy",
+          "quantity": 3
+        },
+        {
+          "name": "Discipline",
+          "quantity": 3
+        },
+        {
+          "name": "Find Your Center",
+          "quantity": 3
+        },
+        {
+          "name": "Flash",
+          "quantity": 1
+        },
+        {
+          "name": "Hunker Down",
+          "quantity": 2
+        },
+        {
+          "name": "Ride the Wind",
+          "quantity": 1
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Boots of Swiftness",
+          "quantity": 3
+        },
+        {
+          "name": "Edge of Night",
+          "quantity": 2
+        },
+        {
+          "name": "Guardian Angel",
+          "quantity": 3
+        },
+        {
+          "name": "The Good Stuff",
+          "quantity": 2
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Abandoned Hall",
+          "quantity": 1
+        },
+        {
+          "name": "Sunken Temple",
+          "quantity": 1
+        },
+        {
+          "name": "Targon's Peak",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Calm Rune",
+          "quantity": 6
+        },
+        {
+          "name": "Chaos Rune",
+          "quantity": 6
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Abandon",
+          "quantity": 1
+        },
+        {
+          "name": "Adaptatron",
+          "quantity": 3
+        },
+        {
+          "name": "Not So Fast",
+          "quantity": 1
+        },
+        {
+          "name": "Orianna, Exquisite",
+          "quantity": 1
+        },
+        {
+          "name": "Star-Crossed",
+          "quantity": 2
+        },
+        {
+          "name": "The Good Stuff",
+          "quantity": 1
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Budapest Showdown (545 jugadores) · #2 · HXN Tats · 2026-11-28"
   },
   {
     "id": "kaisa-daughter-of-the-void",
@@ -981,15 +1122,15 @@
     ],
     "archetypeType": "Control",
     "legendAbility": "Reacción: Agota a Kai'Sa para añadir 1 Power de cualquier dominio, usable exclusivamente para jugar hechizos.",
-    "runes": "6x Fury Rune · 6x Mind Rune",
+    "runes": "7 Fury Rune · 5 Mind Rune",
     "battlefields": [
-      "The Dreaming Tree",
-      "Obelisk of Power",
-      "Targon’s Peak"
+      "Frozen Fortress",
+      "The Candlelit Sanctum",
+      "Void Gate"
     ],
-    "author": "Riftbound.gg / Decklab",
-    "decklistUrl": "https://riftbound.gg",
-    "decklistSource": "Riftbound.gg",
+    "author": "Riftbound.gg / Decklab · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/convergence-v-2026-12-06-4/",
+    "decklistSource": "Riftwatch",
     "description": "Pilar absoluto del formato S-Tier. Control-tempo basado en cadenas de hechizos subvencionadas por su habilidad de Leyenda, limpieza de mesa con Icathian Rain y turnos encadenados explosivos con Time Warp.",
     "keyCards": [
       "Kai'Sa, Survivor",
@@ -1070,7 +1211,7 @@
         ],
         "gameplayTips": [
           "Fuerza sus Defy y Not So Fast con removal barato antes de lanzar Icathian Rain o Time Warp.",
-          "Utiliza The Dreaming Tree para castigar sus movimientos y obligarla a sobrecomprometer runas."
+          "Utiliza Grove of the God-Willow para castigar sus movimientos y obligarla a sobrecomprometer runas."
         ]
       },
       {
@@ -1162,7 +1303,7 @@
             "cardName": "Imperial Decree",
             "quantity": 1,
             "role": "in",
-            "reason": "Respuesta limpia contra Rhasa y tableros tras The Harrowing."
+            "reason": "Respuesta limpia contra Vex, Apathetic y tableros tras The Harrowing."
           }
         ],
         "outCards": [
@@ -1248,7 +1389,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Thermo Beam es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -1807,7 +1948,147 @@
           "Post-banquillo, Thermo Beam es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Kai'Sa, Daughter of the Void",
+      "champion": "Kai'Sa, Survivor",
+      "units": [
+        {
+          "name": "Bilgewater Tracker",
+          "quantity": 3
+        },
+        {
+          "name": "Ferrous Forerunner",
+          "quantity": 2
+        },
+        {
+          "name": "Lecturing Yordle",
+          "quantity": 2
+        },
+        {
+          "name": "Noxus Hopeful",
+          "quantity": 3
+        },
+        {
+          "name": "Plundering Poro",
+          "quantity": 3
+        },
+        {
+          "name": "The Empyrean",
+          "quantity": 3
+        },
+        {
+          "name": "Thousand-Tailed Watcher",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Bellows Breath",
+          "quantity": 2
+        },
+        {
+          "name": "Brittle Steel",
+          "quantity": 1
+        },
+        {
+          "name": "Falling Star",
+          "quantity": 3
+        },
+        {
+          "name": "Hextech Ray",
+          "quantity": 3
+        },
+        {
+          "name": "Perfect Execution",
+          "quantity": 1
+        },
+        {
+          "name": "Sky Splitter",
+          "quantity": 2
+        },
+        {
+          "name": "Smoke Screen",
+          "quantity": 2
+        },
+        {
+          "name": "Stupefy",
+          "quantity": 3
+        },
+        {
+          "name": "Temporal Breach",
+          "quantity": 1
+        },
+        {
+          "name": "Time Warp",
+          "quantity": 2
+        }
+      ],
+      "gears": [],
+      "battlefields": [
+        {
+          "name": "Frozen Fortress",
+          "quantity": 1
+        },
+        {
+          "name": "The Candlelit Sanctum",
+          "quantity": 1
+        },
+        {
+          "name": "Void Gate",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Fury Rune",
+          "quantity": 7
+        },
+        {
+          "name": "Mind Rune",
+          "quantity": 5
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Brittle Steel",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Insight",
+          "quantity": 1
+        },
+        {
+          "name": "Ferrous Forerunner",
+          "quantity": 1
+        },
+        {
+          "name": "Get Excited!",
+          "quantity": 1
+        },
+        {
+          "name": "Icathian Rain",
+          "quantity": 1
+        },
+        {
+          "name": "Pickpocket",
+          "quantity": 2
+        },
+        {
+          "name": "Sprite Fountain",
+          "quantity": 1
+        },
+        {
+          "name": "Thermo Beam",
+          "quantity": 1
+        },
+        {
+          "name": "Unchecked Power",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Convergence V (269 jugadores) · #4 · NBC Prohell · 2026-12-06"
   },
   {
     "id": "kennen-heart-of-the-tempest",
@@ -1824,21 +2105,21 @@
     ],
     "archetypeType": "Combo",
     "legendAbility": "Se potencia al jugar cartas desde zonas fuera de la mano (Trash, tope del mazo, boca abajo o Zona de Campeón) para otorgar Assault 2 a tus atacantes.",
-    "runes": "9x Chaos Rune · 3x Order Rune",
+    "runes": "9 Chaos Rune · 3 Order Rune",
     "battlefields": [
-      "Zaun Warrens",
       "Minefield",
-      "Shadow Temple"
+      "Zaun Warrens",
+      "Trifarian War Camp"
     ],
-    "author": "Hextech Analytics / ShonenTCG",
-    "decklistUrl": "https://riftbound.gg",
-    "decklistSource": "Riftbound.gg",
-    "description": "Potencia S-Tier de Chaos/Order. Abusa de cartas jugadas desde el Trash y el tope de la biblioteca (Lightning Rush, Nocturne, Rhasa the Sunderer) para generar ráfagas masivas de Assault 2 y giros explosivos.",
+    "author": "Hextech Analytics / ShonenTCG · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/qingdao-regional-open-2026-12-05-1/",
+    "decklistSource": "Riftwatch",
+    "description": "Potencia S-Tier de Chaos/Order. Abusa de cartas jugadas desde el Trash y el tope de la biblioteca (Lightning Rush, Nocturne, Vex, Apathetic) para generar ráfagas masivas de Assault 2 y giros explosivos.",
     "keyCards": [
       "Kennen, Storm of Shuriken",
-      "Nocturne, Horrifying",
+      "Pyke, Returned",
       "Lightning Rush",
-      "Rhasa the Sunderer",
+      "Vex, Apathetic",
       "Tail-Cloaked Matriarch",
       "Fizz, Trickster",
       "Seal of Discord",
@@ -1864,13 +2145,13 @@
         "note": "Truco de tempo brutal para castigar unidades gigantes o protegidas."
       },
       {
-        "name": "Item/Gear Removal Tech",
-        "note": "Imprescindible cuando Ornn domina el torneo local."
+        "name": "Turn to Dust",
+        "note": "Imprescindible cuando Ornn o Azir dominan el torneo local con Gears."
       }
     ],
     "proTips": [
       "No desperdicies recursos en potenciar tu Leyenda si está agotada y no vas a ganar un combate inmediato o presionar un battlefield.",
-      "Alimenta el Trash de forma inteligente: Lightning Rush filtra el tope del mazo, dispara Nocturne y abarata a Rhasa the Sunderer en un solo movimiento.",
+      "Alimenta el Trash de forma inteligente: Lightning Rush filtra el tope del mazo, dispara Nocturne y abarata a Vex, Apathetic en un solo movimiento.",
       "Juega alrededor de hate de cementerio / Banish (como Smite): no pongas todos tus recursos en un único turno de The Harrowing si el rival tiene cartas abiertas.",
       "En juego medio, combina Fizz, Trickster y Tail-Cloaked Matriarch para mantener presión constante sin vaciar tu mano."
     ],
@@ -2000,7 +2281,7 @@
           }
         ],
         "gameplayTips": [
-          "Acelera tu reloj con Rhasa the Sunderer para cerrar antes de que pueda encadenar Time Warps.",
+          "Acelera tu reloj con Vex, Apathetic para cerrar antes de que pueda encadenar Time Warps.",
           "Reparte tus amenazas entre varios battlefields para minimizar el impacto de Icathian Rain."
         ]
       },
@@ -2038,7 +2319,7 @@
         ],
         "gameplayTips": [
           "Usa Assault 2 para ganar los combates y cortar de raíz la habilidad de robo de Draven.",
-          "Rhasa the Sunderer estabiliza la mesa de forma definitiva en turno 4."
+          "Vex, Apathetic estabiliza la mesa de forma definitiva en turno 4."
         ]
       },
       {
@@ -2067,14 +2348,14 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Riven."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Riven."
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Imperial Decree es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -2104,7 +2385,7 @@
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra Nasus."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra Nasus."
@@ -2141,7 +2422,7 @@
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra Vex."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra Vex."
@@ -2178,7 +2459,7 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Evelynn."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Evelynn."
@@ -2215,7 +2496,7 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Azir."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Azir."
@@ -2363,7 +2644,7 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Ezreal."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Ezreal."
@@ -2400,7 +2681,7 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Fiora."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Fiora."
@@ -2437,7 +2718,7 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Viktor."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Viktor."
@@ -2474,7 +2755,7 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Master Yi."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Master Yi."
@@ -2511,7 +2792,7 @@
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra LeBlanc."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra LeBlanc."
@@ -2548,7 +2829,7 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Akali."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Akali."
@@ -2622,7 +2903,7 @@
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Sett."
           },
           {
-            "cardName": "Rhasa the Sunderer",
+            "cardName": "Vex, Apathetic",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Sett."
@@ -2633,7 +2914,140 @@
           "Post-banquillo, Imperial Decree es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Kennen, Heart of the Tempest",
+      "champion": "Kennen, Storm of Shuriken",
+      "units": [
+        {
+          "name": "Fizz, Trickster",
+          "quantity": 2
+        },
+        {
+          "name": "Bedeviling Stranger",
+          "quantity": 3
+        },
+        {
+          "name": "Trifarian Captain",
+          "quantity": 3
+        },
+        {
+          "name": "Tail-Cloaked Matriarch",
+          "quantity": 3
+        },
+        {
+          "name": "Tornado Warrior",
+          "quantity": 3
+        },
+        {
+          "name": "Traveling Merchant",
+          "quantity": 3
+        },
+        {
+          "name": "Cemetery Attendant",
+          "quantity": 1
+        },
+        {
+          "name": "Vex, Apathetic",
+          "quantity": 2
+        }
+      ],
+      "spells": [
+        {
+          "name": "Star-Crossed",
+          "quantity": 2
+        },
+        {
+          "name": "Switcheroo",
+          "quantity": 2
+        },
+        {
+          "name": "Gust",
+          "quantity": 2
+        },
+        {
+          "name": "Ride the Wind",
+          "quantity": 2
+        },
+        {
+          "name": "Lightning Rush",
+          "quantity": 3
+        },
+        {
+          "name": "An Offer You Can't Refuse",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Seal of Discord",
+          "quantity": 3
+        },
+        {
+          "name": "Edge of Night",
+          "quantity": 2
+        },
+        {
+          "name": "Boots of Swiftness",
+          "quantity": 2
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Minefield",
+          "quantity": 1
+        },
+        {
+          "name": "Zaun Warrens",
+          "quantity": 1
+        },
+        {
+          "name": "Trifarian War Camp",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Chaos Rune",
+          "quantity": 9
+        },
+        {
+          "name": "Order Rune",
+          "quantity": 3
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "An Offer You Can't Refuse",
+          "quantity": 2
+        },
+        {
+          "name": "Rebuke",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Unity",
+          "quantity": 2
+        },
+        {
+          "name": "Gust",
+          "quantity": 1
+        },
+        {
+          "name": "Hunting Dog",
+          "quantity": 2
+        },
+        {
+          "name": "Vex, Apathetic",
+          "quantity": 1
+        },
+        {
+          "name": "Switcheroo",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Qingdao Regional Open (240 jugadores) · #1 · 沈阳哇谷.山青知 · 2026-12-05"
   },
   {
     "id": "ornn-fire-below-the-mountain",
@@ -2650,15 +3064,15 @@
     ],
     "archetypeType": "Midrange",
     "legendAbility": "Agota a Ornn para generar 1 Wild Power exclusivo para jugar cartas de Gear o activar habilidades de Gear.",
-    "runes": "6x Calm Rune · 6x Mind Rune",
+    "runes": "9 Calm Rune · 3 Mind Rune",
     "battlefields": [
-      "The Dreaming Tree",
-      "Sunken Temple",
-      "Targon’s Peak"
+      "Ornn's Forge",
+      "Seat of Power",
+      "Veiled Temple"
     ],
-    "author": "Campeón Regional Barcelona & Budapest",
-    "decklistUrl": "https://riftboundguide.com",
-    "decklistSource": "RiftboundGuide",
+    "author": "Campeón Regional Barcelona & Budapest · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/budapest-showdown-2026-11-28-1/",
+    "decklistSource": "Riftwatch",
     "description": "Ganador de los Regionales de Barcelona y Budapest. Motor imparable de Gears que convierte el Wild Power gratuito de Ornn en mesas ultra-resilientes con Seal of Focus, Pit Crew y Sprite Fountain.",
     "keyCards": [
       "Ornn, Blacksmith",
@@ -2691,7 +3105,7 @@
         "note": "Protección extra si esperas mucho hate de Gears (Adaptatron)."
       },
       {
-        "name": "Zhonya's Hourglass",
+        "name": "Guardian Angel",
         "note": "Resiliencia adicional frente a removal masivo como Imperial Decree."
       }
     ],
@@ -2711,7 +3125,7 @@
             "cardName": "Decree of Focus",
             "quantity": 2,
             "role": "in",
-            "reason": "Permite superar en combate a Rhasa y cerrar la partida antes de The Harrowing."
+            "reason": "Permite superar en combate a Vex, Apathetic y cerrar la partida antes de The Harrowing."
           },
           {
             "cardName": "Guardian Angel",
@@ -2883,7 +3297,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Decree of Focus es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -3368,7 +3782,128 @@
           "Post-banquillo, Defy es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Ornn, Fire Below the Mountain",
+      "champion": "Ornn, Blacksmith",
+      "units": [
+        {
+          "name": "Aspiring Engineer",
+          "quantity": 2
+        },
+        {
+          "name": "Clockwork Keeper",
+          "quantity": 3
+        },
+        {
+          "name": "Patched Porobot",
+          "quantity": 3
+        },
+        {
+          "name": "Pit Crew",
+          "quantity": 3
+        },
+        {
+          "name": "Scuttle Crab",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Charm",
+          "quantity": 2
+        },
+        {
+          "name": "Defy",
+          "quantity": 3
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Brutalizer",
+          "quantity": 3
+        },
+        {
+          "name": "Cloth Armor",
+          "quantity": 1
+        },
+        {
+          "name": "Guardian Angel",
+          "quantity": 2
+        },
+        {
+          "name": "Mask of Foresight",
+          "quantity": 1
+        },
+        {
+          "name": "Poro Snax",
+          "quantity": 3
+        },
+        {
+          "name": "Seal of Focus",
+          "quantity": 3
+        },
+        {
+          "name": "Sprite Fountain",
+          "quantity": 3
+        },
+        {
+          "name": "Sterak's Gage",
+          "quantity": 3
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Ornn's Forge",
+          "quantity": 1
+        },
+        {
+          "name": "Seat of Power",
+          "quantity": 1
+        },
+        {
+          "name": "Veiled Temple",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Calm Rune",
+          "quantity": 9
+        },
+        {
+          "name": "Mind Rune",
+          "quantity": 3
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Charm",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Focus",
+          "quantity": 3
+        },
+        {
+          "name": "Decree of Insight",
+          "quantity": 2
+        },
+        {
+          "name": "Disarming Rake",
+          "quantity": 3
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Budapest Showdown (545 jugadores) · #1 · PoW Kapi · 2026-11-28"
   },
   {
     "id": "draven-glorious-executioner",
@@ -3385,31 +3920,31 @@
     ],
     "archetypeType": "Aggro",
     "legendAbility": "Siempre que ganes un combate en un battlefield (quedando solo tus unidades), robas 1 carta.",
-    "runes": "6x Fury Rune · 6x Chaos Rune",
+    "runes": "8 Chaos Rune · 4 Fury Rune",
     "battlefields": [
-      "Reaver’s Row",
-      "Targon’s Peak",
-      "Zaun Warrens"
+      "Bandle Scouts' Academy",
+      "Grove of the God-Willow",
+      "Hunters' Circle"
     ],
-    "author": "Piltover Archive / Mobalytics",
-    "decklistUrl": "https://mobalytics.gg",
-    "decklistSource": "Mobalytics",
+    "author": "Piltover Archive / Mobalytics · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/budapest-showdown-2026-11-28-20/",
+    "decklistSource": "Riftwatch",
     "description": "Aggro-Midrange explosivo de Fury/Chaos. Busca forzar combates constantes apoyado en Spinning Axe y amenazas de alto impacto como Darius, Trifarian y Kai'Sa, Survivor para rellenar la mano sin parar.",
     "keyCards": [
-      "Draven, Vanquisher",
+      "Draven, Showboat",
       "Spinning Axe",
       "Overzealous Fan",
       "Treasure Hunter",
       "Kai'Sa, Survivor",
       "Darius, Trifarian",
       "Ferrous Forerunner",
-      "Fight or Flight",
+      "Switcheroo",
       "Ride the Wind",
       "Blood Rush",
       "Rebuke"
     ],
     "sideboardCards": [
-      "Brynhir Thundersong",
+      "Ferrous Forerunner",
       "Switcheroo",
       "Last Rites",
       "Vex, Cheerless",
@@ -3422,7 +3957,7 @@
         "note": "Alternativa a Ferrous Forerunner para castigar listas con menos bloqueadores."
       },
       {
-        "name": "Stack Deck",
+        "name": "The Good Stuff",
         "note": "Consistencia extra para encontrar Spinning Axe o cierres en partidas largas."
       },
       {
@@ -3431,7 +3966,7 @@
       }
     ],
     "proTips": [
-      "Fuerza combates favorables: Tu ventaja de cartas viene de ganar showdowns. Usa Fight or Flight para obligar al rival a pelear donde tú tienes Spinning Axe listo.",
+      "Fuerza combates favorables: Tu ventaja de cartas viene de ganar showdowns. Usa Switcheroo para obligar al rival a pelear donde tú tienes Spinning Axe listo.",
       "Spinning Axe es reactivo: Baja Spinning Axe en mitad del combate para romper los cálculos del oponente y asegurar tanto el intercambio como el robo de Leyenda.",
       "No pongas todos los huevos en el mismo battlefield: Reparte tu presión entre dos nodos para que un Rebuke o barrido no te arruine toda la mesa.",
       "Darius y Kai'Sa, Survivor en curva son tus mejores herramientas para cerrar el juego antes de que control estabilice."
@@ -3480,7 +4015,7 @@
         "role": "Aggro / Midrange",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Ferrous Forerunner",
             "quantity": 2,
             "role": "in",
             "reason": "Aplasta mesas anchas y aporta disrupción física."
@@ -3508,7 +4043,7 @@
         ],
         "gameplayTips": [
           "Cada combate contra sus tokens es prácticamente un robo de carta asegurado para Draven.",
-          "Mantén presión constante con Darius, Trifarian y Brynhir Thundersong."
+          "Mantén presión constante con Darius, Trifarian y Ferrous Forerunner."
         ]
       },
       {
@@ -3581,7 +4116,7 @@
           }
         ],
         "gameplayTips": [
-          "Usa Fight or Flight y Ride the Wind para rodear a sus defensores más grandes.",
+          "Usa Switcheroo y Ride the Wind para rodear a sus defensores más grandes.",
           "Cierra la partida antes de que monte su motor completo de Gears."
         ]
       },
@@ -3628,7 +4163,7 @@
         "role": "Aggro",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Ferrous Forerunner",
             "quantity": 2,
             "role": "in",
             "reason": "Músculo de cierre para romper líneas defensivas y mesas anchas."
@@ -3656,7 +4191,7 @@
         ],
         "gameplayTips": [
           "Imprime presión sostenida sin sobreextenderte frente a los barridos de Vex (Vex, Cheerless, Back Off).",
-          "Post-banquillo, Brynhir Thundersong es una de tus piezas clave para inclinar los combates decisivos."
+          "Post-banquillo, Ferrous Forerunner es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
       {
@@ -3739,7 +4274,7 @@
         "role": "Aggro",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Ferrous Forerunner",
             "quantity": 2,
             "role": "in",
             "reason": "Músculo de cierre para romper líneas defensivas y mesas anchas."
@@ -3767,7 +4302,7 @@
         ],
         "gameplayTips": [
           "Imprime presión sostenida sin sobreextenderte frente a los barridos de Nasus (Nasus, Ascended, Thousand-Tailed Watcher).",
-          "Post-banquillo, Brynhir Thundersong es una de tus piezas clave para inclinar los combates decisivos."
+          "Post-banquillo, Ferrous Forerunner es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
       {
@@ -3819,7 +4354,7 @@
             "reason": "Disrupción sólida de juego medio."
           },
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Ferrous Forerunner",
             "quantity": 2,
             "role": "in",
             "reason": "Músculo de cierre para romper líneas defensivas y mesas anchas."
@@ -3914,7 +4449,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -4140,7 +4675,124 @@
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Draven, Glorious Executioner",
+      "champion": "Draven, Showboat",
+      "units": [
+        {
+          "name": "Bedeviling Stranger",
+          "quantity": 3
+        },
+        {
+          "name": "Evelynn, Entrancing",
+          "quantity": 3
+        },
+        {
+          "name": "Kai'Sa, Survivor",
+          "quantity": 3
+        },
+        {
+          "name": "Overzealous Fan",
+          "quantity": 2
+        },
+        {
+          "name": "Pyke, Returned",
+          "quantity": 3
+        },
+        {
+          "name": "Reckless Innovator",
+          "quantity": 2
+        },
+        {
+          "name": "Sneaky Deckhand",
+          "quantity": 3
+        },
+        {
+          "name": "Vex, Apathetic",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Falling Star",
+          "quantity": 1
+        },
+        {
+          "name": "Gust",
+          "quantity": 3
+        },
+        {
+          "name": "Rebuke",
+          "quantity": 3
+        },
+        {
+          "name": "Switcheroo",
+          "quantity": 2
+        }
+      ],
+      "gears": [
+        {
+          "name": "Boots of Swiftness",
+          "quantity": 3
+        },
+        {
+          "name": "Edge of Night",
+          "quantity": 2
+        },
+        {
+          "name": "Spinning Axe",
+          "quantity": 3
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Bandle Scouts' Academy",
+          "quantity": 1
+        },
+        {
+          "name": "Grove of the God-Willow",
+          "quantity": 1
+        },
+        {
+          "name": "Hunters' Circle",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Chaos Rune",
+          "quantity": 8
+        },
+        {
+          "name": "Fury Rune",
+          "quantity": 4
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Abandon",
+          "quantity": 3
+        },
+        {
+          "name": "Falling Star",
+          "quantity": 1
+        },
+        {
+          "name": "Ferrous Forerunner",
+          "quantity": 2
+        },
+        {
+          "name": "Overzealous Fan",
+          "quantity": 1
+        },
+        {
+          "name": "Star-Crossed",
+          "quantity": 3
+        }
+      ]
+    },
+    "decklistEvent": "Budapest Showdown (545 jugadores) · #20 · POGOFz · 2026-11-28"
   },
   {
     "id": "vex-the-gloomist",
@@ -4157,15 +4809,15 @@
     ],
     "archetypeType": "Control",
     "legendAbility": "Genera ventaja de cartas sostenida mediante la mecánica de Holding, recompensando mantener battlefields y castigando a los rivales que intentan arrebatártelos.",
-    "runes": "6x Calm Rune · 6x Chaos Rune",
+    "runes": "6 Calm Rune · 6 Chaos Rune",
     "battlefields": [
-      "Targon’s Peak",
-      "The Dreaming Tree",
-      "Sunken Temple"
+      "Bandle Scouts' Academy",
+      "Hunters' Circle",
+      "Startipped Peak"
     ],
-    "author": "Mobalytics / CardsRealm",
-    "decklistUrl": "https://mobalytics.gg",
-    "decklistSource": "Mobalytics",
+    "author": "Mobalytics / CardsRealm · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/manila-showdown-2026-11-28-5/",
+    "decklistSource": "Riftwatch",
     "description": "Control-tempo defensivo de Calm/Chaos centrado en conquistar temprano un battlefield con drops de coste 2, asentarse en él (Holding) y ahogar al rival con bounces como Back Off, Switcheroo y Charm.",
     "keyCards": [
       "Vex, Cheerless",
@@ -4652,7 +5304,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, The Ruination es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -4878,7 +5530,156 @@
           "Post-banquillo, Rake es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Vex, Gloomist",
+      "champion": "Vex, Apathetic",
+      "units": [
+        {
+          "name": "Astral Heron",
+          "quantity": 3
+        },
+        {
+          "name": "Bedeviling Stranger",
+          "quantity": 3
+        },
+        {
+          "name": "Evelynn, Entrancing",
+          "quantity": 1
+        },
+        {
+          "name": "Irelia, Fervent",
+          "quantity": 1
+        },
+        {
+          "name": "Pyke, Returned",
+          "quantity": 1
+        },
+        {
+          "name": "Sneaky Deckhand",
+          "quantity": 3
+        },
+        {
+          "name": "Steel Paws",
+          "quantity": 3
+        },
+        {
+          "name": "Tideturner",
+          "quantity": 1
+        },
+        {
+          "name": "Tornado Warrior",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Abandon",
+          "quantity": 1
+        },
+        {
+          "name": "Back Off",
+          "quantity": 2
+        },
+        {
+          "name": "Charm",
+          "quantity": 1
+        },
+        {
+          "name": "Defy",
+          "quantity": 3
+        },
+        {
+          "name": "Discipline",
+          "quantity": 3
+        },
+        {
+          "name": "Gust",
+          "quantity": 1
+        },
+        {
+          "name": "Rebuke",
+          "quantity": 1
+        },
+        {
+          "name": "Switcheroo",
+          "quantity": 2
+        }
+      ],
+      "gears": [
+        {
+          "name": "Boots of Swiftness",
+          "quantity": 2
+        },
+        {
+          "name": "Guardian Angel",
+          "quantity": 2
+        },
+        {
+          "name": "The Good Stuff",
+          "quantity": 2
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Bandle Scouts' Academy",
+          "quantity": 1
+        },
+        {
+          "name": "Hunters' Circle",
+          "quantity": 1
+        },
+        {
+          "name": "Startipped Peak",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Calm Rune",
+          "quantity": 6
+        },
+        {
+          "name": "Chaos Rune",
+          "quantity": 6
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "An Offer You Can't Refuse",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Focus",
+          "quantity": 2
+        },
+        {
+          "name": "Hush",
+          "quantity": 1
+        },
+        {
+          "name": "Not So Fast",
+          "quantity": 1
+        },
+        {
+          "name": "Star-Crossed",
+          "quantity": 2
+        },
+        {
+          "name": "Tomb-Raider Barbara",
+          "quantity": 1
+        },
+        {
+          "name": "Vex, Apathetic",
+          "quantity": 1
+        },
+        {
+          "name": "Vilemaw",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Manila Showdown (513 jugadores) · #5 · Arcturus Gabriel Mendenilla · 2026-11-28"
   },
   {
     "id": "riven-the-exile",
@@ -4895,23 +5696,23 @@
     ],
     "archetypeType": "Midrange",
     "legendAbility": "Potencia el juego midrange alrededor de Blade of the Exile y mecánicas de Ganking, amenazando dobles conquistas repentinas con unidades que entran listas.",
-    "runes": "6x Calm Rune · 6x Chaos Rune",
+    "runes": "6 Calm Rune · 6 Chaos Rune",
     "battlefields": [
-      "Obelisk of Power",
-      "Sunken Temple",
-      "The Dreaming Tree"
+      "Forge of the Fluft",
+      "Hunters' Circle",
+      "Rakelstake"
     ],
-    "author": "Riftwatch / CardsRealm",
-    "decklistUrl": "https://riftwatch.gg",
+    "author": "Riftwatch / CardsRealm · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/manila-showdown-2026-11-28-4/",
     "decklistSource": "Riftwatch",
     "description": "Midrange-Tempo de enorme flexibilidad en Calm/Chaos. Combina el motor de robo y reducción de Astral Heron con Blade of the Exile (Ganking) y trucos ocultos para castigar cualquier descuido del oponente.",
     "keyCards": [
-      "Riven, Broken Blade",
+      "Riven, Shattered",
       "Blade of the Exile",
       "Astral Heron",
       "Tideturner",
       "Defy",
-      "Zhonya's Hourglass",
+      "Guardian Angel",
       "Switcheroo",
       "Bedeviling Stranger"
     ],
@@ -4921,7 +5722,7 @@
       "Adaptatron",
       "Blitzcrank",
       "Baron Nashor",
-      "Zhonya's Hourglass"
+      "Guardian Angel"
     ],
     "maybeboard": [
       {
@@ -4940,7 +5741,7 @@
     "proTips": [
       "Astral Heron es el corazón del mazo: siempre 3 copias; reduce costes, acelera el flujo de cartas y habilita turnos explosivos.",
       "Amenaza constante de doble conquista: Blade of the Exile otorgando Ganking te permite castigar de golpe cualquier battlefield mal defendido.",
-      "Juega con información oculta: Zhonya's Hourglass y Switcheroo fuerzan al rival a jugar con miedo en cada showdown.",
+      "Juega con información oculta: Guardian Angel y Switcheroo fuerzan al rival a jugar con miedo en cada showdown.",
       "Adapta tu rol post-sideboard: contra control pivota a amenazas pesadas (Baron Nashor / Blitzcrank); contra combo/cementerio prioriza Smite y Defy."
     ],
     "matchups": [
@@ -4970,7 +5771,7 @@
             "reason": "Lento frente al ritmo de Kennen."
           },
           {
-            "cardName": "Zhonya's Hourglass",
+            "cardName": "Guardian Angel",
             "quantity": 2,
             "role": "out",
             "reason": "Priorizamos respuestas proactivas."
@@ -5205,7 +6006,7 @@
           }
         ],
         "gameplayTips": [
-          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Vanquisher, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
+          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Showboat, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
           "Post-banquillo, Smite es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -5616,7 +6417,148 @@
           "Post-banquillo, Smite es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Riven, The Exile",
+      "champion": "Riven, Deserter",
+      "units": [
+        {
+          "name": "Astral Heron",
+          "quantity": 3
+        },
+        {
+          "name": "Baron Nashor",
+          "quantity": 1
+        },
+        {
+          "name": "Bedeviling Stranger",
+          "quantity": 3
+        },
+        {
+          "name": "Blitzcrank, Impassive",
+          "quantity": 2
+        },
+        {
+          "name": "Irelia, Fervent",
+          "quantity": 1
+        },
+        {
+          "name": "Reckless Innovator",
+          "quantity": 3
+        },
+        {
+          "name": "Tideturner",
+          "quantity": 2
+        },
+        {
+          "name": "Traveling Merchant",
+          "quantity": 2
+        },
+        {
+          "name": "Vex, Apathetic",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "An Offer You Can't Refuse",
+          "quantity": 1
+        },
+        {
+          "name": "Defy",
+          "quantity": 2
+        },
+        {
+          "name": "Discipline",
+          "quantity": 3
+        },
+        {
+          "name": "Gust",
+          "quantity": 2
+        },
+        {
+          "name": "Not So Fast",
+          "quantity": 1
+        },
+        {
+          "name": "Rebuke",
+          "quantity": 1
+        },
+        {
+          "name": "Switcheroo",
+          "quantity": 2
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Blade of the Exile",
+          "quantity": 3
+        },
+        {
+          "name": "The Good Stuff",
+          "quantity": 3
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Forge of the Fluft",
+          "quantity": 1
+        },
+        {
+          "name": "Hunters' Circle",
+          "quantity": 1
+        },
+        {
+          "name": "Rakelstake",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Calm Rune",
+          "quantity": 6
+        },
+        {
+          "name": "Chaos Rune",
+          "quantity": 6
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Adaptatron",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Focus",
+          "quantity": 2
+        },
+        {
+          "name": "Hush",
+          "quantity": 2
+        },
+        {
+          "name": "Irelia, Fervent",
+          "quantity": 1
+        },
+        {
+          "name": "Not So Fast",
+          "quantity": 1
+        },
+        {
+          "name": "Star-Crossed",
+          "quantity": 2
+        },
+        {
+          "name": "Vilemaw",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Manila Showdown (513 jugadores) · #4 · Rey Andrian Perez · 2026-11-28"
   },
   {
     "id": "lillia-bashful-bloom",
@@ -5633,15 +6575,15 @@
     ],
     "archetypeType": "Aggro",
     "legendAbility": "Impulsa una ofensiva hiper-agresiva basada en generación constante de Sprites y presión temprana sobre ambos battlefields.",
-    "runes": "7x Calm Rune · 5x Mind Rune",
+    "runes": "7 Calm Rune · 5 Mind Rune",
     "battlefields": [
-      "Obelisk of Power",
-      "The Dreaming Tree",
-      "Sunken Temple"
+      "Abandoned Hall",
+      "Ravenbloom Conservatory",
+      "Seat of Power"
     ],
-    "author": "CardsRealm / RiftMana",
-    "decklistUrl": "https://riftmana.com",
-    "decklistSource": "RiftMana",
+    "author": "CardsRealm / RiftMana · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/convergence-v-2026-12-06-2/",
+    "decklistSource": "Riftwatch",
     "description": "Una de las estrategias más rápidas del formato post-baneos (\"Calm-Mind Lillia\"). Inunda el tablero con oleadas incesantes de fichas Sprite para anotar 2 puntos por turno y cerrar antes de que control pueda respirar.",
     "keyCards": [
       "Lillia, Fae Fawn",
@@ -6307,7 +7249,144 @@
           "Post-banquillo, Decree of Focus es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Lillia, Bashful Bloom",
+      "champion": "Lillia, Fae Fawn",
+      "units": [
+        {
+          "name": "Irelia, Fervent",
+          "quantity": 3
+        },
+        {
+          "name": "Ravenbloom Student",
+          "quantity": 3
+        },
+        {
+          "name": "Scuttle Crab",
+          "quantity": 2
+        }
+      ],
+      "spells": [
+        {
+          "name": "Battle Preparations",
+          "quantity": 2
+        },
+        {
+          "name": "Charm",
+          "quantity": 2
+        },
+        {
+          "name": "Consult the Past",
+          "quantity": 2
+        },
+        {
+          "name": "Defy",
+          "quantity": 2
+        },
+        {
+          "name": "Discipline",
+          "quantity": 3
+        },
+        {
+          "name": "Hunker Down",
+          "quantity": 3
+        },
+        {
+          "name": "Life from Stone",
+          "quantity": 3
+        },
+        {
+          "name": "Lilting Lullaby",
+          "quantity": 1
+        },
+        {
+          "name": "Smoke and Mirrors",
+          "quantity": 3
+        },
+        {
+          "name": "Stupefy",
+          "quantity": 3
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Frigid Jewel",
+          "quantity": 3
+        },
+        {
+          "name": "Heart of Dark Ice",
+          "quantity": 1
+        },
+        {
+          "name": "Sprite Fountain",
+          "quantity": 2
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Abandoned Hall",
+          "quantity": 1
+        },
+        {
+          "name": "Ravenbloom Conservatory",
+          "quantity": 1
+        },
+        {
+          "name": "Seat of Power",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Calm Rune",
+          "quantity": 7
+        },
+        {
+          "name": "Mind Rune",
+          "quantity": 5
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Astral Heron",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Focus",
+          "quantity": 2
+        },
+        {
+          "name": "Decree of Insight",
+          "quantity": 1
+        },
+        {
+          "name": "Janna, Savior",
+          "quantity": 1
+        },
+        {
+          "name": "Not So Fast",
+          "quantity": 1
+        },
+        {
+          "name": "Tomb-Raider Barbara",
+          "quantity": 2
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        },
+        {
+          "name": "Unchecked Power",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Convergence V (269 jugadores) · #2 · Subops Peninha · 2026-12-06"
   },
   {
     "id": "evelynn-agonys-embrace",
@@ -6324,15 +7403,15 @@
     ],
     "archetypeType": "Tempo",
     "legendAbility": "Potencia la mecánica Hidden y cartas boca abajo, permitiendo emboscadas sorpresa durante combates y fases del rival para generar giros masivos de tempo.",
-    "runes": "6x Body Rune · 6x Chaos Rune",
+    "runes": "6 Body Rune · 6 Chaos Rune",
     "battlefields": [
-      "Startipped Peak",
       "Bandle Scouts' Academy",
-      "Rakelstake"
+      "Packed Amphitheater",
+      "Startipped Peak"
     ],
-    "author": "Campeón Showdown Manila / ShonenTCG",
-    "decklistUrl": "https://riftbound.zone",
-    "decklistSource": "Riftbound.zone",
+    "author": "Campeón Showdown Manila / ShonenTCG · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/manila-showdown-2026-11-28-1/",
+    "decklistSource": "Riftwatch",
     "description": "Ganador del Showdown de Manila. Arquetipo de guerra psicológica con cartas Hidden (Hold 'Em, Edge of Night, Switcheroo) respaldadas por amenazas brutales de medio juego como Rengar, Trophy Hunter, Pyke, Returned y Vex, Apathetic.",
     "keyCards": [
       "Evelynn, Entrancing",
@@ -6557,7 +7636,7 @@
           }
         ],
         "gameplayTips": [
-          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Vanquisher, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
+          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Showboat, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
           "Post-banquillo, Onslaught es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -6631,7 +7710,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Onslaught es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -7042,7 +8121,144 @@
           "Post-banquillo, Onslaught es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Evelynn, Agony's Embrace",
+      "champion": "Evelynn, Entrancing",
+      "units": [
+        {
+          "name": "Bedeviling Stranger",
+          "quantity": 2
+        },
+        {
+          "name": "Ember Monk",
+          "quantity": 2
+        },
+        {
+          "name": "Ezreal, Prodigy",
+          "quantity": 1
+        },
+        {
+          "name": "Gutter Guardian",
+          "quantity": 3
+        },
+        {
+          "name": "K'Sante, Courageous",
+          "quantity": 2
+        },
+        {
+          "name": "Momentary Companion",
+          "quantity": 1
+        },
+        {
+          "name": "Pyke, Returned",
+          "quantity": 3
+        },
+        {
+          "name": "Rengar, Trophy Hunter",
+          "quantity": 3
+        },
+        {
+          "name": "Vex, Apathetic",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Gust",
+          "quantity": 2
+        },
+        {
+          "name": "Hold 'Em",
+          "quantity": 3
+        },
+        {
+          "name": "Punch First",
+          "quantity": 2
+        },
+        {
+          "name": "Rampage",
+          "quantity": 2
+        },
+        {
+          "name": "Star-Crossed",
+          "quantity": 2
+        },
+        {
+          "name": "Switcheroo",
+          "quantity": 2
+        }
+      ],
+      "gears": [
+        {
+          "name": "Boots of Swiftness",
+          "quantity": 2
+        },
+        {
+          "name": "Edge of Night",
+          "quantity": 2
+        },
+        {
+          "name": "The Good Stuff",
+          "quantity": 2
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Bandle Scouts' Academy",
+          "quantity": 1
+        },
+        {
+          "name": "Packed Amphitheater",
+          "quantity": 1
+        },
+        {
+          "name": "Startipped Peak",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Body Rune",
+          "quantity": 6
+        },
+        {
+          "name": "Chaos Rune",
+          "quantity": 6
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Abandon",
+          "quantity": 1
+        },
+        {
+          "name": "An Offer You Can't Refuse",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Strength",
+          "quantity": 2
+        },
+        {
+          "name": "Graves, Blasting Through",
+          "quantity": 2
+        },
+        {
+          "name": "Ruin Runner",
+          "quantity": 1
+        },
+        {
+          "name": "Stalwart Goatherd",
+          "quantity": 2
+        },
+        {
+          "name": "Unyielding Spirit",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Manila Showdown (513 jugadores) · #1 · Andre Ryan See · 2026-11-28"
   },
   {
     "id": "azir-emperor-of-the-sands",
@@ -7059,15 +8275,15 @@
     ],
     "archetypeType": "Midrange",
     "legendAbility": "Pasiva: Tus Sand Soldiers tienen Weapon Master. Activa: Paga 1 Energía y agota a Azir para crear un Sand Soldier de 2 Might en tu base (si jugaste una carta de Gear este turno).",
-    "runes": "6x Calm Rune · 6x Order Rune",
+    "runes": "7 Calm Rune · 5 Order Rune",
     "battlefields": [
-      "The Dreaming Tree",
-      "Sunken Temple",
-      "Rockfall Path"
+      "Trifarian War Camp",
+      "Hall of Legends",
+      "Seat of Power"
     ],
-    "author": "Decklab / Hextech Analytics",
-    "decklistUrl": "https://riftbound.gg",
-    "decklistSource": "Riftbound.gg",
+    "author": "Decklab / Hextech Analytics · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/runes-rift-9k-anniversary-tournament-2026-11-28-1/",
+    "decklistSource": "Riftwatch",
     "description": "Motor inagotable de Sand Soldiers equipados con Gears baratos (Doran's Shield, B.F. Sword, Eye of the Herald). Cuando un soldado cae, el equipo permanece en mesa listo para el siguiente y explota en juego tardío con Arise! y Azir, Sovereign.",
     "keyCards": [
       "Azir, Sovereign",
@@ -7587,7 +8803,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Deathgrip es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -7702,7 +8918,140 @@
           "Post-banquillo, Defy es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Azir, Emperor of the Sands",
+      "champion": "Azir, Sovereign",
+      "units": [
+        {
+          "name": "Vi, Peacekeeper",
+          "quantity": 1
+        },
+        {
+          "name": "Kennen, Keeper of Balance",
+          "quantity": 1
+        }
+      ],
+      "spells": [
+        {
+          "name": "Defy",
+          "quantity": 3
+        },
+        {
+          "name": "Discipline",
+          "quantity": 3
+        },
+        {
+          "name": "Hidden Blade",
+          "quantity": 3
+        },
+        {
+          "name": "Guards!",
+          "quantity": 3
+        },
+        {
+          "name": "Arise!",
+          "quantity": 3
+        },
+        {
+          "name": "En Garde",
+          "quantity": 1
+        },
+        {
+          "name": "Deathgrip",
+          "quantity": 1
+        },
+        {
+          "name": "Back Off",
+          "quantity": 1
+        },
+        {
+          "name": "Battle Preparations",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Doran's Shield",
+          "quantity": 3
+        },
+        {
+          "name": "Brutalizer",
+          "quantity": 3
+        },
+        {
+          "name": "Eye of the Herald",
+          "quantity": 3
+        },
+        {
+          "name": "B.F. Sword",
+          "quantity": 3
+        },
+        {
+          "name": "Soul Sword",
+          "quantity": 3
+        },
+        {
+          "name": "Hand Hammer",
+          "quantity": 3
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Trifarian War Camp",
+          "quantity": 1
+        },
+        {
+          "name": "Hall of Legends",
+          "quantity": 1
+        },
+        {
+          "name": "Seat of Power",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Calm Rune",
+          "quantity": 7
+        },
+        {
+          "name": "Order Rune",
+          "quantity": 5
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Salvage",
+          "quantity": 2
+        },
+        {
+          "name": "Decree of Focus",
+          "quantity": 2
+        },
+        {
+          "name": "Decree of Unity",
+          "quantity": 2
+        },
+        {
+          "name": "Ashe, Focused",
+          "quantity": 1
+        },
+        {
+          "name": "Vi, Peacekeeper",
+          "quantity": 1
+        },
+        {
+          "name": "Tomb-Raider Barbara",
+          "quantity": 1
+        },
+        {
+          "name": "Hush",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Runes & Rift $9K Anniversary Tournament (171 jugadores) · #1 · PvH · 2026-11-28"
   },
   {
     "id": "rengar-pridestalker",
@@ -7719,15 +9068,15 @@
     ],
     "archetypeType": "Aggro",
     "legendAbility": "Recompensa la mecánica Ambush (\"Jumpscare Rengar\"), desplegando amenazas desde la mano a velocidad de reacción durante el combate para destrozar los cálculos rivales.",
-    "runes": "6x Fury Rune · 6x Body Rune",
+    "runes": "8 Body Rune · 4 Fury Rune",
     "battlefields": [
-      "Reaver’s Row",
-      "Startipped Peak",
-      "Obelisk of Power"
+      "Sandswept Tomb",
+      "Seat of Power",
+      "Sunken Temple"
     ],
-    "author": "CardsRealm / Mobalytics",
-    "decklistUrl": "https://mobalytics.gg",
-    "decklistSource": "Mobalytics",
+    "author": "CardsRealm / Mobalytics · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/manila-showdown-2026-11-28-10/",
+    "decklistSource": "Riftwatch",
     "description": "Arquetipo agresivo de emboscada en Fury/Body (\"Jumpscare Rengar\"). Combina salidas fulminantes con Irresistible Faefolk, Inferna y Thrill of the Hunt para castigar cualquier turno en que el rival baje la guardia.",
     "keyCards": [
       "Rengar, Trophy Hunter",
@@ -7744,8 +9093,7 @@
       "Onslaught",
       "Falling Star",
       "Switcheroo",
-      "Graves, Blasting Through",
-      "Brynhir Thundersong"
+      "Graves, Blasting Through"
     ],
     "maybeboard": [
       {
@@ -7753,7 +9101,7 @@
         "note": "Tech muy popular en Fury/Body para castigar y desmantelar mazos de Gears como Ornn y Azir."
       },
       {
-        "name": "Brynhir Thundersong",
+        "name": "Graves, Blasting Through",
         "note": "Remate físico demoledor contra tableros defensivos."
       }
     ],
@@ -7843,7 +9191,7 @@
         "role": "Aggro",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "in",
             "reason": "Amenaza pesada que rompe sus battlefields retenidos."
@@ -7953,7 +9301,7 @@
         "role": "Aggro",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "in",
             "reason": "Músculo de cierre para romper líneas defensivas y mesas anchas."
@@ -7981,7 +9329,7 @@
         ],
         "gameplayTips": [
           "Imprime presión sostenida sin sobreextenderte frente a los barridos de Kai'Sa (Kai'Sa, Survivor, Kai'Sa, Evolutionary).",
-          "Post-banquillo, Brynhir Thundersong es una de tus piezas clave para inclinar los combates decisivos."
+          "Post-banquillo, Graves, Blasting Through es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
       {
@@ -8033,7 +9381,7 @@
             "reason": "Castiga unidades grandes o sobrebufadas en pleno combate."
           },
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "in",
             "reason": "Músculo de cierre para romper líneas defensivas y mesas anchas."
@@ -8091,7 +9439,7 @@
           }
         ],
         "gameplayTips": [
-          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Vanquisher, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
+          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Showboat, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -8128,7 +9476,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -8212,7 +9560,7 @@
         "role": "Aggro",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "in",
             "reason": "Músculo de cierre para romper líneas defensivas y mesas anchas."
@@ -8240,7 +9588,7 @@
         ],
         "gameplayTips": [
           "Vigila el Trash y las ventanas de interacción de LeBlanc (Mind / Order) antes de gastar todas tus runas.",
-          "Post-banquillo, Brynhir Thundersong es una de tus piezas clave para inclinar los combates decisivos."
+          "Post-banquillo, Graves, Blasting Through es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
       {
@@ -8317,7 +9665,139 @@
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Rengar, Pridestalker",
+      "champion": "Rengar, Trophy Hunter",
+      "units": [
+        {
+          "name": "Darius, Trifarian",
+          "quantity": 1
+        },
+        {
+          "name": "Elnuk Herd",
+          "quantity": 3
+        },
+        {
+          "name": "Ferrous Forerunner",
+          "quantity": 1
+        },
+        {
+          "name": "First Mate",
+          "quantity": 2
+        },
+        {
+          "name": "Gem Jammer",
+          "quantity": 1
+        },
+        {
+          "name": "Grim Apothecary",
+          "quantity": 3
+        },
+        {
+          "name": "Inferna",
+          "quantity": 2
+        },
+        {
+          "name": "Irresistible Faefolk",
+          "quantity": 3
+        },
+        {
+          "name": "Kai'Sa, Survivor",
+          "quantity": 3
+        },
+        {
+          "name": "Kinkou Initiate",
+          "quantity": 3
+        },
+        {
+          "name": "Nidalee, Cat Form",
+          "quantity": 2
+        },
+        {
+          "name": "Noxus Hopeful",
+          "quantity": 3
+        },
+        {
+          "name": "Pit Rookie",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Punch First",
+          "quantity": 3
+        },
+        {
+          "name": "Rampage",
+          "quantity": 2
+        },
+        {
+          "name": "Sabotage",
+          "quantity": 2
+        },
+        {
+          "name": "Thrill of the Hunt",
+          "quantity": 2
+        }
+      ],
+      "gears": [],
+      "battlefields": [
+        {
+          "name": "Sandswept Tomb",
+          "quantity": 1
+        },
+        {
+          "name": "Seat of Power",
+          "quantity": 1
+        },
+        {
+          "name": "Sunken Temple",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Body Rune",
+          "quantity": 8
+        },
+        {
+          "name": "Fury Rune",
+          "quantity": 4
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Decree of Strength",
+          "quantity": 1
+        },
+        {
+          "name": "Ferrous Forerunner",
+          "quantity": 2
+        },
+        {
+          "name": "Onslaught",
+          "quantity": 1
+        },
+        {
+          "name": "Rampage",
+          "quantity": 1
+        },
+        {
+          "name": "Ruin Runner",
+          "quantity": 2
+        },
+        {
+          "name": "Stalwart Goatherd",
+          "quantity": 2
+        },
+        {
+          "name": "Thrill of the Hunt",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Manila Showdown (513 jugadores) · #10 · Justin Cu · 2026-11-28"
   },
   {
     "id": "reksai-void-burrower",
@@ -8334,15 +9814,15 @@
     ],
     "archetypeType": "Aggro",
     "legendAbility": "Después de conquistar un battlefield, puedes agotar a Rek'Sai para revelar la carta superior de tu mazo y jugarla si es una unidad elegible, generando tempo explosivo desde el tope.",
-    "runes": "6x Fury Rune · 6x Order Rune",
+    "runes": "7 Fury Rune · 5 Order Rune",
     "battlefields": [
-      "The Candlelit Sanctum",
-      "Rockfall Path",
-      "Forbidding Waste"
+      "Black Rose Sanctum",
+      "Forbidding Waste",
+      "The Candlelit Sanctum"
     ],
-    "author": "Hextech Analytics / Riftbound.zone",
-    "decklistUrl": "https://riftbound.zone",
-    "decklistSource": "Riftbound.zone",
+    "author": "Hextech Analytics / Riftbound.zone · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/convergence-v-2026-12-06-16/",
+    "decklistSource": "Riftwatch",
     "description": "Aggro-Midrange proactivo de Fury/Order (Tier 1.5 / alto Tier 2). Inunda la mesa con cuerpos baratos (Carrion Dredger, Hunting Dog, Noxus Hopeful), rompe la simetría de Cull the Weak y explota con Rek'Sai, Breacher y Undertitan.",
     "keyCards": [
       "Rek'Sai, Breacher",
@@ -8759,7 +10239,7 @@
           }
         ],
         "gameplayTips": [
-          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Vanquisher, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
+          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Showboat, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
           "Post-banquillo, Cleave es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -8874,7 +10354,144 @@
           "Post-banquillo, Pyke, Dockside Butcher es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Rek'Sai, Void Burrower",
+      "champion": "Rek'Sai, Breacher",
+      "units": [
+        {
+          "name": "Bilgewater Tracker",
+          "quantity": 2
+        },
+        {
+          "name": "Carrion Dredger",
+          "quantity": 3
+        },
+        {
+          "name": "Daring Poro",
+          "quantity": 1
+        },
+        {
+          "name": "Faithful Manufactor",
+          "quantity": 2
+        },
+        {
+          "name": "Hunting Dog",
+          "quantity": 3
+        },
+        {
+          "name": "Inferna",
+          "quantity": 3
+        },
+        {
+          "name": "Lingering Animus",
+          "quantity": 1
+        },
+        {
+          "name": "Noxian Emissary",
+          "quantity": 1
+        },
+        {
+          "name": "Noxus Hopeful",
+          "quantity": 3
+        },
+        {
+          "name": "Rengar, Pouncing",
+          "quantity": 1
+        },
+        {
+          "name": "Undertitan",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Blood Rush",
+          "quantity": 2
+        },
+        {
+          "name": "Cleave",
+          "quantity": 2
+        },
+        {
+          "name": "Cull the Weak",
+          "quantity": 3
+        },
+        {
+          "name": "Dragon Form",
+          "quantity": 1
+        },
+        {
+          "name": "Falling Star",
+          "quantity": 3
+        },
+        {
+          "name": "Imperial Decree",
+          "quantity": 3
+        }
+      ],
+      "gears": [
+        {
+          "name": "Concert Poster",
+          "quantity": 1
+        },
+        {
+          "name": "Long Sword",
+          "quantity": 1
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Black Rose Sanctum",
+          "quantity": 1
+        },
+        {
+          "name": "Forbidding Waste",
+          "quantity": 1
+        },
+        {
+          "name": "The Candlelit Sanctum",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Fury Rune",
+          "quantity": 7
+        },
+        {
+          "name": "Order Rune",
+          "quantity": 5
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Decree of Rage",
+          "quantity": 2
+        },
+        {
+          "name": "Decree of Unity",
+          "quantity": 2
+        },
+        {
+          "name": "Grim Apothecary",
+          "quantity": 2
+        },
+        {
+          "name": "Pyke, Dockside Butcher",
+          "quantity": 2
+        },
+        {
+          "name": "Salvage",
+          "quantity": 1
+        },
+        {
+          "name": "Shimmering Swimmer",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Convergence V (269 jugadores) · #16 · Tomás Rodrigues · 2026-12-06"
   },
   {
     "id": "ezreal-prodigal-explorer",
@@ -8891,15 +10508,15 @@
     ],
     "archetypeType": "Tempo",
     "legendAbility": "Reacción: Robas 1 carta una vez que dos hechizos o habilidades de unidad hayan elegido unidades o Gears enemigos en un mismo turno (se endereza en tu fase Awaken).",
-    "runes": "6x Chaos Rune · 6x Mind Rune",
+    "runes": "6 Chaos Rune · 6 Mind Rune",
     "battlefields": [
-      "The Dreaming Tree",
-      "Sunken Temple",
-      "Zaun Warrens"
+      "Frozen Fortress",
+      "Heisho, Shell of the World",
+      "Sigil of the Storm"
     ],
-    "author": "Hextech Analytics / RiftMana",
-    "decklistUrl": "https://riftmana.com",
-    "decklistSource": "RiftMana",
+    "author": "Hextech Analytics / RiftMana · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/convergence-v-2026-12-06-37/",
+    "decklistSource": "Riftwatch",
     "description": "Toolbox de Tempo y Control en Chaos/Mind (\"Pack Ezreal\"). Convierte hechizos baratos de interacción (Stupefy, Gust, Wages of Pain, Star-Crossed) en un motor perpetuo de robo mediante Ezreal, Fizz, Trickster y Pack of Wonders.",
     "keyCards": [
       "Ezreal, Prodigy",
@@ -8911,7 +10528,7 @@
       "Wages of Pain",
       "Star-Crossed",
       "Turn to Dust",
-      "Stacked Deck"
+      "Find Your Center"
     ],
     "sideboardCards": [
       "Acceptable Losses",
@@ -8963,7 +10580,7 @@
         ],
         "outCards": [
           {
-            "cardName": "Stacked Deck",
+            "cardName": "Find Your Center",
             "quantity": 2,
             "role": "out",
             "reason": "Demasiado lento bajo presión temprana."
@@ -9049,7 +10666,7 @@
             "reason": "Poco impacto contra unidades fuertemente equipadas."
           },
           {
-            "cardName": "Stacked Deck",
+            "cardName": "Find Your Center",
             "quantity": 2,
             "role": "out",
             "reason": "Necesitas interacción real en mesa."
@@ -9277,7 +10894,7 @@
           }
         ],
         "gameplayTips": [
-          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Vanquisher, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
+          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Showboat, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
           "Post-banquillo, Acceptable Losses es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -9355,7 +10972,144 @@
           "Post-banquillo, Turn to Dust es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Ezreal, Prodigal Explorer",
+      "champion": "Ezreal, Prodigy",
+      "units": [
+        {
+          "name": "Bewitching Spirit",
+          "quantity": 3
+        },
+        {
+          "name": "Fizz, Trickster",
+          "quantity": 3
+        },
+        {
+          "name": "Thousand-Tailed Watcher",
+          "quantity": 2
+        },
+        {
+          "name": "Vex, Apathetic",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "An Offer You Can't Refuse",
+          "quantity": 1
+        },
+        {
+          "name": "Bellows Breath",
+          "quantity": 3
+        },
+        {
+          "name": "Deadly Flourish",
+          "quantity": 3
+        },
+        {
+          "name": "Gust",
+          "quantity": 3
+        },
+        {
+          "name": "Hard Bargain",
+          "quantity": 1
+        },
+        {
+          "name": "Singularity",
+          "quantity": 1
+        },
+        {
+          "name": "Star-Crossed",
+          "quantity": 3
+        },
+        {
+          "name": "Stupefy",
+          "quantity": 3
+        },
+        {
+          "name": "Wages of Pain",
+          "quantity": 3
+        }
+      ],
+      "gears": [
+        {
+          "name": "Pack of Wonders",
+          "quantity": 3
+        },
+        {
+          "name": "The List",
+          "quantity": 2
+        },
+        {
+          "name": "Treasure Trove",
+          "quantity": 2
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Frozen Fortress",
+          "quantity": 1
+        },
+        {
+          "name": "Heisho, Shell of the World",
+          "quantity": 1
+        },
+        {
+          "name": "Sigil of the Storm",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Chaos Rune",
+          "quantity": 6
+        },
+        {
+          "name": "Mind Rune",
+          "quantity": 6
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "An Offer You Can't Refuse",
+          "quantity": 2
+        },
+        {
+          "name": "Angler Beast",
+          "quantity": 1
+        },
+        {
+          "name": "Aspiring Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Hard Bargain",
+          "quantity": 1
+        },
+        {
+          "name": "Kha'Zix, Mutating Horror",
+          "quantity": 1
+        },
+        {
+          "name": "Mindsplitter",
+          "quantity": 1
+        },
+        {
+          "name": "Pickpocket",
+          "quantity": 1
+        },
+        {
+          "name": "Sprite Fountain",
+          "quantity": 1
+        },
+        {
+          "name": "Unchecked Power",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Convergence V (269 jugadores) · #37 · Berkun · 2026-12-06"
   },
   {
     "id": "fiora-grand-duelist",
@@ -9372,15 +11126,15 @@
     ],
     "archetypeType": "Midrange",
     "legendAbility": "Cuando una de tus unidades se vuelve Mighty (alcanzando el umbral de Poder mediante bufos o equipo), puedes agotar a Fiora para canalizar una runa agotada.",
-    "runes": "6x Body Rune · 6x Order Rune",
+    "runes": "7 Body Rune · 5 Order Rune",
     "battlefields": [
-      "The Arena’s Greatest",
-      "Startipped Peak",
-      "Rockfall Path"
+      "Packed Amphitheater",
+      "Risen Altar",
+      "Sunken Temple"
     ],
-    "author": "Hextech Analytics / Riftbound.gg",
-    "decklistUrl": "https://riftbound.gg",
-    "decklistSource": "Riftbound.gg",
+    "author": "Hextech Analytics / Riftbound.gg · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/convergence-v-2026-12-06-1/",
+    "decklistSource": "Riftwatch",
     "description": "Midrange táctico y de rampa de combate en Body/Order. Convierte unidades medianas en Mighty usando B.F. Sword y bufos para acelerar runas, enderezar ataques con Fiora, Worthy y barrer mesas con Graves, Blasting Through.",
     "keyCards": [
       "Fiora, Worthy",
@@ -9402,11 +11156,11 @@
     ],
     "maybeboard": [
       {
-        "name": "Baited Hook",
+        "name": "Decree of Unity",
         "note": "Motor alternativo en listas de combo-midrange de Fiora."
       },
       {
-        "name": "Aurora",
+        "name": "Decree of Focus",
         "note": "Variante de escalado pesado para castigar metagames lentos."
       }
     ],
@@ -9634,7 +11388,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Imperial Decree es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -9786,7 +11540,132 @@
           "Post-banquillo, Onslaught es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Fiora, Grand Duelist",
+      "champion": "Fiora, Victorious",
+      "units": [
+        {
+          "name": "Elder Dragon",
+          "quantity": 2
+        },
+        {
+          "name": "Kayle, Justified",
+          "quantity": 3
+        },
+        {
+          "name": "Kinkou Initiate",
+          "quantity": 2
+        },
+        {
+          "name": "Mordekaiser, Dominating",
+          "quantity": 3
+        },
+        {
+          "name": "Pit Rookie",
+          "quantity": 3
+        },
+        {
+          "name": "Poppy, Paragon",
+          "quantity": 2
+        },
+        {
+          "name": "Rengar, Trophy Hunter",
+          "quantity": 3
+        },
+        {
+          "name": "Rift Herald",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Punch First",
+          "quantity": 3
+        },
+        {
+          "name": "Rampage",
+          "quantity": 2
+        },
+        {
+          "name": "Riposte",
+          "quantity": 3
+        },
+        {
+          "name": "Sacrifice",
+          "quantity": 3
+        }
+      ],
+      "gears": [
+        {
+          "name": "Divining Shells",
+          "quantity": 2
+        },
+        {
+          "name": "Portable Portal",
+          "quantity": 2
+        },
+        {
+          "name": "Shepherd's Heirloom",
+          "quantity": 3
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Packed Amphitheater",
+          "quantity": 1
+        },
+        {
+          "name": "Risen Altar",
+          "quantity": 1
+        },
+        {
+          "name": "Sunken Temple",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Body Rune",
+          "quantity": 7
+        },
+        {
+          "name": "Order Rune",
+          "quantity": 5
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Decree of Strength",
+          "quantity": 2
+        },
+        {
+          "name": "Poppy, Paragon",
+          "quantity": 1
+        },
+        {
+          "name": "Rampage",
+          "quantity": 1
+        },
+        {
+          "name": "Repulse",
+          "quantity": 2
+        },
+        {
+          "name": "Sabotage",
+          "quantity": 1
+        },
+        {
+          "name": "Stalwart Goatherd",
+          "quantity": 2
+        },
+        {
+          "name": "The Ruination",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Convergence V (269 jugadores) · #1 · Jouwwi · 2026-12-06"
   },
   {
     "id": "viktor-herald-of-the-arcane",
@@ -9803,15 +11682,15 @@
     ],
     "archetypeType": "Midrange",
     "legendAbility": "Paga 1 Energía y agota a Viktor para crear una ficha Recruit de 1 Might en tu base.",
-    "runes": "5x Mind Rune · 7x Order Rune",
+    "runes": "5 Mind Rune · 7 Order Rune",
     "battlefields": [
       "Forbidding Waste",
-      "Rockfall Path",
-      "The Arena's Greatest"
+      "Ruined Monastery",
+      "Threshold of the Gray"
     ],
-    "author": "Mobalytics / CardsRealm",
-    "decklistUrl": "https://mobalytics.gg",
-    "decklistSource": "Mobalytics",
+    "author": "Mobalytics / CardsRealm · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/convergence-v-2026-12-06-13/",
+    "decklistSource": "Riftwatch",
     "description": "Midrange de tokens y control de hechizos en Mind/Order. Genera cuerpos inagotables con Viktor para alimentar Cull the Weak, disparar entradas listas de Xin Zhao, Vigilant y rematar mesas con Bellows Breath e Imperial Decree.",
     "keyCards": [
       "Viktor, Leader",
@@ -10136,7 +12015,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Thousand-Tailed Watcher es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -10214,7 +12093,132 @@
           "Post-banquillo, Bellows Breath es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Viktor, Herald of the Arcane",
+      "champion": "Viktor, Leader",
+      "units": [
+        {
+          "name": "Black Rose Dignitary",
+          "quantity": 3
+        },
+        {
+          "name": "Escaped Grayback",
+          "quantity": 2
+        },
+        {
+          "name": "Mordekaiser, Dominating",
+          "quantity": 3
+        },
+        {
+          "name": "Rift Herald",
+          "quantity": 3
+        },
+        {
+          "name": "Soaring Scout",
+          "quantity": 3
+        },
+        {
+          "name": "The Empyrean",
+          "quantity": 3
+        },
+        {
+          "name": "Thousand-Tailed Watcher",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Bellows Breath",
+          "quantity": 2
+        },
+        {
+          "name": "Hidden Blade",
+          "quantity": 3
+        },
+        {
+          "name": "Sacrifice",
+          "quantity": 2
+        },
+        {
+          "name": "Sprite Burst",
+          "quantity": 3
+        },
+        {
+          "name": "Stupefy",
+          "quantity": 3
+        },
+        {
+          "name": "Temporal Breach",
+          "quantity": 3
+        }
+      ],
+      "gears": [
+        {
+          "name": "Shady Spectacles",
+          "quantity": 3
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Forbidding Waste",
+          "quantity": 1
+        },
+        {
+          "name": "Ruined Monastery",
+          "quantity": 1
+        },
+        {
+          "name": "Threshold of the Gray",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Mind Rune",
+          "quantity": 5
+        },
+        {
+          "name": "Order Rune",
+          "quantity": 7
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Bellows Breath",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Insight",
+          "quantity": 1
+        },
+        {
+          "name": "Dragon Form",
+          "quantity": 1
+        },
+        {
+          "name": "Imperial Decree",
+          "quantity": 2
+        },
+        {
+          "name": "Pickpocket",
+          "quantity": 2
+        },
+        {
+          "name": "Salvage",
+          "quantity": 1
+        },
+        {
+          "name": "Turn to Dust",
+          "quantity": 1
+        },
+        {
+          "name": "Wages of Pain",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Convergence V (269 jugadores) · #13 · Sergey Sonkin · 2026-12-06"
   },
   {
     "id": "nasus-curator-of-the-sands",
@@ -10231,15 +12235,15 @@
     ],
     "archetypeType": "Control",
     "legendAbility": "Puedes agotar a Nasus para enderezar (Ready) hasta 2 Runas cada vez que juegues una unidad, Gear o habilidad activada de coste impreso 7 o superior.",
-    "runes": "6x Calm Rune · 6x Mind Rune",
+    "runes": "6 Calm Rune · 6 Mind Rune",
     "battlefields": [
-      "The Dreaming Tree",
-      "Sunken Temple",
-      "Targon’s Peak"
+      "Rockfall Path",
+      "Sigil of the Storm",
+      "Targon's Peak"
     ],
-    "author": "Decklab / Hextech Analytics",
-    "decklistUrl": "https://riftboundguide.com",
-    "decklistSource": "RiftboundGuide",
+    "author": "Decklab / Hextech Analytics · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/convergence-v-2026-12-06-3/",
+    "decklistSource": "Riftwatch",
     "description": "Control de \"Big Units\" en Calm/Mind (Tier 2). Sobrevive los primeros turnos acelerando con Find Your Center y explota al llegar a 7 runas: baja Thousand-Tailed Watcher o The Empyrean, endereza 2 runas con Nasus y barre la mesa en el mismo turno con Bellows Breath.",
     "keyCards": [
       "Nasus, Ascended",
@@ -10611,7 +12615,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Stupefy es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -10652,7 +12656,155 @@
           "Post-banquillo, Stupefy es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Nasus, Curator of the Sands",
+      "champion": "Nasus, Ascended",
+      "units": [
+        {
+          "name": "Lonely Poro",
+          "quantity": 2
+        },
+        {
+          "name": "Ravenbloom Student",
+          "quantity": 3
+        },
+        {
+          "name": "Scuttle Crab",
+          "quantity": 3
+        },
+        {
+          "name": "Tasty Faefolk",
+          "quantity": 1
+        },
+        {
+          "name": "The Empyrean",
+          "quantity": 3
+        },
+        {
+          "name": "Thousand-Tailed Watcher",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Back Off",
+          "quantity": 2
+        },
+        {
+          "name": "Bellows Breath",
+          "quantity": 2
+        },
+        {
+          "name": "Charm",
+          "quantity": 1
+        },
+        {
+          "name": "Consult the Past",
+          "quantity": 1
+        },
+        {
+          "name": "Defy",
+          "quantity": 3
+        },
+        {
+          "name": "Discipline",
+          "quantity": 3
+        },
+        {
+          "name": "En Garde",
+          "quantity": 1
+        },
+        {
+          "name": "Find Your Center",
+          "quantity": 3
+        },
+        {
+          "name": "Life from Stone",
+          "quantity": 1
+        },
+        {
+          "name": "Stupefy",
+          "quantity": 3
+        },
+        {
+          "name": "Temporal Breach",
+          "quantity": 2
+        },
+        {
+          "name": "Time Warp",
+          "quantity": 1
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ],
+      "gears": [],
+      "battlefields": [
+        {
+          "name": "Rockfall Path",
+          "quantity": 1
+        },
+        {
+          "name": "Sigil of the Storm",
+          "quantity": 1
+        },
+        {
+          "name": "Targon's Peak",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Calm Rune",
+          "quantity": 6
+        },
+        {
+          "name": "Mind Rune",
+          "quantity": 6
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Bellows Breath",
+          "quantity": 1
+        },
+        {
+          "name": "Charm",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Focus",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Insight",
+          "quantity": 1
+        },
+        {
+          "name": "Hush",
+          "quantity": 1
+        },
+        {
+          "name": "Tomb-Raider Barbara",
+          "quantity": 2
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        },
+        {
+          "name": "Unchecked Power",
+          "quantity": 1
+        },
+        {
+          "name": "Vilemaw",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Convergence V (269 jugadores) · #3 · 2AM AlyGu_25 · 2026-12-06"
   },
   {
     "id": "master-yi-wuju-master",
@@ -10669,15 +12821,15 @@
     ],
     "archetypeType": "Midrange",
     "legendAbility": "Umbrales de XP permanentes: Nivel 6 (6+ XP): Tus unidades obtienen +1 Might. Nivel 11 (11+ XP): Todas tus unidades entran listas (Ready).",
-    "runes": "6x Calm Rune · 6x Body Rune",
+    "runes": "7 Body Rune · 5 Calm Rune",
     "battlefields": [
       "Grove of the God-Willow",
-      "Startipped Peak",
-      "Gardens of Becoming"
+      "Power Nexus",
+      "Seat of Power"
     ],
-    "author": "Decklab / Hextech Analytics",
-    "decklistUrl": "https://riftboundguide.com",
-    "decklistSource": "RiftboundGuide",
+    "author": "Decklab / Hextech Analytics · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/budapest-showdown-2026-11-28-3/",
+    "decklistSource": "Riftwatch",
     "description": "Midrange de escalado por Experiencia (XP) en Calm/Body. Acumula XP temprano con Herald of Spring y unidades con Hunt para desbloquear +1 Might global en Nivel 6 y entradas Ready imparables en Nivel 11 con Master Yi, Unstoppable.",
     "keyCards": [
       "Master Yi, Tempered",
@@ -10967,7 +13119,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Onslaught es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -11082,7 +13234,140 @@
           "Post-banquillo, Onslaught es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Master Yi, Wuju Bladesman",
+      "champion": "Master Yi, Tempered",
+      "units": [
+        {
+          "name": "Elnuk Herd",
+          "quantity": 3
+        },
+        {
+          "name": "First Mate",
+          "quantity": 3
+        },
+        {
+          "name": "Lonely Poro",
+          "quantity": 3
+        },
+        {
+          "name": "Pit Rookie",
+          "quantity": 3
+        },
+        {
+          "name": "Rengar, Trophy Hunter",
+          "quantity": 3
+        },
+        {
+          "name": "Ruin Runner",
+          "quantity": 2
+        },
+        {
+          "name": "Scuttle Crab",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Alpha Strike",
+          "quantity": 1
+        },
+        {
+          "name": "Charm",
+          "quantity": 3
+        },
+        {
+          "name": "Defy",
+          "quantity": 3
+        },
+        {
+          "name": "Discipline",
+          "quantity": 3
+        },
+        {
+          "name": "En Garde",
+          "quantity": 2
+        },
+        {
+          "name": "Not So Fast",
+          "quantity": 1
+        },
+        {
+          "name": "Onslaught",
+          "quantity": 1
+        },
+        {
+          "name": "Punch First",
+          "quantity": 3
+        },
+        {
+          "name": "Rampage",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Sterak's Gage",
+          "quantity": 1
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Grove of the God-Willow",
+          "quantity": 1
+        },
+        {
+          "name": "Power Nexus",
+          "quantity": 1
+        },
+        {
+          "name": "Seat of Power",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Body Rune",
+          "quantity": 7
+        },
+        {
+          "name": "Calm Rune",
+          "quantity": 5
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Alpha Strike",
+          "quantity": 2
+        },
+        {
+          "name": "Decree of Focus",
+          "quantity": 1
+        },
+        {
+          "name": "Hush",
+          "quantity": 1
+        },
+        {
+          "name": "Nami, Headstrong",
+          "quantity": 3
+        },
+        {
+          "name": "Not So Fast",
+          "quantity": 1
+        },
+        {
+          "name": "Ruin Runner",
+          "quantity": 1
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Budapest Showdown (545 jugadores) · #3 · Viktor Wuju Bladesman · · 2026-11-28"
   },
   {
     "id": "leblanc-deceiver",
@@ -11099,15 +13384,15 @@
     ],
     "archetypeType": "Control",
     "legendAbility": "Especializada en engaño, copias temporales (\"Reflection\") y manipulación del tablero para redirigir el removal rival y enterrar al oponente en ventaja de cartas.",
-    "runes": "6x Mind Rune · 6x Order Rune",
+    "runes": "4 Mind Rune · 8 Order Rune",
     "battlefields": [
-      "The Dreaming Tree",
-      "Sunken Temple",
-      "Forbidding Waste"
+      "Dusk Rose Lab",
+      "Forbidding Waste",
+      "Windswept Hillock"
     ],
-    "author": "Riftbound Community / CollexStash",
-    "decklistUrl": "https://riftbound.gg",
-    "decklistSource": "Riftbound.gg",
+    "author": "Riftbound Community / CollexStash · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/manila-showdown-2026-11-28-15/",
+    "decklistSource": "Riftwatch",
     "description": "Control-Midrange de desgaste en Mind/Order. Utiliza fichas Reflection, disparadores de muerte (Deathknell) y duplicación de unidades de utilidad para engañar el removal enemigo y dominar partidas largas.",
     "keyCards": [
       "LeBlanc, Deceiver",
@@ -11511,7 +13796,148 @@
           "Post-banquillo, Stupefy es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "LeBlanc, Deceiver",
+      "champion": "LeBlanc, Fragmented",
+      "units": [
+        {
+          "name": "Black Rose Dignitary",
+          "quantity": 1
+        },
+        {
+          "name": "Chakram Dancer",
+          "quantity": 1
+        },
+        {
+          "name": "Glasc Mixologist",
+          "quantity": 3
+        },
+        {
+          "name": "Honest Broker",
+          "quantity": 2
+        },
+        {
+          "name": "Karthus, Eternal",
+          "quantity": 3
+        },
+        {
+          "name": "Kennen, Keeper of Balance",
+          "quantity": 1
+        },
+        {
+          "name": "Ruined Rex",
+          "quantity": 3
+        },
+        {
+          "name": "Soaring Scout",
+          "quantity": 3
+        },
+        {
+          "name": "Thousand-Tailed Watcher",
+          "quantity": 2
+        },
+        {
+          "name": "Vi, Peacekeeper",
+          "quantity": 2
+        },
+        {
+          "name": "Watchful Sentry",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Cull the Weak",
+          "quantity": 3
+        },
+        {
+          "name": "Deathgrip",
+          "quantity": 3
+        },
+        {
+          "name": "Hidden Blade",
+          "quantity": 2
+        },
+        {
+          "name": "Ki Barrier",
+          "quantity": 1
+        },
+        {
+          "name": "Mirror Image",
+          "quantity": 2
+        },
+        {
+          "name": "Sacrifice",
+          "quantity": 2
+        }
+      ],
+      "gears": [
+        {
+          "name": "B.F. Sword",
+          "quantity": 1
+        },
+        {
+          "name": "Sprite Fountain",
+          "quantity": 1
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Dusk Rose Lab",
+          "quantity": 1
+        },
+        {
+          "name": "Forbidding Waste",
+          "quantity": 1
+        },
+        {
+          "name": "Windswept Hillock",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Mind Rune",
+          "quantity": 4
+        },
+        {
+          "name": "Order Rune",
+          "quantity": 8
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Black Rose Dignitary",
+          "quantity": 1
+        },
+        {
+          "name": "Deadly Flourish",
+          "quantity": 2
+        },
+        {
+          "name": "Decree of Insight",
+          "quantity": 2
+        },
+        {
+          "name": "Decree of Unity",
+          "quantity": 2
+        },
+        {
+          "name": "LeBlanc, Everywhere at Once",
+          "quantity": 1
+        },
+        {
+          "name": "Singularity",
+          "quantity": 1
+        },
+        {
+          "name": "Unchecked Power",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Manila Showdown (513 jugadores) · #15 · MtyAlley Angelo · 2026-11-28"
   },
   {
     "id": "akali-rogue-assassin",
@@ -11528,21 +13954,21 @@
     ],
     "archetypeType": "Tempo",
     "legendAbility": "Recompensa el movimiento constante entre tu base y los battlefields, habilitando rebotes en mitad de los showdowns y ataques sorpresa de alto tempo.",
-    "runes": "6x Fury Rune · 6x Calm Rune",
+    "runes": "5 Calm Rune · 7 Fury Rune",
     "battlefields": [
-      "Obelisk of Power",
-      "Reaver’s Row",
-      "Sunken Temple"
+      "Targon's Peak",
+      "Threshold of the Gray",
+      "Void Gate"
     ],
-    "author": "Riftwatch / Piltover Archive",
-    "decklistUrl": "https://riftwatch.gg",
+    "author": "Riftwatch / Piltover Archive · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/manila-showdown-2026-11-28-6/",
     "decklistSource": "Riftwatch",
-    "description": "Tempo dinámico en Fury/Calm que mezcla la agresividad roja con la protección verde. Usa Shuriken Flip, Stellacorn Herder y bucles con Zhonya's Hourglass para ejecutar dobles conquistas mientras esquiva el removal enemigo.",
+    "description": "Tempo dinámico en Fury/Calm que mezcla la agresividad roja con la protección verde. Usa Shuriken Flip, Tideturner y bucles con Guardian Angel para ejecutar dobles conquistas mientras esquiva el removal enemigo.",
     "keyCards": [
       "Akali, Rogue Assassin",
       "Shuriken Flip",
-      "Stellacorn Herder",
-      "Zhonya's Hourglass",
+      "Tideturner",
+      "Guardian Angel",
       "Defiant Dance",
       "Discipline",
       "Defy",
@@ -11555,7 +13981,7 @@
       "Wind Wall",
       "Falling Star",
       "Rebuke",
-      "Zhonya's Hourglass"
+      "Guardian Angel"
     ],
     "maybeboard": [
       {
@@ -11569,8 +13995,8 @@
     ],
     "proTips": [
       "Domina Shuriken Flip: Te permite entrar y salir de los showdowns a voluntad, esquivando removal y recolocando amenazas para una doble conquista.",
-      "Stellacorn Herder te da combustible: Mantiene tu mano llena mientras intercambias trucos rápidos con el rival.",
-      "Bucles con Zhonya's Hourglass: Protege tus piezas móviles frente a intentos de emboscada de Rengar o removal de Kai'Sa.",
+      "Tideturner te da combustible: Mantiene tu mano llena mientras intercambias trucos rápidos con el rival.",
+      "Bucles con Guardian Angel: Protege tus piezas móviles frente a intentos de emboscada de Rengar o removal de Kai'Sa.",
       "Mantén runas Calm abiertas siempre que muevas una unidad para respaldar el movimiento con Defy."
     ],
     "matchups": [
@@ -11643,7 +14069,7 @@
           }
         ],
         "gameplayTips": [
-          "Esquiva su removal con Shuriken Flip y Zhonya's Hourglass para mantener presión constante."
+          "Esquiva su removal con Shuriken Flip y Guardian Angel para mantener presión constante."
         ]
       },
       {
@@ -11702,7 +14128,7 @@
         ],
         "outCards": [
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Tideturner",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Irelia."
@@ -11745,7 +14171,7 @@
             "reason": "Priorizamos disrupción y velocidad para cortar el plan de Kennen."
           },
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Tideturner",
             "quantity": 2,
             "role": "out",
             "reason": "Priorizamos disrupción y velocidad para cortar el plan de Kennen."
@@ -11782,7 +14208,7 @@
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra Vex."
           },
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Tideturner",
             "quantity": 2,
             "role": "out",
             "reason": "Menor impacto en partidas largas orientadas a hechizos contra Vex."
@@ -11813,20 +14239,20 @@
         ],
         "outCards": [
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Tideturner",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Riven."
           },
           {
-            "cardName": "Zhonya's Hourglass",
+            "cardName": "Guardian Angel",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Riven."
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -11850,7 +14276,7 @@
         ],
         "outCards": [
           {
-            "cardName": "Stellacorn Herder",
+            "cardName": "Tideturner",
             "quantity": 2,
             "role": "out",
             "reason": "Ajuste de curva e interacción para abrir hueco al banquillo vs Evelynn."
@@ -11941,7 +14367,144 @@
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Akali, Rogue Assassin",
+      "champion": "Akali, Deadly Weapon",
+      "units": [
+        {
+          "name": "Blitzcrank, Impassive",
+          "quantity": 2
+        },
+        {
+          "name": "Ferrous Forerunner",
+          "quantity": 3
+        },
+        {
+          "name": "Jhin, Murderous Artist",
+          "quantity": 3
+        },
+        {
+          "name": "Kai'Sa, Survivor",
+          "quantity": 3
+        },
+        {
+          "name": "Lonely Poro",
+          "quantity": 3
+        },
+        {
+          "name": "Scuttle Crab",
+          "quantity": 3
+        },
+        {
+          "name": "Vilemaw",
+          "quantity": 2
+        }
+      ],
+      "spells": [
+        {
+          "name": "Defy",
+          "quantity": 3
+        },
+        {
+          "name": "Discipline",
+          "quantity": 3
+        },
+        {
+          "name": "En Garde",
+          "quantity": 1
+        },
+        {
+          "name": "Falling Star",
+          "quantity": 3
+        },
+        {
+          "name": "Not So Fast",
+          "quantity": 1
+        },
+        {
+          "name": "Shuriken Flip",
+          "quantity": 3
+        }
+      ],
+      "gears": [
+        {
+          "name": "Guardian Angel",
+          "quantity": 2
+        },
+        {
+          "name": "Long Sword",
+          "quantity": 3
+        },
+        {
+          "name": "Sterak's Gage",
+          "quantity": 1
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Targon's Peak",
+          "quantity": 1
+        },
+        {
+          "name": "Threshold of the Gray",
+          "quantity": 1
+        },
+        {
+          "name": "Void Gate",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Calm Rune",
+          "quantity": 5
+        },
+        {
+          "name": "Fury Rune",
+          "quantity": 7
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Against the Odds",
+          "quantity": 1
+        },
+        {
+          "name": "Akali, Silent",
+          "quantity": 1
+        },
+        {
+          "name": "Brittle Steel",
+          "quantity": 1
+        },
+        {
+          "name": "Decree of Focus",
+          "quantity": 2
+        },
+        {
+          "name": "Decree of Rage",
+          "quantity": 1
+        },
+        {
+          "name": "Hush",
+          "quantity": 1
+        },
+        {
+          "name": "Tomb-Raider Barbara",
+          "quantity": 1
+        },
+        {
+          "name": "Tryndamere, Barbarian",
+          "quantity": 1
+        },
+        {
+          "name": "Twilight Shroud",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Manila Showdown (513 jugadores) · #6 · lovestorm · 2026-11-28"
   },
   {
     "id": "lucian-purifier",
@@ -11958,15 +14521,15 @@
     ],
     "archetypeType": "Aggro",
     "legendAbility": "Cada una de tus cartas de Equipment otorga Assault (+1 Might adicional mientras la unidad equipada está atacando).",
-    "runes": "6x Fury Rune · 6x Body Rune",
+    "runes": "6 Body Rune · 6 Fury Rune",
     "battlefields": [
-      "Reaver’s Row",
-      "Obelisk of Power",
-      "Startipped Peak"
+      "Forge of the Fluft",
+      "Sunken Temple",
+      "Zaun Warrens"
     ],
-    "author": "RiftMana / RiftAtlas",
-    "decklistUrl": "https://riftmana.com",
-    "decklistSource": "RiftMana",
+    "author": "RiftMana / RiftAtlas · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/convergence-v-2026-12-06-173/",
+    "decklistSource": "Riftwatch",
     "description": "Aggro de equipamiento y golpe directo en Fury/Body. Convierte cualquier unidad barata en un atacante temible gracias al bonus acumulativo de Assault de Lucian combinado con Hexdrinker, Jagged Cutlass y trucos de combate.",
     "keyCards": [
       "Lucian, Purifier",
@@ -11983,8 +14546,7 @@
       "Akshan",
       "Onslaught",
       "Falling Star",
-      "Graves, Blasting Through",
-      "Brynhir Thundersong"
+      "Graves, Blasting Through"
     ],
     "maybeboard": [
       {
@@ -12009,7 +14571,7 @@
         "role": "Aggro",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "in",
             "reason": "Remate pesado si logran sobrevivir los primeros 4 turnos."
@@ -12112,7 +14674,7 @@
         "role": "Aggro",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "in",
             "reason": "Músculo de cierre para romper líneas defensivas y mesas anchas."
@@ -12140,7 +14702,7 @@
         ],
         "gameplayTips": [
           "Vigila el Trash y las ventanas de interacción de Kennen (Order / Chaos) antes de gastar todas tus runas.",
-          "Post-banquillo, Brynhir Thundersong es una de tus piezas clave para inclinar los combates decisivos."
+          "Post-banquillo, Graves, Blasting Through es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
       {
@@ -12176,7 +14738,7 @@
           }
         ],
         "gameplayTips": [
-          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Vanquisher, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
+          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Showboat, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -12186,7 +14748,7 @@
         "role": "Aggro",
         "inCards": [
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "in",
             "reason": "Músculo de cierre para romper líneas defensivas y mesas anchas."
@@ -12214,7 +14776,7 @@
         ],
         "gameplayTips": [
           "Imprime presión sostenida sin sobreextenderte frente a los barridos de Vex (Vex, Cheerless, Back Off).",
-          "Post-banquillo, Brynhir Thundersong es una de tus piezas clave para inclinar los combates decisivos."
+          "Post-banquillo, Graves, Blasting Through es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
       {
@@ -12250,7 +14812,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -12365,7 +14927,140 @@
           "Post-banquillo, Falling Star es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Lucian, Purifier",
+      "champion": "Lucian, Merciless",
+      "units": [
+        {
+          "name": "Irresistible Faefolk",
+          "quantity": 3
+        },
+        {
+          "name": "Kai'Sa, Survivor",
+          "quantity": 3
+        },
+        {
+          "name": "Kinkou Initiate",
+          "quantity": 1
+        },
+        {
+          "name": "Legion Rearguard",
+          "quantity": 3
+        },
+        {
+          "name": "Pouty Poro",
+          "quantity": 2
+        },
+        {
+          "name": "Pyke, Dockside Butcher",
+          "quantity": 1
+        },
+        {
+          "name": "Ruin Runner",
+          "quantity": 3
+        }
+      ],
+      "spells": [
+        {
+          "name": "Punch First",
+          "quantity": 2
+        },
+        {
+          "name": "Rampage",
+          "quantity": 3
+        },
+        {
+          "name": "Relentless Pursuit",
+          "quantity": 3
+        },
+        {
+          "name": "Repulse",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Blighted Battleaxe",
+          "quantity": 1
+        },
+        {
+          "name": "Doran's Blade",
+          "quantity": 2
+        },
+        {
+          "name": "Hexdrinker",
+          "quantity": 2
+        },
+        {
+          "name": "Long Sword",
+          "quantity": 2
+        },
+        {
+          "name": "Portable Portal",
+          "quantity": 2
+        },
+        {
+          "name": "Skyfall of Areion",
+          "quantity": 2
+        },
+        {
+          "name": "Trinity Force",
+          "quantity": 3
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Forge of the Fluft",
+          "quantity": 1
+        },
+        {
+          "name": "Sunken Temple",
+          "quantity": 1
+        },
+        {
+          "name": "Zaun Warrens",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Body Rune",
+          "quantity": 6
+        },
+        {
+          "name": "Fury Rune",
+          "quantity": 6
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Against the Odds",
+          "quantity": 1
+        },
+        {
+          "name": "Brittle Steel",
+          "quantity": 2
+        },
+        {
+          "name": "Falling Star",
+          "quantity": 2
+        },
+        {
+          "name": "Ferrous Forerunner",
+          "quantity": 2
+        },
+        {
+          "name": "Graves, Blasting Through",
+          "quantity": 2
+        },
+        {
+          "name": "Unyielding Spirit",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Convergence V (269 jugadores) · #173 · AA Clem · 2026-12-06"
   },
   {
     "id": "sett-the-boss",
@@ -12382,15 +15077,15 @@
     ],
     "archetypeType": "Midrange",
     "legendAbility": "Cuando una de tus unidades bufadas vaya a morir, puedes agotar a Sett y pagar su coste para salvarla devolviéndola agotada a tu base (sin sus bufos). Al conquistar un battlefield, Sett vuelve a enderezarse (Ready).",
-    "runes": "6x Body Rune · 6x Order Rune",
+    "runes": "7 Body Rune · 5 Order Rune",
     "battlefields": [
-      "The Arena's Greatest",
-      "Startipped Peak",
-      "Rockfall Path"
+      "Monastery of Hirana",
+      "Valley of Idols",
+      "Hunters' Circle"
     ],
-    "author": "Riftbound Community / Note",
-    "decklistUrl": "https://riftbound.gg",
-    "decklistSource": "Riftbound.gg",
+    "author": "Riftbound Community / Note · Estándar Post-Ban Nov 2026",
+    "decklistUrl": "https://riftwatch.gg/decks/runes-rift-9k-anniversary-tournament-2026-11-28-8/",
+    "decklistSource": "Riftwatch",
     "description": "Midrange ultra-resiliente de bufos permanentes en Body/Order. Construye unidades colosales que resultan casi imposibles de eliminar definitivamente porque Sett las rescata a la base y se refresca cada vez que conquistas un battlefield.",
     "keyCards": [
       "Sett, The Boss",
@@ -12399,8 +15094,7 @@
       "Punch First",
       "Cull the Weak",
       "Imperial Decree",
-      "Ruin Runner",
-      "Brynhir Thundersong"
+      "Ruin Runner"
     ],
     "sideboardCards": [
       "Akshan",
@@ -12488,7 +15182,7 @@
             "reason": "Lento frente a tempo y bounces."
           },
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "out",
             "reason": "Muy castigado por Gust y Back Off."
@@ -12628,14 +15322,14 @@
             "reason": "Demasiado lento o menos eficiente frente a la presión temprana de Draven."
           },
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "out",
             "reason": "Demasiado lento o menos eficiente frente a la presión temprana de Draven."
           }
         ],
         "gameplayTips": [
-          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Vanquisher, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
+          "Prioriza defender tus battlefields en los primeros 3 turnos frente a Draven, Showboat, Spinning Axe; una vez frenado el empuje inicial, tu ventaja escala mejor.",
           "Post-banquillo, Imperial Decree es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -12672,7 +15366,7 @@
           }
         ],
         "gameplayTips": [
-          "Respeta las cartas clave de Riven (Riven, Broken Blade, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
+          "Respeta las cartas clave de Riven (Riven, Shattered, Blade of the Exile) y planifica tus conquistas alrededor de sus dominios (Calm / Chaos).",
           "Post-banquillo, Imperial Decree es una de tus piezas clave para inclinar los combates decisivos."
         ]
       },
@@ -12739,7 +15433,7 @@
             "reason": "Demasiado lento o menos eficiente frente a la presión temprana de Lillia."
           },
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "out",
             "reason": "Demasiado lento o menos eficiente frente a la presión temprana de Lillia."
@@ -12776,7 +15470,7 @@
             "reason": "Demasiado lento o menos eficiente frente a la presión temprana de Rengar."
           },
           {
-            "cardName": "Brynhir Thundersong",
+            "cardName": "Graves, Blasting Through",
             "quantity": 2,
             "role": "out",
             "reason": "Demasiado lento o menos eficiente frente a la presión temprana de Rengar."
@@ -12787,6 +15481,143 @@
           "Post-banquillo, Imperial Decree es una de tus piezas clave para inclinar los combates decisivos."
         ]
       }
-    ]
+    ],
+    "decklist": {
+      "legend": "Sett, The Boss",
+      "champion": "Sett, Kingpin",
+      "units": [
+        {
+          "name": "Pit Rookie",
+          "quantity": 3
+        },
+        {
+          "name": "Irresistible Faefolk",
+          "quantity": 3
+        },
+        {
+          "name": "Trifarian Captain",
+          "quantity": 3
+        },
+        {
+          "name": "First Mate",
+          "quantity": 2
+        },
+        {
+          "name": "Ruin Runner",
+          "quantity": 1
+        },
+        {
+          "name": "Stalwart Goatherd",
+          "quantity": 1
+        },
+        {
+          "name": "Fiora, Victorious",
+          "quantity": 3
+        },
+        {
+          "name": "Vi, Peacekeeper",
+          "quantity": 3
+        },
+        {
+          "name": "Kayle, Justified",
+          "quantity": 2
+        },
+        {
+          "name": "Rengar, Trophy Hunter",
+          "quantity": 1
+        }
+      ],
+      "spells": [
+        {
+          "name": "Call to Glory",
+          "quantity": 3
+        },
+        {
+          "name": "Showstopper",
+          "quantity": 3
+        },
+        {
+          "name": "Punch First",
+          "quantity": 3
+        },
+        {
+          "name": "Sabotage",
+          "quantity": 2
+        },
+        {
+          "name": "Rampage",
+          "quantity": 2
+        },
+        {
+          "name": "Repulse",
+          "quantity": 1
+        }
+      ],
+      "gears": [
+        {
+          "name": "Pillaged Armory",
+          "quantity": 3
+        }
+      ],
+      "battlefields": [
+        {
+          "name": "Monastery of Hirana",
+          "quantity": 1
+        },
+        {
+          "name": "Valley of Idols",
+          "quantity": 1
+        },
+        {
+          "name": "Hunters' Circle",
+          "quantity": 1
+        }
+      ],
+      "runes": [
+        {
+          "name": "Body Rune",
+          "quantity": 7
+        },
+        {
+          "name": "Order Rune",
+          "quantity": 5
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Decree of Strength",
+          "quantity": 2
+        },
+        {
+          "name": "Stalwart Goatherd",
+          "quantity": 2
+        },
+        {
+          "name": "Unyielding Spirit",
+          "quantity": 1
+        },
+        {
+          "name": "Sett, Brawler",
+          "quantity": 1
+        },
+        {
+          "name": "Ruin Runner",
+          "quantity": 1
+        },
+        {
+          "name": "Repulse",
+          "quantity": 1
+        },
+        {
+          "name": "Avalanche",
+          "quantity": 1
+        },
+        {
+          "name": "Dockside Lock-Up",
+          "quantity": 1
+        }
+      ]
+    },
+    "decklistEvent": "Runes & Rift $9K Anniversary Tournament (171 jugadores) · #8 · Mishka · 2026-11-28"
   }
 ]
