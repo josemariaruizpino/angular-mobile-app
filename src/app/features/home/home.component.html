@@ -1,12 +1,9 @@
 <div class="mobile-container home-container">
-  <app-back-link link="/games" target="los juegos" />
+  <app-back-link link="/games" [target]="'common.gamesTarget' | t" />
 
   <!-- Cabecera: el título y el acceso directo a cada formato -->
   <header class="home-head">
-    <h1 class="home-title">Elige tu <br />formato</h1>
-    <!-- <p class="home-lede">
-      Planes de banquillo In/Out contra cada rival, para Pauper, Modern, Standard y Pioneer. Elige formato y abre tu mazo.
-    </p> -->
+    <h1 class="home-title">{{ 'home.chooseFormat' | t }} <br />{{ 'home.formatWord' | t }}</h1>
   </header>
 
   <!-- Dos accesos grandes: lo primero que se toca en un torneo -->
@@ -19,7 +16,7 @@
         [attr.aria-label]="'Ir al metagame de ' + format.label"
       >
         <span class="launch-name">{{ format.label }}</span>
-        <span class="launch-count tabular-nums">{{ sideboardService.formatCounts()[format.id] }} mazos</span>
+        <span class="launch-count tabular-nums">{{ 'common.decksCount' | t:{ count: sideboardService.formatCounts()[format.id] } }}</span>
         <app-icon name="chevron-right" [size]="22" class="launch-arrow" />
       </button>
     }
@@ -82,8 +79,8 @@
   </section> -->
 
   <a routerLink="/players" class="community-row touch-target">
-    <span class="community-name">Comunidad</span>
-    <span class="community-count tabular-nums">{{ totalPlayersCount() }} pilotos</span>
+    <span class="community-name">{{ 'home.community' | t }}</span>
+    <span class="community-count tabular-nums">{{ 'home.pilotsCount' | t:{ count: totalPlayersCount() } }}</span>
     <app-icon name="chevron-right" [size]="18" />
   </a>
 </div>

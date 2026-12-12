@@ -1,10 +1,10 @@
 <div class="mobile-container">
-  <app-back-link link="/games" target="los juegos" />
+  <app-back-link link="/games" [target]="'common.gamesTarget' | t" />
 
   <header class="section-header">
-    <h1 class="section-title">Lorcana · Core Constructed</h1>
+    <h1 class="section-title">{{ 'lorcana.title' | t }}</h1>
     <p class="section-description">
-      Mazos campeones del Mundial, Europa y Norteamérica, listas de 60 cartas con modo visual y guías de mulligan para Disney Lorcana TCG.
+      {{ 'lorcana.desc' | t }}
     </p>
   </header>
 
@@ -22,7 +22,7 @@
         @if (ink.id !== 'all') {
           <span class="ink-indicator" [class]="'indicator-' + ink.id.toLowerCase()"></span>
         }
-        <span class="ink-tab-title">{{ ink.label }}</span>
+        <span class="ink-tab-title">{{ ink.id === 'all' ? ('common.allFem' | t) : ink.label }}</span>
       </button>
     }
   </div>
@@ -33,7 +33,7 @@
     <input
       type="search"
       class="search-input"
-      placeholder="Buscar por mazo, tinta o carta (ej. Amber, Songs, Wasabi, Royalty...)"
+      [placeholder]="'lorcana.searchPlaceholder' | t"
       [value]="lorcanaService.searchQuery()"
       (input)="onSearch($event)"
       aria-label="Buscar arquetipos de Disney Lorcana"
@@ -51,7 +51,7 @@
         role="tab"
         [attr.aria-selected]="lorcanaService.filterArchetype() === filter.id"
       >
-        {{ filter.label }}
+        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
       </button>
     }
   </div>
@@ -59,8 +59,8 @@
   <!-- Tabla de arquetipos -->
   <section class="decks-table" aria-label="Mazos del metagame de Disney Lorcana">
     <div class="table-head" aria-hidden="true">
-      <span>Meta</span>
-      <span>Arquetipo · Tintas</span>
+      <span>{{ 'common.meta' | t }}</span>
+      <span>{{ 'lorcana.tableCol' | t }}</span>
     </div>
     @for (deck of lorcanaService.filteredDecks(); track deck.id) {
       <a
@@ -92,11 +92,11 @@
     } @empty {
       <div class="empty-state">
         <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">Sin mazos encontrados</h2>
+        <h2 class="empty-title">{{ 'lorcana.emptyTitle' | t }}</h2>
         @if (lorcanaService.searchQuery()) {
-          <p class="empty-text">No hay mazos de Lorcana que coincidan con "{{ lorcanaService.searchQuery() }}".</p>
+          <p class="empty-text">{{ 'lorcana.emptySearch' | t:{ query: lorcanaService.searchQuery() } }}</p>
         } @else {
-          <p class="empty-text">No hay mazos para esta combinación de tinta y arquetipo.</p>
+          <p class="empty-text">{{ 'lorcana.emptyFilter' | t }}</p>
         }
       </div>
     }

@@ -1,25 +1,50 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { CyberpunkColor, CyberpunkDeck } from '../models/cyberpunk.model';
 import cyberpunkDecksData from '../data/cyberpunk-decks.json';
+import cyberpunkEnMap from '../data/content-en/cyberpunk.en.json';
+import { LanguageService } from './language.service';
+import {
+  ContentTranslationMap,
+  localizeMatchups,
+  localizeMaybeboard,
+  localizeTips,
+  trContent
+} from '../utils/localize-content';
+
+const RAW_DECKS = cyberpunkDecksData as CyberpunkDeck[];
+const EN_MAP = cyberpunkEnMap as ContentTranslationMap;
+
+function localizeCyberpunkDeck(deck: CyberpunkDeck): CyberpunkDeck {
+  return {
+    ...deck,
+    winCondition: trContent(deck.winCondition, EN_MAP) ?? deck.winCondition,
+    description: trContent(deck.description, EN_MAP) ?? deck.description,
+    proTips: localizeTips(deck.proTips, EN_MAP),
+    maybeboard: localizeMaybeboard(deck.maybeboard, EN_MAP),
+    matchups: localizeMatchups(deck.matchups, EN_MAP)
+  };
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class CyberpunkService {
-  private readonly _decks = signal<CyberpunkDeck[]>(cyberpunkDecksData as CyberpunkDeck[]);
+  private readonly lang = inject(LanguageService);
 
   readonly searchQuery = signal<string>('');
   readonly filterArchetype = signal<string>('all');
   readonly filterColor = signal<CyberpunkColor | 'all'>('all');
 
-  readonly decks = this._decks.asReadonly();
+  readonly decks = computed<CyberpunkDeck[]>(() =>
+    this.lang.lang() === 'en' ? RAW_DECKS.map(localizeCyberpunkDeck) : RAW_DECKS
+  );
 
   readonly filteredDecks = computed(() => {
     const query = this.searchQuery().toLowerCase().trim();
     const type = this.filterArchetype();
     const color = this.filterColor();
 
-    return this._decks().filter((deck) => {
+    return this.decks().filter((deck) => {
       const matchesType = type === 'all' || deck.archetypeType.toLowerCase() === type.toLowerCase();
       const matchesColor = color === 'all' || deck.colors.includes(color);
       const matchesQuery =
@@ -37,7 +62,7 @@ export class CyberpunkService {
   });
 
   getDeckBySlug(slug: string): CyberpunkDeck | undefined {
-    return this._decks().find((deck) => deck.slug === slug);
+    return this.decks().find((deck) => deck.slug === slug);
   }
 
   setSearch(query: string): void {

@@ -3,11 +3,11 @@
   <header class="section-header">
     <div class="header-badge">
       <app-icon name="users" [size]="14" />
-      <span>COMUNIDAD PAUPER</span>
+      <span>{{ 'players.badge' | t }}</span>
     </div>
-    <h1 class="section-title">Jugadores</h1>
+    <h1 class="section-title">{{ 'players.title' | t }}</h1>
     <p class="section-description">
-      Perfiles de jugadores de "Fase de pensar" y enlaces directos a sus mazos en MTGDecks y Magic Online.
+      {{ 'players.desc' | t }}
     </p>
   </header>
 
@@ -16,7 +16,7 @@
     <app-icon name="search" [size]="18" class="search-icon" />
     <input
       type="text"
-      placeholder="Buscar jugador, alias o mazo..."
+      [placeholder]="'players.searchPlaceholder' | t"
       [value]="searchQuery()"
       (input)="onSearch($event)"
       class="search-input"
@@ -81,18 +81,18 @@
         <div class="player-card-footer">
           <span class="links-count">
             <app-icon name="sparkles" [size]="13" />
-            <span>{{ player.links.length }} enlaces a mazos y perfiles</span>
+            <span>{{ 'players.linksCount' | t:{ count: player.links.length } }}</span>
           </span>
-          <span class="view-profile-label">Ver perfil</span>
+          <span class="view-profile-label">{{ 'players.viewProfile' | t }}</span>
         </div>
       </a>
     } @empty {
       <div class="empty-state">
         <app-icon name="search" [size]="32" />
-        <p class="empty-title">No se encontraron jugadores</p>
-        <p class="empty-desc">Prueba a buscar con otro nombre o alias.</p>
+        <p class="empty-title">{{ 'players.emptyTitle' | t }}</p>
+        <p class="empty-desc">{{ 'players.emptyDesc' | t }}</p>
         <button type="button" (click)="clearSearch()" class="btn-reset">
-          Ver todos los jugadores
+          {{ 'players.viewAll' | t }}
         </button>
       </div>
     }

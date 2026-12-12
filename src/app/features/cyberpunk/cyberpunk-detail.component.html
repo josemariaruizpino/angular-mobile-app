@@ -7,7 +7,7 @@
         aria-label="Volver a lista de arquetipos de Cyberpunk TCG"
       >
         <app-icon name="arrow-left" [size]="20" />
-        <span>Todos los Arquetipos</span>
+        <span>{{ 'cyberpunk.allArchetypes' | t }}</span>
       </a>
     </div>
 
@@ -34,7 +34,7 @@
                 rel="noopener noreferrer"
                 class="external-deck-link"
               >
-                Ver en {{ currentDeck.decklistSource || 'Ripperdeck' }} ↗
+                {{ 'common.viewOn' | t:{ source: currentDeck.decklistSource || 'Ripperdeck' } }}
               </a>
             }
           </div>
@@ -47,11 +47,11 @@
       <!-- Ficha técnica de Cyberpunk TCG: Legends, RAM y Condición de Victoria -->
       <div class="cp-meta-strip">
         <div class="meta-cell meta-cell--wide">
-          <span class="meta-label">Trío de Legends (RAM {{ currentDeck.ramCode }})</span>
+          <span class="meta-label">{{ 'cyberpunk.legendsTrio' | t:{ ram: currentDeck.ramCode } }}</span>
           <p class="meta-value">{{ currentDeck.legendsSummary }}</p>
         </div>
         <div class="meta-cell meta-cell--wide">
-          <span class="meta-label">Plan de Gigs / Condición de Victoria</span>
+          <span class="meta-label">{{ 'cyberpunk.winCondition' | t }}</span>
           <p class="meta-value">{{ currentDeck.winCondition }}</p>
         </div>
       </div>
@@ -67,7 +67,7 @@
         role="tab"
         [attr.aria-selected]="activeSection() === 'matchups'"
       >
-        <span>Emparejamientos</span>
+        <span>{{ 'common.matchups' | t }}</span>
         <span class="tab-count-badge tabular-nums">{{ currentDeck.matchups.length }}</span>
       </button>
 
@@ -79,7 +79,7 @@
         role="tab"
         [attr.aria-selected]="activeSection() === 'decklist'"
       >
-        <span>Lista de Cartas</span>
+        <span>{{ 'common.decklist' | t }}</span>
         <span class="tab-count-badge tabular-nums">{{ mainDeckCount() }}</span>
       </button>
 
@@ -92,7 +92,7 @@
           role="tab"
           [attr.aria-selected]="activeSection() === 'tips'"
         >
-          <span>Consejos Clave</span>
+          <span>{{ 'common.keyTips' | t }}</span>
         </button>
       }
 
@@ -105,7 +105,7 @@
           role="tab"
           [attr.aria-selected]="activeSection() === 'maybeboard'"
         >
-          <span>Maybeboard</span>
+          <span>{{ 'common.maybeboard' | t }}</span>
         </button>
       }
     </nav>
@@ -118,7 +118,7 @@
           <input
             type="search"
             class="matchup-input"
-            placeholder="Buscar rival o carta (ej. Hanako, Arasaka, Mantis Blades...)"
+            [placeholder]="'cyberpunk.searchMatchup' | t"
             [value]="matchupQuery()"
             (input)="onMatchupSearch($event)"
             aria-label="Buscar emparejamiento específico"
@@ -127,16 +127,16 @@
 
         <div class="difficulty-filters" role="tablist">
           <button type="button" class="diff-filter-chip touch-target" [class.active]="selectedDifficulty() === 'all'" (click)="setDifficultyFilter('all')">
-            Todos ({{ currentDeck.matchups.length }})
+            {{ 'common.all' | t }} ({{ currentDeck.matchups.length }})
           </button>
           <button type="button" class="diff-filter-chip touch-target chip-favorable" [class.active]="selectedDifficulty() === 'favorable'" (click)="setDifficultyFilter('favorable')">
-            Favorables
+            {{ 'common.favorable' | t }}
           </button>
           <button type="button" class="diff-filter-chip touch-target chip-even" [class.active]="selectedDifficulty() === 'even'" (click)="setDifficultyFilter('even')">
-            Igualados
+            {{ 'common.even' | t }}
           </button>
           <button type="button" class="diff-filter-chip touch-target chip-unfavorable" [class.active]="selectedDifficulty() === 'unfavorable'" (click)="setDifficultyFilter('unfavorable')">
-            Desfavorables
+            {{ 'common.unfavorable' | t }}
           </button>
         </div>
 
@@ -154,14 +154,14 @@
               <span>vs {{ m.vsDeckName }}</span>
             </button>
           } @empty {
-            <div class="empty-chip-msg">Sin emparejamientos para "{{ matchupQuery() }}"</div>
+            <div class="empty-chip-msg">{{ 'common.noMatchupsFor' | t:{ query: matchupQuery() } }}</div>
           }
         </div>
 
         @if (currentMatchup(); as matchup) {
           <article class="matchup-detail-card" aria-live="polite">
             <div class="matchup-header">
-              <h2 class="vs-title"><span class="vs-prefix">Banquillo vs</span> {{ matchup.vsDeckName }}</h2>
+              <h2 class="vs-title"><span class="vs-prefix">{{ 'sideboard.vsPrefix' | t }}</span> {{ matchup.vsDeckName }}</h2>
               <div class="matchup-status-badges">
                 @if (matchup.role) {
                   <span class="role-pill">{{ matchup.role }}</span>
@@ -178,7 +178,7 @@
               <div class="in-box">
                 <div class="box-header in-header">
                   <span class="box-action-icon">+</span>
-                  <span class="box-title">Entran</span>
+                  <span class="box-title">{{ 'common.in' | t }}</span>
                 </div>
                 @if (matchup.inCards.length > 0) {
                   <ul class="cards-change-list">
@@ -195,14 +195,14 @@
                     }
                   </ul>
                 } @else {
-                  <p class="no-changes-text">Sin cambios requeridos (mantener lista principal).</p>
+                  <p class="no-changes-text">{{ 'common.noChanges' | t }}</p>
                 }
               </div>
 
               <div class="out-box">
                 <div class="box-header out-header">
                   <span class="box-action-icon">−</span>
-                  <span class="box-title">Salen</span>
+                  <span class="box-title">{{ 'common.out' | t }}</span>
                 </div>
                 @if (matchup.outCards.length > 0) {
                   <ul class="cards-change-list">
@@ -219,14 +219,14 @@
                     }
                   </ul>
                 } @else {
-                  <p class="no-changes-text">Sin cambios requeridos (mantener lista principal).</p>
+                  <p class="no-changes-text">{{ 'common.noChanges' | t }}</p>
                 }
               </div>
             </div>
 
             @if (matchup.gameplayTips.length > 0) {
               <div class="tips-box">
-                <h3 class="tips-title">Claves de la partida</h3>
+                <h3 class="tips-title">{{ 'common.matchupKeys' | t }}</h3>
                 <ul class="tips-list">
                   @for (tip of matchup.gameplayTips; track tip) {
                     <li>{{ tip }}</li>
@@ -252,8 +252,8 @@
     <!-- SECCIÓN 3: CONSEJOS CLAVE -->
     @if (activeSection() === 'tips') {
       <section class="tips-master-section">
-        <h2 class="sub-title">Consejos Clave · {{ currentDeck.shortName }}</h2>
-        <p class="section-subtext">Fundamentos estratégicos, gestión de Eddies y control de Gigs para {{ currentDeck.name }}:</p>
+        <h2 class="sub-title">{{ 'common.keyTips' | t }} · {{ currentDeck.shortName }}</h2>
+        <p class="section-subtext">{{ 'cyberpunk.tipsSub' | t:{ name: currentDeck.name } }}</p>
         <div class="pro-tips-list">
           @for (tip of currentDeck.proTips; track tip; let idx = $index) {
             <div class="pro-tip-card">
@@ -268,8 +268,8 @@
     <!-- SECCIÓN 4: MAYBEBOARD -->
     @if (activeSection() === 'maybeboard') {
       <section class="maybeboard-section">
-        <h2 class="sub-title">Maybeboard & Techs de Night City</h2>
-        <p class="section-subtext">Cartas flexibles según el metagame local de Cyberpunk TCG:</p>
+        <h2 class="sub-title">{{ 'cyberpunk.maybeTitle' | t }}</h2>
+        <p class="section-subtext">{{ 'cyberpunk.maybeSub' | t }}</p>
         <div class="maybe-cards-grid">
           @for (card of currentDeck.maybeboard; track card.name) {
             <div [appCyberpunkCardHover]="card.name">
@@ -284,9 +284,9 @@
   } @else {
     <div class="empty-state">
       <app-icon name="info" [size]="36" class="empty-icon" />
-      <h2 class="empty-title">Arquetipo no encontrado</h2>
-      <p class="empty-text">El mazo "{{ slug() }}" no existe en la base de datos de Cyberpunk TCG.</p>
-      <a routerLink="/cyberpunk" class="btn-return touch-target">Volver a Cyberpunk</a>
+      <h2 class="empty-title">{{ 'cyberpunk.notFoundTitle' | t }}</h2>
+      <p class="empty-text">{{ 'cyberpunk.notFoundText' | t:{ slug: slug() } }}</p>
+      <a routerLink="/cyberpunk" class="btn-return touch-target">{{ 'cyberpunk.returnBtn' | t }}</a>
     </div>
   }
 

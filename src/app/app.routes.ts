@@ -49,6 +49,18 @@ export const routes: Routes = [
       import('./features/lorcana/lorcana-detail.component').then((m) => m.LorcanaDetailComponent)
   },
   {
+    path: 'pokemon',
+    title: 'Pokémon • Metagame Standard',
+    loadComponent: () =>
+      import('./features/pokemon/pokemon.component').then((m) => m.PokemonComponent)
+  },
+  {
+    path: 'pokemon/:slug',
+    title: 'Guía de Mazo • Pokémon TCG',
+    loadComponent: () =>
+      import('./features/pokemon/pokemon-detail.component').then((m) => m.PokemonDetailComponent)
+  },
+  {
     path: 'magic',
     title: 'Inicio • MinimalApp',
     loadComponent: () =>

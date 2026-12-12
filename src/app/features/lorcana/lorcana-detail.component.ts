@@ -8,6 +8,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { LorcanaDecklistComponent } from './lorcana-decklist.component';
 import { LorcanaCardHoverDirective } from './lorcana-card-hover.directive';
 import { LorcanaCardPreviewComponent } from './lorcana-card-preview.component';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-lorcana-detail',
@@ -18,7 +19,8 @@ import { LorcanaCardPreviewComponent } from './lorcana-card-preview.component';
     IconComponent,
     LorcanaDecklistComponent,
     LorcanaCardHoverDirective,
-    LorcanaCardPreviewComponent
+    LorcanaCardPreviewComponent,
+    TranslatePipe
   ],
   templateUrl: './lorcana-detail.component.html',
   styleUrl: './lorcana-detail.component.scss',

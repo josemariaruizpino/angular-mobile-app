@@ -1,11 +1,11 @@
 <div class="mobile-container">
-  <app-back-link link="/games" target="los juegos" />
+  <app-back-link link="/games" [target]="'common.gamesTarget' | t" />
 
   <!-- Cabecera de la sección -->
   <header class="section-header">
-    <h1 class="section-title">Riftbound · Metagame</h1>
+    <h1 class="section-title">{{ 'riftbound.title' | t }}</h1>
     <p class="section-description">
-      Leyendas más jugadas, planes de banquillo In/Out y claves por emparejamiento para torneos de Riftbound TCG.
+      {{ 'riftbound.desc' | t }}
     </p>
   </header>
 
@@ -23,7 +23,7 @@
         @if (dom.id !== 'all') {
           <span class="domain-indicator" [class]="'indicator-' + dom.id.toLowerCase()"></span>
         }
-        <span class="domain-tab-title">{{ dom.label }}</span>
+        <span class="domain-tab-title">{{ dom.id === 'all' ? ('common.all' | t) : dom.label }}</span>
       </button>
     }
   </div>
@@ -34,7 +34,7 @@
     <input
       type="search"
       class="search-input"
-      placeholder="Buscar por leyenda, carta clave o battlefield (ej. Irelia, Time Warp...)"
+      [placeholder]="'riftbound.searchPlaceholder' | t"
       [value]="riftboundService.searchQuery()"
       (input)="onSearch($event)"
       aria-label="Buscar arquetipos de Riftbound"
@@ -52,7 +52,7 @@
         role="tab"
         [attr.aria-selected]="riftboundService.filterArchetype() === filter.id"
       >
-        {{ filter.label }}
+        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
       </button>
     }
   </div>
@@ -60,8 +60,8 @@
   <!-- Tabla de arquetipos: una fila por leyenda -->
   <section class="decks-table" aria-label="Leyendas del metagame de Riftbound">
     <div class="table-head" aria-hidden="true">
-      <span>Meta</span>
-      <span>Leyenda</span>
+      <span>{{ 'common.meta' | t }}</span>
+      <span>{{ 'riftbound.tableLegend' | t }}</span>
     </div>
     @for (deck of riftboundService.filteredDecks(); track deck.id) {
       <a
@@ -93,11 +93,11 @@
     } @empty {
       <div class="empty-state">
         <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">Sin leyendas encontradas</h2>
+        <h2 class="empty-title">{{ 'riftbound.emptyTitle' | t }}</h2>
         @if (riftboundService.searchQuery()) {
-          <p class="empty-text">No hay mazos de Riftbound que coincidan con "{{ riftboundService.searchQuery() }}".</p>
+          <p class="empty-text">{{ 'riftbound.emptySearch' | t:{ query: riftboundService.searchQuery() } }}</p>
         } @else {
-          <p class="empty-text">No hay mazos para esta combinación de dominio y arquetipo.</p>
+          <p class="empty-text">{{ 'riftbound.emptyFilter' | t }}</p>
         }
       </div>
     }

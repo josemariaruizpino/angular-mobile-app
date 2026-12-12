@@ -12,7 +12,7 @@
   [class.is-open]="navService.isDrawerOpen()"
   role="dialog"
   aria-modal="true"
-  aria-label="Menú de navegación principal"
+  [attr.aria-label]="'drawer.ariaLabel' | t"
 >
   <!-- Cabecera del Drawer -->
   <div class="drawer-header">
@@ -28,7 +28,7 @@
     <button
       type="button"
       class="close-btn touch-target"
-      aria-label="Cerrar menú"
+      [attr.aria-label]="'drawer.close' | t"
       (click)="onClose()"
     >
       <app-icon name="close" [size]="20" />
@@ -37,7 +37,7 @@
 
   <!-- Navegación y Secciones -->
   <nav class="drawer-nav">
-    <span class="nav-section-title">JUEGOS</span>
+    <span class="nav-section-title">{{ 'drawer.gamesSection' | t }}</span>
     <ul class="nav-list">
       @for (game of games; track game.id) {
         <li class="nav-item">
@@ -56,7 +56,7 @@
       }
     </ul>
 
-    <span class="nav-section-title">SECCIONES</span>
+    <span class="nav-section-title">{{ 'drawer.sections' | t }}</span>
     <ul class="nav-list">
       @for (item of navService.items(); track item.id) {
         <li class="nav-item">
@@ -88,15 +88,25 @@
   <!-- Pie del Drawer -->
   <div class="drawer-footer">
     <div class="theme-switch-row">
-      <span class="footer-label">Tema {{ themeService.isDark() ? 'Oscuro' : 'Claro' }}</span>
+      <span class="footer-label">{{ (themeService.isDark() ? 'drawer.themeDark' : 'drawer.themeLight') | t }}</span>
       <button
         type="button"
         class="theme-toggle-pill touch-target"
         (click)="themeService.toggleTheme()"
-        [attr.aria-label]="themeService.isDark() ? 'Activar tema claro' : 'Activar tema oscuro'"
+        [attr.aria-label]="(themeService.isDark() ? 'header.switchToLight' : 'header.switchToDark') | t"
       >
         <app-icon [name]="themeService.isDark() ? 'moon' : 'sun'" [size]="16" />
-        <span>{{ themeService.isDark() ? 'Modo Noche' : 'Modo Día' }}</span>
+        <span>{{ (themeService.isDark() ? 'header.nightMode' : 'header.dayMode') | t }}</span>
+      </button>
+    </div>
+    <div class="theme-switch-row">
+      <span class="footer-label">{{ 'drawer.language' | t }}</span>
+      <button
+        type="button"
+        class="theme-toggle-pill touch-target"
+        (click)="languageService.toggleLanguage()"
+      >
+        <span>{{ languageService.lang() === 'es' ? 'Español (ES)' : 'English (EN)' }}</span>
       </button>
     </div>
     <div class="footer-meta">

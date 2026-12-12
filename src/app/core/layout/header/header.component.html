@@ -6,7 +6,7 @@
         type="button"
         class="nav-toggle-btn touch-target mobile-trigger"
         [attr.aria-expanded]="navService.isDrawerOpen()"
-        aria-label="Abrir menú de navegación"
+        [attr.aria-label]="'header.openMenu' | t"
         (click)="onToggleDrawer()"
       >
         <app-icon
@@ -19,12 +19,11 @@
       <a routerLink="/games" class="header-brand">
         <span class="brand-mana-gem" aria-hidden="true"></span>
         <span class="brand-title">FASE DE PENSAR</span>
-        <!-- <span class="brand-badge desktop-badge">Pauper MTG</span> -->
       </a>
     </div>
 
     <!-- Navegación Desktop -->
-    <nav class="desktop-nav" aria-label="Navegación principal">
+    <nav class="desktop-nav" [attr.aria-label]="'header.mainNav' | t">
       <app-games-menu />
       @for (item of navService.items(); track item.id) {
         <a
@@ -41,19 +40,42 @@
       }
     </nav>
 
-    <!-- Acciones Rápidas (Toggle Tema) -->
+    <!-- Acciones Rápidas (Idioma + Toggle Tema) -->
     <div class="header-actions">
+      <div class="lang-switch" role="group" [attr.aria-label]="'drawer.language' | t">
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="languageService.lang() === 'es'"
+          (click)="onSetLanguage('es')"
+          [attr.aria-pressed]="languageService.lang() === 'es'"
+          aria-label="Español"
+        >
+          ES
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="languageService.lang() === 'en'"
+          (click)="onSetLanguage('en')"
+          [attr.aria-pressed]="languageService.lang() === 'en'"
+          aria-label="English"
+        >
+          EN
+        </button>
+      </div>
+
       <button
         type="button"
         class="action-btn theme-toggle-btn touch-target"
-        [attr.aria-label]="themeService.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+        [attr.aria-label]="(themeService.isDark() ? 'header.switchToLight' : 'header.switchToDark') | t"
         (click)="onToggleTheme()"
       >
         <app-icon
           [name]="themeService.isDark() ? 'sun' : 'moon'"
           [size]="18"
         />
-        <span class="theme-label-desktop">{{ themeService.isDark() ? 'Modo Día' : 'Modo Noche' }}</span>
+        <span class="theme-label-desktop">{{ (themeService.isDark() ? 'header.dayMode' : 'header.nightMode') | t }}</span>
       </button>
     </div>
   </div>

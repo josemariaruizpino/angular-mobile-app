@@ -35,7 +35,8 @@
         "https://ddragon.leagueoflegends.com/**",
         "https://cmsassets.rgpub.io/**",
         "https://static.dotgg.gg/**",
-        "https://api.lorcana.ravensburger.com/**"
+        "https://api.lorcana.ravensburger.com/**",
+        "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/**"
       ],
       "cacheConfig": {
         "maxSize": 100,

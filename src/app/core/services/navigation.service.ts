@@ -2,52 +2,32 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { NavigationItem } from '../models/navigation-item.model';
+import { LanguageService } from './language.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class NavigationService {
   private readonly router = inject(Router);
+  private readonly lang = inject(LanguageService);
 
-  // Navegación principal de la app
-  private readonly _items = signal<NavigationItem[]>([
+  // Navegación principal de la app (reactiva al idioma)
+  readonly items = computed<NavigationItem[]>(() => [
     {
       id: 'home',
-      label: 'Inicio',
+      label: this.lang.translate('nav.home.label'),
       path: '/magic',
       icon: 'home',
-      description: 'Panel principal y resumen de actividad'
+      description: this.lang.translate('nav.home.desc')
     },
     {
       id: 'players',
-      label: 'JUGADORES',
+      label: this.lang.translate('nav.players.label'),
       path: '/players',
       icon: 'users',
-      badge: 'Comunidad',
-      description: 'Perfiles de jugadores y enlaces a sus mazos'
-    },
-    // {
-    //   id: 'explore',
-    //   label: 'Explorar',
-    //   path: '/explore',
-    //   icon: 'compass',
-    //   description: 'Descubre recursos y secciones destacadas'
-    // },
-    // {
-    //   id: 'activity',
-    //   label: 'Actividad',
-    //   path: '/activity',
-    //   icon: 'pulse',
-    //   badge: '3',
-    //   description: 'Historial y notificaciones recientes'
-    // },
-    // {
-    //   id: 'settings',
-    //   label: 'Ajustes',
-    //   path: '/settings',
-    //   icon: 'sliders',
-    //   description: 'Preferencias de usuario y apariencia'
-    // }
+      badge: this.lang.translate('nav.players.badge'),
+      description: this.lang.translate('nav.players.desc')
+    }
   ]);
 
   // Estado del menú hamburguesa (drawer)
@@ -55,14 +35,14 @@ export class NavigationService {
   private readonly _currentUrl = signal<string>(this.router.url);
 
   // Señales públicas de solo lectura
-  readonly items = this._items.asReadonly();
   readonly isDrawerOpen = this._isDrawerOpen.asReadonly();
   readonly currentUrl = this._currentUrl.asReadonly();
 
   // Item actualmente activo calculado reactivamente
   readonly activeItem = computed(() => {
     const url = this._currentUrl();
-    return this._items().find((item) => url.startsWith(item.path)) ?? this._items()[0];
+    const list = this.items();
+    return list.find((item) => url.startsWith(item.path)) ?? list[0];
   });
 
   constructor() {

@@ -4,7 +4,7 @@
     <div class="top-nav">
       <a routerLink="/players" class="back-link">
         <app-icon name="arrow-left" [size]="18" />
-        <span>Volver a Jugadores</span>
+        <span>{{ 'players.backToPlayers' | t }}</span>
       </a>
     </div>
 
@@ -41,7 +41,7 @@
     <!-- Mazos / Arquetipos que juega -->
     @if (p.favoriteDecks && p.favoriteDecks.length > 0) {
       <section class="section-block">
-        <h2 class="block-heading">Arquetipos Favoritos</h2>
+        <h2 class="block-heading">{{ 'players.favoriteArchetypes' | t }}</h2>
         <div class="deck-tags-cloud">
           @for (deck of p.favoriteDecks; track deck) {
             <span class="deck-chip">{{ deck }}</span>
@@ -53,8 +53,8 @@
     <!-- Sección de Enlaces a Mazos y Perfiles -->
     <section class="section-block">
       <div class="block-title-row">
-        <h2 class="block-heading">Enlaces a sus Mazos</h2>
-        <span class="link-count-badge">{{ p.links.length }} enlaces</span>
+        <h2 class="block-heading">{{ 'players.deckLinks' | t }}</h2>
+        <span class="link-count-badge">{{ 'players.linksBadge' | t:{ count: p.links.length } }}</span>
       </div>
 
       <div class="links-list">
@@ -77,7 +77,7 @@
                 class="open-btn"
                 [title]="'Abrir ' + link.title"
               >
-                <span>Abrir lista de decks</span>
+                <span>{{ 'players.openDeckList' | t }}</span>
                 <app-icon name="external-link" [size]="14" />
               </a>
             </div>
@@ -106,22 +106,22 @@
       <div class="callout-content">
         <app-icon name="sparkles" [size]="20" />
         <div>
-          <h4 class="callout-title">Guías de Sideboard</h4>
-          <p class="callout-sub">Consulta los planes contra cada mazo del metagame</p>
+          <h4 class="callout-title">{{ 'players.calloutTitle' | t }}</h4>
+          <p class="callout-sub">{{ 'players.calloutSub' | t }}</p>
         </div>
       </div>
       <a routerLink="/sideboard" class="btn-sideboard">
-        Ir a Sideboard
+        {{ 'players.goToSideboard' | t }}
       </a>
     </div>
 
   } @else {
     <div class="not-found">
       <app-icon name="info" [size]="36" />
-      <h2>Jugador no encontrado</h2>
-      <p>No se ha encontrado el perfil del jugador solicitado.</p>
+      <h2>{{ 'players.notFoundTitle' | t }}</h2>
+      <p>{{ 'players.notFoundDesc' | t }}</p>
       <a routerLink="/players" class="btn-back">
-        Volver a la lista
+        {{ 'players.backToList' | t }}
       </a>
     </div>
   }
