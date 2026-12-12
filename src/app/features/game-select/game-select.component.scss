@@ -98,6 +98,10 @@
   }
 }
 
+.game-card--pokemon {
+  --game-color: #dc2626;
+}
+
 /* Placa clara fija: ambos logos se ven igual de bien en modo claro y oscuro */
 .game-card__logo {
   flex: none;

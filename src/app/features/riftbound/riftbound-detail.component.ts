@@ -8,6 +8,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { RiftboundDecklistComponent } from './riftbound-decklist.component';
 import { RiftboundCardHoverDirective } from './riftbound-card-hover.directive';
 import { RiftboundCardPreviewComponent } from './riftbound-card-preview.component';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-riftbound-detail',
@@ -18,7 +19,8 @@ import { RiftboundCardPreviewComponent } from './riftbound-card-preview.componen
     IconComponent,
     RiftboundDecklistComponent,
     RiftboundCardHoverDirective,
-    RiftboundCardPreviewComponent
+    RiftboundCardPreviewComponent,
+    TranslatePipe
   ],
   templateUrl: './riftbound-detail.component.html',
   styleUrl: './riftbound-detail.component.scss',

@@ -8,7 +8,7 @@
         aria-label="Volver a lista de mazos de Sideboard"
       >
         <app-icon name="arrow-left" [size]="20" />
-        <span>Todos los Mazos</span>
+        <span>{{ 'sideboard.allDecks' | t }}</span>
       </a>
       <!-- <div class="header-badges">
         @if (currentDeck.author) {
@@ -42,7 +42,7 @@
                 rel="noopener noreferrer"
                 class="external-deck-link"
               >
-                Ver en MTGGoldfish ↗
+                {{ 'common.viewOn' | t:{ source: 'MTGGoldfish' } }}
               </a>
             }
           </div>
@@ -61,7 +61,7 @@
         role="tab"
         [attr.aria-selected]="activeSection() === 'matchups'"
       >
-        <span>Emparejamientos</span>
+        <span>{{ 'common.matchups' | t }}</span>
         <span class="tab-count-badge tabular-nums">{{ currentDeck.matchups.length }}</span>
       </button>
 
@@ -74,7 +74,7 @@
           role="tab"
           [attr.aria-selected]="activeSection() === 'tips'"
         >
-          <span>Consejos Clave</span>
+          <span>{{ 'common.keyTips' | t }}</span>
         </button>
       }
 
@@ -87,7 +87,7 @@
           role="tab"
           [attr.aria-selected]="activeSection() === 'maybeboard'"
         >
-          <span>Maybeboard</span>
+          <span>{{ 'common.maybeboard' | t }}</span>
         </button>
       }
     </nav>
@@ -101,7 +101,7 @@
           <input
             type="search"
             class="matchup-input"
-            placeholder="Buscar rival (ej. Terror, Affinity, Fae, Gates...)"
+            [placeholder]="'sideboard.searchMatchup' | t"
             [value]="matchupQuery()"
             (input)="onMatchupSearch($event)"
             aria-label="Buscar emparejamiento específico"
@@ -116,7 +116,7 @@
             [class.active]="selectedDifficulty() === 'all'"
             (click)="setDifficultyFilter('all')"
           >
-            Todos ({{ currentDeck.matchups.length }})
+            {{ 'common.all' | t }} ({{ currentDeck.matchups.length }})
           </button>
           <button
             type="button"
@@ -124,7 +124,7 @@
             [class.active]="selectedDifficulty() === 'favorable'"
             (click)="setDifficultyFilter('favorable')"
           >
-            Favorables
+            {{ 'common.favorable' | t }}
           </button>
           <button
             type="button"
@@ -132,7 +132,7 @@
             [class.active]="selectedDifficulty() === 'even'"
             (click)="setDifficultyFilter('even')"
           >
-            Igualados
+            {{ 'common.even' | t }}
           </button>
           <button
             type="button"
@@ -140,7 +140,7 @@
             [class.active]="selectedDifficulty() === 'unfavorable'"
             (click)="setDifficultyFilter('unfavorable')"
           >
-            Desfavorables
+            {{ 'common.unfavorable' | t }}
           </button>
         </div>
 
@@ -159,7 +159,7 @@
               <span>vs {{ m.vsDeckName }}</span>
             </button>
           } @empty {
-            <div class="empty-chip-msg">Sin emparejamientos para "{{ matchupQuery() }}"</div>
+            <div class="empty-chip-msg">{{ 'common.noMatchupsFor' | t:{ query: matchupQuery() } }}</div>
           }
         </div>
 
@@ -169,7 +169,7 @@
             <!-- Cabecera del Matchup con Dificultad y Rol -->
             <div class="matchup-header">
               <div>
-                <h2 class="vs-title"><span class="vs-prefix">Banquillo vs</span> {{ matchup.vsDeckName }}</h2>
+                <h2 class="vs-title"><span class="vs-prefix">{{ 'sideboard.vsPrefix' | t }}</span> {{ matchup.vsDeckName }}</h2>
               </div>
               <div class="matchup-status-badges">
                 @if (matchup.role) {
@@ -194,7 +194,7 @@
               <div class="in-box">
                 <div class="box-header in-header">
                   <span class="box-action-icon">+</span>
-                  <span class="box-title">Entran</span>
+                  <span class="box-title">{{ 'common.in' | t }}</span>
                 </div>
                 @if (matchup.inCards.length > 0) {
                   <ul class="cards-change-list">
@@ -211,7 +211,7 @@
                     }
                   </ul>
                 } @else {
-                  <p class="no-changes-text">Sin cambios requeridos (mantener lista principal).</p>
+                  <p class="no-changes-text">{{ 'common.noChanges' | t }}</p>
                 }
               </div>
 
@@ -219,7 +219,7 @@
               <div class="out-box">
                 <div class="box-header out-header">
                   <span class="box-action-icon">−</span>
-                  <span class="box-title">Salen</span>
+                  <span class="box-title">{{ 'common.out' | t }}</span>
                 </div>
                 @if (matchup.outCards.length > 0) {
                   <ul class="cards-change-list">
@@ -236,7 +236,7 @@
                     }
                   </ul>
                 } @else {
-                  <p class="no-changes-text">Sin cambios requeridos (mantener lista principal).</p>
+                  <p class="no-changes-text">{{ 'common.noChanges' | t }}</p>
                 }
               </div>
             </div>
@@ -244,7 +244,7 @@
             <!-- Consejos Tácticos de la Partida -->
             @if (matchup.gameplayTips.length > 0) {
               <div class="tips-box">
-                <h3 class="tips-title">Claves de la partida</h3>
+                <h3 class="tips-title">{{ 'common.matchupKeys' | t }}</h3>
                 <ul class="tips-list">
                   @for (tip of matchup.gameplayTips; track tip) {
                     <li>{{ tip }}</li>
@@ -260,8 +260,8 @@
     <!-- SECCIÓN 2: 7 REGLAS DE ORO DE MISTER TWIN -->
     @if (activeSection() === 'tips') {
       <section class="tips-master-section">
-        <h2 class="sub-title">Consejos para Jugadores de Rojo</h2>
-        <p class="section-subtext">Fundamentos para maximizar el porcentaje de victoria con Mono Red Madness:</p>
+        <h2 class="sub-title">{{ 'common.keyTips' | t }}</h2>
+        <p class="section-subtext">{{ 'sideboard.tipsSubtitle' | t:{ name: currentDeck.name } }}</p>
         <div class="pro-tips-list">
           @for (tip of currentDeck.proTips; track tip; let idx = $index) {
             <div class="pro-tip-card">
@@ -276,8 +276,8 @@
     <!-- SECCIÓN 3: MAYBEBOARD & CONSIDERACIONES -->
     @if (activeSection() === 'maybeboard') {
       <section class="maybeboard-section">
-        <h2 class="sub-title">Maybeboard & Opciones del Metagame</h2>
-        <p class="section-subtext">Cartas probadas y alternativas según la evolución del torneo:</p>
+        <h2 class="sub-title">{{ 'common.maybeboard' | t }}</h2>
+        <p class="section-subtext">{{ 'sideboard.maybeSubtitle' | t }}</p>
         <div class="maybe-cards-grid">
           @for (card of currentDeck.maybeboard; track card.name) {
             <app-card [title]="card.name">
@@ -291,10 +291,10 @@
     <!-- Estado de no encontrado -->
     <div class="empty-state">
       <app-icon name="info" [size]="36" class="empty-icon" />
-      <h2 class="empty-title">Arquetipo no encontrado</h2>
-      <p class="empty-text">El mazo "{{ slug() }}" no existe en la base de datos de Pauper.</p>
+      <h2 class="empty-title">{{ 'sideboard.notFoundTitle' | t }}</h2>
+      <p class="empty-text">{{ 'sideboard.notFoundText' | t:{ slug: slug() } }}</p>
       <a routerLink="/sideboard" class="btn-return touch-target">
-        Volver a SIDEBOARD
+        {{ 'sideboard.returnBtn' | t }}
       </a>
     </div>
   }

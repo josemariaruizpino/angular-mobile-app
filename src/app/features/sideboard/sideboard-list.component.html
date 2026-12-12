@@ -3,9 +3,9 @@
 
   <!-- Cabecera de la sección -->
   <header class="section-header">
-    <h1 class="section-title">Guías de Sideboard</h1>
+    <h1 class="section-title">{{ 'sideboard.title' | t }}</h1>
     <p class="section-description">
-      Selecciona el formato para acceder a los arquetipos, planes In/Out y emparejamientos clave.
+      {{ 'sideboard.desc' | t }}
     </p>
   </header>
 
@@ -35,7 +35,7 @@
     <input
       type="search"
       class="search-input"
-      [placeholder]="'Buscar por mazo o carta clave de ' + currentFormatLabel + '...'"
+      [placeholder]="'sideboard.searchPlaceholder' | t:{ format: currentFormatLabel }"
       [value]="sideboardService.searchQuery()"
       (input)="onSearch($event)"
       [attr.aria-label]="'Buscar arquetipos de ' + currentFormatLabel"
@@ -53,7 +53,7 @@
         role="tab"
         [attr.aria-selected]="sideboardService.filterArchetype() === filter.id"
       >
-        {{ filter.label }}
+        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
       </button>
     }
   </div>
@@ -61,8 +61,8 @@
   <!-- Tabla de arquetipos: una fila por mazo, ordenada por presencia en el meta -->
   <section class="decks-table" [attr.aria-label]="'Arquetipos del metagame de ' + currentFormatLabel">
     <div class="table-head" aria-hidden="true">
-      <span>Meta</span>
-      <span>Mazo</span>
+      <span>{{ 'common.meta' | t }}</span>
+      <span>{{ 'common.deck' | t }}</span>
     </div>
     @for (deck of sideboardService.filteredDecks(); track deck.id) {
       <a
@@ -91,11 +91,11 @@
     } @empty {
       <div class="empty-state">
         <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">Sin arquetipos encontrados</h2>
+        <h2 class="empty-title">{{ 'sideboard.emptyTitle' | t }}</h2>
         @if (sideboardService.searchQuery()) {
-          <p class="empty-text">No hay mazos de {{ currentFormatLabel }} que coincidan con "{{ sideboardService.searchQuery() }}".</p>
+          <p class="empty-text">{{ 'sideboard.emptySearch' | t:{ format: currentFormatLabel, query: sideboardService.searchQuery() } }}</p>
         } @else {
-          <p class="empty-text">Aún no hay mazos de {{ currentFormatLabel }}.</p>
+          <p class="empty-text">{{ 'sideboard.emptyFormat' | t:{ format: currentFormatLabel } }}</p>
         }
       </div>
     }

@@ -3,6 +3,7 @@ import { DecklistCard, RiftboundDecklist } from '../../core/models/riftbound.mod
 import { RiftboundCardImage, RiftboundCardImagesService } from '../../core/services/riftbound-card-images.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { RiftboundCardHoverDirective } from './riftbound-card-hover.directive';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 interface VisualCardEntry {
   name: string;
@@ -14,13 +15,13 @@ interface VisualCardEntry {
 @Component({
   selector: 'app-riftbound-decklist',
   standalone: true,
-  imports: [IconComponent, RiftboundCardHoverDirective],
+  imports: [IconComponent, RiftboundCardHoverDirective, TranslatePipe],
   template: `
     <section class="decklist-section">
       <div class="decklist-head">
-        <h2 class="sub-title">Lista de Cartas · {{ champion() }}</h2>
+        <h2 class="sub-title">{{ 'riftbound.decklistTitle' | t:{ name: champion() } }}</h2>
         <p class="section-subtext">
-          Main Deck ({{ mainDeckCount() }}) · Battlefields ({{ sumCards(decklist().battlefields) }}) · Runas ({{ sumCards(decklist().runes) }}) · Sideboard ({{ sumCards(decklist().sideboard) }})
+          Main Deck ({{ mainDeckCount() }}) · {{ 'riftbound.battlefields' | t }} ({{ sumCards(decklist().battlefields) }}) · {{ 'riftbound.runes' | t }} ({{ sumCards(decklist().runes) }}) · Sideboard ({{ sumCards(decklist().sideboard) }})
         </p>
         @if (decklistEvent(); as ev) {
           <p class="decklist-event-badge">
@@ -41,7 +42,7 @@ interface VisualCardEntry {
             [attr.aria-pressed]="viewMode() === 'visual'"
           >
             <app-icon name="grid" [size]="16" />
-            <span>Modo Visual</span>
+            <span>{{ 'common.visualMode' | t }}</span>
           </button>
           <button
             type="button"
@@ -51,7 +52,7 @@ interface VisualCardEntry {
             [attr.aria-pressed]="viewMode() === 'list'"
           >
             <app-icon name="list" [size]="16" />
-            <span>Lista</span>
+            <span>{{ 'common.listMode' | t }}</span>
           </button>
         </div>
 
@@ -62,7 +63,7 @@ interface VisualCardEntry {
             (click)="copyDecklist()"
           >
             <app-icon [name]="copiedList() ? 'check' : 'sparkles'" [size]="16" />
-            <span>{{ copiedList() ? '¡Lista copiada!' : 'Copiar lista' }}</span>
+            <span>{{ (copiedList() ? 'common.listCopied' : 'common.copyList') | t }}</span>
           </button>
           @if (decklistUrl(); as url) {
             <a
@@ -83,7 +84,7 @@ interface VisualCardEntry {
           <!-- Bloque 1: Leyenda, Campeón y Battlefields -->
           <div class="visual-section">
             <div class="visual-section-head">
-              <span class="group-title">Leyenda, Campeón & Battlefields</span>
+              <span class="group-title">{{ 'riftbound.groupLeaders' | t }}</span>
               <span class="group-count tabular-nums">{{ 2 + sumCards(decklist().battlefields) }}</span>
             </div>
             <div class="visual-grid visual-grid--leaders">
@@ -143,7 +144,7 @@ interface VisualCardEntry {
           <div class="visual-bottom-split">
             <div class="visual-section">
               <div class="visual-section-head">
-                <span class="group-title">Runas</span>
+                <span class="group-title">{{ 'riftbound.runes' | t }}</span>
                 <span class="group-count tabular-nums">{{ sumCards(decklist().runes) }}</span>
               </div>
               <div class="visual-grid visual-grid--compact">
@@ -202,7 +203,7 @@ interface VisualCardEntry {
           <div class="decklist-col">
             <div class="decklist-card">
               <div class="decklist-group-head">
-                <span class="group-title">Leyenda & Campeón</span>
+                <span class="group-title">{{ 'riftbound.groupLegendChamp' | t }}</span>
                 <span class="group-count tabular-nums">2</span>
               </div>
               <ul class="decklist-items">
@@ -222,7 +223,7 @@ interface VisualCardEntry {
             @if (decklist().units.length > 0) {
               <div class="decklist-card">
                 <div class="decklist-group-head">
-                  <span class="group-title">Unidades</span>
+                  <span class="group-title">{{ 'riftbound.groupUnits' | t }}</span>
                   <span class="group-count tabular-nums">{{ sumCards(decklist().units) }}</span>
                 </div>
                 <ul class="decklist-items">
@@ -239,7 +240,7 @@ interface VisualCardEntry {
             @if (decklist().spells.length > 0) {
               <div class="decklist-card">
                 <div class="decklist-group-head">
-                  <span class="group-title">Hechizos</span>
+                  <span class="group-title">{{ 'riftbound.groupSpells' | t }}</span>
                   <span class="group-count tabular-nums">{{ sumCards(decklist().spells) }}</span>
                 </div>
                 <ul class="decklist-items">
@@ -256,7 +257,7 @@ interface VisualCardEntry {
             @if (decklist().gears.length > 0) {
               <div class="decklist-card">
                 <div class="decklist-group-head">
-                  <span class="group-title">Gears / Equipo</span>
+                  <span class="group-title">{{ 'riftbound.groupGears' | t }}</span>
                   <span class="group-count tabular-nums">{{ sumCards(decklist().gears) }}</span>
                 </div>
                 <ul class="decklist-items">
@@ -289,7 +290,7 @@ interface VisualCardEntry {
 
             <div class="decklist-card">
               <div class="decklist-group-head">
-                <span class="group-title">Runas</span>
+                <span class="group-title">{{ 'riftbound.runes' | t }}</span>
                 <span class="group-count tabular-nums">{{ sumCards(decklist().runes) }}</span>
               </div>
               <ul class="decklist-items">

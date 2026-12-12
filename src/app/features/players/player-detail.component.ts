@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { PlayersService } from '../../core/services/players.service';
 import { Player } from '../../core/models/player.model';
 import { IconComponent } from '../../shared/components/icon/icon.component';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-player-detail',
   standalone: true,
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink, IconComponent, TranslatePipe],
   templateUrl: './player-detail.component.html',
   styleUrl: './player-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

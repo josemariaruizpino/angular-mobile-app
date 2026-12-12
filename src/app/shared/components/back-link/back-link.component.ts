@@ -1,16 +1,17 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IconComponent } from '../icon/icon.component';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 /** Botón "Atrás" que lleva al paso anterior del flujo. */
 @Component({
   selector: 'app-back-link',
   standalone: true,
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink, IconComponent, TranslatePipe],
   template: `
-    <a [routerLink]="link()" class="back-link touch-target" [attr.aria-label]="'Volver a ' + target()">
+    <a [routerLink]="link()" class="back-link touch-target" [attr.aria-label]="'common.backTo' | t:{ target: target() }">
       <app-icon name="arrow-left" [size]="20" />
-      <span>Atrás</span>
+      <span>{{ 'common.back' | t }}</span>
     </a>
   `,
   styles: `

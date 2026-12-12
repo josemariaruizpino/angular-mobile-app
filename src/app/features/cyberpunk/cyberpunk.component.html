@@ -1,10 +1,10 @@
 <div class="mobile-container">
-  <app-back-link link="/games" target="los juegos" />
+  <app-back-link link="/games" [target]="'common.gamesTarget' | t" />
 
   <header class="section-header">
-    <h1 class="section-title">Cyberpunk · Metagame</h1>
+    <h1 class="section-title">{{ 'cyberpunk.title' | t }}</h1>
     <p class="section-description">
-      Arquetipos competitivos de Night City, tríos de Legends, listas completas con modo visual y planes de banquillo para Cyberpunk TCG.
+      {{ 'cyberpunk.desc' | t }}
     </p>
   </header>
 
@@ -22,7 +22,7 @@
         @if (col.id !== 'all') {
           <span class="color-indicator" [class]="'indicator-' + col.id.toLowerCase()"></span>
         }
-        <span class="color-tab-title">{{ col.label }}</span>
+        <span class="color-tab-title">{{ col.id === 'all' ? ('common.all' | t) : col.label }}</span>
       </button>
     }
   </div>
@@ -33,7 +33,7 @@
     <input
       type="search"
       class="search-input"
-      placeholder="Buscar por arquetipo, Legend, RAM o carta (ej. Adam Smasher, BBG, Mantis Blades...)"
+      [placeholder]="'cyberpunk.searchPlaceholder' | t"
       [value]="cyberpunkService.searchQuery()"
       (input)="onSearch($event)"
       aria-label="Buscar arquetipos de Cyberpunk TCG"
@@ -51,7 +51,7 @@
         role="tab"
         [attr.aria-selected]="cyberpunkService.filterArchetype() === filter.id"
       >
-        {{ filter.label }}
+        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
       </button>
     }
   </div>
@@ -59,8 +59,8 @@
   <!-- Tabla de arquetipos -->
   <section class="decks-table" aria-label="Arquetipos del metagame de Cyberpunk TCG">
     <div class="table-head" aria-hidden="true">
-      <span>Meta</span>
-      <span>Arquetipo · Legends</span>
+      <span>{{ 'common.meta' | t }}</span>
+      <span>{{ 'cyberpunk.tableCol' | t }}</span>
     </div>
     @for (deck of cyberpunkService.filteredDecks(); track deck.id) {
       <a
@@ -94,11 +94,11 @@
     } @empty {
       <div class="empty-state">
         <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">Sin arquetipos encontrados</h2>
+        <h2 class="empty-title">{{ 'cyberpunk.emptyTitle' | t }}</h2>
         @if (cyberpunkService.searchQuery()) {
-          <p class="empty-text">No hay mazos de Cyberpunk TCG que coincidan con "{{ cyberpunkService.searchQuery() }}".</p>
+          <p class="empty-text">{{ 'cyberpunk.emptySearch' | t:{ query: cyberpunkService.searchQuery() } }}</p>
         } @else {
-          <p class="empty-text">No hay mazos para esta combinación de color y arquetipo.</p>
+          <p class="empty-text">{{ 'cyberpunk.emptyFilter' | t }}</p>
         }
       </div>
     }

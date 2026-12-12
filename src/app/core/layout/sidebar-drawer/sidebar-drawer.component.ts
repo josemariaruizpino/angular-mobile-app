@@ -2,13 +2,15 @@ import { ChangeDetectionStrategy, Component, HostListener, inject } from '@angul
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavigationService } from '../../services/navigation.service';
 import { ThemeService } from '../../services/theme.service';
+import { LanguageService } from '../../services/language.service';
 import { GAMES } from '../../data/games';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
+import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-sidebar-drawer',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, IconComponent],
+  imports: [RouterLink, RouterLinkActive, IconComponent, TranslatePipe],
   templateUrl: './sidebar-drawer.component.html',
   styleUrl: './sidebar-drawer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -16,6 +18,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
 export class SidebarDrawerComponent {
   readonly navService = inject(NavigationService);
   readonly themeService = inject(ThemeService);
+  readonly languageService = inject(LanguageService);
   readonly games = GAMES;
 
   @HostListener('window:keydown.escape')

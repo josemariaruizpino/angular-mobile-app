@@ -3,6 +3,7 @@ import { LorcanaCardEntry, LorcanaDecklist } from '../../core/models/lorcana.mod
 import { LorcanaCardImage, LorcanaCardImagesService } from '../../core/services/lorcana-card-images.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { LorcanaCardHoverDirective } from './lorcana-card-hover.directive';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 interface VisualCardEntry {
   name: string;
@@ -15,13 +16,13 @@ interface VisualCardEntry {
 @Component({
   selector: 'app-lorcana-decklist',
   standalone: true,
-  imports: [IconComponent, LorcanaCardHoverDirective],
+  imports: [IconComponent, LorcanaCardHoverDirective, TranslatePipe],
   template: `
     <section class="decklist-section">
       <div class="decklist-head">
-        <h2 class="sub-title">Lista de Cartas · {{ deckTitle() }}</h2>
+        <h2 class="sub-title">{{ 'riftbound.decklistTitle' | t:{ name: deckTitle() } }}</h2>
         <p class="section-subtext">
-          Total ({{ totalCount() }}) · Personajes ({{ sumCards(decklist().characters) }}) · Acciones/Songs ({{ sumCards(decklist().actions) }}) · Items ({{ sumCards(decklist().items) }}) · Uninkables ({{ decklist().uninkableCount }})
+          Total ({{ totalCount() }}) · {{ 'lorcana.groupCharacters' | t }} ({{ sumCards(decklist().characters) }}) · {{ 'lorcana.groupActions' | t }} ({{ sumCards(decklist().actions) }}) · Items ({{ sumCards(decklist().items) }}) · Uninkables ({{ decklist().uninkableCount }})
         </p>
         @if (eventBadge(); as ev) {
           <p class="decklist-event-badge">
@@ -41,7 +42,7 @@ interface VisualCardEntry {
             [attr.aria-pressed]="viewMode() === 'visual'"
           >
             <app-icon name="grid" [size]="16" />
-            <span>Modo Visual</span>
+            <span>{{ 'common.visualMode' | t }}</span>
           </button>
           <button
             type="button"
@@ -51,14 +52,14 @@ interface VisualCardEntry {
             [attr.aria-pressed]="viewMode() === 'list'"
           >
             <app-icon name="list" [size]="16" />
-            <span>Lista</span>
+            <span>{{ 'common.listMode' | t }}</span>
           </button>
         </div>
 
         <div class="decklist-actions">
           <button type="button" class="copy-list-btn touch-target" (click)="copyDecklist()">
             <app-icon [name]="copiedList() ? 'check' : 'sparkles'" [size]="16" />
-            <span>{{ copiedList() ? '¡Lista copiada!' : 'Copiar lista' }}</span>
+            <span>{{ (copiedList() ? 'common.listCopied' : 'common.copyList') | t }}</span>
           </button>
           @if (decklistUrl(); as url) {
             <a [href]="url" target="_blank" rel="noopener noreferrer" class="source-btn touch-target">
@@ -72,7 +73,7 @@ interface VisualCardEntry {
         <div class="visual-board">
           <div class="visual-section">
             <div class="visual-section-head">
-              <span class="group-title">Personajes</span>
+              <span class="group-title">{{ 'lorcana.groupCharacters' | t }}</span>
               <span class="group-count tabular-nums">{{ sumCards(decklist().characters) }}</span>
             </div>
             <div class="visual-grid">
@@ -100,7 +101,7 @@ interface VisualCardEntry {
           @if (nonCharacterVisualCards().length > 0) {
             <div class="visual-section">
               <div class="visual-section-head visual-section-head--accent">
-                <span class="group-title">Acciones, Songs, Items & Locations</span>
+                <span class="group-title">{{ 'lorcana.groupNonChar' | t }}</span>
                 <span class="group-count tabular-nums">{{ totalCount() - sumCards(decklist().characters) }}</span>
               </div>
               <div class="visual-grid">
@@ -136,7 +137,7 @@ interface VisualCardEntry {
             @if (decklist().characters.length > 0) {
               <div class="decklist-card">
                 <div class="decklist-group-head">
-                  <span class="group-title">Personajes</span>
+                  <span class="group-title">{{ 'lorcana.groupCharacters' | t }}</span>
                   <span class="group-count tabular-nums">{{ sumCards(decklist().characters) }}</span>
                 </div>
                 <ul class="decklist-items">
@@ -158,7 +159,7 @@ interface VisualCardEntry {
             @if (decklist().actions.length > 0) {
               <div class="decklist-card">
                 <div class="decklist-group-head">
-                  <span class="group-title">Acciones & Songs</span>
+                  <span class="group-title">{{ 'lorcana.groupActions' | t }}</span>
                   <span class="group-count tabular-nums">{{ sumCards(decklist().actions) }}</span>
                 </div>
                 <ul class="decklist-items">

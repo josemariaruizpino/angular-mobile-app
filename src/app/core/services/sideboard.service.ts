@@ -1,11 +1,34 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { MAGIC_FORMATS } from '../data/magic-formats';
 import { MagicFormat, PauperDeck } from '../models/sideboard.model';
+import magicEnMap from '../data/content-en/magic.en.json';
+import { LanguageService } from './language.service';
+import {
+  ContentTranslationMap,
+  localizeMatchups,
+  localizeMaybeboard,
+  localizeTips,
+  trContent
+} from '../utils/localize-content';
+
+const MAGIC_EN = magicEnMap as ContentTranslationMap;
+
+function localizeMagicDeck(deck: PauperDeck): PauperDeck {
+  return {
+    ...deck,
+    description: trContent(deck.description, MAGIC_EN) ?? deck.description,
+    proTips: localizeTips(deck.proTips, MAGIC_EN),
+    maybeboard: localizeMaybeboard(deck.maybeboard, MAGIC_EN),
+    matchups: localizeMatchups(deck.matchups, MAGIC_EN)
+  };
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class SideboardService {
+  private readonly lang = inject(LanguageService);
+
   private readonly _decks = signal<PauperDeck[]>([
     {
       id: 'mono-red-madness',
@@ -10953,7 +10976,9 @@ export class SideboardService {
   readonly filterArchetype = signal<string>('all');
   readonly selectedFormat = signal<MagicFormat>('pauper');
 
-  readonly decks = this._decks.asReadonly();
+  readonly decks = computed<PauperDeck[]>(() =>
+    this.lang.lang() === 'en' ? this._decks().map(localizeMagicDeck) : this._decks()
+  );
 
   readonly formatCounts = computed(() => {
     const counts = Object.fromEntries(MAGIC_FORMATS.map((format) => [format.id, 0])) as Record<MagicFormat, number>;
@@ -10968,7 +10993,7 @@ export class SideboardService {
     const type = this.filterArchetype();
     const currentFormat = this.selectedFormat();
 
-    return this._decks().filter((deck) => {
+    return this.decks().filter((deck) => {
       const deckFormat = deck.format || 'pauper';
       if (deckFormat !== currentFormat) {
         return false;
@@ -10985,7 +11010,7 @@ export class SideboardService {
   });
 
   getDeckBySlug(slug: string): PauperDeck | undefined {
-    return this._decks().find((deck) => deck.slug === slug);
+    return this.decks().find((deck) => deck.slug === slug);
   }
 
   setSearch(query: string): void {

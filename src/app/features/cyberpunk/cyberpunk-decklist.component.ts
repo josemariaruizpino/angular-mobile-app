@@ -3,6 +3,7 @@ import { CyberpunkCardEntry, CyberpunkDecklist } from '../../core/models/cyberpu
 import { CyberpunkCardImage, CyberpunkCardImagesService } from '../../core/services/cyberpunk-card-images.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { CyberpunkCardHoverDirective } from './cyberpunk-card-hover.directive';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 interface VisualCardEntry {
   name: string;
@@ -14,11 +15,11 @@ interface VisualCardEntry {
 @Component({
   selector: 'app-cyberpunk-decklist',
   standalone: true,
-  imports: [IconComponent, CyberpunkCardHoverDirective],
+  imports: [IconComponent, CyberpunkCardHoverDirective, TranslatePipe],
   template: `
     <section class="decklist-section">
       <div class="decklist-head">
-        <h2 class="sub-title">Lista de Cartas · {{ deckTitle() }}</h2>
+        <h2 class="sub-title">{{ 'riftbound.decklistTitle' | t:{ name: deckTitle() } }}</h2>
         <p class="section-subtext">
           Legends ({{ decklist().legends.length }}) · Main Deck ({{ mainDeckCount() }}) · Sideboard ({{ sumCards(decklist().sideboard) }})
         </p>
@@ -35,7 +36,7 @@ interface VisualCardEntry {
             [attr.aria-pressed]="viewMode() === 'visual'"
           >
             <app-icon name="grid" [size]="16" />
-            <span>Modo Visual</span>
+            <span>{{ 'common.visualMode' | t }}</span>
           </button>
           <button
             type="button"
@@ -45,7 +46,7 @@ interface VisualCardEntry {
             [attr.aria-pressed]="viewMode() === 'list'"
           >
             <app-icon name="list" [size]="16" />
-            <span>Lista</span>
+            <span>{{ 'common.listMode' | t }}</span>
           </button>
         </div>
 
@@ -56,7 +57,7 @@ interface VisualCardEntry {
             (click)="copyDecklist()"
           >
             <app-icon [name]="copiedList() ? 'check' : 'sparkles'" [size]="16" />
-            <span>{{ copiedList() ? '¡Lista copiada!' : 'Copiar lista' }}</span>
+            <span>{{ (copiedList() ? 'common.listCopied' : 'common.copyList') | t }}</span>
           </button>
           @if (decklistUrl(); as url) {
             <a
@@ -76,7 +77,7 @@ interface VisualCardEntry {
           <!-- Bloque 1: Las 3 Legends -->
           <div class="visual-section">
             <div class="visual-section-head">
-              <span class="group-title">Legends (Tripulación · 3)</span>
+              <span class="group-title">{{ 'cyberpunk.groupCrew' | t }}</span>
               <span class="group-count tabular-nums">{{ decklist().legends.length }}</span>
             </div>
             <div class="visual-grid visual-grid--leaders">
@@ -133,7 +134,7 @@ interface VisualCardEntry {
           @if (sideboardVisualCards().length > 0) {
             <div class="visual-section">
               <div class="visual-section-head visual-section-head--accent">
-                <span class="group-title">Sideboard & Techs</span>
+                <span class="group-title">{{ 'cyberpunk.groupSideboard' | t }}</span>
                 <span class="group-count tabular-nums">{{ sumCards(decklist().sideboard) }}</span>
               </div>
               <div class="visual-grid visual-grid--compact">

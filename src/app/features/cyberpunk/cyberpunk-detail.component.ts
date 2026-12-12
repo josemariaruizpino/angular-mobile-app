@@ -8,6 +8,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { CyberpunkDecklistComponent } from './cyberpunk-decklist.component';
 import { CyberpunkCardHoverDirective } from './cyberpunk-card-hover.directive';
 import { CyberpunkCardPreviewComponent } from './cyberpunk-card-preview.component';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-cyberpunk-detail',
@@ -18,7 +19,8 @@ import { CyberpunkCardPreviewComponent } from './cyberpunk-card-preview.componen
     IconComponent,
     CyberpunkDecklistComponent,
     CyberpunkCardHoverDirective,
-    CyberpunkCardPreviewComponent
+    CyberpunkCardPreviewComponent,
+    TranslatePipe
   ],
   templateUrl: './cyberpunk-detail.component.html',
   styleUrl: './cyberpunk-detail.component.scss',

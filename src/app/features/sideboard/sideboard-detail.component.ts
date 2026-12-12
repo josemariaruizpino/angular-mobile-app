@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { SideboardService } from '../../core/services/sideboard.service';
 import { CardComponent } from '../../shared/components/card/card.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-sideboard-detail',
   standalone: true,
-  imports: [RouterLink, CardComponent, IconComponent],
+  imports: [RouterLink, CardComponent, IconComponent, TranslatePipe],
   templateUrl: './sideboard-detail.component.html',
   styleUrl: './sideboard-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

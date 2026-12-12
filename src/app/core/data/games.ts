@@ -36,5 +36,14 @@ export const GAMES: readonly Game[] = [
     logo: 'images/games/lorcana.png',
     icon: 'images/games/lorcana-icon.png',
     tagline: 'Disney Lorcana TCG'
+  },
+  {
+    id: 'pokemon',
+    name: 'Pokémon',
+    description: 'Metagame Standard, listas ganadoras y exportación PTCGL.',
+    path: '/pokemon',
+    logo: 'images/games/pokemon.png',
+    icon: 'images/games/pokemon-icon.png',
+    tagline: 'Pokémon Trading Card Game'
   }
 ];
