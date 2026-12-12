@@ -75,6 +75,20 @@
         <span class="tab-count-badge tabular-nums">{{ currentDeck.matchups.length }}</span>
       </button>
 
+      @if (currentDeck.decklist) {
+        <button
+          type="button"
+          class="guide-tab-btn touch-target"
+          [class.active]="activeSection() === 'decklist'"
+          (click)="setActiveSection('decklist')"
+          role="tab"
+          [attr.aria-selected]="activeSection() === 'decklist'"
+        >
+          <span>Lista de Cartas</span>
+          <span class="tab-count-badge tabular-nums">{{ mainDeckCount() }}</span>
+        </button>
+      }
+
       @if (currentDeck.proTips && currentDeck.proTips.length > 0) {
         <button
           type="button"
@@ -207,7 +221,7 @@
                 @if (matchup.inCards.length > 0) {
                   <ul class="cards-change-list">
                     @for (c of matchup.inCards; track c.cardName) {
-                      <li class="change-item">
+                      <li class="change-item" [appRiftboundCardHover]="c.cardName">
                         <div class="change-head">
                           <span class="change-qty">+{{ c.quantity }}</span>
                           <strong class="change-name">{{ c.cardName }}</strong>
@@ -231,7 +245,7 @@
                 @if (matchup.outCards.length > 0) {
                   <ul class="cards-change-list">
                     @for (c of matchup.outCards; track c.cardName) {
-                      <li class="change-item">
+                      <li class="change-item" [appRiftboundCardHover]="c.cardName">
                         <div class="change-head">
                           <span class="change-qty-out">−{{ c.quantity }}</span>
                           <strong class="change-name">{{ c.cardName }}</strong>
@@ -264,7 +278,18 @@
       </section>
     }
 
-    <!-- SECCIÓN 2: CONSEJOS CLAVE -->
+    <!-- SECCIÓN 2: LISTA DE CARTAS (DECKLIST) -->
+    @if (activeSection() === 'decklist' && currentDeck.decklist; as dl) {
+      <app-riftbound-decklist
+        [champion]="currentDeck.champion"
+        [decklist]="dl"
+        [decklistUrl]="currentDeck.decklistUrl"
+        [decklistSource]="currentDeck.decklistSource"
+        [decklistEvent]="currentDeck.decklistEvent"
+      />
+    }
+
+    <!-- SECCIÓN 3: CONSEJOS CLAVE -->
     @if (activeSection() === 'tips') {
       <section class="tips-master-section">
         <h2 class="sub-title">Consejos Clave · {{ currentDeck.champion }}</h2>
@@ -287,9 +312,11 @@
         <p class="section-subtext">Cartas flexibles y ajustes de banquillo según el entorno local de Riftbound:</p>
         <div class="maybe-cards-grid">
           @for (card of currentDeck.maybeboard; track card.name) {
-            <app-card [title]="card.name">
-              <p class="maybe-note">{{ card.note }}</p>
-            </app-card>
+            <div [appRiftboundCardHover]="card.name">
+              <app-card [title]="card.name">
+                <p class="maybe-note">{{ card.note }}</p>
+              </app-card>
+            </div>
           }
         </div>
       </section>
@@ -304,4 +331,7 @@
       </a>
     </div>
   }
+
+  <!-- Vista previa flotante de carta (hover en escritorio / tap en móvil) -->
+  <app-riftbound-card-preview />
 </div>

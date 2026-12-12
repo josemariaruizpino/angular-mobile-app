@@ -14,10 +14,79 @@ describe('RiftboundService', () => {
     expect(service.decks().length).toBeGreaterThanOrEqual(20);
   });
 
-  it('should ensure every Riftbound champion has at least 10 matchups', () => {
+  it('should ensure every Riftbound champion has at least 10 matchups and a complete decklist', () => {
     const decks = service.decks();
     expect(decks.length).toBeGreaterThanOrEqual(20);
     expect(decks.every((d) => d.matchups.length >= 10)).toBeTrue();
+    expect(
+      decks.every(
+        (d) =>
+          !!d.decklist &&
+          d.decklist.units.length > 0 &&
+          d.decklist.battlefields.length === 3 &&
+          d.decklist.runes.length > 0 &&
+          d.decklist.sideboard.length > 0
+      )
+    ).toBeTrue();
+  });
+
+  it('should not contain any banned Standard Constructed cards or battlefields', () => {
+    const bannedKeys = new Set([
+      'rivenbrokenblade',
+      'nocturnehorrifying',
+      'zhonyashourglass',
+      'stellacornherder',
+      'rhasathesunderer',
+      'brynhirthundersong',
+      'dazzlingaurora',
+      'baitedhook',
+      'ekkorecurrent',
+      'stackeddeck',
+      'stealthypursuer',
+      'calledshot',
+      'dravenvanquisher',
+      'fightorflight',
+      'scrapheap',
+      'emperorsdais',
+      'starspring',
+      'thearenasgreatest',
+      'aspirantsclimb',
+      'thedreamingtree',
+      'obeliskofpower',
+      'reaversrow'
+    ]);
+    const normalize = (s: string) =>
+      s
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '');
+
+    const violations: string[] = [];
+    for (const deck of service.decks()) {
+      const dl = deck.decklist;
+      const allNames = [
+        ...deck.keyCards,
+        ...deck.sideboardCards,
+        ...deck.battlefields,
+        ...(dl
+          ? [
+              dl.champion,
+              ...dl.units.map((c) => c.name),
+              ...dl.spells.map((c) => c.name),
+              ...dl.gears.map((c) => c.name),
+              ...dl.battlefields.map((c) => c.name),
+              ...dl.sideboard.map((c) => c.name)
+            ]
+          : [])
+      ];
+      for (const name of allNames) {
+        if (bannedKeys.has(normalize(name))) {
+          violations.push(`${deck.champion}: ${name}`);
+        }
+      }
+    }
+    expect(violations).toEqual([]);
   });
 
   it('should include Tier 2 champions Rek\'Sai, Ezreal, and Nasus with full guides', () => {

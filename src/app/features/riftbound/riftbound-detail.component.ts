@@ -1,19 +1,32 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RiftboundService } from '../../core/services/riftbound.service';
+import { RiftboundCardImagesService } from '../../core/services/riftbound-card-images.service';
+import { DecklistCard } from '../../core/models/riftbound.model';
 import { CardComponent } from '../../shared/components/card/card.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
+import { RiftboundDecklistComponent } from './riftbound-decklist.component';
+import { RiftboundCardHoverDirective } from './riftbound-card-hover.directive';
+import { RiftboundCardPreviewComponent } from './riftbound-card-preview.component';
 
 @Component({
   selector: 'app-riftbound-detail',
   standalone: true,
-  imports: [RouterLink, CardComponent, IconComponent],
+  imports: [
+    RouterLink,
+    CardComponent,
+    IconComponent,
+    RiftboundDecklistComponent,
+    RiftboundCardHoverDirective,
+    RiftboundCardPreviewComponent
+  ],
   templateUrl: './riftbound-detail.component.html',
   styleUrl: './riftbound-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class RiftboundDetailComponent {
+export class RiftboundDetailComponent implements OnDestroy {
   private readonly riftboundService = inject(RiftboundService);
+  private readonly cardImages = inject(RiftboundCardImagesService);
 
   readonly slug = input.required<string>();
 
@@ -32,10 +45,21 @@ export class RiftboundDetailComponent {
 
   readonly matchupQuery = signal<string>('');
   readonly selectedDifficulty = signal<string>('all');
-  readonly activeSection = signal<'matchups' | 'tips' | 'maybeboard'>('matchups');
+  readonly activeSection = signal<'matchups' | 'decklist' | 'tips' | 'maybeboard'>('matchups');
   readonly selectedMatchupIndex = signal<number>(0);
 
   readonly deck = computed(() => this.riftboundService.getDeckBySlug(this.slug()));
+
+  readonly mainDeckCount = computed(() => {
+    const dl = this.deck()?.decklist;
+    if (!dl) return 0;
+    return this.sumCards(dl.units) + this.sumCards(dl.spells) + this.sumCards(dl.gears);
+  });
+
+  sumCards(cards: DecklistCard[] | undefined): number {
+    if (!cards) return 0;
+    return cards.reduce((acc, c) => acc + c.quantity, 0);
+  }
 
   readonly filteredMatchups = computed(() => {
     const currentDeck = this.deck();
@@ -76,7 +100,12 @@ export class RiftboundDetailComponent {
     this.selectedMatchupIndex.set(0);
   }
 
-  setActiveSection(section: 'matchups' | 'tips' | 'maybeboard'): void {
+  setActiveSection(section: 'matchups' | 'decklist' | 'tips' | 'maybeboard'): void {
+    this.cardImages.clear();
     this.activeSection.set(section);
+  }
+
+  ngOnDestroy(): void {
+    this.cardImages.clear();
   }
 }
