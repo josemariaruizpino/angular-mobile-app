@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { RiftboundCatalogCard } from '../models/collection.model';
-import { CollectionService } from './collection.service';
+import { CollectionService, normalizeRiftboundCardName } from './collection.service';
 
 describe('CollectionService', () => {
   let service: CollectionService;
@@ -77,5 +77,29 @@ describe('CollectionService', () => {
     expect(csv).toContain('ID,Name,Set,Rarity,Normal,Foil,EstValueEUR');
     expect(csv).toContain('UNL-131,"Abandon","Unleashed",Uncommon,2,1,3.50');
     expect(csv).toContain('OGN-001,"Irelia","Origins",Epic,1,0,10.00');
+  });
+
+  it('should aggregate owned copies by normalized card name across multiple printings', () => {
+    const multiPrintCatalog: RiftboundCatalogCard[] = [
+      ...sampleCatalog,
+      {
+        id: 'OGN-131',
+        name: 'Abandon',
+        set: 'Origins',
+        setCode: 'OGN',
+        domains: ['Chaos'],
+        type: 'Spell',
+        rarity: 'Uncommon',
+        image: 'https://static.dotgg.gg/riftbound/cards/OGN-131.webp'
+      }
+    ];
+
+    service.setQuantity('UNL-131', 'normal', 1);
+    service.setQuantity('UNL-131', 'foil', 1);
+    service.setQuantity('OGN-131', 'normal', 2);
+
+    const byName = service.buildOwnedByNameMap(multiPrintCatalog);
+    expect(byName.get(normalizeRiftboundCardName('Abandon'))).toBe(4);
+    expect(byName.get(normalizeRiftboundCardName('Irelia'))).toBeUndefined();
   });
 });

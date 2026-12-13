@@ -142,6 +142,10 @@ export const TRANSLATIONS = {
     'riftbound.groupUnits': 'Unidades',
     'riftbound.groupSpells': 'Hechizos',
     'riftbound.groupGears': 'Gears / Equipo',
+    'riftbound.compareCollection': 'Comparar con mi colección',
+    'riftbound.compareActive': 'Ocultar comparativa',
+    'riftbound.compareMissingCount': '{count} faltantes',
+    'riftbound.goToCollection': 'Ir a Mi Colección',
 
     // Cyberpunk
     'cyberpunk.title': 'Cyberpunk · Metagame',
@@ -485,6 +489,10 @@ export const TRANSLATIONS = {
     'riftbound.groupUnits': 'Units',
     'riftbound.groupSpells': 'Spells',
     'riftbound.groupGears': 'Gear / Equipment',
+    'riftbound.compareCollection': 'Compare with my collection',
+    'riftbound.compareActive': 'Hide comparison',
+    'riftbound.compareMissingCount': '{count} missing',
+    'riftbound.goToCollection': 'Go to My Collection',
 
     // Cyberpunk
     'cyberpunk.title': 'Cyberpunk · Metagame',

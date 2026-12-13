@@ -12,6 +12,14 @@ const GUEST_COLLECTION_KEY = 'fdp_collection_riftbound_guest';
 const USER_COLLECTION_PREFIX = 'fdp_collection_riftbound_user_';
 const MAX_COPIES_PER_VARIANT = 99;
 
+export function normalizeRiftboundCardName(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -132,6 +140,26 @@ export class CollectionService {
       }
     }
     return Math.round(total * 100) / 100;
+  }
+
+  /**
+   * Suma las copias en propiedad (Normal + Foil) agrupadas por nombre normalizado de carta,
+   * sumando todas las ediciones/versiones de la misma carta en el catálogo.
+   */
+  buildOwnedByNameMap(catalog: readonly RiftboundCatalogCard[]): Map<string, number> {
+    const owned = this._cards();
+    const byName = new Map<string, number>();
+
+    for (const card of catalog) {
+      const entry = owned[card.id];
+      if (!entry) continue;
+      const qty = entry.normal + entry.foil;
+      if (qty <= 0) continue;
+      const key = normalizeRiftboundCardName(card.name);
+      byName.set(key, (byName.get(key) ?? 0) + qty);
+    }
+
+    return byName;
   }
 
   exportCsv(catalog: readonly RiftboundCatalogCard[]): string {
