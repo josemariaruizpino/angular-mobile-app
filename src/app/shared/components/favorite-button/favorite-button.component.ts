@@ -19,7 +19,7 @@ import { IconComponent } from '../icon/icon.component';
       [title]="ariaLabel()"
       (click)="onToggle($event)"
     >
-      <app-icon [name]="isFavorite() ? 'star-filled' : 'star'" [size]="variant() === 'pill' ? 16 : 18" />
+      <app-icon [name]="isFavorite() ? 'heart-filled' : 'heart'" [size]="variant() === 'pill' ? 16 : 18" />
       @if (variant() === 'pill') {
         <span class="fav-label">{{ pillLabel() }}</span>
       }
@@ -70,8 +70,6 @@ import { IconComponent } from '../icon/icon.component';
         font-family: var(--font-display);
         font-size: 0.875rem;
         font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
 
         &:hover {
           border-color: #d99b00;

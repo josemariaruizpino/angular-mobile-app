@@ -202,14 +202,13 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
     .legal-header {
       margin: 16px 0 24px;
       padding-bottom: 16px;
-      border-bottom: 2px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .legal-tag {
       font-family: var(--font-display);
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
       color: var(--accent);
     }
 
@@ -218,7 +217,6 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       font-family: var(--font-display);
       font-size: clamp(1.75rem, 4.5vw, 2.25rem);
       font-weight: 800;
-      text-transform: uppercase;
       color: var(--text-primary);
     }
 
@@ -243,10 +241,8 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       h2 {
         margin: 0 0 10px;
         font-family: var(--font-display);
-        font-size: 1.15rem;
+        font-size: 1.0625rem;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
         color: var(--text-primary);
       }
 

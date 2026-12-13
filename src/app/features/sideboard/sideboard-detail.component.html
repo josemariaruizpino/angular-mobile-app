@@ -1,334 +1,107 @@
-<div class="mobile-container">
-  @if (deck(); as currentDeck) {
-    <!-- Barra superior de navegación -->
-    <div class="detail-nav-bar">
-      <a
-        routerLink="/sideboard"
-        class="back-btn touch-target"
-        aria-label="Volver a lista de mazos de Sideboard"
-      >
-        <app-icon name="arrow-left" [size]="20" />
-        <span>{{ 'sideboard.allDecks' | t }}</span>
-      </a>
+<div class="mobile-container guide">
+  @if (deck(); as current) {
+    <div class="guide__nav">
+      <app-back-link link="/sideboard" [target]="'sideboard.allDecks' | t" />
       <app-favorite-button
         game="magic"
-        [slug]="currentDeck.slug"
-        [name]="currentDeck.name"
-        [subtitle]="(currentDeck.format || 'pauper').toUpperCase() + ' · ' + currentDeck.archetypeType"
-        [imageUrl]="currentDeck.imageUrl"
-        [route]="'/sideboard/' + currentDeck.slug"
+        [slug]="current.slug"
+        [name]="current.name"
+        [subtitle]="(current.format || 'pauper').toUpperCase() + ' · ' + current.archetypeType"
+        [imageUrl]="current.imageUrl"
+        [route]="'/sideboard/' + current.slug"
         variant="pill"
       />
-      <!-- <div class="header-badges">
-        @if (currentDeck.author) {
-          <span class="author-badge">Guía por {{ currentDeck.author }}</span>
-        }
-        <span class="meta-badge-top">{{ currentDeck.metaPercentage }} Meta</span>
-      </div> -->
     </div>
 
-    <!-- Cabecera del mazo Hero -->
-    <header class="deck-hero-header">
-      <div class="hero-image-wrap">
-        <img
-          [src]="currentDeck.imageUrl"
-          [alt]="currentDeck.name"
-          class="hero-img"
-        />
-        <div class="hero-overlay"></div>
-        <div class="hero-info">
-          <div class="hero-tags">
-            <span class="badge-type">{{ currentDeck.archetypeType }}</span>
-            <div class="color-tags">
-              @for (c of currentDeck.colors; track c) {
-                <span class="color-pip" [class]="'mana-' + c">{{ c }}</span>
-              }
-            </div>
-            @if (currentDeck.decklistUrl) {
-              <a
-                [href]="currentDeck.decklistUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="external-deck-link"
-              >
-                {{ 'common.viewOn' | t:{ source: 'MTGGoldfish' } }}
-              </a>
-            }
-          </div>
-          <h1 class="hero-title">{{ currentDeck.name }}</h1>
-        </div>
+    <header class="guide__hero">
+      <img class="guide__art" [src]="current.imageUrl" alt="" />
+      <div class="guide__identity">
+        <h1 class="guide__name">
+          {{ current.name }}
+        </h1>
+        <ul class="guide__facts">
+          <li class="guide__fact">{{ current.metaPercentage }} {{ 'riftbound.metaShare' | t }}</li>
+          <li class="guide__fact">{{ current.archetypeType }}</li>
+          @for (item of current.colors; track item) {
+            <li class="guide__fact guide__fact--swatch" [class]="'guide__fact--' + item.toLowerCase()">{{ item }}</li>
+          }
+        </ul>
       </div>
     </header>
 
-    <!-- Pestañas de Navegación de la Guía -->
-    <nav class="guide-nav-tabs" role="tablist">
-      <button
-        type="button"
-        class="guide-tab-btn touch-target"
-        [class.active]="activeSection() === 'matchups'"
-        (click)="setActiveSection('matchups')"
-        role="tab"
-        [attr.aria-selected]="activeSection() === 'matchups'"
-      >
-        <span>{{ 'common.matchups' | t }}</span>
-        <span class="tab-count-badge tabular-nums">{{ currentDeck.matchups.length }}</span>
-      </button>
-
-      @if (decklist()) {
-        <button
-          type="button"
-          class="guide-tab-btn touch-target"
-          [class.active]="activeSection() === 'decklist'"
-          (click)="setActiveSection('decklist')"
-          role="tab"
-          [attr.aria-selected]="activeSection() === 'decklist'"
-        >
-          <span>{{ 'common.decklist' | t }}</span>
-          <span class="tab-count-badge tabular-nums">{{ mainDeckCount() }}</span>
-        </button>
+    <details class="sheet">
+      <summary class="sheet__summary">
+        {{ 'guide.deckSheet' | t }}
+        <app-icon name="chevron-right" [size]="18" class="sheet__chevron" />
+      </summary>
+      <p class="sheet__intro">{{ current.description }}</p>
+      @if (current.decklistUrl) {
+        <a class="sheet__link" [href]="current.decklistUrl" target="_blank" rel="noopener noreferrer">
+          {{ 'common.viewOn' | t:{ source: 'MTGGoldfish' } }}
+        </a>
       }
+    </details>
 
-      @if (currentDeck.proTips && currentDeck.proTips.length > 0) {
+    <nav class="tabs" [attr.aria-label]="'riftbound.guideSections' | t">
+      @for (tab of tabs(); track tab.id) {
         <button
           type="button"
-          class="guide-tab-btn touch-target"
-          [class.active]="activeSection() === 'tips'"
-          (click)="setActiveSection('tips')"
-          role="tab"
-          [attr.aria-selected]="activeSection() === 'tips'"
+          class="tabs__tab"
+          [class.tabs__tab--active]="activeSection() === tab.id"
+          [attr.aria-current]="activeSection() === tab.id ? 'true' : null"
+          (click)="setActiveSection(tab.id)"
         >
-          <span>{{ 'common.keyTips' | t }}</span>
-        </button>
-      }
-
-      @if (currentDeck.maybeboard && currentDeck.maybeboard.length > 0) {
-        <button
-          type="button"
-          class="guide-tab-btn touch-target"
-          [class.active]="activeSection() === 'maybeboard'"
-          (click)="setActiveSection('maybeboard')"
-          role="tab"
-          [attr.aria-selected]="activeSection() === 'maybeboard'"
-        >
-          <span>{{ 'common.maybeboard' | t }}</span>
+          {{ tab.labelKey | t }}
         </button>
       }
     </nav>
 
-    <!-- SECCIÓN 1: EMPAREJAMIENTOS (MATCHUPS) -->
-    @if (activeSection() === 'matchups') {
-      <section class="matchups-section">
-        <!-- Buscador de emparejamientos rápido para móvil -->
-        <div class="matchup-search-box">
-          <app-icon name="search" [size]="16" class="search-icon" />
-          <input
-            type="search"
-            class="matchup-input"
-            [placeholder]="'sideboard.searchMatchup' | t"
-            [value]="matchupQuery()"
-            (input)="onMatchupSearch($event)"
-            aria-label="Buscar emparejamiento específico"
-          />
-        </div>
-
-        <!-- Filtros de dificultad -->
-        <div class="difficulty-filters" role="tablist">
-          <button
-            type="button"
-            class="diff-filter-chip touch-target"
-            [class.active]="selectedDifficulty() === 'all'"
-            (click)="setDifficultyFilter('all')"
-          >
-            {{ 'common.all' | t }} ({{ currentDeck.matchups.length }})
-          </button>
-          <button
-            type="button"
-            class="diff-filter-chip touch-target chip-favorable"
-            [class.active]="selectedDifficulty() === 'favorable'"
-            (click)="setDifficultyFilter('favorable')"
-          >
-            {{ 'common.favorable' | t }}
-          </button>
-          <button
-            type="button"
-            class="diff-filter-chip touch-target chip-even"
-            [class.active]="selectedDifficulty() === 'even'"
-            (click)="setDifficultyFilter('even')"
-          >
-            {{ 'common.even' | t }}
-          </button>
-          <button
-            type="button"
-            class="diff-filter-chip touch-target chip-unfavorable"
-            [class.active]="selectedDifficulty() === 'unfavorable'"
-            (click)="setDifficultyFilter('unfavorable')"
-          >
-            {{ 'common.unfavorable' | t }}
-          </button>
-        </div>
-
-        <!-- Selector horizontal de emparejamientos filtrados -->
-        <div class="matchup-tabs" role="tablist" aria-label="Seleccionar emparejamiento">
-          @for (m of filteredMatchups(); track m.vsDeckName; let idx = $index) {
-            <button
-              type="button"
-              class="matchup-tab-btn touch-target"
-              [class.active]="selectedMatchupIndex() === idx"
-              (click)="selectMatchup(idx)"
-              role="tab"
-              [attr.aria-selected]="selectedMatchupIndex() === idx"
-            >
-              <span class="diff-mark" [class]="'mark-' + m.difficulty" aria-hidden="true">{{ m.difficulty === 'favorable' ? '1' : m.difficulty === 'even' ? 'X' : '2' }}</span>
-              <span>vs {{ m.vsDeckName }}</span>
-            </button>
-          } @empty {
-            <div class="empty-chip-msg">{{ 'common.noMatchupsFor' | t:{ query: matchupQuery() } }}</div>
-          }
-        </div>
-
-        <!-- Detalle del Matchup Activo -->
-        @if (currentMatchup(); as matchup) {
-          <article class="matchup-detail-card" aria-live="polite">
-            <!-- Cabecera del Matchup con Dificultad y Rol -->
-            <div class="matchup-header">
-              <div>
-                <h2 class="vs-title"><span class="vs-prefix">{{ 'sideboard.vsPrefix' | t }}</span> {{ matchup.vsDeckName }}</h2>
-              </div>
-              <div class="matchup-status-badges">
-                @if (matchup.role) {
-                  <span class="role-pill">{{ matchup.role }}</span>
-                }
-                <span
-                  class="mark-1x2"
-                  [class]="'is-' + matchup.difficulty"
-                  role="img"
-                  [attr.aria-label]="'Emparejamiento ' + (matchup.difficulty === 'favorable' ? 'favorable' : matchup.difficulty === 'even' ? 'igualado' : 'desfavorable')"
-                >
-                  <span class="cell" [class.on]="matchup.difficulty === 'favorable'">1</span>
-                  <span class="cell" [class.on]="matchup.difficulty === 'even'">X</span>
-                  <span class="cell" [class.on]="matchup.difficulty === 'unfavorable'">2</span>
-                </span>
-              </div>
-            </div>
-
-            <!-- Tabla de Cambios: IN vs OUT -->
-            <div class="in-out-grid">
-              <!-- Entran (IN) -->
-              <div class="in-box">
-                <div class="box-header in-header">
-                  <span class="box-action-icon">+</span>
-                  <span class="box-title">{{ 'common.in' | t }}</span>
-                </div>
-                @if (matchup.inCards.length > 0) {
-                  <ul class="cards-change-list">
-                    @for (c of matchup.inCards; track c.cardName) {
-                      <li class="change-item">
-                        <div class="change-head">
-                          <span class="change-qty">+{{ c.quantity }}</span>
-                          <strong class="change-name">{{ c.cardName }}</strong>
-                        </div>
-                        @if (c.reason) {
-                          <p class="change-reason">{{ c.reason }}</p>
-                        }
-                      </li>
-                    }
-                  </ul>
-                } @else {
-                  <p class="no-changes-text">{{ 'common.noChanges' | t }}</p>
-                }
-              </div>
-
-              <!-- Salen (OUT) -->
-              <div class="out-box">
-                <div class="box-header out-header">
-                  <span class="box-action-icon">−</span>
-                  <span class="box-title">{{ 'common.out' | t }}</span>
-                </div>
-                @if (matchup.outCards.length > 0) {
-                  <ul class="cards-change-list">
-                    @for (c of matchup.outCards; track c.cardName) {
-                      <li class="change-item">
-                        <div class="change-head">
-                          <span class="change-qty-out">−{{ c.quantity }}</span>
-                          <strong class="change-name">{{ c.cardName }}</strong>
-                        </div>
-                        @if (c.reason) {
-                          <p class="change-reason">{{ c.reason }}</p>
-                        }
-                      </li>
-                    }
-                  </ul>
-                } @else {
-                  <p class="no-changes-text">{{ 'common.noChanges' | t }}</p>
-                }
-              </div>
-            </div>
-
-            <!-- Consejos Tácticos de la Partida -->
-            @if (matchup.gameplayTips.length > 0) {
-              <div class="tips-box">
-                <h3 class="tips-title">{{ 'common.matchupKeys' | t }}</h3>
-                <ul class="tips-list">
-                  @for (tip of matchup.gameplayTips; track tip) {
-                    <li>{{ tip }}</li>
-                  }
-                </ul>
-              </div>
-            }
-          </article>
+    @switch (activeSection()) {
+      @case ('matchups') {
+        <app-matchups
+          [deckId]="current.id"
+          [matchups]="current.matchups"
+          searchKey="sideboard.searchMatchup"
+        />
+      }
+      @case ('decklist') {
+        @if (decklist(); as list) {
+          <app-magic-decklist [deckName]="current.name" [decklist]="list" />
         }
-      </section>
-    }
-
-    <!-- SECCIÓN 1B: LISTA DE CARTAS (MAIN + SIDEBOARD) -->
-    @if (activeSection() === 'decklist' && decklist(); as currentDecklist) {
-      <app-magic-decklist
-        [deckName]="currentDeck.name"
-        [decklist]="currentDecklist"
-      />
-    }
-
-    <!-- SECCIÓN 2: 7 REGLAS DE ORO DE MISTER TWIN -->
-    @if (activeSection() === 'tips') {
-      <section class="tips-master-section">
-        <h2 class="sub-title">{{ 'common.keyTips' | t }}</h2>
-        <p class="section-subtext">{{ 'sideboard.tipsSubtitle' | t:{ name: currentDeck.name } }}</p>
-        <div class="pro-tips-list">
-          @for (tip of currentDeck.proTips; track tip; let idx = $index) {
-            <div class="pro-tip-card">
-              <div class="tip-number">{{ idx + 1 }}</div>
-              <p class="tip-text">{{ tip }}</p>
-            </div>
-          }
-        </div>
-      </section>
-    }
-
-    <!-- SECCIÓN 3: MAYBEBOARD & CONSIDERACIONES -->
-    @if (activeSection() === 'maybeboard') {
-      <section class="maybeboard-section">
-        <h2 class="sub-title">{{ 'common.maybeboard' | t }}</h2>
-        <p class="section-subtext">{{ 'sideboard.maybeSubtitle' | t }}</p>
-        <div class="maybe-cards-grid">
-          @for (card of currentDeck.maybeboard; track card.name) {
-            <app-card [title]="card.name">
-              <p class="maybe-note">{{ card.note }}</p>
-            </app-card>
-          }
-        </div>
-      </section>
+      }
+      @case ('tips') {
+        <section class="notes">
+          <h2 class="notes__title">{{ 'common.keyTips' | t }}</h2>
+          <p class="notes__intro">{{ 'sideboard.tipsSubtitle' | t:{ name: current.name } }}</p>
+          <ol class="notes__list">
+            @for (tip of current.proTips; track tip) {
+              <li class="notes__item">{{ tip }}</li>
+            }
+          </ol>
+        </section>
+      }
+      @case ('maybeboard') {
+        <section class="notes">
+          <h2 class="notes__title">{{ 'common.maybeboard' | t }}</h2>
+          <p class="notes__intro">{{ 'sideboard.maybeSubtitle' | t }}</p>
+          <ul class="notes__list notes__list--cards">
+            @for (card of current.maybeboard; track card.name) {
+              <li class="notes__item">
+                <button type="button" class="notes__card" [appCardPreviewHover]="card.name">{{ card.name }}</button>
+                <p>{{ card.note }}</p>
+              </li>
+            }
+          </ul>
+        </section>
+      }
     }
   } @else {
-    <!-- Estado de no encontrado -->
-    <div class="empty-state">
-      <app-icon name="info" [size]="36" class="empty-icon" />
-      <h2 class="empty-title">{{ 'sideboard.notFoundTitle' | t }}</h2>
-      <p class="empty-text">{{ 'sideboard.notFoundText' | t:{ slug: slug() } }}</p>
-      <a routerLink="/sideboard" class="btn-return touch-target">
-        {{ 'sideboard.returnBtn' | t }}
-      </a>
+    <div class="guide__missing">
+      <h1 class="guide__name">{{ 'sideboard.notFoundTitle' | t }}</h1>
+      <p>{{ 'sideboard.notFoundText' | t:{ slug: slug() } }}</p>
+      <a routerLink="/sideboard" class="guide__return touch-target">{{ 'sideboard.returnBtn' | t }}</a>
     </div>
   }
-</div>
 
-<app-magic-card-preview />
+  <app-magic-card-preview />
+</div>

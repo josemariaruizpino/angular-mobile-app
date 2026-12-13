@@ -6,7 +6,6 @@ import { RiftboundService } from './riftbound.service';
 import { CyberpunkService } from './cyberpunk.service';
 import { LorcanaService } from './lorcana.service';
 import { PokemonService } from './pokemon.service';
-import { PlayersService } from './players.service';
 
 describe('LanguageService', () => {
   let service: LanguageService;
@@ -44,13 +43,12 @@ describe('LanguageService', () => {
     expect(enKeys).toEqual(esKeys);
   });
 
-  it('should translate deck descriptions, matchups and player bios across all 5 games when switching to EN', () => {
+  it('should translate deck descriptions, and matchups across all 5 games when switching to EN', () => {
     const sideboard = TestBed.inject(SideboardService);
     const riftbound = TestBed.inject(RiftboundService);
     const cyberpunk = TestBed.inject(CyberpunkService);
     const lorcana = TestBed.inject(LorcanaService);
     const pokemon = TestBed.inject(PokemonService);
-    const players = TestBed.inject(PlayersService);
 
     service.setLanguage('es');
     const esMagicDesc = sideboard.decks()[0].description;
@@ -58,7 +56,6 @@ describe('LanguageService', () => {
     const esCpDesc = cyberpunk.decks()[0].description;
     const esLorDesc = lorcana.decks()[0].description;
     const esPkmDesc = pokemon.decks()[0].description;
-    const esPlayerBio = players.players()[0].bio;
 
     service.setLanguage('en');
     expect(sideboard.decks()[0].description).not.toBe(esMagicDesc);
@@ -66,7 +63,6 @@ describe('LanguageService', () => {
     expect(cyberpunk.decks()[0].description).not.toBe(esCpDesc);
     expect(lorcana.decks()[0].description).not.toBe(esLorDesc);
     expect(pokemon.decks()[0].description).not.toBe(esPkmDesc);
-    expect(players.players()[0].bio).not.toBe(esPlayerBio);
 
     // Verify all Magic, Riftbound, Cyberpunk, Lorcana and Pokémon deck descriptions differ in EN
     for (const d of riftbound.decks()) {

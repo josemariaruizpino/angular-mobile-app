@@ -1,0 +1,21 @@
+@use '../settings-section' as settings;
+
+@include settings.section;
+@include settings.panel-rows;
+
+.standards {
+  list-style: none;
+
+  &__item {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    color: var(--mark-favorable);
+  }
+}

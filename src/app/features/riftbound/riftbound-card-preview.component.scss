@@ -1,0 +1,69 @@
+.card-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: var(--overlay-bg);
+  animation: card-preview-in 0.14s var(--ease-out);
+
+  &__dialog {
+    width: min(340px, 100%);
+    overflow: hidden;
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.875rem;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  &__close {
+    min-width: 44px;
+    color: var(--text-primary);
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    &--landscape {
+      max-height: 75dvh;
+      object-fit: contain;
+    }
+  }
+
+  &__float {
+    position: fixed;
+    z-index: 1200;
+    width: 248px;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    pointer-events: none;
+
+    &--landscape {
+      width: 330px;
+    }
+  }
+}
+
+@keyframes card-preview-in {
+  from {
+    opacity: 0;
+  }
+}

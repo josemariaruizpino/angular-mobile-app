@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RiftboundService } from '../../core/services/riftbound.service';
-import { RiftboundDomain } from '../../core/models/riftbound.model';
+import { RiftboundArchetype, RiftboundDomain } from '../../core/models/riftbound.model';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
 import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { splitDeckName } from '../../shared/components/matchups/deck-name';
 
 @Component({
   selector: 'app-riftbound',
@@ -18,35 +19,44 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 export class RiftboundComponent {
   readonly riftboundService = inject(RiftboundService);
 
-  readonly domains: readonly { id: RiftboundDomain | 'all'; label: string }[] = [
-    { id: 'all', label: 'Todos' },
-    { id: 'Calm', label: 'Calm' },
-    { id: 'Chaos', label: 'Chaos' },
-    { id: 'Fury', label: 'Fury' },
-    { id: 'Mind', label: 'Mind' },
-    { id: 'Order', label: 'Order' },
-    { id: 'Body', label: 'Body' }
-  ];
+  readonly domains: readonly RiftboundDomain[] = ['Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order'];
+  readonly styles: readonly RiftboundArchetype[] = ['Aggro', 'Tempo', 'Midrange', 'Control', 'Combo'];
 
-  readonly filters = [
-    { id: 'all', label: 'Todos' },
-    { id: 'Aggro', label: 'Aggro' },
-    { id: 'Tempo', label: 'Tempo' },
-    { id: 'Midrange', label: 'Midrange' },
-    { id: 'Control', label: 'Control' },
-    { id: 'Combo', label: 'Combo' }
-  ];
+  /** Leyendas filtradas, de más a menos jugada. */
+  readonly legends = computed(() => {
+    const maxShare = Math.max(...this.riftboundService.decks().map((d) => parseFloat(d.metaPercentage)));
+    return [...this.riftboundService.filteredDecks()]
+      .sort((a, b) => parseFloat(b.metaPercentage) - parseFloat(a.metaPercentage))
+      .map((deck) => ({
+        deck,
+        ...splitDeckName(deck.name),
+        shareRatio: parseFloat(deck.metaPercentage) / maxShare
+      }));
+  });
+
+  readonly hasFilters = computed(
+    () =>
+      !!this.riftboundService.searchQuery() ||
+      this.riftboundService.filterDomain() !== 'all' ||
+      this.riftboundService.filterArchetype() !== 'all'
+  );
 
   onSearch(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.riftboundService.setSearch(input.value);
+    this.riftboundService.setSearch((event.target as HTMLInputElement).value);
   }
 
-  setFilter(filterId: string): void {
-    this.riftboundService.setFilter(filterId);
+  /** Volver a pulsar un filtro activo lo desactiva. */
+  toggleStyle(style: RiftboundArchetype): void {
+    this.riftboundService.setFilter(this.riftboundService.filterArchetype() === style ? 'all' : style);
   }
 
-  setDomain(domain: RiftboundDomain | 'all'): void {
-    this.riftboundService.setDomain(domain);
+  toggleDomain(domain: RiftboundDomain): void {
+    this.riftboundService.setDomain(this.riftboundService.filterDomain() === domain ? 'all' : domain);
+  }
+
+  clearFilters(): void {
+    this.riftboundService.setSearch('');
+    this.riftboundService.setFilter('all');
+    this.riftboundService.setDomain('all');
   }
 }

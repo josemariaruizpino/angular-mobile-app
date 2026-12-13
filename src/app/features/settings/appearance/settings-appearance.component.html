@@ -1,0 +1,32 @@
+<section class="section">
+  <h2 class="section__heading">{{ 'drawer.language' | t }}</h2>
+  <div class="choices choices--two" role="group" [attr.aria-label]="'drawer.language' | t">
+    @for (language of languages; track language.id) {
+      <button
+        type="button"
+        class="choices__option"
+        [attr.aria-pressed]="languageService.lang() === language.id"
+        (click)="setLanguage(language.id)"
+      >
+        {{ language.label }}
+      </button>
+    }
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section__heading">{{ 'settings.appearance' | t }}</h2>
+  <div class="choices choices--three" role="group" [attr.aria-label]="'settings.appearance' | t">
+    @for (theme of themes; track theme.id) {
+      <button
+        type="button"
+        class="choices__option"
+        [attr.aria-pressed]="themeService.themeMode() === theme.id"
+        (click)="setTheme(theme.id)"
+      >
+        <app-icon [name]="theme.icon" [size]="20" />
+        {{ theme.labelKey | t }}
+      </button>
+    }
+  </div>
+</section>

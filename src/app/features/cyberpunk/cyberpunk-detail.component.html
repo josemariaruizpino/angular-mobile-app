@@ -1,301 +1,117 @@
-<div class="mobile-container">
-  @if (deck(); as currentDeck) {
-    <div class="detail-nav-bar">
-      <a
-        routerLink="/cyberpunk"
-        class="back-btn touch-target"
-        aria-label="Volver a lista de arquetipos de Cyberpunk TCG"
-      >
-        <app-icon name="arrow-left" [size]="20" />
-        <span>{{ 'cyberpunk.allArchetypes' | t }}</span>
-      </a>
+<div class="mobile-container guide">
+  @if (deck(); as current) {
+    <div class="guide__nav">
+      <app-back-link link="/cyberpunk" [target]="'cyberpunk.allArchetypes' | t" />
       <app-favorite-button
         game="cyberpunk"
-        [slug]="currentDeck.slug"
-        [name]="currentDeck.shortName"
-        [subtitle]="'Tier ' + currentDeck.tier + ' · RAM ' + currentDeck.ramCode"
-        [imageUrl]="currentDeck.imageUrl"
-        [route]="'/cyberpunk/' + currentDeck.slug"
+        [slug]="current.slug"
+        [name]="current.shortName"
+        [subtitle]="'Tier ' + current.tier + ' · RAM ' + current.ramCode"
+        [imageUrl]="current.imageUrl"
+        [route]="'/cyberpunk/' + current.slug"
         variant="pill"
       />
     </div>
 
-    <header class="deck-hero-header">
-      <div class="hero-image-wrap">
-        <img
-          [src]="currentDeck.imageUrl"
-          [alt]="currentDeck.shortName"
-          class="hero-img"
-        />
-        <div class="hero-info">
-          <div class="hero-tags">
-            <span class="badge-type">Tier {{ currentDeck.tier }} · {{ currentDeck.archetypeType }}</span>
-            <span class="badge-ram">RAM {{ currentDeck.ramCode }}</span>
-            <div class="cp-color-tags">
-              @for (color of currentDeck.colors; track color) {
-                <span class="cp-color-pip" [class]="'cp-color-' + color.toLowerCase()">{{ color }}</span>
-              }
-            </div>
-            @if (currentDeck.decklistUrl) {
-              <a
-                [href]="currentDeck.decklistUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="external-deck-link"
-              >
-                {{ 'common.viewOn' | t:{ source: currentDeck.decklistSource || 'Ripperdeck' } }}
-              </a>
-            }
-          </div>
-          <h1 class="hero-title">{{ currentDeck.shortName }}</h1>
-          <p class="hero-subtitle">{{ currentDeck.name }}</p>
-          <p class="hero-description">{{ currentDeck.description }}</p>
-        </div>
-      </div>
-
-      <!-- Ficha técnica de Cyberpunk TCG: Legends, RAM y Condición de Victoria -->
-      <div class="cp-meta-strip">
-        <div class="meta-cell meta-cell--wide">
-          <span class="meta-label">{{ 'cyberpunk.legendsTrio' | t:{ ram: currentDeck.ramCode } }}</span>
-          <p class="meta-value">{{ currentDeck.legendsSummary }}</p>
-        </div>
-        <div class="meta-cell meta-cell--wide">
-          <span class="meta-label">{{ 'cyberpunk.winCondition' | t }}</span>
-          <p class="meta-value">{{ currentDeck.winCondition }}</p>
-        </div>
+    <header class="guide__hero">
+      <img class="guide__art guide__art--card" [src]="current.imageUrl" alt="" />
+      <div class="guide__identity">
+        <h1 class="guide__name">
+          {{ current.shortName }}
+          <span class="guide__epithet">{{ current.name }}</span>
+        </h1>
+        <ul class="guide__facts">
+          <li class="guide__fact">Tier {{ current.tier }}</li>
+          <li class="guide__fact">{{ current.metaPercentage }} {{ 'riftbound.metaShare' | t }}</li>
+          <li class="guide__fact">{{ current.archetypeType }}</li>
+          <li class="guide__fact">RAM {{ current.ramCode }}</li>
+          @for (item of current.colors; track item) {
+            <li class="guide__fact guide__fact--swatch" [class]="'guide__fact--' + item.toLowerCase()">{{ item }}</li>
+          }
+        </ul>
       </div>
     </header>
 
-    <!-- Pestañas -->
-    <nav class="guide-nav-tabs" role="tablist">
-      <button
-        type="button"
-        class="guide-tab-btn touch-target"
-        [class.active]="activeSection() === 'matchups'"
-        (click)="setActiveSection('matchups')"
-        role="tab"
-        [attr.aria-selected]="activeSection() === 'matchups'"
-      >
-        <span>{{ 'common.matchups' | t }}</span>
-        <span class="tab-count-badge tabular-nums">{{ currentDeck.matchups.length }}</span>
-      </button>
-
-      <button
-        type="button"
-        class="guide-tab-btn touch-target"
-        [class.active]="activeSection() === 'decklist'"
-        (click)="setActiveSection('decklist')"
-        role="tab"
-        [attr.aria-selected]="activeSection() === 'decklist'"
-      >
-        <span>{{ 'common.decklist' | t }}</span>
-        <span class="tab-count-badge tabular-nums">{{ mainDeckCount() }}</span>
-      </button>
-
-      @if (currentDeck.proTips && currentDeck.proTips.length > 0) {
-        <button
-          type="button"
-          class="guide-tab-btn touch-target"
-          [class.active]="activeSection() === 'tips'"
-          (click)="setActiveSection('tips')"
-          role="tab"
-          [attr.aria-selected]="activeSection() === 'tips'"
-        >
-          <span>{{ 'common.keyTips' | t }}</span>
-        </button>
+    <details class="sheet">
+      <summary class="sheet__summary">
+        {{ 'guide.deckSheet' | t }}
+        <app-icon name="chevron-right" [size]="18" class="sheet__chevron" />
+      </summary>
+      <p class="sheet__intro">{{ current.description }}</p>
+      <dl class="sheet__data">
+        <dt class="sheet__term">{{ 'cyberpunk.legendsTrio' | t:{ ram: current.ramCode } }}</dt>
+        <dd>{{ current.legendsSummary }}</dd>
+        <dt class="sheet__term">{{ 'cyberpunk.winCondition' | t }}</dt>
+        <dd>{{ current.winCondition }}</dd>
+      </dl>
+      @if (current.decklistUrl) {
+        <a class="sheet__link" [href]="current.decklistUrl" target="_blank" rel="noopener noreferrer">
+          {{ 'common.viewOn' | t:{ source: current.decklistSource || 'Ripperdeck' } }}
+        </a>
       }
+    </details>
 
-      @if (currentDeck.maybeboard && currentDeck.maybeboard.length > 0) {
+    <nav class="tabs" [attr.aria-label]="'riftbound.guideSections' | t">
+      @for (tab of tabs(); track tab.id) {
         <button
           type="button"
-          class="guide-tab-btn touch-target"
-          [class.active]="activeSection() === 'maybeboard'"
-          (click)="setActiveSection('maybeboard')"
-          role="tab"
-          [attr.aria-selected]="activeSection() === 'maybeboard'"
+          class="tabs__tab"
+          [class.tabs__tab--active]="activeSection() === tab.id"
+          [attr.aria-current]="activeSection() === tab.id ? 'true' : null"
+          (click)="setActiveSection(tab.id)"
         >
-          <span>{{ 'common.maybeboard' | t }}</span>
+          {{ tab.labelKey | t }}
         </button>
       }
     </nav>
 
-    <!-- SECCIÓN 1: EMPAREJAMIENTOS -->
-    @if (activeSection() === 'matchups') {
-      <section class="matchups-section">
-        <div class="matchup-search-box">
-          <app-icon name="search" [size]="16" class="search-icon" />
-          <input
-            type="search"
-            class="matchup-input"
-            [placeholder]="'cyberpunk.searchMatchup' | t"
-            [value]="matchupQuery()"
-            (input)="onMatchupSearch($event)"
-            aria-label="Buscar emparejamiento específico"
-          />
-        </div>
-
-        <div class="difficulty-filters" role="tablist">
-          <button type="button" class="diff-filter-chip touch-target" [class.active]="selectedDifficulty() === 'all'" (click)="setDifficultyFilter('all')">
-            {{ 'common.all' | t }} ({{ currentDeck.matchups.length }})
-          </button>
-          <button type="button" class="diff-filter-chip touch-target chip-favorable" [class.active]="selectedDifficulty() === 'favorable'" (click)="setDifficultyFilter('favorable')">
-            {{ 'common.favorable' | t }}
-          </button>
-          <button type="button" class="diff-filter-chip touch-target chip-even" [class.active]="selectedDifficulty() === 'even'" (click)="setDifficultyFilter('even')">
-            {{ 'common.even' | t }}
-          </button>
-          <button type="button" class="diff-filter-chip touch-target chip-unfavorable" [class.active]="selectedDifficulty() === 'unfavorable'" (click)="setDifficultyFilter('unfavorable')">
-            {{ 'common.unfavorable' | t }}
-          </button>
-        </div>
-
-        <div class="matchup-tabs" role="tablist" aria-label="Seleccionar emparejamiento">
-          @for (m of filteredMatchups(); track m.vsDeckName; let idx = $index) {
-            <button
-              type="button"
-              class="matchup-tab-btn touch-target"
-              [class.active]="selectedMatchupIndex() === idx"
-              (click)="selectMatchup(idx)"
-              role="tab"
-              [attr.aria-selected]="selectedMatchupIndex() === idx"
-            >
-              <span class="diff-mark" [class]="'mark-' + m.difficulty" aria-hidden="true">{{ m.difficulty === 'favorable' ? '1' : m.difficulty === 'even' ? 'X' : '2' }}</span>
-              <span>vs {{ m.vsDeckName }}</span>
-            </button>
-          } @empty {
-            <div class="empty-chip-msg">{{ 'common.noMatchupsFor' | t:{ query: matchupQuery() } }}</div>
-          }
-        </div>
-
-        @if (currentMatchup(); as matchup) {
-          <article class="matchup-detail-card" aria-live="polite">
-            <div class="matchup-header">
-              <h2 class="vs-title"><span class="vs-prefix">{{ 'sideboard.vsPrefix' | t }}</span> {{ matchup.vsDeckName }}</h2>
-              <div class="matchup-status-badges">
-                @if (matchup.role) {
-                  <span class="role-pill">{{ matchup.role }}</span>
-                }
-                <span class="mark-1x2" [class]="'is-' + matchup.difficulty" role="img" [attr.aria-label]="'Emparejamiento ' + matchup.difficulty">
-                  <span class="cell" [class.on]="matchup.difficulty === 'favorable'">1</span>
-                  <span class="cell" [class.on]="matchup.difficulty === 'even'">X</span>
-                  <span class="cell" [class.on]="matchup.difficulty === 'unfavorable'">2</span>
-                </span>
-              </div>
-            </div>
-
-            <div class="in-out-grid">
-              <div class="in-box">
-                <div class="box-header in-header">
-                  <span class="box-action-icon">+</span>
-                  <span class="box-title">{{ 'common.in' | t }}</span>
-                </div>
-                @if (matchup.inCards.length > 0) {
-                  <ul class="cards-change-list">
-                    @for (c of matchup.inCards; track c.cardName) {
-                      <li class="change-item" [appCyberpunkCardHover]="c.cardName">
-                        <div class="change-head">
-                          <span class="change-qty">+{{ c.quantity }}</span>
-                          <strong class="change-name">{{ c.cardName }}</strong>
-                        </div>
-                        @if (c.reason) {
-                          <p class="change-reason">{{ c.reason }}</p>
-                        }
-                      </li>
-                    }
-                  </ul>
-                } @else {
-                  <p class="no-changes-text">{{ 'common.noChanges' | t }}</p>
-                }
-              </div>
-
-              <div class="out-box">
-                <div class="box-header out-header">
-                  <span class="box-action-icon">−</span>
-                  <span class="box-title">{{ 'common.out' | t }}</span>
-                </div>
-                @if (matchup.outCards.length > 0) {
-                  <ul class="cards-change-list">
-                    @for (c of matchup.outCards; track c.cardName) {
-                      <li class="change-item" [appCyberpunkCardHover]="c.cardName">
-                        <div class="change-head">
-                          <span class="change-qty-out">−{{ c.quantity }}</span>
-                          <strong class="change-name">{{ c.cardName }}</strong>
-                        </div>
-                        @if (c.reason) {
-                          <p class="change-reason">{{ c.reason }}</p>
-                        }
-                      </li>
-                    }
-                  </ul>
-                } @else {
-                  <p class="no-changes-text">{{ 'common.noChanges' | t }}</p>
-                }
-              </div>
-            </div>
-
-            @if (matchup.gameplayTips.length > 0) {
-              <div class="tips-box">
-                <h3 class="tips-title">{{ 'common.matchupKeys' | t }}</h3>
-                <ul class="tips-list">
-                  @for (tip of matchup.gameplayTips; track tip) {
-                    <li>{{ tip }}</li>
-                  }
-                </ul>
-              </div>
+    @switch (activeSection()) {
+      @case ('matchups') {
+        <app-matchups
+          [deckId]="current.id"
+          [matchups]="current.matchups"
+          searchKey="cyberpunk.searchMatchup"
+        />
+      }
+      @case ('decklist') {
+        <app-cyberpunk-decklist
+          [deckTitle]="current.shortName"
+          [decklist]="current.decklist"
+          [decklistUrl]="current.decklistUrl"
+          [decklistSource]="current.decklistSource"
+        />
+      }
+      @case ('tips') {
+        <section class="notes">
+          <h2 class="notes__title">{{ 'common.keyTips' | t }}</h2>
+          <p class="notes__intro">{{ 'cyberpunk.tipsSub' | t:{ name: current.name } }}</p>
+          <ol class="notes__list">
+            @for (tip of current.proTips; track tip) {
+              <li class="notes__item">{{ tip }}</li>
             }
-          </article>
-        }
-      </section>
-    }
-
-    <!-- SECCIÓN 2: LISTA DE CARTAS -->
-    @if (activeSection() === 'decklist') {
-      <app-cyberpunk-decklist
-        [deckTitle]="currentDeck.shortName"
-        [decklist]="currentDeck.decklist"
-        [decklistUrl]="currentDeck.decklistUrl"
-        [decklistSource]="currentDeck.decklistSource"
-      />
-    }
-
-    <!-- SECCIÓN 3: CONSEJOS CLAVE -->
-    @if (activeSection() === 'tips') {
-      <section class="tips-master-section">
-        <h2 class="sub-title">{{ 'common.keyTips' | t }} · {{ currentDeck.shortName }}</h2>
-        <p class="section-subtext">{{ 'cyberpunk.tipsSub' | t:{ name: currentDeck.name } }}</p>
-        <div class="pro-tips-list">
-          @for (tip of currentDeck.proTips; track tip; let idx = $index) {
-            <div class="pro-tip-card">
-              <div class="tip-number">{{ idx + 1 }}</div>
-              <p class="tip-text">{{ tip }}</p>
-            </div>
-          }
-        </div>
-      </section>
-    }
-
-    <!-- SECCIÓN 4: MAYBEBOARD -->
-    @if (activeSection() === 'maybeboard') {
-      <section class="maybeboard-section">
-        <h2 class="sub-title">{{ 'cyberpunk.maybeTitle' | t }}</h2>
-        <p class="section-subtext">{{ 'cyberpunk.maybeSub' | t }}</p>
-        <div class="maybe-cards-grid">
-          @for (card of currentDeck.maybeboard; track card.name) {
-            <div [appCyberpunkCardHover]="card.name">
-              <app-card [title]="card.name">
-                <p class="maybe-note">{{ card.note }}</p>
-              </app-card>
-            </div>
-          }
-        </div>
-      </section>
+          </ol>
+        </section>
+      }
+      @case ('maybeboard') {
+        <section class="notes">
+          <h2 class="notes__title">{{ 'cyberpunk.maybeTitle' | t }}</h2>
+          <p class="notes__intro">{{ 'cyberpunk.maybeSub' | t }}</p>
+          <ul class="notes__list notes__list--cards">
+            @for (card of current.maybeboard; track card.name) {
+              <li class="notes__item">
+                <button type="button" class="notes__card" [appCardPreviewHover]="card.name">{{ card.name }}</button>
+                <p>{{ card.note }}</p>
+              </li>
+            }
+          </ul>
+        </section>
+      }
     }
   } @else {
-    <div class="empty-state">
-      <app-icon name="info" [size]="36" class="empty-icon" />
-      <h2 class="empty-title">{{ 'cyberpunk.notFoundTitle' | t }}</h2>
-      <p class="empty-text">{{ 'cyberpunk.notFoundText' | t:{ slug: slug() } }}</p>
-      <a routerLink="/cyberpunk" class="btn-return touch-target">{{ 'cyberpunk.returnBtn' | t }}</a>
+    <div class="guide__missing">
+      <h1 class="guide__name">{{ 'cyberpunk.notFoundTitle' | t }}</h1>
+      <p>{{ 'cyberpunk.notFoundText' | t:{ slug: slug() } }}</p>
+      <a routerLink="/cyberpunk" class="guide__return touch-target">{{ 'cyberpunk.returnBtn' | t }}</a>
     </div>
   }
 

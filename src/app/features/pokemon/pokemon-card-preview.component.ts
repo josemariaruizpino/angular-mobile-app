@@ -10,61 +10,63 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
     @if (preview(); as active) {
       @if (active.pinned) {
         <div
-          class="card-preview-backdrop"
+          class="card-preview__backdrop"
           role="dialog"
           aria-modal="true"
           [attr.aria-label]="'Vista previa de ' + active.name"
           (click)="close()"
         >
-          <div class="card-preview-modal" (click)="$event.stopPropagation()">
-            <div class="modal-head">
-              <span class="modal-title">{{ active.name }}</span>
+          <div class="card-preview__modal" (click)="$event.stopPropagation()">
+            <div class="card-preview__header">
+              <span class="card-preview__title">{{ active.name }}</span>
               <button
                 type="button"
-                class="modal-close-btn touch-target"
+                class="card-preview__close touch-target"
                 aria-label="Cerrar vista previa"
                 (click)="close()"
               >
                 <app-icon name="close" [size]="20" />
               </button>
             </div>
-            <img [src]="active.image.url" [alt]="active.name" class="modal-card-img" />
+            <img [src]="active.image.url" [alt]="active.name" class="card-preview__image" />
           </div>
         </div>
       } @else {
         <div
-          class="card-hover-float"
+          class="card-preview__float"
           [style.left.px]="position().left"
           [style.top.px]="position().top"
           aria-hidden="true"
         >
-          <img [src]="active.image.url" [alt]="active.name" class="hover-card-img" />
+          <img [src]="active.image.url" [alt]="active.name" class="card-preview__float-image" />
         </div>
       }
     }
   `,
   styles: `
-    .card-hover-float {
+    .card-preview__float {
       position: fixed; z-index: 1200; pointer-events: none; width: 248px;
-      border: 2px solid var(--text-primary); background: var(--text-primary);
+      border: 1px solid var(--border-subtle); background: var(--surface-card);
       box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.55); animation: cardPopIn 0.12s var(--ease-out);
+      border-radius: var(--radius-md);
     }
-    .hover-card-img { display: block; width: 100%; height: auto; }
-    .card-preview-backdrop {
+    .card-preview__float-image { display: block; width: 100%; height: auto; }
+    .card-preview__backdrop {
       position: fixed; inset: 0; z-index: 1300; background: var(--overlay-bg);
       display: grid; place-items: center; padding: 1.25rem; animation: cardPopIn 0.14s var(--ease-out);
     }
-    .card-preview-modal {
+    .card-preview__modal {
       width: min(340px, 100%); background: var(--surface-card);
-      border: 3px solid var(--text-primary); box-shadow: var(--shadow-lg); overflow: hidden;
+      border: 1px solid var(--border-subtle); box-shadow: var(--shadow-lg); overflow: hidden;
+      border-radius: var(--radius-md);
     }
-    .modal-head {
+    .card-preview__header {
       display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-      padding: 0.375rem 0.5rem 0.375rem 0.875rem; background: var(--text-primary); color: var(--bg-app);
+      padding: 0.375rem 0.5rem 0.375rem 0.875rem; background: var(--surface-subtle); color: var(--text-primary);
     }
-    .modal-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; overflow-wrap: anywhere; }
-    .modal-close-btn { color: var(--bg-app); padding: 0 0.375rem; &:hover { color: var(--accent); } }
-    .modal-card-img { display: block; width: 100%; height: auto; background: var(--text-primary); }
+    .card-preview__title { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 800; overflow-wrap: anywhere; }
+    .card-preview__close { color: var(--text-primary); padding: 0 0.375rem; &:hover { color: var(--accent); } }
+    .card-preview__image { display: block; width: 100%; height: auto; background: var(--surface-card); }
     @keyframes cardPopIn { from { opacity: 0; transform: translateY(4px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush

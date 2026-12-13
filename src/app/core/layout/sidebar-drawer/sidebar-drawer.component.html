@@ -21,7 +21,7 @@
         <app-icon name="sparkles" [size]="18" />
       </div> -->
       <div class="brand-info">
-        <h2 class="brand-name">FASE DE PENSAR</h2>
+        <h2 class="brand-name">TCG WORLD</h2>
         <!-- <span class="brand-tag">Pauper tro</span> -->
       </div>
     </div>
@@ -37,7 +37,7 @@
 
   <!-- Navegación y Secciones -->
   <nav class="drawer-nav">
-    <span class="nav-section-title">{{ 'drawer.gamesSection' | t }}</span>
+    <!-- <span class="nav-section-title">{{ 'drawer.gamesSection' | t }}</span> -->
     <ul class="nav-list">
       @for (game of games; track game.id) {
         <li class="nav-item">
@@ -56,7 +56,7 @@
       }
     </ul>
 
-    <span class="nav-section-title">{{ 'drawer.sections' | t }}</span>
+    <!-- <span class="nav-section-title">{{ 'drawer.sections' | t }}</span> -->
     <ul class="nav-list">
       @for (item of navService.items(); track item.id) {
         <li class="nav-item">

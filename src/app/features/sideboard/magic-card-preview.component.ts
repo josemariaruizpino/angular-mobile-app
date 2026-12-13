@@ -11,23 +11,23 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
     @if (preview(); as state) {
       @if (state.pinned) {
         <div
-          class="preview-backdrop"
+          class="card-preview__backdrop"
           (click)="close()"
           role="dialog"
           aria-modal="true"
           [attr.aria-label]="state.name"
         >
-          <div class="preview-modal" (click)="$event.stopPropagation()">
+          <div class="card-preview__modal" (click)="$event.stopPropagation()">
             <button
               type="button"
-              class="preview-close touch-target"
+              class="card-preview__close touch-target"
               (click)="close()"
               [attr.aria-label]="'common.closePreview' | t"
             >
               <app-icon name="close" [size]="20" />
             </button>
-            <img [src]="state.image.url" [alt]="state.name" class="preview-modal-img" />
-            <div class="preview-caption">
+            <img [src]="state.image.url" [alt]="state.name" class="card-preview__image" />
+            <div class="card-preview__caption">
               <strong>{{ state.name }}</strong>
               @if (state.image.typeLine) {
                 <span>{{ state.image.typeLine }}</span>
@@ -37,18 +37,18 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
         </div>
       } @else {
         <div
-          class="preview-tooltip"
+          class="card-preview__float"
           [style.left.px]="tooltipPos().left"
           [style.top.px]="tooltipPos().top"
           aria-hidden="true"
         >
-          <img [src]="state.image.url" [alt]="state.name" class="preview-tooltip-img" />
+          <img [src]="state.image.url" [alt]="state.name" class="card-preview__float-image" />
         </div>
       }
     }
   `,
   styles: `
-    .preview-tooltip {
+    .card-preview__float {
       position: fixed;
       z-index: 90;
       width: 248px;
@@ -56,17 +56,17 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      border: 2px solid var(--border-strong);
-      background: #14110f;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-subtle);
     }
 
-    .preview-tooltip-img {
+    .card-preview__float-image {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    .preview-backdrop {
+    .card-preview__backdrop {
       position: fixed;
       inset: 0;
       z-index: 95;
@@ -78,12 +78,12 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       padding: 1rem;
     }
 
-    .preview-modal {
+    .card-preview__modal {
       position: relative;
       max-width: 340px;
       width: 100%;
       background: var(--surface-card);
-      border: 2px solid var(--border-strong);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 0.75rem;
       display: flex;
@@ -91,7 +91,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       gap: 0.625rem;
     }
 
-    .preview-close {
+    .card-preview__close {
       position: absolute;
       top: 0.5rem;
       right: 0.5rem;
@@ -107,13 +107,13 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       cursor: pointer;
     }
 
-    .preview-modal-img {
+    .card-preview__image {
       width: 100%;
       border-radius: 10px;
       display: block;
     }
 
-    .preview-caption {
+    .card-preview__caption {
       display: flex;
       flex-direction: column;
       text-align: center;
@@ -121,7 +121,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       color: var(--text-secondary);
       strong {
         font-family: var(--font-display);
-        font-size: 1.15rem;
+        font-size: 1.0625rem;
         color: var(--text-primary);
       }
     }

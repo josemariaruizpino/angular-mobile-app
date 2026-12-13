@@ -1,0 +1,130 @@
+<section class="section">
+  <h2 class="section__heading">{{ 'settings.accountGroup' | t }}</h2>
+  <div class="panel">
+    @if (authService.user(); as currentUser) {
+      <div class="account">
+        @if (currentUser.photoURL) {
+          <img
+            [src]="currentUser.photoURL"
+            [alt]="currentUser.displayName || 'Avatar'"
+            class="account__avatar"
+            referrerpolicy="no-referrer"
+          />
+        } @else {
+          <span class="account__avatar account__avatar--initials">{{ authService.userInitials() }}</span>
+        }
+        <div class="row__info">
+          <span class="row__title">{{ currentUser.displayName || ('auth.googleUser' | t) }}</span>
+          <span class="row__subtitle">{{ currentUser.email }}</span>
+        </div>
+        <span class="account__provider">Google</span>
+      </div>
+
+      <div class="panel__actions">
+        <button
+          type="button"
+          class="button"
+          [disabled]="authService.isLoading()"
+          (click)="onSignOut()"
+        >
+          <app-icon name="log-out" [size]="16" />
+          <span>{{ 'auth.signOut' | t }}</span>
+        </button>
+
+        @if (!confirmDeleteOpen()) {
+          <button
+            type="button"
+            class="button button--danger"
+            [disabled]="authService.isLoading()"
+            (click)="onRequestDeleteAccount()"
+          >
+            <app-icon name="trash" [size]="16" />
+            <span>{{ 'settings.deleteAccount' | t }}</span>
+          </button>
+        }
+      </div>
+
+      @if (confirmDeleteOpen()) {
+        <div class="confirm" role="alertdialog" [attr.aria-label]="'settings.deleteConfirmTitle' | t">
+          <p class="confirm__title">{{ 'settings.deleteConfirmTitle' | t }}</p>
+          <p class="confirm__text">{{ 'settings.deleteConfirmBody' | t }}</p>
+          <div class="confirm__actions">
+            <button
+              type="button"
+              class="button"
+              [disabled]="authService.isLoading()"
+              (click)="onCancelDeleteAccount()"
+            >
+              {{ 'settings.cancel' | t }}
+            </button>
+            <button
+              type="button"
+              class="button button--danger-solid"
+              [disabled]="authService.isLoading()"
+              (click)="onConfirmDeleteAccount()"
+            >
+              <app-icon name="trash" [size]="15" />
+              <span>{{ 'settings.deleteConfirmCta' | t }}</span>
+            </button>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="row">
+        <div class="row__info">
+          <span class="row__title">{{ 'settings.guestModeTitle' | t }}</span>
+          <span class="row__subtitle">{{ 'settings.guestModeDesc' | t }}</span>
+        </div>
+      </div>
+      <div class="panel__actions">
+        <button
+          type="button"
+          class="button button--primary"
+          [disabled]="authService.isLoading()"
+          (click)="onSignInWithGoogle()"
+        >
+          <app-icon name="log-in" [size]="16" />
+          <span>{{ 'welcome.continueWithGoogle' | t }}</span>
+        </button>
+        <button
+          type="button"
+          class="button"
+          (click)="onClearLocalData()"
+        >
+          <app-icon name="trash" [size]="16" />
+          <span>{{ 'settings.clearLocalData' | t }}</span>
+        </button>
+      </div>
+    }
+
+    @if (authService.errorKey(); as errKey) {
+      <div class="feedback feedback--error" role="alert">
+        <app-icon name="info" [size]="15" />
+        <span>{{ errKey | t }}</span>
+      </div>
+    }
+
+    @if (statusMessageKey(); as msgKey) {
+      <div class="feedback feedback--ok" role="status">
+        <app-icon name="check" [size]="15" />
+        <span>{{ msgKey | t }}</span>
+      </div>
+    }
+
+    <a routerLink="/privacy" class="row row--link">
+      <div class="row__info">
+        <span class="row__title">{{ 'legal.privacyLink' | t }}</span>
+        <span class="row__subtitle">{{ 'settings.privacyDesc' | t }}</span>
+      </div>
+      <app-icon name="chevron-right" [size]="18" />
+    </a>
+
+    <a routerLink="/terms" class="row row--link">
+      <div class="row__info">
+        <span class="row__title">{{ 'legal.termsLink' | t }}</span>
+        <span class="row__subtitle">{{ 'settings.termsDesc' | t }}</span>
+      </div>
+      <app-icon name="chevron-right" [size]="18" />
+    </a>
+  </div>
+</section>

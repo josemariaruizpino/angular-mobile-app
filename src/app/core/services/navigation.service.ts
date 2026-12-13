@@ -24,7 +24,7 @@ export class NavigationService {
         id: 'favorites',
         label: this.lang.translate('nav.favorites.label'),
         path: '/favorites',
-        icon: 'star',
+        icon: 'heart',
         badge: favCount > 0 ? String(favCount) : undefined,
         description: this.lang.translate('nav.favorites.desc')
       },
@@ -35,14 +35,6 @@ export class NavigationService {
         icon: 'layers',
         badge: colCount > 0 ? String(colCount) : undefined,
         description: this.lang.translate('nav.collection.desc')
-      },
-      {
-        id: 'players',
-        label: this.lang.translate('nav.players.label'),
-        path: '/players',
-        icon: 'users',
-        badge: this.lang.translate('nav.players.badge'),
-        description: this.lang.translate('nav.players.desc')
       }
     ];
   });

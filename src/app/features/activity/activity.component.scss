@@ -36,8 +36,8 @@
   transition: all 0.2s ease;
 
   &.marker-success {
-    color: #10b981;
-    border-color: #10b981;
+    color: var(--mark-favorable);
+    border-color: var(--mark-favorable);
     background-color: rgba(16, 185, 129, 0.1);
   }
 
@@ -48,8 +48,8 @@
   }
 
   &.marker-warning {
-    color: #f59e0b;
-    border-color: #f59e0b;
+    color: var(--mark-even);
+    border-color: var(--mark-even);
     background-color: rgba(245, 158, 11, 0.1);
   }
 }

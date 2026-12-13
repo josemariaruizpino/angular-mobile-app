@@ -1,32 +1,40 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, linkedSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslationKey } from '../../core/data/translations';
+import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
+import { MatchupsComponent } from '../../shared/components/matchups/matchups.component';
+import { CardPreviewHoverDirective, provideCardPreview } from '../../shared/components/matchups/card-preview';
 import { CyberpunkService } from '../../core/services/cyberpunk.service';
 import { CyberpunkCardImagesService } from '../../core/services/cyberpunk-card-images.service';
 import { CyberpunkCardEntry } from '../../core/models/cyberpunk.model';
-import { CardComponent } from '../../shared/components/card/card.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { CyberpunkDecklistComponent } from './cyberpunk-decklist.component';
-import { CyberpunkCardHoverDirective } from './cyberpunk-card-hover.directive';
 import { CyberpunkCardPreviewComponent } from './cyberpunk-card-preview.component';
 import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+
+type Section = 'matchups' | 'decklist' | 'tips' | 'maybeboard';
 
 @Component({
   selector: 'app-cyberpunk-detail',
   standalone: true,
   imports: [
     RouterLink,
-    CardComponent,
+    BackLinkComponent,
+    MatchupsComponent,
+    CardPreviewHoverDirective,
     IconComponent,
     CyberpunkDecklistComponent,
-    CyberpunkCardHoverDirective,
     CyberpunkCardPreviewComponent,
     FavoriteButtonComponent,
     TranslatePipe
   ],
   templateUrl: './cyberpunk-detail.component.html',
   styleUrl: './cyberpunk-detail.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    provideCardPreview(CyberpunkCardImagesService)
+  ]
 })
 export class CyberpunkDetailComponent implements OnDestroy {
   private readonly cyberpunkService = inject(CyberpunkService);
@@ -37,20 +45,16 @@ export class CyberpunkDetailComponent implements OnDestroy {
   constructor() {
     effect(() => {
       this.slug();
-      this.selectedMatchupIndex.set(0);
-      this.matchupQuery.set('');
-      this.selectedDifficulty.set('all');
-      this.activeSection.set('matchups');
       if (typeof window !== 'undefined') {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
     });
   }
 
-  readonly matchupQuery = signal<string>('');
-  readonly selectedDifficulty = signal<string>('all');
-  readonly activeSection = signal<'matchups' | 'decklist' | 'tips' | 'maybeboard'>('matchups');
-  readonly selectedMatchupIndex = signal<number>(0);
+  readonly activeSection = linkedSignal<string, Section>({
+    source: this.slug,
+    computation: () => 'matchups'
+  });
 
   readonly deck = computed(() => this.cyberpunkService.getDeckBySlug(this.slug()));
 
@@ -65,46 +69,19 @@ export class CyberpunkDetailComponent implements OnDestroy {
     return cards.reduce((acc, c) => acc + c.quantity, 0);
   }
 
-  readonly filteredMatchups = computed(() => {
-    const currentDeck = this.deck();
-    if (!currentDeck) return [];
-    const query = this.matchupQuery().toLowerCase().trim();
-    const diff = this.selectedDifficulty();
-
-    return currentDeck.matchups.filter((m) => {
-      const matchesDiff = diff === 'all' || m.difficulty === diff;
-      const matchesQuery =
-        !query ||
-        m.vsDeckName.toLowerCase().includes(query) ||
-        m.inCards.some((c) => c.cardName.toLowerCase().includes(query)) ||
-        m.outCards.some((c) => c.cardName.toLowerCase().includes(query));
-      return matchesDiff && matchesQuery;
-    });
+  /** Solo las pestañas con contenido. */
+  readonly tabs = computed<{ id: Section; labelKey: TranslationKey }[]>(() => {
+    const deck = this.deck();
+    const tabs: { id: Section; labelKey: TranslationKey; visible: boolean }[] = [
+      { id: 'matchups', labelKey: 'riftbound.tabMatchups', visible: true },
+      { id: 'decklist', labelKey: 'riftbound.tabDeck', visible: !!deck?.decklist },
+      { id: 'tips', labelKey: 'riftbound.tabTips', visible: !!deck?.proTips?.length },
+      { id: 'maybeboard', labelKey: 'riftbound.tabExtras', visible: !!deck?.maybeboard?.length }
+    ];
+    return tabs.filter((tab) => tab.visible);
   });
 
-  readonly currentMatchup = computed(() => {
-    const list = this.filteredMatchups();
-    if (list.length === 0) return undefined;
-    const index = Math.min(this.selectedMatchupIndex(), list.length - 1);
-    return list[index];
-  });
-
-  selectMatchup(index: number): void {
-    this.selectedMatchupIndex.set(index);
-  }
-
-  onMatchupSearch(event: Event): void {
-    const inputEl = event.target as HTMLInputElement;
-    this.matchupQuery.set(inputEl.value);
-    this.selectedMatchupIndex.set(0);
-  }
-
-  setDifficultyFilter(diff: string): void {
-    this.selectedDifficulty.set(diff);
-    this.selectedMatchupIndex.set(0);
-  }
-
-  setActiveSection(section: 'matchups' | 'decklist' | 'tips' | 'maybeboard'): void {
+  setActiveSection(section: Section): void {
     this.cardImages.clear();
     this.activeSection.set(section);
   }

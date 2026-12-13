@@ -83,6 +83,13 @@ export class FavoritesComponent {
     return groups;
   });
 
+  /** Bloques a pintar: uno por juego, o una sola lista sin título al ordenar. */
+  readonly sections = computed<(Partial<FavoritesGroup> & { items: FavoriteDeck[] })[]>(() => {
+    if (this.sortMode() === 'by-game') return this.groupedFavorites();
+    const items = this.filteredFavorites();
+    return items.length > 0 ? [{ items }] : [];
+  });
+
   setGameFilter(game: GameId | 'all'): void {
     this.selectedGame.set(game);
   }
@@ -96,9 +103,7 @@ export class FavoritesComponent {
     this.searchQuery.set(target.value);
   }
 
-  onRemoveFavorite(event: MouseEvent, id: string): void {
-    event.preventDefault();
-    event.stopPropagation();
+  onRemoveFavorite(id: string): void {
     this.favoritesService.removeFavorite(id);
   }
 

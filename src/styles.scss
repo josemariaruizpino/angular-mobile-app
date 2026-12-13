@@ -1,36 +1,34 @@
 /* ==========================================================================
-   FASE DE PENSAR · sistema visual "Boleto"
-   Papel blanco, tinta roja de imprenta, tipografía condensada en mayúsculas
-   y la casilla 1 · X · 2 como firma de cada emparejamiento.
+   FASE DE PENSAR · sistema visual
+   Fondos fríos, índigo como único acento, tarjetas redondeadas y tipografía
+   legible (Atkinson Hyperlegible) con títulos en Bricolage Grotesque.
    ========================================================================== */
 
 :root {
-  /* Tipografía: DIN de rotulación para títulos, humanista para lectura */
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-sans: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next', -apple-system, 'Segoe UI', sans-serif;
 
-  /* Papel y tinta (modo día: pabellón con fluorescentes) */
-  --bg-app: #f4f5f2;
-  --bg-header: #d4161c;
+  /* Modo claro */
+  --bg-app: #eef0f7;
+  --bg-header: #2d2892;
   --bg-drawer: #ffffff;
   --surface-card: #ffffff;
-  --surface-hover: #ecede8;
-  --surface-active: #e1e3dc;
-  --surface-subtle: #eef0eb;
+  --surface-hover: #e3e6f2;
+  --surface-active: #d6daec;
+  --surface-subtle: #e3e6f2;
 
-  --border-subtle: rgba(20, 17, 15, 0.16);
-  --border-hover: rgba(20, 17, 15, 0.42);
-  --border-strong: #14110f;
+  --border-subtle: #cdd1e4;
+  --border-hover: #767c9e;
+  --border-strong: #161a30;
 
-  --text-primary: #14110f;
-  --text-secondary: #3b3733;
-  --text-muted: #625d57;
+  --text-primary: #161a30;
+  --text-secondary: #343a59;
+  --text-muted: #474d6e;
 
-  /* Tinta roja: único acento de marca */
-  --accent: #c8141b;
-  --accent-soft: rgba(200, 20, 27, 0.09);
+  --accent: #3b35b5;
+  --accent-soft: rgba(59, 53, 181, 0.12);
   --accent-contrast: #ffffff;
-  --accent-hover: #a50f15;
+  --accent-hover: #2d2892;
 
   /* Códigos de formato */
   --fmt-pauper: #0c7a45;
@@ -46,32 +44,33 @@
   --dom-chaos: #7e3af2;
   --dom-order: #c4930a;
 
-  /* Estados del emparejamiento (1 · X · 2) */
-  --mark-favorable: #0c7a45;
-  --mark-even: #8a5a00;
-  --mark-unfavorable: #c8141b;
+  /* Estados del emparejamiento */
+  --mark-favorable: #0b6644;
+  --mark-even: #765000;
+  --mark-unfavorable: #ac231c;
 
-  --badge-bg: #14110f;
+  --badge-bg: #161a30;
   --badge-text: #ffffff;
 
-  --overlay-bg: rgba(20, 17, 15, 0.55);
+  --overlay-bg: rgba(22, 26, 48, 0.6);
 
-  /* Profundidad plana: línea de tinta, nada de nubes de sombra */
-  --shadow-sm: 0 1px 0 rgba(20, 17, 15, 0.12);
-  --shadow-md: 0 2px 0 rgba(20, 17, 15, 0.16);
-  --shadow-lg: 0 6px 16px -6px rgba(20, 17, 15, 0.35);
-  --shadow-drawer: 12px 0 28px -10px rgba(20, 17, 15, 0.45);
+  --shadow-sm: 0 1px 2px rgba(22, 26, 48, 0.1);
+  --shadow-md: 0 6px 18px -8px rgba(22, 26, 48, 0.35);
+  --shadow-lg: 0 12px 28px -10px rgba(22, 26, 48, 0.4);
+  --shadow-drawer: 12px 0 28px -10px rgba(22, 26, 48, 0.45);
   --glass-highlight: none;
 
-  /* Esquinas de papel cortado */
-  --radius-xs: 1px;
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
   --header-height: 56px;
+  /* Barras fijas: cabecera de la app y, debajo, la barra de "Atrás" */
+  --chrome-height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  --nav-height: 3.25rem;
   --drawer-width: 300px;
 
   --safe-top: env(safe-area-inset-top, 0px);
@@ -82,47 +81,47 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Modo noche: sala con poca luz, tinta negra y rojo de neón apagado */
+/* Modo oscuro */
 :root[data-theme="dark"],
 .dark {
-  --bg-app: #121110;
-  --bg-header: #b3121a;
-  --bg-drawer: #1a1817;
-  --surface-card: #1b1918;
-  --surface-hover: #242120;
-  --surface-active: #2d2a28;
-  --surface-subtle: #161413;
+  --bg-app: #151a30;
+  --bg-header: #272c63;
+  --bg-drawer: #1f2542;
+  --surface-card: #1f2542;
+  --surface-hover: #2a3155;
+  --surface-active: #353d68;
+  --surface-subtle: #2a3155;
 
-  --border-subtle: rgba(244, 245, 242, 0.16);
-  --border-hover: rgba(244, 245, 242, 0.42);
-  --border-strong: #f4f5f2;
+  --border-subtle: #39416b;
+  --border-hover: #7f87b5;
+  --border-strong: #f3f4fb;
 
-  --text-primary: #f4f5f2;
-  --text-secondary: #d6d3cd;
-  --text-muted: #a8a39b;
+  --text-primary: #f3f4fb;
+  --text-secondary: #d9dcf0;
+  --text-muted: #bcc1de;
 
-  --accent: #ff5a4f;
-  --accent-soft: rgba(255, 90, 79, 0.14);
-  --accent-contrast: #121110;
-  --accent-hover: #ff7a70;
+  --accent: #b3adff;
+  --accent-soft: rgba(179, 173, 255, 0.16);
+  --accent-contrast: #161a30;
+  --accent-hover: #cbc7ff;
 
   --fmt-pauper: #3fcf8a;
   --fmt-modern: #a98bff;
   --fmt-standard: #6aa9ff;
   --fmt-pioneer: #ff9b4a;
 
-  --mark-favorable: #3fcf8a;
-  --mark-even: #f0b429;
-  --mark-unfavorable: #ff5a4f;
+  --mark-favorable: #62d9a4;
+  --mark-even: #f4c453;
+  --mark-unfavorable: #ff958c;
 
-  --badge-bg: #f4f5f2;
-  --badge-text: #121110;
+  --badge-bg: #f3f4fb;
+  --badge-text: #161a30;
 
-  --overlay-bg: rgba(0, 0, 0, 0.72);
-  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.6);
-  --shadow-md: 0 2px 0 rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 8px 20px -6px rgba(0, 0, 0, 0.8);
-  --shadow-drawer: 14px 0 30px -10px rgba(0, 0, 0, 0.9);
+  --overlay-bg: rgba(5, 7, 18, 0.75);
+  --shadow-sm: 0 1px 2px rgba(5, 7, 18, 0.5);
+  --shadow-md: 0 8px 20px -8px rgba(5, 7, 18, 0.8);
+  --shadow-lg: 0 12px 28px -10px rgba(5, 7, 18, 0.85);
+  --shadow-drawer: 14px 0 30px -10px rgba(5, 7, 18, 0.9);
 }
 
 /* Reset y base */
@@ -146,10 +145,10 @@ html, body {
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 /* Cifras tabulares: alineación de columna de tabla de resultados */
@@ -207,9 +206,9 @@ input {
   }
 }
 
-/* Foco: doble anillo papel + tinta, visible sobre rojo y sobre blanco */
+/* Foco visible con el color de acento */
 :focus-visible {
-  outline: 3px solid var(--text-primary);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--bg-app);
 }
@@ -234,11 +233,9 @@ input {
   }
 }
 
-/* Cabecera de sección: título en cabecera de boleto, regla gruesa de tinta */
+/* Cabecera de sección */
 .section-header {
   margin-bottom: 1.25rem;
-  padding-bottom: 0.875rem;
-  border-bottom: 3px solid var(--text-primary);
 
   @media (min-width: 768px) {
     margin-bottom: 1.75rem;
@@ -246,14 +243,12 @@ input {
 
   .section-title {
     font-size: 2.25rem;
-    font-weight: 800;
-    letter-spacing: 0.005em;
-    line-height: 0.95;
+    line-height: 1.1;
     color: var(--text-primary);
     text-wrap: balance;
 
     @media (min-width: 768px) {
-      font-size: 3.25rem;
+      font-size: 2.75rem;
     }
   }
 
@@ -279,7 +274,7 @@ input {
   font-size: 0.75rem;
   font-weight: 800;
   line-height: 1;
-  border: 1.5px solid var(--text-primary);
+  border: 1px solid var(--border-hover);
 
   &.mana-W { background: #fff3b0; color: #14110f; }
   &.mana-U { background: #9fd4f5; color: #14110f; }
@@ -292,15 +287,12 @@ input {
 .domain-pip {
   display: inline-flex;
   align-items: center;
-  padding: 0 0.4rem;
+  padding: 0 0.5rem;
   height: 20px;
-  font-family: var(--font-display);
+  border-radius: var(--radius-full);
   font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 700;
   line-height: 1;
-  border: 1.5px solid var(--text-primary);
   color: #ffffff;
 
   &.domain-fury { background: var(--dom-fury); }
@@ -329,48 +321,30 @@ input {
   }
 }
 
-/* Casilla 1 · X · 2: la firma del sistema.
-   Tres casillas de boleto; la cruz roja marca el pronóstico. */
+/* Casilla 1 · X · 2: la casilla marcada se rellena con el color del pronóstico */
 .mark-1x2 {
   display: inline-grid;
   grid-template-columns: repeat(3, 1fr);
-  border: 1.5px solid var(--text-primary);
+  overflow: hidden;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-sm);
   background: var(--surface-card);
 
   .cell {
-    position: relative;
     display: grid;
     place-items: center;
     width: 1.75rem;
     height: 2rem;
-    font-family: var(--font-display);
-    font-size: 1rem;
     font-weight: 700;
     color: var(--text-muted);
 
     & + .cell {
-      border-left: 1.5px solid var(--text-primary);
+      border-left: 1px solid var(--border-hover);
     }
 
     &.on {
-      color: var(--text-primary);
-      font-weight: 800;
-
-      /* cruz de bolígrafo sobre la casilla */
-      &::before,
-      &::after {
-        content: '';
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 135%;
-        height: 3px;
-        background: var(--mark-color, var(--accent));
-        transform-origin: center;
-      }
-      &::before { transform: translate(-50%, -50%) rotate(52deg); }
-      &::after { transform: translate(-50%, -50%) rotate(-52deg); }
-      overflow: hidden;
+      background: var(--mark-color, var(--accent));
+      color: var(--surface-card);
     }
   }
 
