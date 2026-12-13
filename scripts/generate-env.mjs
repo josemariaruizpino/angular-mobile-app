@@ -58,12 +58,14 @@ const firebaseConfig = {
 const appCheckSiteKey = readVar('FIREBASE_APPCHECK_SITE_KEY');
 const contactEmail = readVar('APP_CONTACT_EMAIL', 'privacidad@fasedepensar.app');
 
-const isConfigured = Boolean(
-  firebaseConfig.apiKey &&
-    firebaseConfig.authDomain &&
-    firebaseConfig.projectId &&
-    firebaseConfig.appId
-);
+const requiredPairs = [
+  ['FIREBASE_API_KEY', firebaseConfig.apiKey],
+  ['FIREBASE_AUTH_DOMAIN', firebaseConfig.authDomain],
+  ['FIREBASE_PROJECT_ID', firebaseConfig.projectId],
+  ['FIREBASE_APP_ID', firebaseConfig.appId]
+];
+const missingRequired = requiredPairs.filter(([, val]) => !val).map(([key]) => key);
+const isConfigured = missingRequired.length === 0;
 
 const output = `// Archivo generado automáticamente por scripts/generate-env.mjs (IGNORADO POR GIT).
 // No edites este archivo manualmente ni lo subas al repositorio.
@@ -82,3 +84,6 @@ writeFileSync(OUT_PATH, output, 'utf8');
 console.log(
   `[env] environment.generated.ts listo (Firebase Auth: ${isConfigured ? 'configurado' : 'sin configurar'}, App Check: ${appCheckSiteKey ? 'activo' : 'opcional/inactivo'})`
 );
+if (missingRequired.length > 0) {
+  console.warn(`[env] Faltan variables requeridas: ${missingRequired.join(', ')}`);
+}
