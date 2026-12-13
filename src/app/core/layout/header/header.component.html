@@ -18,7 +18,7 @@
       <!-- Marca / Logo -->
       <a routerLink="/games" class="header-brand">
         <span class="brand-mana-gem" aria-hidden="true"></span>
-        <span class="brand-title">FASE DE PENSAR</span>
+        <span class="brand-title">TCG WORLD</span>
       </a>
     </div>
 
@@ -40,31 +40,8 @@
       }
     </nav>
 
-    <!-- Acciones Rápidas (Idioma + Toggle Tema) -->
+    <!-- Acciones Rápidas (Toggle Tema + Cuenta) -->
     <div class="header-actions">
-      <div class="lang-switch" role="group" [attr.aria-label]="'drawer.language' | t">
-        <button
-          type="button"
-          class="lang-btn"
-          [class.active]="languageService.lang() === 'es'"
-          (click)="onSetLanguage('es')"
-          [attr.aria-pressed]="languageService.lang() === 'es'"
-          aria-label="Español"
-        >
-          ES
-        </button>
-        <button
-          type="button"
-          class="lang-btn"
-          [class.active]="languageService.lang() === 'en'"
-          (click)="onSetLanguage('en')"
-          [attr.aria-pressed]="languageService.lang() === 'en'"
-          aria-label="English"
-        >
-          EN
-        </button>
-      </div>
-
       <button
         type="button"
         class="action-btn theme-toggle-btn touch-target"

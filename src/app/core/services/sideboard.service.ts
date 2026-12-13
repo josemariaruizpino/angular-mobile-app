@@ -2,6 +2,10 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { MAGIC_FORMATS } from '../data/magic-formats';
 import { MagicFormat, PauperDeck } from '../models/sideboard.model';
 import magicEnMap from '../data/content-en/magic.en.json';
+import pioneerEnMap from '../data/content-en/pioneer.en.json';
+import standardEnMap from '../data/content-en/standard.en.json';
+import pioneerDecksRaw from '../data/magic-pioneer-decks.json';
+import standardDecksRaw from '../data/magic-standard-decks.json';
 import { LanguageService } from './language.service';
 import {
   ContentTranslationMap,
@@ -11,7 +15,13 @@ import {
   trContent
 } from '../utils/localize-content';
 
-const MAGIC_EN = magicEnMap as ContentTranslationMap;
+const MAGIC_EN: ContentTranslationMap = {
+  ...(magicEnMap as ContentTranslationMap),
+  ...(pioneerEnMap as ContentTranslationMap),
+  ...(standardEnMap as ContentTranslationMap)
+};
+const PIONEER_DECKS = pioneerDecksRaw as PauperDeck[];
+const STANDARD_DECKS = standardDecksRaw as PauperDeck[];
 
 function localizeMagicDeck(deck: PauperDeck): PauperDeck {
   return {
@@ -10969,7 +10979,9 @@ export class SideboardService {
                 ]
             }
         ]
-    }
+    },
+    ...PIONEER_DECKS,
+    ...STANDARD_DECKS
   ]);
 
   readonly searchQuery = signal<string>('');

@@ -140,6 +140,34 @@
     </div>
   </section>
 
+  <!-- Bloque: Idioma -->
+  <section class="settings-group">
+    <h2 class="group-title">{{ 'drawer.language' | t }}</h2>
+    <div class="lang-selector-grid" role="group" [attr.aria-label]="'drawer.language' | t">
+      <button
+        type="button"
+        class="theme-card touch-target"
+        [class.selected]="languageService.lang() === 'es'"
+        [attr.aria-pressed]="languageService.lang() === 'es'"
+        (click)="setLanguage('es')"
+      >
+        <span class="lang-code">ES</span>
+        <span class="theme-label">Español</span>
+      </button>
+
+      <button
+        type="button"
+        class="theme-card touch-target"
+        [class.selected]="languageService.lang() === 'en'"
+        [attr.aria-pressed]="languageService.lang() === 'en'"
+        (click)="setLanguage('en')"
+      >
+        <span class="lang-code">EN</span>
+        <span class="theme-label">English</span>
+      </button>
+    </div>
+  </section>
+
   <!-- Bloque: Apariencia y Tema -->
   <section class="settings-group">
     <h2 class="group-title">{{ 'settings.appearance' | t }}</h2>

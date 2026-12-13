@@ -15,11 +15,15 @@
     "test": "ng test",
     "riftbound:report": "python3 scripts/update_riftbound.py --report",
     "riftbound:sync-lists": "python3 scripts/update_riftbound.py --sync-riftwatch --sync-card-images --validate",
+    "riftbound:catalog": "python3 scripts/sync_riftbound_catalog.py",
     "riftbound:enrich": "python3 scripts/update_riftbound.py --enrich-matrix --min-matchups 10 --validate --report",
     "riftbound:update": "python3 scripts/update_riftbound.py --sync-riftwatch --sync-card-images --scrape --enrich-matrix --min-matchups 10 --validate --report",
     "cyberpunk:sync": "python3 scripts/update_cyberpunk.py --sync --validate --report",
     "lorcana:sync": "python3 scripts/update_lorcana.py --sync --validate --report",
-    "pokemon:sync": "python3 scripts/update_pokemon.py --sync --validate --report"
+    "pokemon:sync": "python3 scripts/update_pokemon.py --sync --validate --report",
+    "magic:sync-lists": "python3 scripts/sync_magic_decklists.py",
+    "magic:sync-pioneer": "python3 scripts/sync_magic_decklists.py --pioneer",
+    "magic:sync-standard": "python3 scripts/sync_magic_decklists.py --standard"
   },
   "private": true,
   "dependencies": {

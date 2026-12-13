@@ -1,21 +1,37 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import MAGIC_DECKLISTS_RAW from '../../core/data/magic-decklists.json';
+import { MagicDecklist } from '../../core/models/sideboard.model';
+import { MagicCardImagesService } from '../../core/services/magic-card-images.service';
 import { SideboardService } from '../../core/services/sideboard.service';
 import { CardComponent } from '../../shared/components/card/card.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { MagicDecklistComponent } from './magic-decklist.component';
+import { MagicCardPreviewComponent } from './magic-card-preview.component';
+
+const MAGIC_DECKLISTS = MAGIC_DECKLISTS_RAW as Record<string, MagicDecklist>;
 
 @Component({
   selector: 'app-sideboard-detail',
   standalone: true,
-  imports: [RouterLink, CardComponent, IconComponent, FavoriteButtonComponent, TranslatePipe],
+  imports: [
+    RouterLink,
+    CardComponent,
+    IconComponent,
+    FavoriteButtonComponent,
+    MagicDecklistComponent,
+    MagicCardPreviewComponent,
+    TranslatePipe
+  ],
   templateUrl: './sideboard-detail.component.html',
   styleUrl: './sideboard-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SideboardDetailComponent {
+export class SideboardDetailComponent implements OnDestroy {
   private readonly sideboardService = inject(SideboardService);
+  private readonly cardImages = inject(MagicCardImagesService);
 
   // Inyectado automáticamente desde el parámetro de la ruta (:slug)
   readonly slug = input.required<string>();
@@ -34,11 +50,26 @@ export class SideboardDetailComponent {
   readonly matchupQuery = signal<string>('');
   readonly selectedDifficulty = signal<string>('all');
 
-  // Pestaña o sección activa (matchups / tips / maybeboard)
-  readonly activeSection = signal<'matchups' | 'tips' | 'maybeboard'>('matchups');
+  // Pestaña o sección activa (matchups / decklist / tips / maybeboard)
+  readonly activeSection = signal<'matchups' | 'decklist' | 'tips' | 'maybeboard'>('matchups');
 
   // Datos reactivos del mazo
   readonly deck = computed(() => this.sideboardService.getDeckBySlug(this.slug()));
+  readonly decklist = computed<MagicDecklist | undefined>(() => MAGIC_DECKLISTS[this.slug()]);
+  readonly mainDeckCount = computed(() => {
+    const dl = this.decklist();
+    if (!dl) return 0;
+    const sum = (arr: { quantity: number }[]) => arr.reduce((a, c) => a + c.quantity, 0);
+    return (
+      sum(dl.creatures) +
+      sum(dl.planeswalkers) +
+      sum(dl.instants) +
+      sum(dl.sorceries) +
+      sum(dl.artifacts) +
+      sum(dl.enchantments) +
+      sum(dl.lands)
+    );
+  });
 
   // Emparejamientos filtrados reactivamente
   readonly filteredMatchups = computed(() => {
@@ -82,7 +113,12 @@ export class SideboardDetailComponent {
     this.selectedMatchupIndex.set(0);
   }
 
-  setActiveSection(section: 'matchups' | 'tips' | 'maybeboard'): void {
+  setActiveSection(section: 'matchups' | 'decklist' | 'tips' | 'maybeboard'): void {
+    this.cardImages.clear();
     this.activeSection.set(section);
+  }
+
+  ngOnDestroy(): void {
+    this.cardImages.clear();
   }
 }

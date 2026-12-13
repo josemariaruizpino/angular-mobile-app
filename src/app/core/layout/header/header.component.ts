@@ -2,9 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavigationService } from '../../services/navigation.service';
 import { ThemeService } from '../../services/theme.service';
-import { LanguageService } from '../../services/language.service';
 import { AuthService } from '../../services/auth.service';
-import { AppLanguage } from '../../data/translations';
 import { GamesMenuComponent } from '../games-menu/games-menu.component';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
@@ -20,7 +18,6 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 export class HeaderComponent {
   readonly navService = inject(NavigationService);
   readonly themeService = inject(ThemeService);
-  readonly languageService = inject(LanguageService);
   readonly authService = inject(AuthService);
 
   onToggleDrawer(): void {
@@ -29,9 +26,5 @@ export class HeaderComponent {
 
   onToggleTheme(): void {
     this.themeService.toggleTheme();
-  }
-
-  onSetLanguage(lang: AppLanguage): void {
-    this.languageService.setLanguage(lang);
   }
 }

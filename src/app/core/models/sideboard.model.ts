@@ -19,6 +19,24 @@ export interface MaybeboardCard {
   note: string;
 }
 
+export interface MagicDecklistCard {
+  name: string;
+  quantity: number;
+}
+
+export interface MagicDecklist {
+  source: string;
+  sourceUrl: string;
+  creatures: MagicDecklistCard[];
+  planeswalkers: MagicDecklistCard[];
+  instants: MagicDecklistCard[];
+  sorceries: MagicDecklistCard[];
+  artifacts: MagicDecklistCard[];
+  enchantments: MagicDecklistCard[];
+  lands: MagicDecklistCard[];
+  sideboard: MagicDecklistCard[];
+}
+
 export type MagicFormat = 'pauper' | 'modern' | 'standard' | 'pioneer';
 
 export interface MagicFormatInfo {

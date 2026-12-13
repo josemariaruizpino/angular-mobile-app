@@ -4,6 +4,7 @@ import { filter } from 'rxjs';
 import { NavigationItem } from '../models/navigation-item.model';
 import { LanguageService } from './language.service';
 import { FavoritesService } from './favorites.service';
+import { CollectionService } from './collection.service';
 
 @Injectable({
   providedIn: 'root'
@@ -12,18 +13,13 @@ export class NavigationService {
   private readonly router = inject(Router);
   private readonly lang = inject(LanguageService);
   private readonly favorites = inject(FavoritesService);
+  private readonly collection = inject(CollectionService);
 
-  // Navegación principal de la app (reactiva al idioma y contador de favoritos)
+  // Navegación principal de la app (reactiva al idioma y contadores)
   readonly items = computed<NavigationItem[]>(() => {
     const favCount = this.favorites.count();
+    const colCount = this.collection.uniqueOwnedCount();
     return [
-      {
-        id: 'home',
-        label: this.lang.translate('nav.home.label'),
-        path: '/magic',
-        icon: 'home',
-        description: this.lang.translate('nav.home.desc')
-      },
       {
         id: 'favorites',
         label: this.lang.translate('nav.favorites.label'),
@@ -31,6 +27,14 @@ export class NavigationService {
         icon: 'star',
         badge: favCount > 0 ? String(favCount) : undefined,
         description: this.lang.translate('nav.favorites.desc')
+      },
+      {
+        id: 'collection',
+        label: this.lang.translate('nav.collection.label'),
+        path: '/collection',
+        icon: 'layers',
+        badge: colCount > 0 ? String(colCount) : undefined,
+        description: this.lang.translate('nav.collection.desc')
       },
       {
         id: 'players',
