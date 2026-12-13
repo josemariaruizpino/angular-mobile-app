@@ -16,15 +16,31 @@
       </button>
 
       <!-- Marca / Logo -->
-      <a routerLink="/games" class="header-brand">
-        <span class="brand-mana-gem" aria-hidden="true"></span>
+      <a routerLink="/my-games" class="header-brand">
         <span class="brand-title">TCG WORLD</span>
       </a>
     </div>
 
     <!-- Navegación Desktop -->
     <nav class="desktop-nav" [attr.aria-label]="'header.mainNav' | t">
-      <app-games-menu />
+      @for (game of selectedGames(); track game.id) {
+        <a
+          [routerLink]="game.path"
+          routerLinkActive="active"
+          class="desktop-nav-link"
+        >
+          <span>{{ game.name }}</span>
+        </a>
+      }
+      <a
+        routerLink="/games"
+        routerLinkActive="active"
+        class="desktop-nav-link add-games-link"
+        [attr.aria-label]="'games.customize' | t"
+        [title]="'games.customize' | t"
+      >
+        <app-icon name="plus" [size]="18" />
+      </a>
       @for (item of mainItems(); track item.id) {
         <a
           [routerLink]="item.path"
@@ -45,11 +61,12 @@
       @if (collectionItem(); as collection) {
         <a
           [routerLink]="collection.path"
+          [title]="collection.label"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
           class="action-btn favorites-btn touch-target"
         >
-          <span>{{ collection.label }}</span>
+          <span class="header-action__label">{{ collection.label }}</span>
           <app-icon [name]="collection.icon" [size]="18" />
           @if (collection.badge) {
             <span class="nav-badge-pill">{{ collection.badge }}</span>
@@ -59,11 +76,12 @@
       @if (favoritesItem(); as favorites) {
         <a
           [routerLink]="favorites.path"
+          [title]="favorites.label"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
           class="action-btn favorites-btn touch-target"
         >
-          <span>{{ favorites.label }}</span>
+          <span class="header-action__label">{{ favorites.label }}</span>
           <app-icon name="heart" [size]="18" />
           @if (favorites.badge) {
             <span class="nav-badge-pill">{{ favorites.badge }}</span>
@@ -78,7 +96,7 @@
           [attr.aria-label]="'header.myProfile' | t"
           [title]="currentUser.displayName || currentUser.email || ('header.myProfile' | t)"
         >
-          <span class="account-link__label">{{ 'header.myProfile' | t }}</span>
+          <span class="header-action__label">{{ 'header.myProfile' | t }}</span>
           <span class="account-avatar-btn">
             @if (currentUser.photoURL) {
               <img

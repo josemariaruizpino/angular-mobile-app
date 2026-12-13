@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { GAMES } from '../../data/games';
+import { SelectedGamesService } from '../../services/selected-games.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
 @Component({
@@ -19,8 +19,9 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 })
 export class GamesMenuComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly selectedGamesService = inject(SelectedGamesService);
 
-  protected readonly games = GAMES;
+  protected readonly games = this.selectedGamesService.selectedGames;
   protected readonly isOpen = signal(false);
 
   /** En escritorio (con hover real) el menú se abre al pasar el ratón; en táctil solo con toque. */

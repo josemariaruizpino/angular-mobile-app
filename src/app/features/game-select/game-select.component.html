@@ -1,18 +1,27 @@
 <div class="game-select">
   <header class="game-select__head">
-    <h1 class="game-select__title">{{ 'games.title' | t }}</h1>
-    <p class="game-select__lede">{{ 'games.lede' | t }}</p>
+    <h1 class="game-select__title">{{ 'games.selectTitle' | t }}</h1>
+    <p class="game-select__lede">{{ 'games.selectLede' | t }}</p>
   </header>
 
-  <nav class="game-select__list" [attr.aria-label]="'games.ariaList' | t">
+  <div class="game-select__list" role="group" [attr.aria-label]="'games.ariaList' | t">
     @for (game of games; track game.id) {
-      <a
+      @let selected = isDraftSelected(game.id);
+      <button
+        type="button"
+        role="checkbox"
+        [attr.aria-checked]="selected"
         [class]="'game-card game-card--' + game.id"
-        [routerLink]="game.path"
-        [attr.aria-label]="'games.goTo' | t:{ name: game.name }"
+        [class.is-selected]="selected"
+        (click)="toggleGame(game.id)"
       >
         <span class="game-card__logo">
           <img [src]="game.logo" [alt]="game.name" />
+          <span class="game-card__check" [class.is-checked]="selected" aria-hidden="true">
+            @if (selected) {
+              <app-icon name="check" [size]="16" />
+            }
+          </span>
         </span>
         <span class="game-card__footer">
           <span class="game-card__text">
@@ -24,9 +33,33 @@
             </span>
             <span class="game-card__description">{{ descKey(game.id) | t }}</span>
           </span>
-          <app-icon name="chevron-right" [size]="22" class="game-card__arrow" />
+          <span class="game-card__pill" [class.is-selected]="selected">
+            {{ (selected ? 'games.selectedTag' : 'games.selectTag') | t }}
+          </span>
         </span>
-      </a>
+      </button>
     }
-  </nav>
+  </div>
+
+  <!-- Barra inferior con botón Continuar -->
+  <div class="continue-bar">
+    <span class="continue-hint">
+      @if (selectedCount() === 1) {
+        {{ 'games.selectedOne' | t }}
+      } @else if (selectedCount() > 1) {
+        {{ 'games.selectedCount' | t:{ count: selectedCount() } }}
+      } @else {
+        {{ 'games.pickAtLeastOne' | t }}
+      }
+    </span>
+    <button
+      type="button"
+      class="continue-btn touch-target"
+      [disabled]="!canContinue()"
+      (click)="onContinue()"
+    >
+      <span>{{ 'games.continue' | t }}</span>
+      <app-icon name="chevron-right" [size]="18" />
+    </button>
+  </div>
 </div>
