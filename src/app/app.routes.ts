@@ -41,6 +41,12 @@ export const routes: Routes = [
       import('./features/favorites/favorites.component').then((m) => m.FavoritesComponent)
   },
   {
+    path: 'collection',
+    title: 'Mi Colección • Riftbound',
+    loadComponent: () =>
+      import('./features/collection/collection.component').then((m) => m.CollectionComponent)
+  },
+  {
     path: 'riftbound',
     title: 'Riftbound • Metagame y Guías',
     loadComponent: () =>

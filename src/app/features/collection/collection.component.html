@@ -1,0 +1,372 @@
+<div class="mobile-container collection-page">
+  <!-- Cabecera -->
+  <header class="section-header">
+    <div class="header-row">
+      <div>
+        <span class="game-pill">RIFTBOUND TCG</span>
+        <h1 class="section-title">{{ 'collection.title' | t }}</h1>
+      </div>
+
+      @if (collectionService.uniqueOwnedCount() > 0) {
+        <button
+          type="button"
+          class="export-btn touch-target"
+          (click)="onExportCsv()"
+          [title]="'collection.exportCsv' | t"
+        >
+          <app-icon name="download" [size]="16" />
+          <span>CSV</span>
+        </button>
+      }
+    </div>
+    <p class="section-description">{{ 'collection.desc' | t }}</p>
+
+    <!-- Estado de guardado en perfil -->
+    <div class="sync-strip">
+      @if (authService.isAuthenticated()) {
+        <span class="sync-pill" [class.is-cloud]="collectionService.syncState() === 'cloud'">
+          <app-icon [name]="collectionService.syncState() === 'cloud' ? 'check' : 'shield'" [size]="14" />
+          <span>
+            @if (collectionService.syncState() === 'cloud') {
+              {{ 'collection.syncCloud' | t }}
+            } @else if (collectionService.syncState() === 'syncing') {
+              {{ 'collection.syncing' | t }}
+            } @else {
+              {{ 'collection.syncAccountLocal' | t }}
+            }
+          </span>
+        </span>
+      } @else {
+        <div class="guest-sync-banner">
+          <span class="sync-pill">
+            <app-icon name="info" [size]="14" />
+            <span>{{ 'collection.syncGuest' | t }}</span>
+          </span>
+          <a routerLink="/welcome" class="signin-inline-link">
+            <app-icon name="log-in" [size]="14" />
+            <span>{{ 'auth.signIn' | t }}</span>
+          </a>
+        </div>
+      }
+    </div>
+  </header>
+
+  <!-- Panel de progreso y estadísticas (estilo RiftMana) -->
+  <section class="stats-dashboard" [attr.aria-label]="'collection.statsAria' | t">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">{{ 'collection.statUnique' | t }}</span>
+        <span class="stat-value tabular-nums">
+          {{ activeScopeStats().owned }}
+          <span class="stat-sub">/ {{ activeScopeStats().total }}</span>
+        </span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">{{ 'collection.statTotalCopies' | t }}</span>
+        <span class="stat-value tabular-nums">{{ collectionService.totalCopiesCount() }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">{{ 'collection.statFoils' | t }}</span>
+        <span class="stat-value tabular-nums">{{ collectionService.totalFoilCount() }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">{{ 'collection.statValue' | t }}</span>
+        <span class="stat-value tabular-nums">€{{ estimatedValueEur().toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-scope">
+          {{ selectedSet() === 'all' ? ('collection.allSetsProgress' | t) : selectedSet() }}
+        </span>
+        <span class="progress-pct tabular-nums">{{ activeScopeStats().pct }}%</span>
+      </div>
+      <div class="progress-track" role="progressbar" [attr.aria-valuenow]="activeScopeStats().pct" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" [style.width.%]="activeScopeStats().pct"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selector de Sets / Expansiones -->
+  <div class="sets-row" role="tablist" [attr.aria-label]="'collection.filterBySet' | t">
+    <button
+      type="button"
+      class="set-pill touch-target"
+      [class.active]="selectedSet() === 'all'"
+      (click)="setSetFilter('all')"
+      role="tab"
+      [attr.aria-selected]="selectedSet() === 'all'"
+    >
+      <span>{{ 'common.all' | t }}</span>
+      <span class="set-count tabular-nums">{{ collectionService.uniqueOwnedCount() }}/{{ catalog.length }}</span>
+    </button>
+
+    @for (s of setSummaries(); track s.name) {
+      <button
+        type="button"
+        class="set-pill touch-target"
+        [class.active]="selectedSet() === s.name"
+        (click)="setSetFilter(s.name)"
+        role="tab"
+        [attr.aria-selected]="selectedSet() === s.name"
+      >
+        <span>{{ s.name }}</span>
+        <span class="set-count tabular-nums">{{ s.owned }}/{{ s.total }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- Filtros de propiedad + Buscador + Selects -->
+  <div class="filters-panel">
+    <div class="ownership-tabs" role="tablist" [attr.aria-label]="'collection.ownershipFilter' | t">
+      @for (f of ownershipFilters; track f.id) {
+        <button
+          type="button"
+          class="own-tab"
+          [class.active]="ownershipFilter() === f.id"
+          (click)="setOwnershipFilter(f.id)"
+          role="tab"
+          [attr.aria-selected]="ownershipFilter() === f.id"
+        >
+          {{ f.labelKey | t }}
+        </button>
+      }
+    </div>
+
+    <div class="search-and-selects">
+      <div class="search-box">
+        <app-icon name="search" [size]="18" class="search-icon" />
+        <input
+          type="search"
+          class="search-input"
+          [placeholder]="'collection.searchPlaceholder' | t"
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+          [attr.aria-label]="'collection.searchPlaceholder' | t"
+        />
+      </div>
+
+      <select
+        class="filter-select"
+        [value]="selectedRarity()"
+        (change)="onRarityChange($event)"
+        [attr.aria-label]="'collection.rarityLabel' | t"
+      >
+        <option value="all">{{ 'collection.allRarities' | t }}</option>
+        @for (r of rarities(); track r) {
+          <option [value]="r">{{ r }}</option>
+        }
+      </select>
+
+      <select
+        class="filter-select"
+        [value]="selectedType()"
+        (change)="onTypeChange($event)"
+        [attr.aria-label]="'collection.typeLabel' | t"
+      >
+        <option value="all">{{ 'collection.allTypes' | t }}</option>
+        @for (ct of cardTypes(); track ct) {
+          <option [value]="ct">{{ ct }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Dominios -->
+    <div class="domain-chips">
+      @for (dom of domains; track dom) {
+        <button
+          type="button"
+          class="domain-chip"
+          [class.active]="selectedDomain() === dom"
+          (click)="setDomainFilter(dom)"
+        >
+          @if (dom !== 'all') {
+            <span class="dom-dot" [class]="'dot-' + dom.toLowerCase()"></span>
+          }
+          <span>{{ dom === 'all' ? ('common.all' | t) : dom }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Contador de resultados -->
+  <div class="results-bar">
+    <span class="results-count tabular-nums">
+      {{ 'collection.showingCount' | t:{ shown: visibleCards().length, total: filteredCards().length } }}
+    </span>
+    @if (selectedSet() !== 'all' || selectedDomain() !== 'all' || selectedRarity() !== 'all' || selectedType() !== 'all' || ownershipFilter() !== 'all' || searchQuery()) {
+      <button type="button" class="reset-btn" (click)="resetFilters()">
+        {{ 'collection.resetFilters' | t }}
+      </button>
+    }
+  </div>
+
+  <!-- Grid visual de cartas (Binder) -->
+  @if (visibleCards().length > 0) {
+    <section class="cards-grid" [attr.aria-label]="'collection.gridAria' | t">
+      @for (card of visibleCards(); track card.id) {
+        @let own = collectionService.getOwnership(card.id);
+        @let isOwned = (own.normal + own.foil) > 0;
+        <article class="card-tile" [class.is-owned]="isOwned">
+          <button
+            type="button"
+            class="card-art-btn"
+            (click)="openPreview(card)"
+            [attr.aria-label]="'common.enlargeCard' | t:{ name: card.name }"
+          >
+            <img
+              [src]="card.image"
+              [alt]="card.name"
+              class="card-art"
+              [class.is-landscape]="card.orientation === 'landscape'"
+              loading="lazy"
+            />
+            @if (isOwned) {
+              <span class="owned-qty-badge tabular-nums">×{{ own.normal + own.foil }}</span>
+            }
+            <span class="card-id-badge">{{ card.id }}</span>
+          </button>
+
+          <div class="card-meta">
+            <h2 class="card-name" [title]="card.name">{{ card.name }}</h2>
+            <div class="card-sub-row">
+              <span class="card-rarity">{{ card.rarity }}</span>
+              @if (card.priceEur) {
+                <span class="card-price tabular-nums">€{{ card.priceEur.toFixed(2) }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Controles de cantidad Normal / Foil -->
+          <div class="steppers">
+            <div class="stepper-row">
+              <span class="variant-label">{{ 'collection.normal' | t }}</span>
+              <div class="stepper-controls">
+                <button
+                  type="button"
+                  class="step-btn"
+                  [disabled]="own.normal === 0"
+                  (click)="collectionService.decrement(card.id, 'normal')"
+                  [attr.aria-label]="'-1 ' + card.name"
+                >
+                  −
+                </button>
+                <span class="step-val tabular-nums">{{ own.normal }}</span>
+                <button
+                  type="button"
+                  class="step-btn add"
+                  (click)="collectionService.increment(card.id, 'normal')"
+                  [attr.aria-label]="'+1 ' + card.name"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            @if (card.hasFoil) {
+              <div class="stepper-row foil-row">
+                <span class="variant-label">Foil</span>
+                <div class="stepper-controls">
+                  <button
+                    type="button"
+                    class="step-btn"
+                    [disabled]="own.foil === 0"
+                    (click)="collectionService.decrement(card.id, 'foil')"
+                    [attr.aria-label]="'-1 Foil ' + card.name"
+                  >
+                    −
+                  </button>
+                  <span class="step-val tabular-nums">{{ own.foil }}</span>
+                  <button
+                    type="button"
+                    class="step-btn add"
+                    (click)="collectionService.increment(card.id, 'foil')"
+                    [attr.aria-label]="'+1 Foil ' + card.name"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </section>
+
+    @if (hasMore()) {
+      <div class="load-more-wrap">
+        <button type="button" class="load-more-btn touch-target" (click)="loadMore()">
+          {{ 'collection.loadMore' | t:{ remaining: filteredCards().length - visibleCards().length } }}
+        </button>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      <app-icon name="layers" [size]="32" class="empty-icon" />
+      <h2 class="empty-title">{{ 'collection.emptyTitle' | t }}</h2>
+      <p class="empty-text">{{ 'collection.emptyDesc' | t }}</p>
+      <button type="button" class="reset-cta touch-target" (click)="resetFilters()">
+        {{ 'collection.resetFilters' | t }}
+      </button>
+    </div>
+  }
+</div>
+
+<!-- Modal de vista ampliada de carta -->
+@if (previewCard(); as card) {
+  @let own = collectionService.getOwnership(card.id);
+  <div class="modal-backdrop" (click)="closePreview()" role="dialog" aria-modal="true" [attr.aria-label]="card.name">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close touch-target" (click)="closePreview()" [attr.aria-label]="'common.closePreview' | t">
+        <app-icon name="close" [size]="20" />
+      </button>
+
+      <img [src]="card.image" [alt]="card.name" class="modal-img" />
+
+      <div class="modal-details">
+        <span class="modal-set">{{ card.set }} · {{ card.id }}</span>
+        <h2 class="modal-title">{{ card.name }}</h2>
+        <div class="modal-tags">
+          <span class="modal-tag">{{ card.type }}</span>
+          <span class="modal-tag">{{ card.rarity }}</span>
+          @for (d of card.domains; track d) {
+            <span class="modal-tag">{{ d }}</span>
+          }
+        </div>
+
+        @if (card.priceEur || card.foilPriceEur) {
+          <div class="modal-prices">
+            @if (card.priceEur) {
+              <span>{{ 'collection.normal' | t }}: <strong>€{{ card.priceEur.toFixed(2) }}</strong></span>
+            }
+            @if (card.foilPriceEur) {
+              <span>Foil: <strong>€{{ card.foilPriceEur.toFixed(2) }}</strong></span>
+            }
+          </div>
+        }
+
+        <div class="modal-steppers">
+          <div class="stepper-row">
+            <span class="variant-label">{{ 'collection.normal' | t }}</span>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" [disabled]="own.normal === 0" (click)="collectionService.decrement(card.id, 'normal')">−</button>
+              <span class="step-val tabular-nums">{{ own.normal }}</span>
+              <button type="button" class="step-btn add" (click)="collectionService.increment(card.id, 'normal')">+</button>
+            </div>
+          </div>
+          @if (card.hasFoil) {
+            <div class="stepper-row foil-row">
+              <span class="variant-label">Foil</span>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" [disabled]="own.foil === 0" (click)="collectionService.decrement(card.id, 'foil')">−</button>
+                <span class="step-val tabular-nums">{{ own.foil }}</span>
+                <button type="button" class="step-btn add" (click)="collectionService.increment(card.id, 'foil')">+</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}
