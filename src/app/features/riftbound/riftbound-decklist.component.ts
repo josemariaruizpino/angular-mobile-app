@@ -102,6 +102,11 @@ interface VisualCardEntry {
             <span class="compare-pill compare-pill--missing tabular-nums">
               ✕ {{ 'riftbound.compareMissingCount' | t:{ count: stats.missingCopies } }}
             </span>
+            @if (stats.missingCostEur > 0) {
+              <span class="compare-pill compare-pill--price tabular-nums">
+                ~€{{ stats.missingCostEur.toFixed(2) }} Cardmarket
+              </span>
+            }
           </div>
           <a routerLink="/collection" class="compare-manage-link">
             {{ 'riftbound.goToCollection' | t }} →
@@ -268,6 +273,23 @@ interface VisualCardEntry {
                   <span class="card-qty tabular-nums">1x</span>
                   <span class="card-label">{{ decklist().legend }}</span>
                   @if (compareMode()) {
+                    @if (!isCardOwned(decklist().legend, 1)) {
+                      <a
+                        [href]="getCardmarketUrl(decklist().legend)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cm-price-link tabular-nums"
+                        (click)="$event.stopPropagation()"
+                        [title]="'riftbound.buyOnCardmarket' | t:{ name: decklist().legend }"
+                      >
+                        @if (getMissingCost(decklist().legend, 1); as cost) {
+                          ~€{{ cost.toFixed(2) }}
+                        } @else {
+                          CM
+                        }
+                        ↗
+                      </a>
+                    }
                     <span class="cmp-badge tabular-nums" [class.is-ok]="isCardOwned(decklist().legend, 1)">
                       {{ isCardOwned(decklist().legend, 1) ? '✓' : '✕' }} {{ getOwnedCount(decklist().legend) }}/1
                     </span>
@@ -283,6 +305,23 @@ interface VisualCardEntry {
                   <span class="card-qty tabular-nums">1x</span>
                   <span class="card-label">{{ decklist().champion }}</span>
                   @if (compareMode()) {
+                    @if (!isCardOwned(decklist().champion, 1)) {
+                      <a
+                        [href]="getCardmarketUrl(decklist().champion)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cm-price-link tabular-nums"
+                        (click)="$event.stopPropagation()"
+                        [title]="'riftbound.buyOnCardmarket' | t:{ name: decklist().champion }"
+                      >
+                        @if (getMissingCost(decklist().champion, 1); as cost) {
+                          ~€{{ cost.toFixed(2) }}
+                        } @else {
+                          CM
+                        }
+                        ↗
+                      </a>
+                    }
                     <span class="cmp-badge tabular-nums" [class.is-ok]="isCardOwned(decklist().champion, 1)">
                       {{ isCardOwned(decklist().champion, 1) ? '✓' : '✕' }} {{ getOwnedCount(decklist().champion) }}/1
                     </span>
@@ -309,6 +348,23 @@ interface VisualCardEntry {
                       <span class="card-qty tabular-nums">{{ card.quantity }}x</span>
                       <span class="card-label">{{ card.name }}</span>
                       @if (compareMode()) {
+                        @if (!isCardOwned(card.name, card.quantity)) {
+                          <a
+                            [href]="getCardmarketUrl(card.name)"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="cm-price-link tabular-nums"
+                            (click)="$event.stopPropagation()"
+                            [title]="'riftbound.buyOnCardmarket' | t:{ name: card.name }"
+                          >
+                            @if (getMissingCost(card.name, card.quantity); as cost) {
+                              ~€{{ cost.toFixed(2) }}
+                            } @else {
+                              CM
+                            }
+                            ↗
+                          </a>
+                        }
                         <span class="cmp-badge tabular-nums" [class.is-ok]="isCardOwned(card.name, card.quantity)">
                           {{ isCardOwned(card.name, card.quantity) ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}
                         </span>
@@ -336,6 +392,23 @@ interface VisualCardEntry {
                       <span class="card-qty tabular-nums">{{ card.quantity }}x</span>
                       <span class="card-label">{{ card.name }}</span>
                       @if (compareMode()) {
+                        @if (!isCardOwned(card.name, card.quantity)) {
+                          <a
+                            [href]="getCardmarketUrl(card.name)"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="cm-price-link tabular-nums"
+                            (click)="$event.stopPropagation()"
+                            [title]="'riftbound.buyOnCardmarket' | t:{ name: card.name }"
+                          >
+                            @if (getMissingCost(card.name, card.quantity); as cost) {
+                              ~€{{ cost.toFixed(2) }}
+                            } @else {
+                              CM
+                            }
+                            ↗
+                          </a>
+                        }
                         <span class="cmp-badge tabular-nums" [class.is-ok]="isCardOwned(card.name, card.quantity)">
                           {{ isCardOwned(card.name, card.quantity) ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}
                         </span>
@@ -363,6 +436,23 @@ interface VisualCardEntry {
                       <span class="card-qty tabular-nums">{{ card.quantity }}x</span>
                       <span class="card-label">{{ card.name }}</span>
                       @if (compareMode()) {
+                        @if (!isCardOwned(card.name, card.quantity)) {
+                          <a
+                            [href]="getCardmarketUrl(card.name)"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="cm-price-link tabular-nums"
+                            (click)="$event.stopPropagation()"
+                            [title]="'riftbound.buyOnCardmarket' | t:{ name: card.name }"
+                          >
+                            @if (getMissingCost(card.name, card.quantity); as cost) {
+                              ~€{{ cost.toFixed(2) }}
+                            } @else {
+                              CM
+                            }
+                            ↗
+                          </a>
+                        }
                         <span class="cmp-badge tabular-nums" [class.is-ok]="isCardOwned(card.name, card.quantity)">
                           {{ isCardOwned(card.name, card.quantity) ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}
                         </span>
@@ -391,6 +481,23 @@ interface VisualCardEntry {
                     <span class="card-qty tabular-nums">{{ card.quantity }}x</span>
                     <span class="card-label">{{ card.name }}</span>
                     @if (compareMode()) {
+                      @if (!isCardOwned(card.name, card.quantity)) {
+                        <a
+                          [href]="getCardmarketUrl(card.name)"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="cm-price-link tabular-nums"
+                          (click)="$event.stopPropagation()"
+                          [title]="'riftbound.buyOnCardmarket' | t:{ name: card.name }"
+                        >
+                          @if (getMissingCost(card.name, card.quantity); as cost) {
+                            ~€{{ cost.toFixed(2) }}
+                          } @else {
+                            CM
+                          }
+                          ↗
+                        </a>
+                      }
                       <span class="cmp-badge tabular-nums" [class.is-ok]="isCardOwned(card.name, card.quantity)">
                         {{ isCardOwned(card.name, card.quantity) ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}
                       </span>
@@ -416,6 +523,23 @@ interface VisualCardEntry {
                     <span class="card-qty tabular-nums">{{ card.quantity }}x</span>
                     <span class="card-label">{{ card.name }}</span>
                     @if (compareMode()) {
+                      @if (!isCardOwned(card.name, card.quantity)) {
+                        <a
+                          [href]="getCardmarketUrl(card.name)"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="cm-price-link tabular-nums"
+                          (click)="$event.stopPropagation()"
+                          [title]="'riftbound.buyOnCardmarket' | t:{ name: card.name }"
+                        >
+                          @if (getMissingCost(card.name, card.quantity); as cost) {
+                            ~€{{ cost.toFixed(2) }}
+                          } @else {
+                            CM
+                          }
+                          ↗
+                        </a>
+                      }
                       <span class="cmp-badge tabular-nums" [class.is-ok]="isCardOwned(card.name, card.quantity)">
                         {{ isCardOwned(card.name, card.quantity) ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}
                       </span>
@@ -442,6 +566,23 @@ interface VisualCardEntry {
                       <span class="card-qty tabular-nums">{{ card.quantity }}x</span>
                       <span class="card-label">{{ card.name }}</span>
                       @if (compareMode()) {
+                        @if (!isCardOwned(card.name, card.quantity)) {
+                          <a
+                            [href]="getCardmarketUrl(card.name)"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="cm-price-link tabular-nums"
+                            (click)="$event.stopPropagation()"
+                            [title]="'riftbound.buyOnCardmarket' | t:{ name: card.name }"
+                          >
+                            @if (getMissingCost(card.name, card.quantity); as cost) {
+                              ~€{{ cost.toFixed(2) }}
+                            } @else {
+                              CM
+                            }
+                            ↗
+                          </a>
+                        }
                         <span class="cmp-badge tabular-nums" [class.is-ok]="isCardOwned(card.name, card.quantity)">
                           {{ isCardOwned(card.name, card.quantity) ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}
                         </span>
@@ -840,7 +981,22 @@ interface VisualCardEntry {
     .compare-pill { font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: var(--radius-xs); }
     .compare-pill--owned { background: rgba(12, 122, 69, 0.14); color: var(--mark-favorable); }
     .compare-pill--missing { background: rgba(200, 20, 27, 0.12); color: var(--mark-unfavorable); }
+    .compare-pill--price { background: var(--surface-subtle); border: 1px solid var(--border-subtle); color: var(--text-primary); }
     .compare-manage-link { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+
+    .cm-price-link {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.08rem 0.4rem;
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-xs);
+      background: var(--surface-card);
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      &:hover { border-color: var(--accent); color: var(--accent); }
+    }
 
     .decklist-item.cmp-owned { border-left: 4px solid var(--mark-favorable); background: rgba(12, 122, 69, 0.09); }
     .decklist-item.cmp-missing { border-left: 4px solid var(--mark-unfavorable); background: rgba(200, 20, 27, 0.09); }
@@ -893,9 +1049,14 @@ export class RiftboundDecklistComponent {
     this.collectionService.buildOwnedByNameMap(this.catalog())
   );
 
+  readonly marketByName = computed(() =>
+    this.collectionService.buildCheapestMarketMap(this.catalog())
+  );
+
   readonly comparisonSummary = computed(() => {
     const dl = this.decklist();
     const ownedMap = this.ownedByName();
+    const marketMap = this.marketByName();
     const requiredByName = new Map<string, number>();
 
     const add = (name: string, qty: number) => {
@@ -911,13 +1072,28 @@ export class RiftboundDecklistComponent {
 
     let totalCopies = 0;
     let ownedCopies = 0;
+    let missingCostEur = 0;
     for (const [key, req] of requiredByName.entries()) {
       totalCopies += req;
-      ownedCopies += Math.min(req, ownedMap.get(key) ?? 0);
+      const owned = Math.min(req, ownedMap.get(key) ?? 0);
+      ownedCopies += owned;
+      const missing = Math.max(0, req - owned);
+      if (missing > 0) {
+        const unitPrice = marketMap.get(key)?.priceEur;
+        if (unitPrice) {
+          missingCostEur += missing * unitPrice;
+        }
+      }
     }
     const missingCopies = Math.max(0, totalCopies - ownedCopies);
     const pct = totalCopies > 0 ? Math.round((ownedCopies / totalCopies) * 100) : 0;
-    return { totalCopies, ownedCopies, missingCopies, pct };
+    return {
+      totalCopies,
+      ownedCopies,
+      missingCopies,
+      pct,
+      missingCostEur: Math.round(missingCostEur * 100) / 100
+    };
   });
 
   readonly mainDeckCount = computed(() => {
@@ -987,6 +1163,19 @@ export class RiftboundDecklistComponent {
 
   isCardOwned(cardName: string, requiredQty: number): boolean {
     return this.getOwnedCount(cardName) >= requiredQty;
+  }
+
+  getMissingCost(cardName: string, requiredQty: number): number | null {
+    const missing = Math.max(0, requiredQty - this.getOwnedCount(cardName));
+    if (missing === 0) return null;
+    const unitPrice = this.marketByName().get(normalizeRiftboundCardName(cardName))?.priceEur;
+    return unitPrice ? Math.round(missing * unitPrice * 100) / 100 : null;
+  }
+
+  getCardmarketUrl(cardName: string): string {
+    const info = this.marketByName().get(normalizeRiftboundCardName(cardName));
+    if (info?.cmUrl) return info.cmUrl;
+    return `https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=${encodeURIComponent(cardName)}`;
   }
 
   openCard(cardName: string): void {

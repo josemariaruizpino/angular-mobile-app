@@ -98,6 +98,9 @@ def main() -> None:
             entry["priceEur"] = price_eur
         if foil_price_eur is not None:
             entry["foilPriceEur"] = foil_price_eur
+        cm_url = str(item.get("cmurl") or "").strip()
+        if cm_url.startswith("https://"):
+            entry["cmUrl"] = cm_url
         if str(item.get("hasFoil") or "0") == "1":
             entry["hasFoil"] = True
         if card_type.lower() == "battlefield":

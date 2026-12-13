@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import {
+  CardMarketInfo,
   CardOwnership,
   CollectionSyncState,
   GameCollectionMap,
@@ -160,6 +161,32 @@ export class CollectionService {
     }
 
     return byName;
+  }
+
+  /**
+   * Devuelve para cada carta (clave normalizada) el precio mínimo disponible en Cardmarket (€)
+   * entre todas sus ediciones y el enlace directo a Cardmarket.
+   */
+  buildCheapestMarketMap(catalog: readonly RiftboundCatalogCard[]): Map<string, CardMarketInfo> {
+    const map = new Map<string, CardMarketInfo>();
+
+    for (const card of catalog) {
+      const key = normalizeRiftboundCardName(card.name);
+      const price = typeof card.priceEur === 'number' && card.priceEur > 0 ? card.priceEur : null;
+      const fallbackUrl = `https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=${encodeURIComponent(card.name)}`;
+      const url = card.cmUrl || fallbackUrl;
+      const existing = map.get(key);
+
+      if (!existing) {
+        map.set(key, { priceEur: price, cmUrl: url });
+      } else if (price !== null && (existing.priceEur === null || price < existing.priceEur)) {
+        map.set(key, { priceEur: price, cmUrl: card.cmUrl || existing.cmUrl });
+      } else if (!existing.cmUrl.includes('/Singles/') && card.cmUrl) {
+        map.set(key, { priceEur: existing.priceEur, cmUrl: card.cmUrl });
+      }
+    }
+
+    return map;
   }
 
   exportCsv(catalog: readonly RiftboundCatalogCard[]): string {

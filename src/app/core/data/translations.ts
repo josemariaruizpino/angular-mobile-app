@@ -146,6 +146,7 @@ export const TRANSLATIONS = {
     'riftbound.compareActive': 'Ocultar comparativa',
     'riftbound.compareMissingCount': '{count} faltantes',
     'riftbound.goToCollection': 'Ir a Mi Colección',
+    'riftbound.buyOnCardmarket': 'Ver {name} en Cardmarket',
 
     // Cyberpunk
     'cyberpunk.title': 'Cyberpunk · Metagame',
@@ -493,6 +494,7 @@ export const TRANSLATIONS = {
     'riftbound.compareActive': 'Hide comparison',
     'riftbound.compareMissingCount': '{count} missing',
     'riftbound.goToCollection': 'Go to My Collection',
+    'riftbound.buyOnCardmarket': 'View {name} on Cardmarket',
 
     // Cyberpunk
     'cyberpunk.title': 'Cyberpunk · Metagame',

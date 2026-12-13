@@ -102,4 +102,31 @@ describe('CollectionService', () => {
     expect(byName.get(normalizeRiftboundCardName('Abandon'))).toBe(4);
     expect(byName.get(normalizeRiftboundCardName('Irelia'))).toBeUndefined();
   });
+
+  it('should pick the cheapest Cardmarket EUR price and URL across printings', () => {
+    const pricedCatalog: RiftboundCatalogCard[] = [
+      {
+        ...sampleCatalog[0],
+        priceEur: 1.4,
+        cmUrl: 'https://www.cardmarket.com/en/Riftbound/Products/Singles/Unleashed/Abandon'
+      },
+      {
+        id: 'OGN-131',
+        name: 'Abandon',
+        set: 'Origins',
+        setCode: 'OGN',
+        domains: ['Chaos'],
+        type: 'Spell',
+        rarity: 'Uncommon',
+        image: 'https://static.dotgg.gg/riftbound/cards/OGN-131.webp',
+        priceEur: 0.56,
+        cmUrl: 'https://www.cardmarket.com/en/Riftbound/Products/Singles/Origins/Abandon'
+      }
+    ];
+
+    const market = service.buildCheapestMarketMap(pricedCatalog);
+    const info = market.get(normalizeRiftboundCardName('Abandon'));
+    expect(info?.priceEur).toBe(0.56);
+    expect(info?.cmUrl).toBe('https://www.cardmarket.com/en/Riftbound/Products/Singles/Origins/Abandon');
+  });
 });

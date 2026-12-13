@@ -10,8 +10,14 @@ export interface RiftboundCatalogCard {
   readonly cost?: number;
   readonly priceEur?: number;
   readonly foilPriceEur?: number;
+  readonly cmUrl?: string;
   readonly hasFoil?: boolean;
   readonly orientation?: 'portrait' | 'landscape';
+}
+
+export interface CardMarketInfo {
+  readonly priceEur: number | null;
+  readonly cmUrl: string;
 }
 
 export interface CardOwnership {
