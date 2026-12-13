@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { HeaderComponent } from './header/header.component';
 import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.component';
 
@@ -9,11 +11,13 @@ import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.componen
   imports: [RouterOutlet, HeaderComponent, SidebarDrawerComponent],
   template: `
     <div class="app-viewport">
-      <!-- Cabecera Sticky -->
-      <app-header />
+      @if (!hideChrome()) {
+        <!-- Cabecera Sticky -->
+        <app-header />
 
-      <!-- Menú Lateral Hamburguesa -->
-      <app-sidebar-drawer />
+        <!-- Menú Lateral Hamburguesa -->
+        <app-sidebar-drawer />
+      }
 
       <!-- Contenedor Principal de Vistas -->
       <main class="main-content">
@@ -38,4 +42,26 @@ import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.componen
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class MainLayoutComponent {}
+export class MainLayoutComponent {
+  private readonly router = inject(Router);
+  readonly hideChrome = signal<boolean>(this.readHideChrome());
+
+  constructor() {
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => {
+        this.hideChrome.set(this.readHideChrome());
+      });
+  }
+
+  private readHideChrome(): boolean {
+    let current = this.router.routerState.snapshot.root;
+    while (current.firstChild) {
+      current = current.firstChild;
+    }
+    return Boolean(current.data?.['hideChrome']);
+  }
+}

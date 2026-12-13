@@ -5,12 +5,13 @@ import { MAGIC_FORMATS, getMagicFormatLabel } from '../../core/data/magic-format
 import { MagicFormat } from '../../core/models/sideboard.model';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
+import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-sideboard-list',
   standalone: true,
-  imports: [RouterLink, IconComponent, BackLinkComponent, TranslatePipe],
+  imports: [RouterLink, IconComponent, BackLinkComponent, FavoriteButtonComponent, TranslatePipe],
   templateUrl: './sideboard-list.component.html',
   styleUrl: './sideboard-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

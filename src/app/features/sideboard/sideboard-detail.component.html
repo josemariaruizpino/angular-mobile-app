@@ -10,6 +10,15 @@
         <app-icon name="arrow-left" [size]="20" />
         <span>{{ 'sideboard.allDecks' | t }}</span>
       </a>
+      <app-favorite-button
+        game="magic"
+        [slug]="currentDeck.slug"
+        [name]="currentDeck.name"
+        [subtitle]="(currentDeck.format || 'pauper').toUpperCase() + ' · ' + currentDeck.archetypeType"
+        [imageUrl]="currentDeck.imageUrl"
+        [route]="'/sideboard/' + currentDeck.slug"
+        variant="pill"
+      />
       <!-- <div class="header-badges">
         @if (currentDeck.author) {
           <span class="author-badge">Guía por {{ currentDeck.author }}</span>

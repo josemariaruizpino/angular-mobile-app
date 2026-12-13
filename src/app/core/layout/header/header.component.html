@@ -77,6 +77,36 @@
         />
         <span class="theme-label-desktop">{{ (themeService.isDark() ? 'header.dayMode' : 'header.nightMode') | t }}</span>
       </button>
+
+      <!-- Acceso a cuenta / Login -->
+      @if (authService.user(); as currentUser) {
+        <a
+          routerLink="/settings"
+          class="account-avatar-btn touch-target"
+          [attr.aria-label]="'header.accountSettings' | t"
+          [title]="currentUser.displayName || currentUser.email || ('header.accountSettings' | t)"
+        >
+          @if (currentUser.photoURL) {
+            <img
+              [src]="currentUser.photoURL"
+              [alt]="currentUser.displayName || 'Avatar'"
+              class="header-avatar-img"
+              referrerpolicy="no-referrer"
+            />
+          } @else {
+            <span class="header-avatar-initials">{{ authService.userInitials() }}</span>
+          }
+        </a>
+      } @else {
+        <a
+          routerLink="/welcome"
+          class="action-btn account-signin-btn touch-target"
+          [attr.aria-label]="'auth.signIn' | t"
+        >
+          <app-icon name="log-in" [size]="18" />
+          <span class="theme-label-desktop">{{ 'auth.signIn' | t }}</span>
+        </a>
+      }
     </div>
   </div>
 </header>

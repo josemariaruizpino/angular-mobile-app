@@ -4,12 +4,13 @@ import { LorcanaService } from '../../core/services/lorcana.service';
 import { LorcanaInk } from '../../core/models/lorcana.model';
 import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
+import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-lorcana',
   standalone: true,
-  imports: [RouterLink, BackLinkComponent, IconComponent, TranslatePipe],
+  imports: [RouterLink, BackLinkComponent, IconComponent, FavoriteButtonComponent, TranslatePipe],
   templateUrl: './lorcana.component.html',
   styleUrl: './lorcana.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

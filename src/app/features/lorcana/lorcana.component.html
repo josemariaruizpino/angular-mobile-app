@@ -87,6 +87,14 @@
         </div>
 
         <img [src]="deck.imageUrl" [alt]="deck.name" class="row-thumb" loading="lazy" />
+        <app-favorite-button
+          game="lorcana"
+          [slug]="deck.slug"
+          [name]="deck.name"
+          [subtitle]="'Tier ' + deck.tier + ' · ' + deck.inks.join(' / ')"
+          [imageUrl]="deck.imageUrl"
+          [route]="'/lorcana/' + deck.slug"
+        />
         <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
       </a>
     } @empty {

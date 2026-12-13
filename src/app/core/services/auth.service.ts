@@ -1,0 +1,283 @@
+import { Injectable, computed, signal } from '@angular/core';
+import type { FirebaseApp } from 'firebase/app';
+import type { Auth, User } from 'firebase/auth';
+import { environment } from '../../../environments/environment';
+import { AuthErrorKey, AuthUser } from '../models/auth.model';
+
+const GUEST_STORAGE_KEY = 'fdp_guest_mode';
+
+function isValidFirebaseConfig(): boolean {
+  const cfg = environment.firebase;
+  return Boolean(
+    cfg.apiKey &&
+      cfg.authDomain &&
+      cfg.projectId &&
+      cfg.appId &&
+      !cfg.apiKey.startsWith('YOUR_') &&
+      !cfg.projectId.startsWith('YOUR_') &&
+      !cfg.appId.startsWith('YOUR_')
+  );
+}
+
+function mapFirebaseUser(fbUser: User): AuthUser {
+  const providerId = fbUser.providerData[0]?.providerId ?? 'google.com';
+  return {
+    uid: fbUser.uid,
+    displayName: fbUser.displayName,
+    email: fbUser.email,
+    photoURL: fbUser.photoURL,
+    providerId,
+    createdAt: fbUser.metadata.creationTime ?? null,
+    lastSignInAt: fbUser.metadata.lastSignInTime ?? null
+  };
+}
+
+function mapFirebaseErrorCode(code: string | undefined): AuthErrorKey {
+  switch (code) {
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return 'auth.error.popupClosed';
+    case 'auth/popup-blocked':
+      return 'auth.error.popupBlocked';
+    case 'auth/network-request-failed':
+      return 'auth.error.network';
+    case 'auth/unauthorized-domain':
+      return 'auth.error.unauthorizedDomain';
+    case 'auth/operation-not-allowed':
+      return 'auth.error.operationNotAllowed';
+    case 'auth/requires-recent-login':
+      return 'auth.error.requiresRecentLogin';
+    default:
+      return 'auth.error.generic';
+  }
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+  private readonly _user = signal<AuthUser | null>(null);
+  private readonly _isGuest = signal<boolean>(this.readGuestFlag());
+  private readonly _isLoading = signal<boolean>(false);
+  private readonly _isConfigured = signal<boolean>(isValidFirebaseConfig());
+  private readonly _isInitializing = signal<boolean>(this._isConfigured());
+  private readonly _errorKey = signal<AuthErrorKey | null>(null);
+
+  private firebaseApp: FirebaseApp | null = null;
+  private firebaseAuth: Auth | null = null;
+  private initPromise: Promise<void>;
+
+  readonly user = this._user.asReadonly();
+  readonly isGuest = this._isGuest.asReadonly();
+  readonly isLoading = this._isLoading.asReadonly();
+  readonly isConfigured = this._isConfigured.asReadonly();
+  readonly isInitializing = this._isInitializing.asReadonly();
+  readonly errorKey = this._errorKey.asReadonly();
+
+  readonly isAuthenticated = computed(() => this._user() !== null);
+  readonly hasEnteredApp = computed(() => this._user() !== null || this._isGuest());
+  readonly userInitials = computed(() => {
+    const u = this._user();
+    if (!u) return '?';
+    const source = u.displayName || u.email || 'U';
+    const parts = source.trim().split(/\s+/);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return source.slice(0, 2).toUpperCase();
+  });
+
+  constructor() {
+    this.initPromise = this._isConfigured() ? this.initializeFirebaseAuth() : Promise.resolve();
+  }
+
+  async waitForInit(): Promise<void> {
+    await this.initPromise;
+  }
+
+  private async initializeFirebaseAuth(): Promise<void> {
+    try {
+      const [{ initializeApp, getApps, getApp }, authMod] = await Promise.all([
+        import('firebase/app'),
+        import('firebase/auth')
+      ]);
+
+      this.firebaseApp =
+        getApps().length > 0 ? getApp() : initializeApp(environment.firebase);
+
+      // Protección anti-abuso (Firebase App Check con reCAPTCHA v3) cuando está configurada
+      if (environment.appCheckSiteKey) {
+        try {
+          const appCheckMod = await import('firebase/app-check');
+          appCheckMod.initializeAppCheck(this.firebaseApp, {
+            provider: new appCheckMod.ReCaptchaV3Provider(environment.appCheckSiteKey),
+            isTokenAutoRefreshEnabled: true
+          });
+        } catch {
+          // No bloquea la autenticación si el navegador bloquea scripts de terceros
+        }
+      }
+
+      this.firebaseAuth = authMod.getAuth(this.firebaseApp);
+      this.firebaseAuth.useDeviceLanguage();
+
+      await authMod.setPersistence(this.firebaseAuth, authMod.browserLocalPersistence);
+
+      await new Promise<void>((resolve) => {
+        let resolved = false;
+        authMod.onAuthStateChanged(this.firebaseAuth!, (fbUser) => {
+          if (fbUser) {
+            this._user.set(mapFirebaseUser(fbUser));
+            this.writeGuestFlag(false);
+          } else {
+            this._user.set(null);
+          }
+          if (!resolved) {
+            resolved = true;
+            this._isInitializing.set(false);
+            resolve();
+          }
+        });
+      });
+    } catch {
+      this._isInitializing.set(false);
+    }
+  }
+
+  async signInWithGoogle(): Promise<boolean> {
+    this._errorKey.set(null);
+
+    if (!this._isConfigured()) {
+      this._errorKey.set('auth.error.notConfigured');
+      return false;
+    }
+
+    this._isLoading.set(true);
+    try {
+      await this.initPromise;
+      if (!this.firebaseAuth) {
+        this._errorKey.set('auth.error.generic');
+        return false;
+      }
+
+      const authMod = await import('firebase/auth');
+      const provider = new authMod.GoogleAuthProvider();
+      // Principio de minimización de datos (RGPD): solo scopes básicos (openid, email, profile)
+      provider.setCustomParameters({ prompt: 'select_account' });
+
+      const credential = await authMod.signInWithPopup(this.firebaseAuth, provider);
+      this._user.set(mapFirebaseUser(credential.user));
+      this.writeGuestFlag(false);
+      return true;
+    } catch (err: unknown) {
+      const code = typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : undefined;
+      this._errorKey.set(mapFirebaseErrorCode(code));
+      return false;
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  continueAsGuest(): void {
+    this._errorKey.set(null);
+    this.writeGuestFlag(true);
+  }
+
+  async signOut(): Promise<void> {
+    this._errorKey.set(null);
+    this._isLoading.set(true);
+    try {
+      if (this.firebaseAuth) {
+        const authMod = await import('firebase/auth');
+        await authMod.signOut(this.firebaseAuth);
+      }
+      this._user.set(null);
+      this.writeGuestFlag(false);
+    } catch {
+      this._errorKey.set('auth.error.generic');
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  /**
+   * Derecho de supresión (RGPD Art. 17) y política de eliminación de cuentas de Google Play / App Store.
+   * Reautentica de forma segura con Google si Firebase exige login reciente antes de borrar la cuenta.
+   */
+  async deleteAccount(): Promise<boolean> {
+    this._errorKey.set(null);
+    if (!this.firebaseAuth || !this.firebaseAuth.currentUser) {
+      return false;
+    }
+
+    this._isLoading.set(true);
+    try {
+      const authMod = await import('firebase/auth');
+      const currentUser = this.firebaseAuth.currentUser;
+
+      try {
+        await authMod.deleteUser(currentUser);
+      } catch (err: unknown) {
+        const code = typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : undefined;
+        if (code === 'auth/requires-recent-login') {
+          const provider = new authMod.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          await authMod.reauthenticateWithPopup(currentUser, provider);
+          await authMod.deleteUser(currentUser);
+        } else {
+          throw err;
+        }
+      }
+
+      this._user.set(null);
+      this.writeGuestFlag(false);
+      return true;
+    } catch (err: unknown) {
+      const code = typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : undefined;
+      this._errorKey.set(mapFirebaseErrorCode(code));
+      return false;
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  clearLocalData(): void {
+    this.writeGuestFlag(false);
+    try {
+      localStorage.removeItem(GUEST_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  clearError(): void {
+    this._errorKey.set(null);
+  }
+
+  private readGuestFlag(): boolean {
+    try {
+      return localStorage.getItem(GUEST_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  private writeGuestFlag(value: boolean): void {
+    this._isGuest.set(value);
+    try {
+      if (value) {
+        localStorage.setItem(GUEST_STORAGE_KEY, '1');
+      } else {
+        localStorage.removeItem(GUEST_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+}

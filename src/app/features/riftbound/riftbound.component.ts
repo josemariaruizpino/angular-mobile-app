@@ -4,12 +4,13 @@ import { RiftboundService } from '../../core/services/riftbound.service';
 import { RiftboundDomain } from '../../core/models/riftbound.model';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
+import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-riftbound',
   standalone: true,
-  imports: [RouterLink, IconComponent, BackLinkComponent, TranslatePipe],
+  imports: [RouterLink, IconComponent, BackLinkComponent, FavoriteButtonComponent, TranslatePipe],
   templateUrl: './riftbound.component.html',
   styleUrl: './riftbound.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

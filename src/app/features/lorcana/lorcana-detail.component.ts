@@ -8,6 +8,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { LorcanaDecklistComponent } from './lorcana-decklist.component';
 import { LorcanaCardHoverDirective } from './lorcana-card-hover.directive';
 import { LorcanaCardPreviewComponent } from './lorcana-card-preview.component';
+import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
@@ -20,6 +21,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
     LorcanaDecklistComponent,
     LorcanaCardHoverDirective,
     LorcanaCardPreviewComponent,
+    FavoriteButtonComponent,
     TranslatePipe
   ],
   templateUrl: './lorcana-detail.component.html',

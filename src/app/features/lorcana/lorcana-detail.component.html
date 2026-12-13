@@ -9,6 +9,15 @@
         <app-icon name="arrow-left" [size]="20" />
         <span>{{ 'lorcana.allDecks' | t }}</span>
       </a>
+      <app-favorite-button
+        game="lorcana"
+        [slug]="currentDeck.slug"
+        [name]="currentDeck.name"
+        [subtitle]="'Tier ' + currentDeck.tier + ' · ' + currentDeck.inks.join(' / ')"
+        [imageUrl]="currentDeck.imageUrl"
+        [route]="'/lorcana/' + currentDeck.slug"
+        variant="pill"
+      />
     </div>
 
     <header class="deck-hero-header">

@@ -8,6 +8,7 @@ import { IconComponent } from '../../shared/components/icon/icon.component';
 import { PokemonDecklistComponent } from './pokemon-decklist.component';
 import { PokemonCardHoverDirective } from './pokemon-card-hover.directive';
 import { PokemonCardPreviewComponent } from './pokemon-card-preview.component';
+import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
@@ -20,6 +21,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
     PokemonDecklistComponent,
     PokemonCardHoverDirective,
     PokemonCardPreviewComponent,
+    FavoriteButtonComponent,
     TranslatePipe
   ],
   templateUrl: './pokemon-detail.component.html',

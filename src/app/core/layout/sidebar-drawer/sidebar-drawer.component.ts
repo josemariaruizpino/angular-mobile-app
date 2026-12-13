@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavigationService } from '../../services/navigation.service';
 import { ThemeService } from '../../services/theme.service';
 import { LanguageService } from '../../services/language.service';
+import { AuthService } from '../../services/auth.service';
 import { GAMES } from '../../data/games';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
@@ -19,6 +20,7 @@ export class SidebarDrawerComponent {
   readonly navService = inject(NavigationService);
   readonly themeService = inject(ThemeService);
   readonly languageService = inject(LanguageService);
+  readonly authService = inject(AuthService);
   readonly games = GAMES;
 
   @HostListener('window:keydown.escape')

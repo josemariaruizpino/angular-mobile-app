@@ -4,12 +4,13 @@ import { CyberpunkService } from '../../core/services/cyberpunk.service';
 import { CyberpunkColor } from '../../core/models/cyberpunk.model';
 import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
+import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-cyberpunk',
   standalone: true,
-  imports: [RouterLink, BackLinkComponent, IconComponent, TranslatePipe],
+  imports: [RouterLink, BackLinkComponent, IconComponent, FavoriteButtonComponent, TranslatePipe],
   templateUrl: './cyberpunk.component.html',
   styleUrl: './cyberpunk.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

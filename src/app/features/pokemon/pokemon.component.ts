@@ -4,12 +4,13 @@ import { PokemonService } from '../../core/services/pokemon.service';
 import { PokemonEnergyType } from '../../core/models/pokemon.model';
 import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
+import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-pokemon',
   standalone: true,
-  imports: [RouterLink, BackLinkComponent, IconComponent, TranslatePipe],
+  imports: [RouterLink, BackLinkComponent, IconComponent, FavoriteButtonComponent, TranslatePipe],
   templateUrl: './pokemon.component.html',
   styleUrl: './pokemon.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

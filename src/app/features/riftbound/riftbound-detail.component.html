@@ -10,6 +10,15 @@
         <app-icon name="arrow-left" [size]="20" />
         <span>{{ 'riftbound.allLegends' | t }}</span>
       </a>
+      <app-favorite-button
+        game="riftbound"
+        [slug]="currentDeck.slug"
+        [name]="currentDeck.name"
+        [subtitle]="'Tier ' + currentDeck.tier + ' · ' + currentDeck.archetypeType"
+        [imageUrl]="currentDeck.imageUrl"
+        [route]="'/riftbound/' + currentDeck.slug"
+        variant="pill"
+      />
     </div>
 
     <!-- Cabecera del mazo Hero -->
