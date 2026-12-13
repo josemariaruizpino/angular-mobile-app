@@ -4,7 +4,7 @@ export const GAMES: readonly Game[] = [
   {
     id: 'magic',
     name: 'Magic',
-    description: 'Metagame, banquillos y jugadores.',
+    description: 'Metagame y banquillos.',
     path: '/magic',
     logo: 'images/games/magic.png',
     icon: 'images/games/magic-icon.png',

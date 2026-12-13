@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavigationService } from '../../services/navigation.service';
-import { ThemeService } from '../../services/theme.service';
 import { AuthService } from '../../services/auth.service';
 import { GamesMenuComponent } from '../games-menu/games-menu.component';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
@@ -17,14 +16,16 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 })
 export class HeaderComponent {
   readonly navService = inject(NavigationService);
-  readonly themeService = inject(ThemeService);
   readonly authService = inject(AuthService);
+
+  /** Secciones del menú central; Mi Colección y Favoritos van aparte, junto a la cuenta. */
+  readonly mainItems = computed(() =>
+    this.navService.items().filter((item) => item.id !== 'favorites' && item.id !== 'collection')
+  );
+  readonly collectionItem = computed(() => this.navService.items().find((item) => item.id === 'collection'));
+  readonly favoritesItem = computed(() => this.navService.items().find((item) => item.id === 'favorites'));
 
   onToggleDrawer(): void {
     this.navService.toggleDrawer();
-  }
-
-  onToggleTheme(): void {
-    this.themeService.toggleTheme();
   }
 }

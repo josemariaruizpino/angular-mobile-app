@@ -32,9 +32,9 @@ describe('NavigationService', () => {
     expect(service.isDrawerOpen()).toBeFalse();
   });
 
-  it('should provide the active mobile sections FAVORITOS, MI COLECCIÓN and JUGADORES', () => {
+  it('should provide the active mobile sections FAVORITOS and MI COLECCIÓN', () => {
     const items = service.items();
-    expect(items.length).toBe(3);
-    expect(items.map((i) => i.id)).toEqual(['favorites', 'collection', 'players']);
+    expect(items.length).toBe(2);
+    expect(items.map((i) => i.id)).toEqual(['favorites', 'collection']);
   });
 });

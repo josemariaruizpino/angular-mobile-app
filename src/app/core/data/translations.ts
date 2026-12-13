@@ -24,9 +24,6 @@ export const TRANSLATIONS = {
     // Nav items
     'nav.home.label': 'Inicio',
     'nav.home.desc': 'Panel principal y resumen de actividad',
-    'nav.players.label': 'JUGADORES',
-    'nav.players.badge': 'Comunidad',
-    'nav.players.desc': 'Perfiles de jugadores y enlaces a sus mazos',
 
     // Game select
     'games.title': 'Elige tu juego',
@@ -34,7 +31,7 @@ export const TRANSLATIONS = {
     'games.ariaList': 'Elegir juego',
     'games.goTo': 'Ir a {name}',
     'games.comingSoon': 'Muy pronto',
-    'games.magic.desc': 'Metagame, banquillos y jugadores.',
+    'games.magic.desc': 'Metagame y banquillos.',
     'games.riftbound.desc': 'Metagame, guías de leyendas y banquillos.',
     'games.cyberpunk.desc': 'Arquetipos de Night City, Legends, listas y banquillos.',
     'games.lorcana.desc': 'Core Constructed, mazos campeones, listas y mulligan.',
@@ -76,8 +73,6 @@ export const TRANSLATIONS = {
     // Home (Magic formats)
     'home.chooseFormat': 'Elige tu',
     'home.formatWord': 'formato',
-    'home.community': 'Comunidad',
-    'home.pilotsCount': '{count} pilotos',
 
     // Magic Sideboard
     'sideboard.title': 'Guías de Sideboard',
@@ -103,38 +98,35 @@ export const TRANSLATIONS = {
     'magic.groupEnchantments': 'Encantamientos',
     'magic.groupLands': 'Tierras',
 
-    // Players
-    'players.badge': 'COMUNIDAD PAUPER',
-    'players.title': 'Jugadores',
-    'players.desc': 'Perfiles de jugadores de "Fase de pensar" y enlaces directos a sus mazos en MTGDecks y Magic Online.',
-    'players.searchPlaceholder': 'Buscar jugador, alias o mazo...',
-    'players.linksCount': '{count} enlaces a mazos y perfiles',
-    'players.viewProfile': 'Ver perfil',
-    'players.emptyTitle': 'No se encontraron jugadores',
-    'players.emptyDesc': 'Prueba a buscar con otro nombre o alias.',
-    'players.viewAll': 'Ver todos los jugadores',
-    'players.backToPlayers': 'Volver a Jugadores',
-    'players.favoriteArchetypes': 'Arquetipos Favoritos',
-    'players.deckLinks': 'Enlaces a sus Mazos',
-    'players.linksBadge': '{count} enlaces',
-    'players.openDeckList': 'Abrir lista de decks',
-    'players.calloutTitle': 'Guías de Sideboard',
-    'players.calloutSub': 'Consulta los planes contra cada mazo del metagame',
-    'players.goToSideboard': 'Ir a Sideboard',
-    'players.notFoundTitle': 'Jugador no encontrado',
-    'players.notFoundDesc': 'No se ha encontrado el perfil del jugador solicitado.',
-    'players.backToList': 'Volver a la lista',
 
     // Riftbound
+    'riftbound.subtitle': 'Elige una leyenda para ver su mazo y sus planes de banquillo.',
+    'riftbound.filterDomain': 'Dominio',
+    'riftbound.filterStyle': 'Estilo de mazo',
+    'riftbound.clearFilters': 'Quitar filtros',
+    'riftbound.resultCount': 'Leyendas: {count}',
+    'riftbound.metaShare': 'del meta',
+    'riftbound.legendSheet': 'Ficha de la leyenda',
+    'guide.deckSheet': 'Ficha del mazo',
+    'riftbound.tabMatchups': 'Rivales',
+    'riftbound.tabDeck': 'Mazo',
+    'riftbound.tabTips': 'Consejos',
+    'riftbound.tabExtras': 'Extras',
+    'riftbound.groupSideboard': 'Sideboard',
+    'riftbound.keyCards': 'Cartas clave',
+    'riftbound.guideSections': 'Secciones de la guía',
     'riftbound.title': 'Riftbound · Metagame',
     'riftbound.desc': 'Leyendas más jugadas, listas de torneos recientes, planes de banquillo In/Out y claves por emparejamiento.',
-    'riftbound.searchPlaceholder': 'Buscar por leyenda, carta clave o battlefield (ej. Irelia, Ornn, Defy...)',
+    'riftbound.searchPlaceholder': 'Buscar leyenda o carta',
     'riftbound.tableLegend': 'Leyenda',
     'riftbound.allLegends': 'Todas las Leyendas',
     'riftbound.legendAbility': 'Habilidad de Leyenda',
     'riftbound.runes': 'Runas',
     'riftbound.battlefields': 'Battlefields',
-    'riftbound.searchMatchup': 'Buscar rival o carta (ej. Draven, Ornn, Adaptatron...)',
+    'riftbound.searchMatchup': 'Buscar rival o carta',
+    'common.verdict.favorable': 'Favorable',
+    'common.verdict.even': 'Igualado',
+    'common.verdict.unfavorable': 'Desfavorable',
     'riftbound.tipsSub': 'Fundamentos estratégicos y gestión de recursos para dominar con {name}:',
     'riftbound.maybeTitle': 'Maybeboard & Techs del Metagame',
     'riftbound.maybeSub': 'Cartas flexibles y ajustes de banquillo según el entorno local de Riftbound:',
@@ -230,6 +222,7 @@ export const TRANSLATIONS = {
 
     // Header Cuenta
     'header.accountSettings': 'Cuenta y ajustes',
+    'header.myProfile': 'MI PERFIL',
 
     // Welcome & Auth
     'welcome.eyebrow': 'GUÍAS COMPETITIVAS TCG',
@@ -270,6 +263,10 @@ export const TRANSLATIONS = {
     // Settings
     'settings.tag': 'CONFIGURACIÓN',
     'settings.title': 'Ajustes',
+    'settings.navLabel': 'Secciones de ajustes',
+    'settings.navAccount': 'Cuenta',
+    'settings.navPreferences': 'Preferencias',
+    'settings.navSecurity': 'Seguridad',
     'settings.description': 'Gestiona tu cuenta, privacidad, apariencia y preferencias de la aplicación.',
     'settings.accountGroup': 'Cuenta y Privacidad',
     'settings.guestModeTitle': 'Modo invitado activo',
@@ -314,12 +311,12 @@ export const TRANSLATIONS = {
     'favorites.syncAccountLocal': 'Guardado en tu cuenta (caché local)',
     'favorites.syncGuest': 'Guardados en este dispositivo · Inicia sesión para sincronizar',
     'favorites.filterByGame': 'Filtrar favoritos por juego',
-    'favorites.searchPlaceholder': 'Buscar entre tus favoritos (mazo, formato, juego...)',
+    'favorites.searchPlaceholder': 'Buscar mazo o juego',
     'favorites.sortLabel': 'Ordenar favoritos',
     'favorites.sortByGame': 'Por juego',
     'favorites.sortRecent': 'Recientes',
     'favorites.emptyTitle': 'Aún no tienes mazos favoritos',
-    'favorites.emptyDesc': 'Pulsa el icono de estrella ★ en cualquier mazo de Magic, Riftbound, Cyberpunk, Lorcana o Pokémon para tenerlo siempre a mano aquí.',
+    'favorites.emptyDesc': 'Pulsa el icono de corazón ♥ en cualquier mazo de Magic, Riftbound, Cyberpunk, Lorcana o Pokémon para tenerlo siempre a mano aquí.',
     'favorites.emptySearch': 'Ningún mazo favorito coincide con "{query}".',
 
     // Nav & Mi Colección
@@ -380,9 +377,6 @@ export const TRANSLATIONS = {
     // Nav items
     'nav.home.label': 'Home',
     'nav.home.desc': 'Main dashboard and activity overview',
-    'nav.players.label': 'PLAYERS',
-    'nav.players.badge': 'Community',
-    'nav.players.desc': 'Player profiles and links to their decks',
 
     // Game select
     'games.title': 'Choose your game',
@@ -390,7 +384,7 @@ export const TRANSLATIONS = {
     'games.ariaList': 'Choose game',
     'games.goTo': 'Go to {name}',
     'games.comingSoon': 'Coming soon',
-    'games.magic.desc': 'Metagame, sideboards and players.',
+    'games.magic.desc': 'Metagame and sideboards.',
     'games.riftbound.desc': 'Metagame, legend guides, decklists and sideboards.',
     'games.cyberpunk.desc': 'Night City archetypes, Legends, decklists and sideboards.',
     'games.lorcana.desc': 'Core Constructed, championship decks, lists and mulligans.',
@@ -432,8 +426,6 @@ export const TRANSLATIONS = {
     // Home (Magic formats)
     'home.chooseFormat': 'Choose your',
     'home.formatWord': 'format',
-    'home.community': 'Community',
-    'home.pilotsCount': '{count} players',
 
     // Magic Sideboard
     'sideboard.title': 'Sideboard Guides',
@@ -459,38 +451,35 @@ export const TRANSLATIONS = {
     'magic.groupEnchantments': 'Enchantments',
     'magic.groupLands': 'Lands',
 
-    // Players
-    'players.badge': 'PAUPER COMMUNITY',
-    'players.title': 'Players',
-    'players.desc': 'Player profiles from "Fase de pensar" with direct links to their MTGDecks and MTGO lists.',
-    'players.searchPlaceholder': 'Search player, handle or deck...',
-    'players.linksCount': '{count} deck & profile links',
-    'players.viewProfile': 'View profile',
-    'players.emptyTitle': 'No players found',
-    'players.emptyDesc': 'Try searching with another name or handle.',
-    'players.viewAll': 'View all players',
-    'players.backToPlayers': 'Back to Players',
-    'players.favoriteArchetypes': 'Favorite Archetypes',
-    'players.deckLinks': 'Deck Links',
-    'players.linksBadge': '{count} links',
-    'players.openDeckList': 'Open deck list',
-    'players.calloutTitle': 'Sideboard Guides',
-    'players.calloutSub': 'Check sideboard plans against every deck in the metagame',
-    'players.goToSideboard': 'Go to Sideboard',
-    'players.notFoundTitle': 'Player not found',
-    'players.notFoundDesc': 'The requested player profile could not be found.',
-    'players.backToList': 'Back to list',
 
     // Riftbound
+    'riftbound.subtitle': 'Pick a Legend to see its deck and sideboard plans.',
+    'riftbound.filterDomain': 'Domain',
+    'riftbound.filterStyle': 'Deck style',
+    'riftbound.clearFilters': 'Clear filters',
+    'riftbound.resultCount': 'Legends: {count}',
+    'riftbound.metaShare': 'of meta',
+    'riftbound.legendSheet': 'Legend sheet',
+    'guide.deckSheet': 'Deck overview',
+    'riftbound.tabMatchups': 'Matchups',
+    'riftbound.tabDeck': 'Deck',
+    'riftbound.tabTips': 'Tips',
+    'riftbound.tabExtras': 'Extras',
+    'riftbound.groupSideboard': 'Sideboard',
+    'riftbound.keyCards': 'Key cards',
+    'riftbound.guideSections': 'Guide sections',
     'riftbound.title': 'Riftbound · Metagame',
     'riftbound.desc': 'Top played Legends, recent tournament decklists, In/Out sideboard plans and matchup guides.',
-    'riftbound.searchPlaceholder': 'Search by Legend, key card or battlefield (e.g. Irelia, Ornn, Defy...)',
+    'riftbound.searchPlaceholder': 'Search Legend or card',
     'riftbound.tableLegend': 'Legend',
     'riftbound.allLegends': 'All Legends',
     'riftbound.legendAbility': 'Legend Ability',
     'riftbound.runes': 'Runes',
     'riftbound.battlefields': 'Battlefields',
-    'riftbound.searchMatchup': 'Search opponent or card (e.g. Draven, Ornn, Adaptatron...)',
+    'riftbound.searchMatchup': 'Search opponent or card',
+    'common.verdict.favorable': 'Favorable',
+    'common.verdict.even': 'Even',
+    'common.verdict.unfavorable': 'Unfavorable',
     'riftbound.tipsSub': 'Strategic fundamentals and resource management for {name}:',
     'riftbound.maybeTitle': 'Maybeboard & Metagame Techs',
     'riftbound.maybeSub': 'Flex cards and sideboard tweaks tailored to your local Riftbound meta:',
@@ -586,6 +575,7 @@ export const TRANSLATIONS = {
 
     // Header Account
     'header.accountSettings': 'Account & settings',
+    'header.myProfile': 'My profile',
 
     // Welcome & Auth
     'welcome.eyebrow': 'COMPETITIVE TCG GUIDES',
@@ -626,6 +616,10 @@ export const TRANSLATIONS = {
     // Settings
     'settings.tag': 'CONFIGURATION',
     'settings.title': 'Settings',
+    'settings.navLabel': 'Settings sections',
+    'settings.navAccount': 'Account',
+    'settings.navPreferences': 'Preferences',
+    'settings.navSecurity': 'Security',
     'settings.description': 'Manage your account, privacy, appearance, and app preferences.',
     'settings.accountGroup': 'Account & Privacy',
     'settings.guestModeTitle': 'Guest mode active',
@@ -670,12 +664,12 @@ export const TRANSLATIONS = {
     'favorites.syncAccountLocal': 'Saved to your account (local cache)',
     'favorites.syncGuest': 'Saved on this device · Sign in to sync across devices',
     'favorites.filterByGame': 'Filter favorites by game',
-    'favorites.searchPlaceholder': 'Search your favorites (deck, format, game...)',
+    'favorites.searchPlaceholder': 'Search deck or game',
     'favorites.sortLabel': 'Sort favorites',
     'favorites.sortByGame': 'By game',
     'favorites.sortRecent': 'Recent',
     'favorites.emptyTitle': 'No favorite decks yet',
-    'favorites.emptyDesc': 'Tap the ★ star icon on any Magic, Riftbound, Cyberpunk, Lorcana, or Pokémon deck to keep it organized right here.',
+    'favorites.emptyDesc': 'Tap the ♥ heart icon on any Magic, Riftbound, Cyberpunk, Lorcana, or Pokémon deck to keep it organized right here.',
     'favorites.emptySearch': 'No favorite decks match "{query}".',
 
     // Nav & My Collection

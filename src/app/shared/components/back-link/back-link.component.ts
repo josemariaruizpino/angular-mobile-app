@@ -16,9 +16,15 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
   `,
   styles: `
     :host {
-      display: block;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: var(--chrome-height);
+      z-index: 20;
+      height: var(--nav-height);
       margin-top: -8px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+      background: var(--bg-app);
     }
 
     .back-link {
@@ -31,8 +37,6 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
       font-family: var(--font-display);
       font-size: 1.125rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
 
       &:hover {
         color: var(--accent);

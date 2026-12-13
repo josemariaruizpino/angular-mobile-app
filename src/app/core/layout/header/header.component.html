@@ -25,7 +25,7 @@
     <!-- Navegación Desktop -->
     <nav class="desktop-nav" [attr.aria-label]="'header.mainNav' | t">
       <app-games-menu />
-      @for (item of navService.items(); track item.id) {
+      @for (item of mainItems(); track item.id) {
         <a
           [routerLink]="item.path"
           routerLinkActive="active"
@@ -40,39 +40,57 @@
       }
     </nav>
 
-    <!-- Acciones Rápidas (Toggle Tema + Cuenta) -->
+    <!-- Acciones Rápidas (Mi Colección + Favoritos + Cuenta) -->
     <div class="header-actions">
-      <button
-        type="button"
-        class="action-btn theme-toggle-btn touch-target"
-        [attr.aria-label]="(themeService.isDark() ? 'header.switchToLight' : 'header.switchToDark') | t"
-        (click)="onToggleTheme()"
-      >
-        <app-icon
-          [name]="themeService.isDark() ? 'sun' : 'moon'"
-          [size]="18"
-        />
-        <span class="theme-label-desktop">{{ (themeService.isDark() ? 'header.dayMode' : 'header.nightMode') | t }}</span>
-      </button>
-
+      @if (collectionItem(); as collection) {
+        <a
+          [routerLink]="collection.path"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          class="action-btn favorites-btn touch-target"
+        >
+          <span>{{ collection.label }}</span>
+          <app-icon [name]="collection.icon" [size]="18" />
+          @if (collection.badge) {
+            <span class="nav-badge-pill">{{ collection.badge }}</span>
+          }
+        </a>
+      }
+      @if (favoritesItem(); as favorites) {
+        <a
+          [routerLink]="favorites.path"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          class="action-btn favorites-btn touch-target"
+        >
+          <span>{{ favorites.label }}</span>
+          <app-icon name="heart" [size]="18" />
+          @if (favorites.badge) {
+            <span class="nav-badge-pill">{{ favorites.badge }}</span>
+          }
+        </a>
+      }
       <!-- Acceso a cuenta / Login -->
       @if (authService.user(); as currentUser) {
         <a
           routerLink="/settings"
-          class="account-avatar-btn touch-target"
-          [attr.aria-label]="'header.accountSettings' | t"
-          [title]="currentUser.displayName || currentUser.email || ('header.accountSettings' | t)"
+          class="action-btn account-link touch-target"
+          [attr.aria-label]="'header.myProfile' | t"
+          [title]="currentUser.displayName || currentUser.email || ('header.myProfile' | t)"
         >
-          @if (currentUser.photoURL) {
-            <img
-              [src]="currentUser.photoURL"
-              [alt]="currentUser.displayName || 'Avatar'"
-              class="header-avatar-img"
-              referrerpolicy="no-referrer"
-            />
-          } @else {
-            <span class="header-avatar-initials">{{ authService.userInitials() }}</span>
-          }
+          <span class="account-link__label">{{ 'header.myProfile' | t }}</span>
+          <span class="account-avatar-btn">
+            @if (currentUser.photoURL) {
+              <img
+                [src]="currentUser.photoURL"
+                alt=""
+                class="header-avatar-img"
+                referrerpolicy="no-referrer"
+              />
+            } @else {
+              <span class="header-avatar-initials">{{ authService.userInitials() }}</span>
+            }
+          </span>
         </a>
       } @else {
         <a

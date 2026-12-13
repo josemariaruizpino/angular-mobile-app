@@ -64,9 +64,9 @@
   }
 
   &.active {
-    background-color: var(--text-primary);
-    color: var(--bg-app);
-    border-color: var(--text-primary);
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+    border-color: var(--accent);
     font-weight: 600;
   }
 }

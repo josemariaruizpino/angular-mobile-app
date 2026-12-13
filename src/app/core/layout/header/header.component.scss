@@ -1,13 +1,15 @@
-/* Cabecera: banda roja de tinta, como el encabezado de un boleto */
-.app-header {
+/* Cabecera: banda índigo */
+/* El fijado va en el host: dentro de él, sticky no tendría recorrido */
+:host {
+  display: block;
   position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 40;
+}
+
+.app-header {
   background-color: var(--bg-header);
   color: #ffffff;
-  border-bottom: 3px solid #14110f;
   padding-top: var(--safe-top);
 }
 
@@ -61,7 +63,7 @@
   cursor: pointer;
 }
 
-/* Marca: la cruz del pronóstico */
+/* Marca */
 .brand-mana-gem {
   position: relative;
   align-self: center;
@@ -87,10 +89,9 @@
 
 .brand-title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
-  line-height: 1;
+  line-height: 1.15;
   color: #ffffff;
 }
 
@@ -99,10 +100,8 @@
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   padding: 0.125rem 0.5rem;
-  background: #14110f;
+  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 
   &.desktop-badge {
@@ -131,8 +130,6 @@
   font-family: var(--font-display);
   font-size: 1.0625rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: rgba(255, 255, 255, 0.86);
   border-bottom: 4px solid transparent;
   transition: background-color 0.12s ease, color 0.12s ease;
@@ -156,7 +153,7 @@
 .nav-badge-pill {
   font-size: 0.6875rem;
   padding: 0 0.375rem;
-  background: #14110f;
+  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }
 
@@ -174,11 +171,25 @@
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 
   &:hover,
   &:active {
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* En móvil, Favoritos vive en el menú lateral */
+.favorites-btn {
+  display: none;
+  height: 44px;
+  text-decoration: none;
+
+  @media (min-width: 768px) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &.active {
     background-color: rgba(0, 0, 0, 0.22);
   }
 }
@@ -198,12 +209,29 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-full);
-  border: 2px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   overflow: hidden;
-  background-color: #14110f;
+  background-color: rgba(255, 255, 255, 0.18);
   color: #ffffff;
   text-decoration: none;
   flex-shrink: 0;
+  min-height: auto;
+}
+
+.account-link {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  text-decoration: none;
+
+  /* en móvil solo el avatar */
+  &__label {
+    display: none;
+
+    @media (min-width: 768px) {
+      display: inline;
+    }
+  }
 }
 
 .header-avatar-img {
@@ -216,7 +244,6 @@
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
 }
 
 .account-signin-btn {

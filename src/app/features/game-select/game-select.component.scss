@@ -15,18 +15,17 @@
 
 .game-select__head {
   padding-bottom: 0.875rem;
-  border-bottom: 3px solid var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .game-select__title {
-  font-size: 2.75rem;
+  font-size: 2.25rem;
   font-weight: 800;
-  line-height: 0.95;
-  text-transform: uppercase;
+  line-height: 1.15;
   color: var(--text-primary);
 
   @media (min-width: 768px) {
-    font-size: 4rem;
+    font-size: 3.25rem;
   }
 }
 
@@ -52,9 +51,10 @@
   flex-direction: column;
   background: var(--surface-card);
   color: var(--text-primary);
-  border: 3px solid var(--text-primary);
+  border: 1px solid var(--border-subtle);
   border-top: 6px solid var(--game-color);
   transition: transform 0.12s var(--ease-out);
+  border-radius: var(--radius-md);
 
   &:hover {
     transform: translate(-2px, -2px);
@@ -111,7 +111,7 @@
   height: 8.5rem;
   padding: 0.875rem 1.5rem;
   background: #f4f5f2;
-  border-bottom: 3px solid var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
 
   @media (min-width: 768px) {
     height: 10rem;
@@ -148,16 +148,13 @@
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .game-card__badge {
   padding: 0.0625rem 0.4375rem;
-  background: var(--text-primary);
-  color: var(--bg-app);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
   font-size: 0.8125rem;
-  letter-spacing: 0.08em;
 }
 
 .game-card__description {

@@ -1,0 +1,11 @@
+<section class="section">
+  <h2 class="section__heading">{{ 'settings.standardsGroup' | t }}</h2>
+  <ul class="panel standards">
+    @for (key of standards; track key) {
+      <li class="standards__item">
+        <app-icon name="check" [size]="18" class="standards__icon" />
+        <span>{{ key | t }}</span>
+      </li>
+    }
+  </ul>
+</section>

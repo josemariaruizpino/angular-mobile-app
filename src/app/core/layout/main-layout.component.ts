@@ -10,7 +10,7 @@ import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.componen
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, SidebarDrawerComponent],
   template: `
-    <div class="app-viewport">
+    <div class="app-viewport" [class.app-viewport--bare]="hideChrome()">
       @if (!hideChrome()) {
         <!-- Cabecera Sticky -->
         <app-header />
@@ -31,6 +31,11 @@ import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.componen
       display: flex;
       flex-direction: column;
       position: relative;
+    }
+
+    /* Sin cabecera, las barras fijas suben hasta el borde */
+    .app-viewport--bare {
+      --chrome-height: env(safe-area-inset-top, 0px);
     }
 
     .main-content {

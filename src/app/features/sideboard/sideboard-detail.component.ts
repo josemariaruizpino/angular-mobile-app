@@ -1,10 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, linkedSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslationKey } from '../../core/data/translations';
+import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
+import { MatchupsComponent } from '../../shared/components/matchups/matchups.component';
+import { CARD_PREVIEW, CardPreview, CardPreviewHoverDirective } from '../../shared/components/matchups/card-preview';
 import MAGIC_DECKLISTS_RAW from '../../core/data/magic-decklists.json';
 import { MagicDecklist } from '../../core/models/sideboard.model';
 import { MagicCardImagesService } from '../../core/services/magic-card-images.service';
 import { SideboardService } from '../../core/services/sideboard.service';
-import { CardComponent } from '../../shared/components/card/card.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
@@ -13,12 +16,16 @@ import { MagicCardPreviewComponent } from './magic-card-preview.component';
 
 const MAGIC_DECKLISTS = MAGIC_DECKLISTS_RAW as Record<string, MagicDecklist>;
 
+type Section = 'matchups' | 'decklist' | 'tips' | 'maybeboard';
+
 @Component({
   selector: 'app-sideboard-detail',
   standalone: true,
   imports: [
     RouterLink,
-    CardComponent,
+    BackLinkComponent,
+    MatchupsComponent,
+    CardPreviewHoverDirective,
     IconComponent,
     FavoriteButtonComponent,
     MagicDecklistComponent,
@@ -27,7 +34,23 @@ const MAGIC_DECKLISTS = MAGIC_DECKLISTS_RAW as Record<string, MagicDecklist>;
   ],
   templateUrl: './sideboard-detail.component.html',
   styleUrl: './sideboard-detail.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: CARD_PREVIEW,
+      useFactory: (): CardPreview => {
+        const images = inject(MagicCardImagesService);
+        // Magic resuelve la imagen al pedirla: siempre hay vista previa.
+        return {
+          hasImage: () => true,
+          show: (name, x, y) => images.showHover(name, x, y),
+          move: (x, y) => images.moveHover(x, y),
+          hide: () => images.hideHover(),
+          pin: (name) => images.pinPreview(name)
+        };
+      }
+    }
+  ]
 })
 export class SideboardDetailComponent implements OnDestroy {
   private readonly sideboardService = inject(SideboardService);
@@ -46,12 +69,11 @@ export class SideboardDetailComponent implements OnDestroy {
     });
   }
 
-  // Filtro de búsqueda de emparejamientos
-  readonly matchupQuery = signal<string>('');
-  readonly selectedDifficulty = signal<string>('all');
 
-  // Pestaña o sección activa (matchups / decklist / tips / maybeboard)
-  readonly activeSection = signal<'matchups' | 'decklist' | 'tips' | 'maybeboard'>('matchups');
+  readonly activeSection = linkedSignal<string, Section>({
+    source: this.slug,
+    computation: () => 'matchups'
+  });
 
   // Datos reactivos del mazo
   readonly deck = computed(() => this.sideboardService.getDeckBySlug(this.slug()));
@@ -71,49 +93,19 @@ export class SideboardDetailComponent implements OnDestroy {
     );
   });
 
-  // Emparejamientos filtrados reactivamente
-  readonly filteredMatchups = computed(() => {
-    const currentDeck = this.deck();
-    if (!currentDeck) return [];
-    const query = this.matchupQuery().toLowerCase().trim();
-    const diff = this.selectedDifficulty();
-
-    return currentDeck.matchups.filter((m) => {
-      const matchesDiff = diff === 'all' || m.difficulty === diff;
-      const matchesQuery = !query ||
-        m.vsDeckName.toLowerCase().includes(query) ||
-        m.inCards.some((c) => c.cardName.toLowerCase().includes(query)) ||
-        m.outCards.some((c) => c.cardName.toLowerCase().includes(query));
-      return matchesDiff && matchesQuery;
-    });
+  /** Solo las pestañas con contenido. */
+  readonly tabs = computed<{ id: Section; labelKey: TranslationKey }[]>(() => {
+    const deck = this.deck();
+    const tabs: { id: Section; labelKey: TranslationKey; visible: boolean }[] = [
+      { id: 'matchups', labelKey: 'riftbound.tabMatchups', visible: true },
+      { id: 'decklist', labelKey: 'riftbound.tabDeck', visible: !!this.decklist() },
+      { id: 'tips', labelKey: 'riftbound.tabTips', visible: !!deck?.proTips?.length },
+      { id: 'maybeboard', labelKey: 'riftbound.tabExtras', visible: !!deck?.maybeboard?.length }
+    ];
+    return tabs.filter((tab) => tab.visible);
   });
 
-  // Emparejamiento seleccionado actualmente
-  readonly selectedMatchupIndex = signal<number>(0);
-
-  readonly currentMatchup = computed(() => {
-    const list = this.filteredMatchups();
-    if (list.length === 0) return undefined;
-    const index = Math.min(this.selectedMatchupIndex(), list.length - 1);
-    return list[index];
-  });
-
-  selectMatchup(index: number): void {
-    this.selectedMatchupIndex.set(index);
-  }
-
-  onMatchupSearch(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.matchupQuery.set(input.value);
-    this.selectedMatchupIndex.set(0);
-  }
-
-  setDifficultyFilter(diff: string): void {
-    this.selectedDifficulty.set(diff);
-    this.selectedMatchupIndex.set(0);
-  }
-
-  setActiveSection(section: 'matchups' | 'decklist' | 'tips' | 'maybeboard'): void {
+  setActiveSection(section: Section): void {
     this.cardImages.clear();
     this.activeSection.set(section);
   }

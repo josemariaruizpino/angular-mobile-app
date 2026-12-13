@@ -1,113 +1,114 @@
-<div class="mobile-container">
+<div class="mobile-container riftbound">
   <app-back-link link="/games" [target]="'common.gamesTarget' | t" />
 
-  <!-- Cabecera de la sección -->
-  <header class="section-header">
-    <h1 class="section-title">{{ 'riftbound.title' | t }}</h1>
-    <p class="section-description">
-      {{ 'riftbound.desc' | t }}
-    </p>
+  <header class="riftbound__header">
+    <h1 class="riftbound__title">Riftbound</h1>
+    <p class="riftbound__subtitle">{{ 'riftbound.subtitle' | t }}</p>
   </header>
 
-  <!-- Selector de Dominios de Riftbound -->
-  <div class="domain-switcher-row" role="tablist" aria-label="Filtrar por dominio de Riftbound">
-    @for (dom of domains; track dom.id) {
-      <button
-        type="button"
-        class="domain-tab-pill touch-target"
-        [class.active]="riftboundService.filterDomain() === dom.id"
-        (click)="setDomain(dom.id)"
-        role="tab"
-        [attr.aria-selected]="riftboundService.filterDomain() === dom.id"
-      >
-        @if (dom.id !== 'all') {
-          <span class="domain-indicator" [class]="'indicator-' + dom.id.toLowerCase()"></span>
-        }
-        <span class="domain-tab-title">{{ dom.id === 'all' ? ('common.all' | t) : dom.label }}</span>
-      </button>
-    }
-  </div>
-
-  <!-- Buscador en tiempo real -->
-  <div class="search-box">
-    <app-icon name="search" [size]="18" class="search-icon" />
-    <input
-      type="search"
-      class="search-input"
-      [placeholder]="'riftbound.searchPlaceholder' | t"
-      [value]="riftboundService.searchQuery()"
-      (input)="onSearch($event)"
-      aria-label="Buscar arquetipos de Riftbound"
-    />
-  </div>
-
-  <!-- Filtro por estilo de mazo -->
-  <div class="archetype-chips" role="tablist" aria-label="Filtrar por estilo">
-    @for (filter of filters; track filter.id) {
-      <button
-        type="button"
-        class="chip-btn touch-target"
-        [class.active]="riftboundService.filterArchetype() === filter.id"
-        (click)="setFilter(filter.id)"
-        role="tab"
-        [attr.aria-selected]="riftboundService.filterArchetype() === filter.id"
-      >
-        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
-      </button>
-    }
-  </div>
-
-  <!-- Tabla de arquetipos: una fila por leyenda -->
-  <section class="decks-table" aria-label="Leyendas del metagame de Riftbound">
-    <div class="table-head" aria-hidden="true">
-      <span>{{ 'common.meta' | t }}</span>
-      <span>{{ 'riftbound.tableLegend' | t }}</span>
+  <div class="filters">
+    <div class="search">
+      <app-icon name="search" [size]="18" class="search__icon" />
+      <input
+        type="search"
+        class="search__input"
+        [placeholder]="'riftbound.searchPlaceholder' | t"
+        [attr.aria-label]="'riftbound.searchPlaceholder' | t"
+        [value]="riftboundService.searchQuery()"
+        (input)="onSearch($event)"
+      />
     </div>
-    @for (deck of riftboundService.filteredDecks(); track deck.id) {
-      <a
-        class="deck-row"
-        [routerLink]="['/riftbound', deck.slug]"
-        [attr.aria-label]="'Abrir guía de banquillo de ' + deck.name"
+
+    <div class="filters__domains" role="group" [attr.aria-label]="'riftbound.filterDomain' | t">
+      @for (domain of domains; track domain) {
+        <button
+          type="button"
+          class="filters__domain"
+          [class]="'filters__domain--' + domain.toLowerCase()"
+          [attr.aria-pressed]="riftboundService.filterDomain() === domain"
+          (click)="toggleDomain(domain)"
+        >
+          <span class="filters__swatch" aria-hidden="true"></span>
+          {{ domain }}
+        </button>
+      }
+    </div>
+
+    <div class="filters__styles" role="group" [attr.aria-label]="'riftbound.filterStyle' | t">
+      @for (style of styles; track style) {
+        <button
+          type="button"
+          class="filters__style"
+          [attr.aria-pressed]="riftboundService.filterArchetype() === style"
+          (click)="toggleStyle(style)"
+        >
+          {{ style }}
+        </button>
+      }
+    </div>
+
+    <div class="filters__summary">
+      <p class="filters__count" role="status">{{ 'riftbound.resultCount' | t:{ count: legends().length } }}</p>
+      @if (hasFilters()) {
+        <button type="button" class="filters__clear" (click)="clearFilters()">
+          {{ 'riftbound.clearFilters' | t }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <ul class="legend-grid">
+    @for (item of legends(); track item.deck.id) {
+      <li
+        class="legend-card"
+        [style.--domain-a]="'var(--dom-' + item.deck.domains[0].toLowerCase() + ')'"
+        [style.--domain-b]="'var(--dom-' + item.deck.domains[item.deck.domains.length - 1].toLowerCase() + ')'"
       >
-        <div class="row-pct-col">
-          <span class="row-pct tabular-nums">{{ deck.metaPercentage }}</span>
-          <span class="tier-tag" [class]="'tier-' + deck.tier">Tier {{ deck.tier }}</span>
-        </div>
+        <img class="legend-card__art" [src]="item.deck.imageUrl" alt="" loading="lazy" />
 
-        <div class="row-main">
-          <h2 class="deck-name">{{ deck.name }}</h2>
-          <div class="row-meta">
-            <span class="type-tag">{{ deck.archetypeType }}</span>
-            <div class="domain-tags">
-              @for (domain of deck.domains; track domain) {
-                <span class="domain-pip" [class]="'domain-' + domain.toLowerCase()">{{ domain }}</span>
-              }
-            </div>
+        <div class="legend-card__body">
+          <h2 class="legend-card__name">
+            <a class="legend-card__link" [routerLink]="['/riftbound', item.deck.slug]">
+              {{ item.title }}
+              <span class="legend-card__epithet">{{ item.subtitle }}</span>
+            </a>
+          </h2>
+          <p class="legend-card__tags">
+            {{ item.deck.domains.join(' y ') }}
+            <span class="legend-card__style">{{ item.deck.archetypeType }}</span>
+          </p>
+          <div class="legend-card__meta">
+            <span class="legend-card__tier" [class]="'legend-card__tier--' + item.deck.tier.toLowerCase()">
+              Tier {{ item.deck.tier }}
+            </span>
+            <span class="legend-card__share">
+              <strong>{{ item.deck.metaPercentage }}</strong> {{ 'riftbound.metaShare' | t }}
+            </span>
           </div>
-          <p class="deck-keys">{{ deck.keyCards.slice(0, 3).join(' · ') }}</p>
+          <span class="legend-card__bar" aria-hidden="true">
+            <span class="legend-card__bar-fill" [style.transform]="'scaleX(' + item.shareRatio + ')'"></span>
+          </span>
         </div>
 
-        <img [src]="deck.imageUrl" [alt]="deck.champion" class="row-thumb" loading="lazy" />
         <app-favorite-button
+          class="legend-card__favorite"
           game="riftbound"
-          [slug]="deck.slug"
-          [name]="deck.name"
-          [subtitle]="'Tier ' + deck.tier + ' · ' + deck.archetypeType"
-          [imageUrl]="deck.imageUrl"
-          [route]="'/riftbound/' + deck.slug"
+          [slug]="item.deck.slug"
+          [name]="item.deck.name"
+          [subtitle]="'Tier ' + item.deck.tier + ' · ' + item.deck.archetypeType"
+          [imageUrl]="item.deck.imageUrl"
+          [route]="'/riftbound/' + item.deck.slug"
         />
-        <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
-      </a>
+      </li>
     } @empty {
-      <div class="empty-state">
-        <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">{{ 'riftbound.emptyTitle' | t }}</h2>
+      <li class="legend-grid__empty">
+        <h2 class="legend-grid__empty-title">{{ 'riftbound.emptyTitle' | t }}</h2>
         @if (riftboundService.searchQuery()) {
-          <p class="empty-text">{{ 'riftbound.emptySearch' | t:{ query: riftboundService.searchQuery() } }}</p>
+          <p>{{ 'riftbound.emptySearch' | t:{ query: riftboundService.searchQuery() } }}</p>
         } @else {
-          <p class="empty-text">{{ 'riftbound.emptyFilter' | t }}</p>
+          <p>{{ 'riftbound.emptyFilter' | t }}</p>
         }
-      </div>
+      </li>
     }
-  </section>
+  </ul>
 </div>

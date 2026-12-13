@@ -1,0 +1,130 @@
+<section class="decklist">
+  <header class="decklist__header">
+    <h2 class="decklist__title">{{ 'riftbound.decklistTitle' | t:{ name: champion() } }}</h2>
+    <p class="decklist__summary">Main Deck: {{ mainDeckCount() }} · Sideboard: {{ sumCards(decklist().sideboard) }}</p>
+    @if (decklistEvent(); as event) {
+      <p class="decklist__event">
+        <app-icon name="trophy" [size]="16" />
+        <span>{{ event }}</span>
+      </p>
+    }
+  </header>
+
+  <div class="decklist__views" role="group">
+    <button type="button" class="decklist__view" [attr.aria-pressed]="viewMode() === 'list'" (click)="setViewMode('list')">
+      <app-icon name="list" [size]="16" />
+      {{ 'common.listMode' | t }}
+    </button>
+    <button type="button" class="decklist__view" [attr.aria-pressed]="viewMode() === 'visual'" (click)="setViewMode('visual')">
+      <app-icon name="grid" [size]="16" />
+      {{ 'common.visualMode' | t }}
+    </button>
+  </div>
+
+  <div class="decklist__actions">
+    <button type="button" class="decklist__action decklist__action--primary" (click)="copyDecklist()">
+      <app-icon [name]="copiedList() ? 'check' : 'download'" [size]="16" />
+      {{ (copiedList() ? 'common.listCopied' : 'common.copyList') | t }}
+    </button>
+    <button type="button" class="decklist__action" [attr.aria-pressed]="compareMode()" (click)="toggleCompareCollection()">
+      <app-icon name="layers" [size]="16" />
+      {{ (compareMode() ? 'riftbound.compareActive' : 'riftbound.compareCollection') | t }}
+    </button>
+    @if (decklistUrl(); as url) {
+      <a class="decklist__action" [href]="url" target="_blank" rel="noopener noreferrer">
+        <app-icon name="external-link" [size]="16" />
+        {{ decklistSource() || 'Riftwatch' }}
+      </a>
+    }
+  </div>
+
+  @if (compareMode()) {
+    @let stats = comparisonSummary();
+    <div class="compare" role="status">
+      <p class="compare__stat compare__stat--owned">✓ {{ stats.ownedCopies }}/{{ stats.totalCopies }} ({{ stats.pct }}%)</p>
+      <p class="compare__stat compare__stat--missing">✕ {{ 'riftbound.compareMissingCount' | t:{ count: stats.missingCopies } }}</p>
+      @if (stats.missingCostEur > 0) {
+        <p class="compare__stat">~€{{ stats.missingCostEur.toFixed(2) }} Cardmarket</p>
+      }
+      <a class="compare__link" routerLink="/collection">{{ 'riftbound.goToCollection' | t }}</a>
+    </div>
+  }
+
+  <div class="decklist__groups" [class.decklist__groups--visual]="viewMode() === 'visual'">
+    @for (group of groups(); track group.id) {
+      <section class="card-group">
+        <h3 class="card-group__title">
+          {{ group.titleKey | t }}
+          <span class="card-group__count">{{ group.copies }}</span>
+        </h3>
+
+        @if (viewMode() === 'visual') {
+          <ul class="card-group__gallery">
+            @for (card of group.entries; track card.name) {
+              @let owned = isCardOwned(card.name, card.quantity);
+              <li [class.card-group__cell--wide]="card.image?.orientation === 'landscape'">
+                <button
+                  type="button"
+                  class="card-tile"
+                  [class.card-tile--landscape]="card.image?.orientation === 'landscape'"
+                  [class.card-tile--owned]="compareMode() && owned"
+                  [class.card-tile--missing]="compareMode() && !owned"
+                  [attr.aria-label]="'Ampliar ' + card.name"
+                  (click)="openCard(card.name)"
+                >
+                  @if (card.image; as image) {
+                    <img class="card-tile__image" [src]="image.url" [alt]="card.name" loading="lazy" />
+                  } @else {
+                    <span class="card-tile__fallback">{{ card.name }}</span>
+                  }
+                  <span class="card-tile__qty">{{ card.quantity }}×</span>
+                  @if (compareMode()) {
+                    <span class="card-tile__owned">{{ owned ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}</span>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <ul class="card-group__list">
+            @for (card of group.entries; track card.name) {
+              @let owned = isCardOwned(card.name, card.quantity);
+              <li
+                class="card-row"
+                [class.card-row--owned]="compareMode() && owned"
+                [class.card-row--missing]="compareMode() && !owned"
+              >
+                <button type="button" class="card-row__main" [appRiftboundCardHover]="card.name">
+                  <span class="card-row__qty">{{ card.quantity }}×</span>
+                  <span class="card-row__name">{{ card.name }}</span>
+                  @if (card.role) {
+                    <span class="card-row__role">{{ card.role }}</span>
+                  }
+                </button>
+                @if (compareMode()) {
+                  <span class="card-row__owned">{{ owned ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}</span>
+                  @if (!owned) {
+                    <a
+                      class="card-row__market"
+                      [href]="getCardmarketUrl(card.name)"
+                      [title]="'riftbound.buyOnCardmarket' | t:{ name: card.name }"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      @if (getMissingCost(card.name, card.quantity); as cost) {
+                        ~€{{ cost.toFixed(2) }}
+                      } @else {
+                        CM
+                      }
+                      <app-icon name="external-link" [size]="14" />
+                    </a>
+                  }
+                }
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  </div>
+</section>

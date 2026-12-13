@@ -1,0 +1,7 @@
+@use '../../shared/styles/theme' as theme;
+
+@include theme.decklist;
+
+:host {
+  display: block;
+}

@@ -1,0 +1,76 @@
+@use '../../shared/styles/theme' as theme;
+
+/* Bloques comunes a las secciones de ajustes: .section, .panel y .row */
+@mixin section {
+  :host {
+    display: block;
+  }
+
+  .section {
+    margin-bottom: 1.5rem;
+
+    &__heading {
+      @include theme.heading;
+      margin-bottom: 0.5rem;
+      font-size: 1.125rem;
+    }
+  }
+}
+
+@mixin panel-rows {
+  .panel {
+    overflow: hidden;
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+
+    > * + * {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.875rem 1rem;
+    }
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+
+    &--link:hover,
+    &--switch:hover {
+      background: var(--surface-hover);
+    }
+
+    &--link:focus-visible,
+    &--switch:focus-visible {
+      outline-offset: -3px;
+    }
+
+    &__info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__title {
+      font-weight: 700;
+    }
+
+    &__subtitle {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+  }
+}

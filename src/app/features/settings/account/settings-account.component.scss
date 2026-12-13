@@ -1,0 +1,124 @@
+@use '../settings-section' as settings;
+
+@include settings.section;
+@include settings.panel-rows;
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+
+  &__avatar {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    &--initials {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-family: var(--font-display);
+      font-weight: 800;
+    }
+  }
+
+  /* un correo largo no debe empujar la etiqueta fuera */
+  .row__info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__provider {
+    margin-left: auto;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--border-hover);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+}
+
+.button {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--primary,
+  &--primary:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  /* acciones destructivas en rojo, nunca en el color de acento */
+  &--danger {
+    border-color: var(--mark-unfavorable);
+    color: var(--mark-unfavorable);
+  }
+
+  &--danger-solid,
+  &--danger-solid:hover:not(:disabled) {
+    border-color: var(--mark-unfavorable);
+    background: var(--mark-unfavorable);
+    color: var(--surface-card);
+  }
+}
+
+.confirm {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  box-shadow: inset 4px 0 0 var(--mark-unfavorable);
+
+  &__title {
+    font-weight: 700;
+  }
+
+  &__text {
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+
+  &--error { color: var(--mark-unfavorable); }
+  &--ok { color: var(--mark-favorable); }
+}

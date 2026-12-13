@@ -6,19 +6,19 @@
 
 .home-head {
   padding-bottom: 1rem;
-  border-bottom: 3px solid var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
   margin-top: -32px;
 }
 
 .home-title {
-  font-size: 4.25rem;
+  font-size: 3.5rem;
   font-weight: 800;
-  line-height: 0.86;
+  line-height: 1.15;
   letter-spacing: 0;
   color: var(--text-primary);
 
   @media (min-width: 768px) {
-    font-size: 6rem;
+    font-size: 4.9375rem;
   }
 }
 
@@ -58,8 +58,9 @@
   padding: 0.875rem 1rem;
   text-align: left;
   color: #ffffff;
-  border: 3px solid var(--text-primary);
+  border: 1px solid var(--border-hover);
   transition: transform 0.12s var(--ease-out);
+  border-radius: var(--radius-md);
 
   &:hover {
     transform: translate(-2px, -2px);
@@ -83,11 +84,9 @@
 .launch-name {
   grid-area: name;
   font-family: var(--font-display);
-  font-size: 2.75rem;
+  font-size: 2.25rem;
   font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  line-height: 1.15;
 }
 
 .launch-count {
@@ -116,16 +115,17 @@
 }
 
 .subheading {
-  font-size: 2rem;
+  font-size: 1.625rem;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.15;
 }
 
 .home-format-tabs {
   display: inline-grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  border: 2px solid var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
 }
 
 .home-format-tab {
@@ -134,22 +134,20 @@
   font-family: var(--font-display);
   font-size: 1.0625rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--text-primary);
 
   & + .home-format-tab {
-    border-left: 2px solid var(--text-primary);
+    border-left: 1px solid var(--border-subtle);
   }
 
   &.active {
-    background: var(--text-primary);
-    color: var(--bg-app);
+    background: var(--accent);
+    color: var(--accent-contrast);
   }
 }
 
 .featured-decks-list {
-  border-top: 3px solid var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .deck-row {
@@ -179,9 +177,9 @@
 
 .row-pct {
   font-family: var(--font-display);
-  font-size: 1.875rem;
+  font-size: 1.5625rem;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.15;
   color: var(--accent);
 }
 
@@ -190,9 +188,9 @@
 }
 
 .deck-name {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
@@ -208,10 +206,8 @@
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--bg-app);
-  background: var(--text-primary);
+  color: var(--text-primary);
+  background: var(--surface-subtle);
   line-height: 1.4;
 }
 
@@ -225,8 +221,9 @@
   height: 56px;
   object-fit: cover;
   object-position: center 22%;
-  border: 1.5px solid var(--text-primary);
+  border: 1px solid var(--border-subtle);
   background: var(--surface-active);
+  border-radius: var(--radius-md);
 
   @media (min-width: 768px) {
     width: 72px;
@@ -241,47 +238,14 @@
   padding: 0 1rem;
   min-height: 52px;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--accent-contrast);
   background: var(--accent);
 
   &:hover {
     background: var(--accent-hover);
   }
-}
-
-/* Comunidad: fila de tabla, una acción secundaria */
-.community-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding: 0.5rem 0;
-  border-top: 3px solid var(--text-primary);
-  color: var(--text-primary);
-
-  app-icon {
-    margin-left: auto;
-    align-self: center;
-  }
-
-  &:hover .community-name {
-    color: var(--accent);
-  }
-}
-
-.community-name {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.community-count {
-  font-size: 1rem;
-  color: var(--text-muted);
 }
 
 .featured-empty {

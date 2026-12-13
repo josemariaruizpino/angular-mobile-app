@@ -1,0 +1,84 @@
+<section class="decklist">
+  <header class="decklist__header">
+    <h2 class="decklist__title">{{ heading() }}</h2>
+    <p class="decklist__summary"><ng-content /></p>
+    @if (event(); as name) {
+      <p class="decklist__event">
+        <app-icon name="trophy" [size]="16" />
+        <span>{{ name }}</span>
+      </p>
+    }
+  </header>
+
+  <div class="decklist__views" role="group">
+    <button type="button" class="decklist__view" [attr.aria-pressed]="viewMode() === 'list'" (click)="setViewMode('list')">
+      <app-icon name="list" [size]="16" />
+      {{ 'common.listMode' | t }}
+    </button>
+    <button type="button" class="decklist__view" [attr.aria-pressed]="viewMode() === 'visual'" (click)="setViewMode('visual')">
+      <app-icon name="grid" [size]="16" />
+      {{ 'common.visualMode' | t }}
+    </button>
+  </div>
+
+  <div class="decklist__actions">
+    <button type="button" class="decklist__action decklist__action--primary" (click)="copy()">
+      <app-icon [name]="copied() ? 'check' : 'download'" [size]="16" />
+      {{ (copied() ? copiedKey() : copyKey()) | t }}
+    </button>
+    @if (sourceUrl(); as url) {
+      <a class="decklist__action" [href]="url" target="_blank" rel="noopener noreferrer">
+        <app-icon name="external-link" [size]="16" />
+        {{ sourceName() }}
+      </a>
+    }
+  </div>
+
+  <div class="decklist__groups" [class.decklist__groups--visual]="viewMode() === 'visual'">
+    @for (group of groups(); track group.id) {
+      <section class="card-group">
+        <h3 class="card-group__title">
+          {{ group.titleKey ? (group.titleKey | t) : group.title }}
+          <span class="card-group__count">{{ group.copies }}</span>
+        </h3>
+
+        @if (viewMode() === 'visual') {
+          <ul class="card-group__gallery">
+            @for (card of group.entries; track card.name) {
+              <li [class.card-group__cell--wide]="card.image?.orientation === 'landscape'">
+                <button
+                  type="button"
+                  class="card-tile"
+                  [class.card-tile--landscape]="card.image?.orientation === 'landscape'"
+                  [attr.aria-label]="'common.enlargeCard' | t:{ name: card.name }"
+                  (click)="openCard(card.name)"
+                >
+                  @if (card.image; as image) {
+                    <img class="card-tile__image" [src]="image.url" [alt]="card.name" loading="lazy" />
+                  } @else {
+                    <span class="card-tile__fallback">{{ card.name }}</span>
+                  }
+                  <span class="card-tile__qty">{{ card.quantity }}×</span>
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <ul class="card-group__list">
+            @for (card of group.entries; track card.name) {
+              <li class="card-row">
+                <button type="button" class="card-row__main" [appCardPreviewHover]="card.name">
+                  <span class="card-row__qty">{{ card.quantity }}×</span>
+                  <span class="card-row__name">{{ card.name }}</span>
+                  @if (card.tag) {
+                    <span class="card-row__role">{{ card.tag }}</span>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  </div>
+</section>

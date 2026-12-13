@@ -113,18 +113,6 @@ export const routes: Routes = [
       import('./features/sideboard/sideboard-detail.component').then((m) => m.SideboardDetailComponent)
   },
   {
-    path: 'players',
-    title: 'Jugadores • Pauper',
-    loadComponent: () =>
-      import('./features/players/players-list.component').then((m) => m.PlayersListComponent)
-  },
-  {
-    path: 'players/:slug',
-    title: 'Perfil de Jugador • Pauper',
-    loadComponent: () =>
-      import('./features/players/player-detail.component').then((m) => m.PlayerDetailComponent)
-  },
-  {
     path: 'explore',
     title: 'Explorar • MinimalApp',
     loadComponent: () =>
@@ -140,7 +128,9 @@ export const routes: Routes = [
     path: 'settings',
     title: 'Ajustes • MinimalApp',
     loadComponent: () =>
-      import('./features/settings/settings.component').then((m) => m.SettingsComponent)
+      import('./features/settings/settings.component').then((m) => m.SettingsComponent),
+    loadChildren: () =>
+      import('./features/settings/settings.routes').then((m) => m.SETTINGS_ROUTES)
   },
   {
     path: '**',

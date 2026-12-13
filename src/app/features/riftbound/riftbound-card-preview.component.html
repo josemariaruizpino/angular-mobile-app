@@ -1,0 +1,38 @@
+@if (preview(); as active) {
+  @if (active.pinned) {
+    <!-- Modal táctil / al hacer clic -->
+    <div
+      class="card-preview"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="'Vista previa de ' + active.name"
+      (click)="close()"
+    >
+      <div class="card-preview__dialog" (click)="$event.stopPropagation()">
+        <div class="card-preview__head">
+          <span class="card-preview__title">{{ active.name }}</span>
+          <button type="button" class="card-preview__close touch-target" aria-label="Cerrar vista previa" (click)="close()">
+            <app-icon name="close" [size]="20" />
+          </button>
+        </div>
+        <img
+          class="card-preview__image"
+          [class.card-preview__image--landscape]="active.image.orientation === 'landscape'"
+          [src]="active.image.url"
+          [alt]="active.name"
+        />
+      </div>
+    </div>
+  } @else {
+    <!-- Flotante al pasar el ratón -->
+    <div
+      class="card-preview__float"
+      [class.card-preview__float--landscape]="active.image.orientation === 'landscape'"
+      [style.left.px]="position().left"
+      [style.top.px]="position().top"
+      aria-hidden="true"
+    >
+      <img class="card-preview__image" [src]="active.image.url" [alt]="active.name" />
+    </div>
+  }
+}
