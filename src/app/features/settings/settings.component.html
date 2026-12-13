@@ -1,16 +1,148 @@
 <div class="mobile-container">
   <!-- Cabecera de sección -->
   <header class="section-header">
-    <span class="section-tag">CONFIGURACIÓN</span>
-    <h1 class="section-title">Ajustes ⚙️</h1>
+    <span class="section-tag">{{ 'settings.tag' | t }}</span>
+    <h1 class="section-title">{{ 'settings.title' | t }}</h1>
     <p class="section-description">
-      Personaliza tu experiencia visual y revisa los estándares de Clean Code del proyecto.
+      {{ 'settings.description' | t }}
     </p>
   </header>
 
+  <!-- Bloque: Cuenta y Privacidad (RGPD / Google Play / App Store) -->
+  <section class="settings-group">
+    <h2 class="group-title">{{ 'settings.accountGroup' | t }}</h2>
+    <div class="settings-card-list">
+      @if (authService.user(); as currentUser) {
+        <div class="account-profile-row">
+          @if (currentUser.photoURL) {
+            <img
+              [src]="currentUser.photoURL"
+              [alt]="currentUser.displayName || 'Avatar'"
+              class="account-avatar"
+              referrerpolicy="no-referrer"
+            />
+          } @else {
+            <span class="account-avatar-initials">{{ authService.userInitials() }}</span>
+          }
+          <div class="setting-info">
+            <span class="setting-title">{{ currentUser.displayName || ('auth.googleUser' | t) }}</span>
+            <span class="setting-subtitle">{{ currentUser.email }}</span>
+          </div>
+          <span class="provider-pill">Google</span>
+        </div>
+
+        <div class="account-actions-row">
+          <button
+            type="button"
+            class="account-btn touch-target"
+            [disabled]="authService.isLoading()"
+            (click)="onSignOut()"
+          >
+            <app-icon name="log-out" [size]="16" />
+            <span>{{ 'auth.signOut' | t }}</span>
+          </button>
+
+          @if (!confirmDeleteOpen()) {
+            <button
+              type="button"
+              class="account-btn danger touch-target"
+              [disabled]="authService.isLoading()"
+              (click)="onRequestDeleteAccount()"
+            >
+              <app-icon name="trash" [size]="16" />
+              <span>{{ 'settings.deleteAccount' | t }}</span>
+            </button>
+          }
+        </div>
+
+        @if (confirmDeleteOpen()) {
+          <div class="delete-confirm-box" role="alertdialog" [attr.aria-label]="'settings.deleteConfirmTitle' | t">
+            <p class="delete-confirm-title">{{ 'settings.deleteConfirmTitle' | t }}</p>
+            <p class="delete-confirm-text">{{ 'settings.deleteConfirmBody' | t }}</p>
+            <div class="delete-confirm-actions">
+              <button
+                type="button"
+                class="account-btn touch-target"
+                [disabled]="authService.isLoading()"
+                (click)="onCancelDeleteAccount()"
+              >
+                {{ 'settings.cancel' | t }}
+              </button>
+              <button
+                type="button"
+                class="account-btn danger-solid touch-target"
+                [disabled]="authService.isLoading()"
+                (click)="onConfirmDeleteAccount()"
+              >
+                <app-icon name="trash" [size]="15" />
+                <span>{{ 'settings.deleteConfirmCta' | t }}</span>
+              </button>
+            </div>
+          </div>
+        }
+      } @else {
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">{{ 'settings.guestModeTitle' | t }}</span>
+            <span class="setting-subtitle">{{ 'settings.guestModeDesc' | t }}</span>
+          </div>
+        </div>
+        <div class="account-actions-row">
+          <button
+            type="button"
+            class="account-btn primary touch-target"
+            [disabled]="authService.isLoading()"
+            (click)="onSignInWithGoogle()"
+          >
+            <app-icon name="log-in" [size]="16" />
+            <span>{{ 'welcome.continueWithGoogle' | t }}</span>
+          </button>
+          <button
+            type="button"
+            class="account-btn touch-target"
+            (click)="onClearLocalData()"
+          >
+            <app-icon name="trash" [size]="16" />
+            <span>{{ 'settings.clearLocalData' | t }}</span>
+          </button>
+        </div>
+      }
+
+      @if (authService.errorKey(); as errKey) {
+        <div class="account-feedback error" role="alert">
+          <app-icon name="info" [size]="15" />
+          <span>{{ errKey | t }}</span>
+        </div>
+      }
+
+      @if (statusMessageKey(); as msgKey) {
+        <div class="account-feedback ok" role="status">
+          <app-icon name="check" [size]="15" />
+          <span>{{ msgKey | t }}</span>
+        </div>
+      }
+
+      <a routerLink="/privacy" class="setting-row setting-link-row touch-target">
+        <div class="setting-info">
+          <span class="setting-title">{{ 'legal.privacyLink' | t }}</span>
+          <span class="setting-subtitle">{{ 'settings.privacyDesc' | t }}</span>
+        </div>
+        <app-icon name="chevron-right" [size]="18" />
+      </a>
+
+      <a routerLink="/terms" class="setting-row setting-link-row touch-target">
+        <div class="setting-info">
+          <span class="setting-title">{{ 'legal.termsLink' | t }}</span>
+          <span class="setting-subtitle">{{ 'settings.termsDesc' | t }}</span>
+        </div>
+        <app-icon name="chevron-right" [size]="18" />
+      </a>
+    </div>
+  </section>
+
   <!-- Bloque: Apariencia y Tema -->
   <section class="settings-group">
-    <h2 class="group-title">Apariencia</h2>
+    <h2 class="group-title">{{ 'settings.appearance' | t }}</h2>
     <div class="theme-selector-grid">
       <button
         type="button"
@@ -21,7 +153,7 @@
         <div class="theme-icon-wrap">
           <app-icon name="sun" [size]="20" />
         </div>
-        <span class="theme-label">Claro</span>
+        <span class="theme-label">{{ 'settings.themeLight' | t }}</span>
       </button>
 
       <button
@@ -33,7 +165,7 @@
         <div class="theme-icon-wrap">
           <app-icon name="moon" [size]="20" />
         </div>
-        <span class="theme-label">Oscuro</span>
+        <span class="theme-label">{{ 'settings.themeDark' | t }}</span>
       </button>
 
       <button
@@ -45,19 +177,19 @@
         <div class="theme-icon-wrap">
           <app-icon name="sliders" [size]="20" />
         </div>
-        <span class="theme-label">Sistema</span>
+        <span class="theme-label">{{ 'settings.themeSystem' | t }}</span>
       </button>
     </div>
   </section>
 
   <!-- Bloque: Preferencias de Interfaz -->
   <section class="settings-group">
-    <h2 class="group-title">Preferencias Móviles</h2>
+    <h2 class="group-title">{{ 'settings.mobilePrefs' | t }}</h2>
     <div class="settings-card-list">
       <div class="setting-row">
         <div class="setting-info">
-          <span class="setting-title">Notificaciones Push</span>
-          <span class="setting-subtitle">Alertas visuales en tiempo real</span>
+          <span class="setting-title">{{ 'settings.pushTitle' | t }}</span>
+          <span class="setting-subtitle">{{ 'settings.pushDesc' | t }}</span>
         </div>
         <button
           type="button"
@@ -66,7 +198,7 @@
           (click)="toggleNotifications()"
           role="switch"
           [attr.aria-checked]="notificationsEnabled()"
-          aria-label="Notificaciones Push"
+          [attr.aria-label]="'settings.pushTitle' | t"
         >
           <span class="switch-thumb"></span>
         </button>
@@ -74,8 +206,8 @@
 
       <div class="setting-row">
         <div class="setting-info">
-          <span class="setting-title">Micro-animaciones</span>
-          <span class="setting-subtitle">Transiciones fluidas del drawer y tarjetas</span>
+          <span class="setting-title">{{ 'settings.animationsTitle' | t }}</span>
+          <span class="setting-subtitle">{{ 'settings.animationsDesc' | t }}</span>
         </div>
         <button
           type="button"
@@ -84,7 +216,7 @@
           (click)="toggleAnimations()"
           role="switch"
           [attr.aria-checked]="animationsEnabled()"
-          aria-label="Micro-animaciones"
+          [attr.aria-label]="'settings.animationsTitle' | t"
         >
           <span class="switch-thumb"></span>
         </button>
@@ -92,8 +224,8 @@
 
       <div class="setting-row">
         <div class="setting-info">
-          <span class="setting-title">Feedback Háptico</span>
-          <span class="setting-subtitle">Respuesta táctil al pulsar elementos</span>
+          <span class="setting-title">{{ 'settings.hapticTitle' | t }}</span>
+          <span class="setting-subtitle">{{ 'settings.hapticDesc' | t }}</span>
         </div>
         <button
           type="button"
@@ -102,7 +234,7 @@
           (click)="toggleHaptic()"
           role="switch"
           [attr.aria-checked]="hapticFeedback()"
-          aria-label="Feedback Háptico"
+          [attr.aria-label]="'settings.hapticTitle' | t"
         >
           <span class="switch-thumb"></span>
         </button>
@@ -110,26 +242,26 @@
     </div>
   </section>
 
-  <!-- Bloque: Buenas Prácticas Aplicadas -->
+  <!-- Bloque: Estándares de Seguridad y Código -->
   <section class="settings-group">
-    <h2 class="group-title">Estándares de Código Limpio</h2>
+    <h2 class="group-title">{{ 'settings.standardsGroup' | t }}</h2>
     <app-card>
       <ul class="best-practices-list">
         <li>
           <app-icon name="check" [size]="16" class="check-icon" />
-          <span><strong>Signals Reactivas:</strong> Estado predecible y OnPush por defecto.</span>
+          <span>{{ 'settings.stdAuth' | t }}</span>
         </li>
         <li>
           <app-icon name="check" [size]="16" class="check-icon" />
-          <span><strong>Componentes Standalone:</strong> Cero NgModules para máxima modularidad.</span>
+          <span>{{ 'settings.stdSignals' | t }}</span>
         </li>
         <li>
           <app-icon name="check" [size]="16" class="check-icon" />
-          <span><strong>Inyección con inject():</strong> Inyección tipada y composable.</span>
+          <span>{{ 'settings.stdStandalone' | t }}</span>
         </li>
         <li>
           <app-icon name="check" [size]="16" class="check-icon" />
-          <span><strong>Mobile First & A11y:</strong> Safe areas, ARIA roles y targets de 44px+.</span>
+          <span>{{ 'settings.stdA11y' | t }}</span>
         </li>
       </ul>
     </app-card>

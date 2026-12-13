@@ -3,6 +3,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { NavigationItem } from '../models/navigation-item.model';
 import { LanguageService } from './language.service';
+import { FavoritesService } from './favorites.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,25 +11,37 @@ import { LanguageService } from './language.service';
 export class NavigationService {
   private readonly router = inject(Router);
   private readonly lang = inject(LanguageService);
+  private readonly favorites = inject(FavoritesService);
 
-  // Navegación principal de la app (reactiva al idioma)
-  readonly items = computed<NavigationItem[]>(() => [
-    {
-      id: 'home',
-      label: this.lang.translate('nav.home.label'),
-      path: '/magic',
-      icon: 'home',
-      description: this.lang.translate('nav.home.desc')
-    },
-    {
-      id: 'players',
-      label: this.lang.translate('nav.players.label'),
-      path: '/players',
-      icon: 'users',
-      badge: this.lang.translate('nav.players.badge'),
-      description: this.lang.translate('nav.players.desc')
-    }
-  ]);
+  // Navegación principal de la app (reactiva al idioma y contador de favoritos)
+  readonly items = computed<NavigationItem[]>(() => {
+    const favCount = this.favorites.count();
+    return [
+      {
+        id: 'home',
+        label: this.lang.translate('nav.home.label'),
+        path: '/magic',
+        icon: 'home',
+        description: this.lang.translate('nav.home.desc')
+      },
+      {
+        id: 'favorites',
+        label: this.lang.translate('nav.favorites.label'),
+        path: '/favorites',
+        icon: 'star',
+        badge: favCount > 0 ? String(favCount) : undefined,
+        description: this.lang.translate('nav.favorites.desc')
+      },
+      {
+        id: 'players',
+        label: this.lang.translate('nav.players.label'),
+        path: '/players',
+        icon: 'users',
+        badge: this.lang.translate('nav.players.badge'),
+        description: this.lang.translate('nav.players.desc')
+      }
+    ];
+  });
 
   // Estado del menú hamburguesa (drawer)
   private readonly _isDrawerOpen = signal<boolean>(false);

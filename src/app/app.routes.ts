@@ -1,16 +1,44 @@
 import { Routes } from '@angular/router';
+import { entryRedirectGuard } from './core/guards/entry.guard';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'games'
+    canActivate: [entryRedirectGuard],
+    loadComponent: () =>
+      import('./features/welcome/welcome.component').then((m) => m.WelcomeComponent)
+  },
+  {
+    path: 'welcome',
+    title: 'Acceder • Fase de pensar',
+    data: { hideChrome: true },
+    loadComponent: () =>
+      import('./features/welcome/welcome.component').then((m) => m.WelcomeComponent)
+  },
+  {
+    path: 'privacy',
+    title: 'Política de Privacidad • Fase de pensar',
+    loadComponent: () =>
+      import('./features/legal/privacy-policy.component').then((m) => m.PrivacyPolicyComponent)
+  },
+  {
+    path: 'terms',
+    title: 'Términos de Uso • Fase de pensar',
+    loadComponent: () =>
+      import('./features/legal/terms-of-service.component').then((m) => m.TermsOfServiceComponent)
   },
   {
     path: 'games',
     title: 'Elige juego • Fase de pensar',
     loadComponent: () =>
       import('./features/game-select/game-select.component').then((m) => m.GameSelectComponent)
+  },
+  {
+    path: 'favorites',
+    title: 'Favoritos • Fase de pensar',
+    loadComponent: () =>
+      import('./features/favorites/favorites.component').then((m) => m.FavoritesComponent)
   },
   {
     path: 'riftbound',

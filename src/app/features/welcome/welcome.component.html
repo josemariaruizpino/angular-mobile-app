@@ -1,0 +1,181 @@
+<div class="welcome-shell">
+  <!-- Barra superior minimalista (Idioma + Tema) -->
+  <header class="welcome-topbar">
+    <div class="topbar-brand">
+      <span class="brand-gem" aria-hidden="true"></span>
+      <span class="brand-wordmark">FASE DE PENSAR</span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="lang-switch" role="group" [attr.aria-label]="'drawer.language' | t">
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="languageService.lang() === 'es'"
+          (click)="onSetLanguage('es')"
+          [attr.aria-pressed]="languageService.lang() === 'es'"
+        >
+          ES
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          [class.active]="languageService.lang() === 'en'"
+          (click)="onSetLanguage('en')"
+          [attr.aria-pressed]="languageService.lang() === 'en'"
+        >
+          EN
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="icon-pill touch-target"
+        [attr.aria-label]="(themeService.isDark() ? 'header.switchToLight' : 'header.switchToDark') | t"
+        (click)="themeService.toggleTheme()"
+      >
+        <app-icon [name]="themeService.isDark() ? 'sun' : 'moon'" [size]="18" />
+      </button>
+    </div>
+  </header>
+
+  <!-- Cuerpo principal centrado -->
+  <div class="welcome-body">
+    <section class="welcome-card" aria-labelledby="welcome-heading">
+      <div class="card-stripe" aria-hidden="true"></div>
+
+      <div class="card-content">
+        <span class="welcome-eyebrow">{{ 'welcome.eyebrow' | t }}</span>
+        <h1 id="welcome-heading" class="welcome-title">{{ 'welcome.title' | t }}</h1>
+        <p class="welcome-subtitle">{{ 'welcome.subtitle' | t }}</p>
+
+        <!-- Lista de ventajas de iniciar sesión -->
+        <ul class="benefits-list">
+          @for (item of benefits; track item.key) {
+            <li>
+              <span class="benefit-icon">
+                <app-icon [name]="item.icon" [size]="16" />
+              </span>
+              <span>{{ item.key | t }}</span>
+            </li>
+          }
+        </ul>
+
+        <!-- Estado: ya autenticado -->
+        @if (authService.user(); as currentUser) {
+          <div class="signed-in-box">
+            <div class="signed-in-user">
+              @if (currentUser.photoURL) {
+                <img
+                  [src]="currentUser.photoURL"
+                  [alt]="currentUser.displayName || 'Avatar'"
+                  class="user-avatar"
+                  referrerpolicy="no-referrer"
+                />
+              } @else {
+                <span class="user-avatar-fallback">{{ authService.userInitials() }}</span>
+              }
+              <div class="user-meta">
+                <span class="user-name">{{ currentUser.displayName || ('auth.googleUser' | t) }}</span>
+                <span class="user-email">{{ currentUser.email }}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="primary-cta touch-target"
+              (click)="onEnterApp()"
+            >
+              <span>{{ 'welcome.enterApp' | t }}</span>
+              <app-icon name="chevron-right" [size]="18" />
+            </button>
+
+            <button
+              type="button"
+              class="ghost-cta touch-target"
+              [disabled]="authService.isLoading()"
+              (click)="onSignOut()"
+            >
+              <app-icon name="log-out" [size]="16" />
+              <span>{{ 'auth.signOut' | t }}</span>
+            </button>
+          </div>
+        } @else {
+          <!-- Acciones de acceso -->
+          <div class="auth-actions">
+            <!-- Botón oficial de Google Sign-In -->
+            <button
+              type="button"
+              class="google-btn touch-target"
+              [disabled]="authService.isLoading() || authService.isInitializing()"
+              (click)="onGoogleSignIn()"
+            >
+              <svg class="google-g-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              <span>
+                @if (authService.isLoading()) {
+                  {{ 'auth.signingIn' | t }}
+                } @else {
+                  {{ 'welcome.continueWithGoogle' | t }}
+                }
+              </span>
+            </button>
+
+            <div class="divider" aria-hidden="true">
+              <span>{{ 'welcome.or' | t }}</span>
+            </div>
+
+            <!-- Acceso como invitado -->
+            <button
+              type="button"
+              class="guest-btn touch-target"
+              [disabled]="authService.isLoading()"
+              (click)="onContinueAsGuest()"
+            >
+              <span>{{ 'welcome.continueAsGuest' | t }}</span>
+              <app-icon name="chevron-right" [size]="16" />
+            </button>
+          </div>
+
+          <!-- Aviso de error de autenticación -->
+          @if (authService.errorKey(); as errKey) {
+            <div class="status-banner status-error" role="alert">
+              <app-icon name="info" [size]="16" />
+              <span>{{ errKey | t }}</span>
+            </div>
+          }
+
+          <!-- Aviso informativo si faltan las claves de Firebase -->
+          @if (!authService.isConfigured()) {
+            <div class="status-banner status-info" role="status">
+              <app-icon name="lock" [size]="16" />
+              <span>{{ 'welcome.firebaseSetupHint' | t }}</span>
+            </div>
+          }
+        }
+
+        <!-- Transparencia RGPD y enlaces legales obligatorios -->
+        <div class="legal-block">
+          <p class="privacy-note">
+            <app-icon name="shield" [size]="14" />
+            <span>{{ 'welcome.privacySummary' | t }}</span>
+          </p>
+          <p class="legal-links">
+            {{ 'welcome.legalConsentPrefix' | t }}
+            <a routerLink="/terms">{{ 'legal.termsLink' | t }}</a>
+            {{ 'welcome.legalConsentAnd' | t }}
+            <a routerLink="/privacy">{{ 'legal.privacyLink' | t }}</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="welcome-footer">
+      <span>Magic • Riftbound • Cyberpunk • Lorcana • Pokémon</span>
+    </footer>
+  </div>
+</div>

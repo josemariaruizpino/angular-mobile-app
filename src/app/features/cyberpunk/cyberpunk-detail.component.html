@@ -9,6 +9,15 @@
         <app-icon name="arrow-left" [size]="20" />
         <span>{{ 'cyberpunk.allArchetypes' | t }}</span>
       </a>
+      <app-favorite-button
+        game="cyberpunk"
+        [slug]="currentDeck.slug"
+        [name]="currentDeck.shortName"
+        [subtitle]="'Tier ' + currentDeck.tier + ' · RAM ' + currentDeck.ramCode"
+        [imageUrl]="currentDeck.imageUrl"
+        [route]="'/cyberpunk/' + currentDeck.slug"
+        variant="pill"
+      />
     </div>
 
     <header class="deck-hero-header">

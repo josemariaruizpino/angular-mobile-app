@@ -3,10 +3,15 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "env:generate": "node scripts/generate-env.mjs",
+    "prestart": "npm run env:generate",
     "start": "ng serve",
+    "prebuild": "npm run env:generate",
     "build": "ng build",
+    "prebuild:gh-pages": "npm run env:generate",
     "build:gh-pages": "ng build --configuration production --base-href=/angular-mobile-app/ && cp dist/angular-mobile-app/browser/index.html dist/angular-mobile-app/browser/404.html",
     "watch": "ng build --watch --configuration development",
+    "pretest": "npm run env:generate",
     "test": "ng test",
     "riftbound:report": "python3 scripts/update_riftbound.py --report",
     "riftbound:sync-lists": "python3 scripts/update_riftbound.py --sync-riftwatch --sync-card-images --validate",
@@ -26,6 +31,7 @@
     "@angular/platform-browser-dynamic": "^19.2.0",
     "@angular/router": "^19.2.0",
     "@angular/service-worker": "^19.2.0",
+    "firebase": "^13.5.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"

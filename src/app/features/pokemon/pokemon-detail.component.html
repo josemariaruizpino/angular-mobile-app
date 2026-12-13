@@ -9,6 +9,15 @@
         <app-icon name="arrow-left" [size]="20" />
         <span>{{ 'pokemon.allDecks' | t }}</span>
       </a>
+      <app-favorite-button
+        game="pokemon"
+        [slug]="currentDeck.slug"
+        [name]="currentDeck.name"
+        [subtitle]="'Tier ' + currentDeck.tier + ' · ' + currentDeck.archetypeType"
+        [imageUrl]="currentDeck.imageUrl"
+        [route]="'/pokemon/' + currentDeck.slug"
+        variant="pill"
+      />
     </div>
 
     <header class="deck-hero-header">

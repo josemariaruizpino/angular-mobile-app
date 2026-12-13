@@ -89,6 +89,14 @@
         </div>
 
         <img [src]="deck.imageUrl" [alt]="deck.shortName" class="row-thumb" loading="lazy" />
+        <app-favorite-button
+          game="cyberpunk"
+          [slug]="deck.slug"
+          [name]="deck.shortName"
+          [subtitle]="'Tier ' + deck.tier + ' · RAM ' + deck.ramCode"
+          [imageUrl]="deck.imageUrl"
+          [route]="'/cyberpunk/' + deck.slug"
+        />
         <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
       </a>
     } @empty {

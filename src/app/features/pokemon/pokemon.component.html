@@ -87,6 +87,14 @@
         </div>
 
         <img [src]="deck.imageUrl" [alt]="deck.name" class="row-thumb" loading="lazy" />
+        <app-favorite-button
+          game="pokemon"
+          [slug]="deck.slug"
+          [name]="deck.name"
+          [subtitle]="'Tier ' + deck.tier + ' · ' + deck.archetypeType"
+          [imageUrl]="deck.imageUrl"
+          [route]="'/pokemon/' + deck.slug"
+        />
         <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
       </a>
     } @empty {
