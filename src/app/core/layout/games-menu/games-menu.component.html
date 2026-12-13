@@ -12,7 +12,7 @@
 
 @if (isOpen()) {
   <ul class="games-panel" role="menu">
-    @for (game of games; track game.id) {
+    @for (game of games(); track game.id) {
       <li role="none">
         <a
           role="menuitem"
@@ -28,5 +28,15 @@
         </a>
       </li>
     }
+    <li role="none" class="games-customize-row">
+      <a
+        role="menuitem"
+        class="games-option games-option--customize"
+        routerLink="/games"
+        (click)="close()"
+      >
+        <span>{{ 'games.customize' | t }}</span>
+      </a>
+    </li>
   </ul>
 }

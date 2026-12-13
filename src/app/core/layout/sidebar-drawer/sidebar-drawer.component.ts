@@ -4,7 +4,7 @@ import { NavigationService } from '../../services/navigation.service';
 import { ThemeService } from '../../services/theme.service';
 import { LanguageService } from '../../services/language.service';
 import { AuthService } from '../../services/auth.service';
-import { GAMES } from '../../data/games';
+import { SelectedGamesService } from '../../services/selected-games.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 
@@ -21,7 +21,8 @@ export class SidebarDrawerComponent {
   readonly themeService = inject(ThemeService);
   readonly languageService = inject(LanguageService);
   readonly authService = inject(AuthService);
-  readonly games = GAMES;
+  readonly selectedGamesService = inject(SelectedGamesService);
+  readonly games = this.selectedGamesService.selectedGames;
 
   @HostListener('window:keydown.escape')
   onEscape(): void {
