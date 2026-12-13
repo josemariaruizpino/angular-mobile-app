@@ -74,6 +74,20 @@
         <span class="tab-count-badge tabular-nums">{{ currentDeck.matchups.length }}</span>
       </button>
 
+      @if (decklist()) {
+        <button
+          type="button"
+          class="guide-tab-btn touch-target"
+          [class.active]="activeSection() === 'decklist'"
+          (click)="setActiveSection('decklist')"
+          role="tab"
+          [attr.aria-selected]="activeSection() === 'decklist'"
+        >
+          <span>{{ 'common.decklist' | t }}</span>
+          <span class="tab-count-badge tabular-nums">{{ mainDeckCount() }}</span>
+        </button>
+      }
+
       @if (currentDeck.proTips && currentDeck.proTips.length > 0) {
         <button
           type="button"
@@ -266,6 +280,14 @@
       </section>
     }
 
+    <!-- SECCIÓN 1B: LISTA DE CARTAS (MAIN + SIDEBOARD) -->
+    @if (activeSection() === 'decklist' && decklist(); as currentDecklist) {
+      <app-magic-decklist
+        [deckName]="currentDeck.name"
+        [decklist]="currentDecklist"
+      />
+    }
+
     <!-- SECCIÓN 2: 7 REGLAS DE ORO DE MISTER TWIN -->
     @if (activeSection() === 'tips') {
       <section class="tips-master-section">
@@ -308,3 +330,5 @@
     </div>
   }
 </div>
+
+<app-magic-card-preview />

@@ -21,13 +21,6 @@ export class NavigationService {
     const colCount = this.collection.uniqueOwnedCount();
     return [
       {
-        id: 'home',
-        label: this.lang.translate('nav.home.label'),
-        path: '/magic',
-        icon: 'home',
-        description: this.lang.translate('nav.home.desc')
-      },
-      {
         id: 'favorites',
         label: this.lang.translate('nav.favorites.label'),
         path: '/favorites',

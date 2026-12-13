@@ -38,6 +38,7 @@
       "name": "card-images",
       "urls": [
         "https://cards.mtggoldfish.com/**",
+        "https://cards.scryfall.io/**",
         "https://ddragon.leagueoflegends.com/**",
         "https://cmsassets.rgpub.io/**",
         "https://static.dotgg.gg/**",

@@ -94,6 +94,14 @@ export const TRANSLATIONS = {
     'sideboard.notFoundTitle': 'Mazo no encontrado',
     'sideboard.notFoundText': 'El mazo "{slug}" no existe en la base de datos.',
     'sideboard.returnBtn': 'Volver a Sideboard',
+    'magic.decklistTitle': 'Lista de Cartas · {name}',
+    'magic.groupCreatures': 'Criaturas',
+    'magic.groupPlaneswalkers': 'Planeswalkers',
+    'magic.groupInstants': 'Instantáneos',
+    'magic.groupSorceries': 'Conjuros',
+    'magic.groupArtifacts': 'Artefactos',
+    'magic.groupEnchantments': 'Encantamientos',
+    'magic.groupLands': 'Tierras',
 
     // Players
     'players.badge': 'COMUNIDAD PAUPER',
@@ -442,6 +450,14 @@ export const TRANSLATIONS = {
     'sideboard.notFoundTitle': 'Deck not found',
     'sideboard.notFoundText': 'The deck "{slug}" does not exist in the database.',
     'sideboard.returnBtn': 'Back to Sideboard',
+    'magic.decklistTitle': 'Decklist · {name}',
+    'magic.groupCreatures': 'Creatures',
+    'magic.groupPlaneswalkers': 'Planeswalkers',
+    'magic.groupInstants': 'Instants',
+    'magic.groupSorceries': 'Sorceries',
+    'magic.groupArtifacts': 'Artifacts',
+    'magic.groupEnchantments': 'Enchantments',
+    'magic.groupLands': 'Lands',
 
     // Players
     'players.badge': 'PAUPER COMMUNITY',

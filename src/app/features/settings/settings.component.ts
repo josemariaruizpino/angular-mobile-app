@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
-import { TranslationKey } from '../../core/data/translations';
+import { LanguageService } from '../../core/services/language.service';
+import { AppLanguage, TranslationKey } from '../../core/data/translations';
 import { ThemeMode, ThemeService } from '../../core/services/theme.service';
 import { CardComponent } from '../../shared/components/card/card.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
@@ -18,6 +19,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 export class SettingsComponent {
   readonly themeService = inject(ThemeService);
   readonly authService = inject(AuthService);
+  readonly languageService = inject(LanguageService);
   private readonly router = inject(Router);
 
   readonly notificationsEnabled = signal<boolean>(true);
@@ -28,6 +30,10 @@ export class SettingsComponent {
 
   setTheme(mode: ThemeMode): void {
     this.themeService.setTheme(mode);
+  }
+
+  setLanguage(lang: AppLanguage): void {
+    this.languageService.setLanguage(lang);
   }
 
   toggleNotifications(): void {
