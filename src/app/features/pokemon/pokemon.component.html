@@ -1,112 +1,23 @@
-<div class="mobile-container">
-  <app-back-link link="/my-games" [target]="'common.gamesTarget' | t" />
-
-  <header class="section-header">
-    <h1 class="section-title">{{ 'pokemon.title' | t }}</h1>
-    <p class="section-description">
-      {{ 'pokemon.desc' | t }}
-    </p>
-  </header>
-
-  <!-- Selector de Tipos de Energía -->
-  <div class="energy-switcher-row" role="tablist" aria-label="Filtrar por tipo de Pokémon">
-    @for (t of energyTypes; track t.id) {
-      <button
-        type="button"
-        class="energy-tab-pill touch-target"
-        [class.active]="pokemonService.filterType() === t.id"
-        (click)="setEnergyType(t.id)"
-        role="tab"
-        [attr.aria-selected]="pokemonService.filterType() === t.id"
-      >
-        @if (t.id !== 'all') {
-          <span class="energy-indicator" [class]="'indicator-' + t.id.toLowerCase()"></span>
-        }
-        <span class="energy-tab-title">{{ t.id === 'all' ? ('common.all' | t) : t.label }}</span>
-      </button>
-    }
-  </div>
-
-  <!-- Buscador -->
-  <div class="search-box">
-    <app-icon name="search" [size]="18" class="search-icon" />
-    <input
-      type="search"
-      class="search-input"
-      [placeholder]="'pokemon.searchPlaceholder' | t"
-      [value]="pokemonService.searchQuery()"
-      (input)="onSearch($event)"
-      aria-label="Buscar arquetipos de Pokémon TCG"
-    />
-  </div>
-
-  <!-- Filtros por estilo -->
-  <div class="archetype-chips" role="tablist" aria-label="Filtrar por estilo">
-    @for (filter of filters; track filter.id) {
-      <button
-        type="button"
-        class="chip-btn touch-target"
-        [class.active]="pokemonService.filterArchetype() === filter.id"
-        (click)="setFilter(filter.id)"
-        role="tab"
-        [attr.aria-selected]="pokemonService.filterArchetype() === filter.id"
-      >
-        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
-      </button>
-    }
-  </div>
-
-  <!-- Tabla de arquetipos -->
-  <section class="decks-table" aria-label="Mazos del metagame Standard de Pokémon TCG">
-    <div class="table-head" aria-hidden="true">
-      <span>{{ 'common.meta' | t }}</span>
-      <span>{{ 'pokemon.tableCol' | t }}</span>
-    </div>
-    @for (deck of pokemonService.filteredDecks(); track deck.id) {
-      <a
-        class="deck-row"
-        [routerLink]="['/pokemon', deck.slug]"
-        [attr.aria-label]="'Abrir guía de ' + deck.name"
-      >
-        <div class="row-pct-col">
-          <span class="row-pct tabular-nums">{{ deck.metaPercentage }}</span>
-          <span class="tier-tag" [class]="'tier-' + deck.tier">Tier {{ deck.tier }}</span>
-        </div>
-
-        <div class="row-main">
-          <h2 class="deck-name">{{ deck.name }}</h2>
-          <div class="row-meta">
-            <span class="type-tag">{{ deck.archetypeType }}</span>
-            <div class="pkm-type-tags">
-              @for (type of deck.types; track type) {
-                <span class="pkm-type-pip" [class]="'pkm-type-' + type.toLowerCase()">{{ type }}</span>
-              }
-            </div>
-          </div>
-          <p class="deck-keys">{{ deck.keyCards.slice(0, 3).join(' · ') }}</p>
-        </div>
-
-        <img [src]="deck.imageUrl" [alt]="deck.name" class="row-thumb" loading="lazy" />
-        <app-favorite-button
-          game="pokemon"
-          [slug]="deck.slug"
-          [name]="deck.name"
-          [subtitle]="'Tier ' + deck.tier + ' · ' + deck.archetypeType"
-          [imageUrl]="deck.imageUrl"
-          [route]="'/pokemon/' + deck.slug"
-        />
-        <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
-      </a>
-    } @empty {
-      <div class="empty-state">
-        <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">{{ 'pokemon.emptyTitle' | t }}</h2>
-        @if (pokemonService.searchQuery()) {
-          <p class="empty-text">{{ 'pokemon.emptySearch' | t:{ query: pokemonService.searchQuery() } }}</p>
-        } @else {
-          <p class="empty-text">{{ 'pokemon.emptyFilter' | t }}</p>
-        }
-      </div>
-    }
-  </section>
-</div>
+<app-deck-catalog
+  game="pokemon"
+  guidePath="/pokemon"
+  heading="Pokémon"
+  [description]="'pokemon.desc' | t"
+  [searchPlaceholder]="'pokemon.searchPlaceholder' | t"
+  [query]="pokemonService.searchQuery()"
+  [swatches]="swatches"
+  [swatchesLabel]="'pokemon.swatches' | t"
+  [selectedSwatch]="pokemonService.filterType()"
+  [styleOptions]="styleOptions"
+  [selectedStyle]="pokemonService.filterArchetype()"
+  [filtered]="filtered()"
+  [decks]="decks()"
+  [maxShare]="maxShare()"
+  [artPosition]="'center 20%'"
+  [emptyTitle]="'pokemon.emptyTitle' | t"
+  [emptyText]="pokemonService.searchQuery() ? ('pokemon.emptySearch' | t:{ query: pokemonService.searchQuery() }) : ('pokemon.emptyFilter' | t)"
+  (queryChange)="pokemonService.setSearch($event)"
+  (swatchPick)="toggleSwatch($event)"
+  (stylePick)="toggleStyle($event)"
+  (clearFilters)="clear()"
+/>

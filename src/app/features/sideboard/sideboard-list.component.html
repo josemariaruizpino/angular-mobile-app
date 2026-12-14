@@ -1,111 +1,24 @@
-<div class="mobile-container">
-  <app-back-link link="/magic" target="Magic" />
-
-  <!-- Cabecera de la sección -->
-  <header class="section-header">
-    <h1 class="section-title">{{ 'sideboard.title' | t }}</h1>
-    <p class="section-description">
-      {{ 'sideboard.desc' | t }}
-    </p>
-  </header>
-
-  <!-- Selector de Formatos de Magic (Pauper / Modern / Standard) -->
-  <div class="format-switcher-row" role="tablist" aria-label="Seleccionar formato de juego">
-    @for (fmt of formats; track fmt.id) {
-      <button
-        type="button"
-        class="format-tab-pill touch-target"
-        [class.active]="sideboardService.selectedFormat() === fmt.id"
-        (click)="setFormat(fmt.id)"
-        role="tab"
-        [attr.aria-selected]="sideboardService.selectedFormat() === fmt.id"
-      >
-        <span class="format-indicator" [class]="'indicator-' + fmt.id"></span>
-        <span class="format-tab-title">{{ fmt.label }}</span>
-        <span class="format-tab-count tabular-nums">
-          {{ sideboardService.formatCounts()[fmt.id] }}
-        </span>
-      </button>
-    }
-  </div>
-
-  <!-- Buscador en tiempo real -->
-  <div class="search-box">
-    <app-icon name="search" [size]="18" class="search-icon" />
-    <input
-      type="search"
-      class="search-input"
-      [placeholder]="'sideboard.searchPlaceholder' | t:{ format: currentFormatLabel }"
-      [value]="sideboardService.searchQuery()"
-      (input)="onSearch($event)"
-      [attr.aria-label]="'Buscar arquetipos de ' + currentFormatLabel"
-    />
-  </div>
-
-  <!-- Filtro por estilo de mazo -->
-  <div class="archetype-chips" role="tablist" aria-label="Filtrar por estilo">
-    @for (filter of filters; track filter.id) {
-      <button
-        type="button"
-        class="chip-btn touch-target"
-        [class.active]="sideboardService.filterArchetype() === filter.id"
-        (click)="setFilter(filter.id)"
-        role="tab"
-        [attr.aria-selected]="sideboardService.filterArchetype() === filter.id"
-      >
-        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
-      </button>
-    }
-  </div>
-
-  <!-- Tabla de arquetipos: una fila por mazo, ordenada por presencia en el meta -->
-  <section class="decks-table" [attr.aria-label]="'Arquetipos del metagame de ' + currentFormatLabel">
-    <div class="table-head" aria-hidden="true">
-      <span>{{ 'common.meta' | t }}</span>
-      <span>{{ 'common.deck' | t }}</span>
-    </div>
-    @for (deck of sideboardService.filteredDecks(); track deck.id) {
-      <a
-        class="deck-row"
-        [routerLink]="['/sideboard', deck.slug]"
-        [attr.aria-label]="'Abrir guía de banquillo de ' + deck.name"
-      >
-        <span class="row-pct tabular-nums">{{ deck.metaPercentage }}</span>
-
-        <div class="row-main">
-          <h2 class="deck-name">{{ deck.name }}</h2>
-          <div class="row-meta">
-            <span class="type-tag">{{ deck.archetypeType }}</span>
-            <div class="color-tags">
-              @for (color of deck.colors; track color) {
-                <span class="color-pip" [class]="'mana-' + color">{{ color }}</span>
-              }
-            </div>
-          </div>
-          <p class="deck-keys">{{ deck.keyCards.slice(0, 3).join(' · ') }}</p>
-        </div>
-
-        <img [src]="deck.imageUrl" alt="" class="row-thumb" loading="lazy" />
-        <app-favorite-button
-          game="magic"
-          [slug]="deck.slug"
-          [name]="deck.name"
-          [subtitle]="currentFormatLabel + ' · ' + deck.archetypeType"
-          [imageUrl]="deck.imageUrl"
-          [route]="'/sideboard/' + deck.slug"
-        />
-        <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
-      </a>
-    } @empty {
-      <div class="empty-state">
-        <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">{{ 'sideboard.emptyTitle' | t }}</h2>
-        @if (sideboardService.searchQuery()) {
-          <p class="empty-text">{{ 'sideboard.emptySearch' | t:{ format: currentFormatLabel, query: sideboardService.searchQuery() } }}</p>
-        } @else {
-          <p class="empty-text">{{ 'sideboard.emptyFormat' | t:{ format: currentFormatLabel } }}</p>
-        }
-      </div>
-    }
-  </section>
-</div>
+<app-deck-catalog
+  game="magic"
+  guidePath="/sideboard"
+  heading="Magic"
+  [description]="'sideboard.desc' | t"
+  [searchPlaceholder]="'sideboard.searchPlaceholder' | t:{ format: formatLabel() }"
+  [query]="sideboardService.searchQuery()"
+  [swatches]="swatches()"
+  [segmented]="true"
+  [swatchesLabel]="'sideboard.swatches' | t"
+  [selectedSwatch]="sideboardService.selectedFormat()"
+  [styleOptions]="styleOptions"
+  [selectedStyle]="sideboardService.filterArchetype()"
+  [filtered]="filtered()"
+  [decks]="decks()"
+  [maxShare]="maxShare()"
+  [artPosition]="'center 22%'"
+  [emptyTitle]="'sideboard.emptyTitle' | t"
+  [emptyText]="sideboardService.searchQuery() ? ('sideboard.emptySearch' | t:{ format: formatLabel(), query: sideboardService.searchQuery() }) : ('sideboard.emptyFormat' | t:{ format: formatLabel() })"
+  (queryChange)="sideboardService.setSearch($event)"
+  (swatchPick)="toggleSwatch($event)"
+  (stylePick)="toggleStyle($event)"
+  (clearFilters)="clear()"
+/>

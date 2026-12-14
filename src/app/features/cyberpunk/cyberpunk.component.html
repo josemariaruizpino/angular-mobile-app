@@ -1,114 +1,23 @@
-<div class="mobile-container">
-  <app-back-link link="/my-games" [target]="'common.gamesTarget' | t" />
-
-  <header class="section-header">
-    <h1 class="section-title">{{ 'cyberpunk.title' | t }}</h1>
-    <p class="section-description">
-      {{ 'cyberpunk.desc' | t }}
-    </p>
-  </header>
-
-  <!-- Selector de Colores RAM de Cyberpunk TCG -->
-  <div class="color-switcher-row" role="tablist" aria-label="Filtrar por color RAM de Cyberpunk TCG">
-    @for (col of colors; track col.id) {
-      <button
-        type="button"
-        class="color-tab-pill touch-target"
-        [class.active]="cyberpunkService.filterColor() === col.id"
-        (click)="setColor(col.id)"
-        role="tab"
-        [attr.aria-selected]="cyberpunkService.filterColor() === col.id"
-      >
-        @if (col.id !== 'all') {
-          <span class="color-indicator" [class]="'indicator-' + col.id.toLowerCase()"></span>
-        }
-        <span class="color-tab-title">{{ col.id === 'all' ? ('common.all' | t) : col.label }}</span>
-      </button>
-    }
-  </div>
-
-  <!-- Buscador en tiempo real -->
-  <div class="search-box">
-    <app-icon name="search" [size]="18" class="search-icon" />
-    <input
-      type="search"
-      class="search-input"
-      [placeholder]="'cyberpunk.searchPlaceholder' | t"
-      [value]="cyberpunkService.searchQuery()"
-      (input)="onSearch($event)"
-      aria-label="Buscar arquetipos de Cyberpunk TCG"
-    />
-  </div>
-
-  <!-- Filtro por estilo de mazo -->
-  <div class="archetype-chips" role="tablist" aria-label="Filtrar por estilo">
-    @for (filter of filters; track filter.id) {
-      <button
-        type="button"
-        class="chip-btn touch-target"
-        [class.active]="cyberpunkService.filterArchetype() === filter.id"
-        (click)="setFilter(filter.id)"
-        role="tab"
-        [attr.aria-selected]="cyberpunkService.filterArchetype() === filter.id"
-      >
-        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
-      </button>
-    }
-  </div>
-
-  <!-- Tabla de arquetipos -->
-  <section class="decks-table" aria-label="Arquetipos del metagame de Cyberpunk TCG">
-    <div class="table-head" aria-hidden="true">
-      <span>{{ 'common.meta' | t }}</span>
-      <span>{{ 'cyberpunk.tableCol' | t }}</span>
-    </div>
-    @for (deck of cyberpunkService.filteredDecks(); track deck.id) {
-      <a
-        class="deck-row"
-        [routerLink]="['/cyberpunk', deck.slug]"
-        [attr.aria-label]="'Abrir guía de ' + deck.shortName"
-      >
-        <div class="row-pct-col">
-          <span class="row-pct tabular-nums">{{ deck.metaPercentage }}</span>
-          <span class="tier-tag" [class]="'tier-' + deck.tier">Tier {{ deck.tier }}</span>
-        </div>
-
-        <div class="row-main">
-          <h2 class="deck-name">{{ deck.shortName }}</h2>
-          <p class="deck-legends">{{ deck.name }}</p>
-          <div class="row-meta">
-            <span class="type-tag">{{ deck.archetypeType }}</span>
-            <span class="ram-tag">RAM {{ deck.ramCode }}</span>
-            <div class="cp-color-tags">
-              @for (color of deck.colors; track color) {
-                <span class="cp-color-pip" [class]="'cp-color-' + color.toLowerCase()">{{ color }}</span>
-              }
-            </div>
-          </div>
-          <p class="deck-keys">{{ deck.keyCards.slice(0, 3).join(' · ') }}</p>
-        </div>
-
-        <img [src]="deck.imageUrl" [alt]="deck.shortName" class="row-thumb" loading="lazy" />
-        <app-favorite-button
-          game="cyberpunk"
-          [slug]="deck.slug"
-          [name]="deck.shortName"
-          [subtitle]="'Tier ' + deck.tier + ' · RAM ' + deck.ramCode"
-          [imageUrl]="deck.imageUrl"
-          [route]="'/cyberpunk/' + deck.slug"
-        />
-        <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
-      </a>
-    } @empty {
-      <div class="empty-state">
-        <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">{{ 'cyberpunk.emptyTitle' | t }}</h2>
-        @if (cyberpunkService.searchQuery()) {
-          <p class="empty-text">{{ 'cyberpunk.emptySearch' | t:{ query: cyberpunkService.searchQuery() } }}</p>
-        } @else {
-          <p class="empty-text">{{ 'cyberpunk.emptyFilter' | t }}</p>
-        }
-      </div>
-    }
-  </section>
-</div>
+<app-deck-catalog
+  game="cyberpunk"
+  guidePath="/cyberpunk"
+  heading="Cyberpunk"
+  [description]="'cyberpunk.desc' | t"
+  [searchPlaceholder]="'cyberpunk.searchPlaceholder' | t"
+  [query]="cyberpunkService.searchQuery()"
+  [swatches]="swatches"
+  [swatchesLabel]="'cyberpunk.swatches' | t"
+  [selectedSwatch]="cyberpunkService.filterColor()"
+  [styleOptions]="styleOptions"
+  [selectedStyle]="cyberpunkService.filterArchetype()"
+  [filtered]="filtered()"
+  [decks]="decks()"
+  [maxShare]="maxShare()"
+  [artPosition]="'center 20%'"
+  [emptyTitle]="'cyberpunk.emptyTitle' | t"
+  [emptyText]="cyberpunkService.searchQuery() ? ('cyberpunk.emptySearch' | t:{ query: cyberpunkService.searchQuery() }) : ('cyberpunk.emptyFilter' | t)"
+  (queryChange)="cyberpunkService.setSearch($event)"
+  (swatchPick)="toggleSwatch($event)"
+  (stylePick)="toggleStyle($event)"
+  (clearFilters)="clear()"
+/>

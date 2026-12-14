@@ -1,12 +1,11 @@
 <section class="decklist">
   <header class="decklist__header">
-    <h2 class="decklist__title">{{ 'riftbound.decklistTitle' | t:{ name: champion() } }}</h2>
-    <p class="decklist__summary">Main Deck: {{ mainDeckCount() }} · Sideboard: {{ sumCards(decklist().sideboard) }}</p>
+    <div>
+      <h2 class="decklist__title">{{ 'riftbound.decklistTitle' | t:{ name: champion() } }}</h2>
+      <p class="decklist__summary">Main Deck: {{ mainDeckCount() }} · Sideboard: {{ sumCards(decklist().sideboard) }}</p>
+    </div>
     @if (decklistEvent(); as event) {
-      <p class="decklist__event">
-        <app-icon name="trophy" [size]="16" />
-        <span>{{ event }}</span>
-      </p>
+      <app-deck-event [event]="event" />
     }
   </header>
 

@@ -95,74 +95,6 @@
   }
 }
 
-.desktop-nav {
-  display: none;
-
-  @media (min-width: 1024px) {
-    display: flex;
-    align-items: stretch;
-    gap: 0;
-    height: var(--header-height);
-  }
-}
-
-.desktop-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0 1rem;
-  white-space: nowrap;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.86);
-  border-bottom: 4px solid transparent;
-  transition: background-color 0.12s ease, color 0.12s ease;
-
-  /* cinco juegos con isotipo no caben con las medidas de escritorio ancho */
-  @media (max-width: 1439px) {
-    gap: 0.25rem;
-    padding: 0 0.375rem;
-    font-size: 0.9375rem;
-  }
-
-  &:hover {
-    background: rgba(0, 0, 0, 0.18);
-    color: #ffffff;
-  }
-
-  &.active {
-    color: #ffffff;
-    border-bottom-color: #ffffff;
-    background: rgba(0, 0, 0, 0.18);
-  }
-}
-
-/* Isotipo del juego; las proporciones de cada imagen varían */
-.desktop-nav-link__mark {
-  width: 1.375rem;
-  height: 1.375rem;
-  object-fit: contain;
-  flex-shrink: 0;
-  border-radius: 4px;
-
-  @media (max-width: 1439px) {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-}
-
-.nav-icon {
-  display: none;
-}
-
-.nav-badge-pill {
-  font-size: 0.6875rem;
-  padding: 0 0.375rem;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-}
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -181,22 +113,6 @@
 
   &:hover,
   &:active {
-    background-color: rgba(0, 0, 0, 0.22);
-  }
-}
-
-/* En móvil, Favoritos vive en el menú lateral */
-.favorites-btn {
-  display: none;
-  height: 44px;
-  text-decoration: none;
-
-  @media (min-width: 768px) {
-    display: inline-flex;
-    align-items: center;
-  }
-
-  &.active {
     background-color: rgba(0, 0, 0, 0.22);
   }
 }
@@ -257,8 +173,4 @@
 
 .account-signin-btn {
   text-decoration: none;
-}
-
-.add-games-link {
-  padding: 0 0.65rem;
 }

@@ -6,26 +6,8 @@
   display: block;
 }
 
-.guide__fact--w {
-  --swatch: #e9d9a0;
-}
-
-.guide__fact--u {
-  --swatch: #3f8fd2;
-}
-
-.guide__fact--b {
-  --swatch: #5b5366;
-}
-
-.guide__fact--r {
-  --swatch: #d5533f;
-}
-
-.guide__fact--g {
-  --swatch: #35935f;
-}
-
-.guide__fact--c {
-  --swatch: #9ca3af;
+@each $color in w, u, b, r, g, c {
+  .guide__fact--#{$color} {
+    --swatch: var(--mana-swatch-#{$color});
+  }
 }

@@ -1,49 +1,42 @@
-<div class="game-select">
-  <header class="game-select__head">
-    <h1 class="game-select__title">{{ 'games.selectTitle' | t }}</h1>
-    <p class="game-select__lede">{{ 'games.selectLede' | t }}</p>
+<div class="mobile-container game-screen">
+  <header class="game-screen__header">
+    <div>
+      <h1 class="game-screen__title">{{ 'games.selectTitle' | t }}</h1>
+      <p class="game-screen__subtitle">{{ 'games.selectLede' | t }}</p>
+    </div>
   </header>
 
-  <div class="game-select__list" role="group" [attr.aria-label]="'games.ariaList' | t">
+  <ul class="game-list" [attr.aria-label]="'games.ariaList' | t">
     @for (game of games; track game.id) {
       @let selected = isDraftSelected(game.id);
-      <button
-        type="button"
-        role="checkbox"
-        [attr.aria-checked]="selected"
-        [class]="'game-card game-card--' + game.id"
-        [class.is-selected]="selected"
-        (click)="toggleGame(game.id)"
-      >
-        <span class="game-card__logo">
-          <img [src]="game.logo" [alt]="game.name" />
-          <span class="game-card__check" [class.is-checked]="selected" aria-hidden="true">
-            @if (selected) {
-              <app-icon name="check" [size]="16" />
-            }
+      <li class="game-list__item">
+        <label class="game-row game-row--option" [class.game-row--selected]="selected">
+          <span class="game-row__mark" aria-hidden="true">
+            <img [src]="game.icon" alt="" width="32" height="32" />
           </span>
-        </span>
-        <span class="game-card__footer">
-          <span class="game-card__text">
-            <span class="game-card__tagline">
-              {{ game.tagline }}
+          <span class="game-row__text">
+            <span class="game-row__name">
+              {{ game.name }}
               @if (game.comingSoon) {
-                <span class="game-card__badge">{{ 'games.comingSoon' | t }}</span>
+                <span class="game-row__badge">{{ 'games.comingSoon' | t }}</span>
               }
             </span>
-            <span class="game-card__description">{{ descKey(game.id) | t }}</span>
+            <span class="game-row__description">{{ descKey(game.id) | t }}</span>
           </span>
-          <span class="game-card__pill" [class.is-selected]="selected">
-            {{ (selected ? 'games.selectedTag' : 'games.selectTag') | t }}
+          <span class="game-row__tagline">{{ game.tagline }}</span>
+          <!-- La casilla sigue siendo nativa; lo que se ve es la marca -->
+          <input type="checkbox" class="game-row__input" [checked]="selected" (change)="toggleGame(game.id)" />
+          <span class="game-row__check" aria-hidden="true">
+            <app-icon name="check" [size]="16" [strokeWidth]="3" />
           </span>
-        </span>
-      </button>
+        </label>
+      </li>
     }
-  </div>
+  </ul>
 
   <!-- Barra inferior con botón Continuar -->
   <div class="continue-bar">
-    <span class="continue-hint">
+    <span class="continue-bar__hint" role="status">
       @if (selectedCount() === 1) {
         {{ 'games.selectedOne' | t }}
       } @else if (selectedCount() > 1) {
@@ -52,13 +45,8 @@
         {{ 'games.pickAtLeastOne' | t }}
       }
     </span>
-    <button
-      type="button"
-      class="continue-btn touch-target"
-      [disabled]="!canContinue()"
-      (click)="onContinue()"
-    >
-      <span>{{ 'games.continue' | t }}</span>
+    <button type="button" class="continue-bar__button" [disabled]="!canContinue()" (click)="onContinue()">
+      {{ 'games.continue' | t }}
       <app-icon name="chevron-right" [size]="18" />
     </button>
   </div>

@@ -1,0 +1,65 @@
+<nav
+  class="games-sidebar"
+  [class.games-sidebar--collapsed]="collapsed()"
+  [attr.aria-label]="'header.mainNav' | t"
+>
+  <ul class="games-sidebar__list">
+    @for (game of games(); track game.id) {
+      <li>
+        <a
+          [routerLink]="game.path"
+          routerLinkActive="games-sidebar__link--active"
+          ariaCurrentWhenActive="page"
+          class="games-sidebar__link"
+          [title]="game.name"
+        >
+          <img [src]="game.icon" alt="" width="24" height="24" class="games-sidebar__mark" />
+          <span class="games-sidebar__label">{{ game.name }}</span>
+        </a>
+      </li>
+    }
+    <li class="games-sidebar__customize">
+      <a
+        routerLink="/games"
+        routerLinkActive="games-sidebar__link--active"
+        ariaCurrentWhenActive="page"
+        class="games-sidebar__link"
+        [title]="'games.customize' | t"
+      >
+        <app-icon name="sliders" [size]="20" class="games-sidebar__mark" />
+        <span class="games-sidebar__label">{{ 'games.customize' | t }}</span>
+      </a>
+    </li>
+  </ul>
+
+  <ul class="games-sidebar__list games-sidebar__list--sections">
+    @for (section of sections(); track section.id) {
+      <li>
+        <a
+          [routerLink]="section.path"
+          routerLinkActive="games-sidebar__link--active"
+          ariaCurrentWhenActive="page"
+          class="games-sidebar__link"
+          [title]="section.label"
+        >
+          <app-icon [name]="section.icon" [size]="20" class="games-sidebar__mark" />
+          <span class="games-sidebar__label">{{ section.label }}</span>
+          @if (section.badge) {
+            <span class="games-sidebar__badge">{{ section.badge }}</span>
+          }
+        </a>
+      </li>
+    }
+  </ul>
+
+  <button
+    type="button"
+    class="games-sidebar__link games-sidebar__toggle"
+    [attr.aria-expanded]="!collapsed()"
+    [title]="(collapsed() ? 'sidebar.expand' : 'sidebar.collapse') | t"
+    (click)="toggle()"
+  >
+    <app-icon [name]="collapsed() ? 'chevron-right' : 'chevron-left'" [size]="20" class="games-sidebar__mark" />
+    <span class="games-sidebar__label">{{ (collapsed() ? 'sidebar.expand' : 'sidebar.collapse') | t }}</span>
+  </button>
+</nav>

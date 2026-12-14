@@ -8,6 +8,7 @@ import { RiftboundCardImage, RiftboundCardImagesService } from '../../core/servi
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { RiftboundCardHoverDirective } from './riftbound-card-hover.directive';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { DeckEventComponent } from '../../shared/components/deck-event/deck-event.component';
 
 interface DeckEntry {
   name: string;
@@ -26,7 +27,7 @@ interface DeckGroup {
 @Component({
   selector: 'app-riftbound-decklist',
   standalone: true,
-  imports: [RouterLink, IconComponent, RiftboundCardHoverDirective, TranslatePipe],
+  imports: [DeckEventComponent, RouterLink, IconComponent, RiftboundCardHoverDirective, TranslatePipe],
   templateUrl: './riftbound-decklist.component.html',
   styleUrl: './riftbound-decklist.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

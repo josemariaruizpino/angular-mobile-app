@@ -1,112 +1,23 @@
-<div class="mobile-container">
-  <app-back-link link="/my-games" [target]="'common.gamesTarget' | t" />
-
-  <header class="section-header">
-    <h1 class="section-title">{{ 'lorcana.title' | t }}</h1>
-    <p class="section-description">
-      {{ 'lorcana.desc' | t }}
-    </p>
-  </header>
-
-  <!-- Selector de las 6 Tintas de Lorcana -->
-  <div class="ink-switcher-row" role="tablist" aria-label="Filtrar por tinta de Disney Lorcana">
-    @for (ink of inks; track ink.id) {
-      <button
-        type="button"
-        class="ink-tab-pill touch-target"
-        [class.active]="lorcanaService.filterInk() === ink.id"
-        (click)="setInk(ink.id)"
-        role="tab"
-        [attr.aria-selected]="lorcanaService.filterInk() === ink.id"
-      >
-        @if (ink.id !== 'all') {
-          <span class="ink-indicator" [class]="'indicator-' + ink.id.toLowerCase()"></span>
-        }
-        <span class="ink-tab-title">{{ ink.id === 'all' ? ('common.allFem' | t) : ink.label }}</span>
-      </button>
-    }
-  </div>
-
-  <!-- Buscador en tiempo real -->
-  <div class="search-box">
-    <app-icon name="search" [size]="18" class="search-icon" />
-    <input
-      type="search"
-      class="search-input"
-      [placeholder]="'lorcana.searchPlaceholder' | t"
-      [value]="lorcanaService.searchQuery()"
-      (input)="onSearch($event)"
-      aria-label="Buscar arquetipos de Disney Lorcana"
-    />
-  </div>
-
-  <!-- Filtro por estilo -->
-  <div class="archetype-chips" role="tablist" aria-label="Filtrar por estilo">
-    @for (filter of filters; track filter.id) {
-      <button
-        type="button"
-        class="chip-btn touch-target"
-        [class.active]="lorcanaService.filterArchetype() === filter.id"
-        (click)="setFilter(filter.id)"
-        role="tab"
-        [attr.aria-selected]="lorcanaService.filterArchetype() === filter.id"
-      >
-        {{ filter.id === 'all' ? ('common.all' | t) : filter.label }}
-      </button>
-    }
-  </div>
-
-  <!-- Tabla de arquetipos -->
-  <section class="decks-table" aria-label="Mazos del metagame de Disney Lorcana">
-    <div class="table-head" aria-hidden="true">
-      <span>{{ 'common.meta' | t }}</span>
-      <span>{{ 'lorcana.tableCol' | t }}</span>
-    </div>
-    @for (deck of lorcanaService.filteredDecks(); track deck.id) {
-      <a
-        class="deck-row"
-        [routerLink]="['/lorcana', deck.slug]"
-        [attr.aria-label]="'Abrir guía de ' + deck.name"
-      >
-        <div class="row-pct-col">
-          <span class="row-pct tabular-nums">{{ deck.metaPercentage }}</span>
-          <span class="tier-tag" [class]="'tier-' + deck.tier">Tier {{ deck.tier }}</span>
-        </div>
-
-        <div class="row-main">
-          <h2 class="deck-name">{{ deck.name }}</h2>
-          <div class="row-meta">
-            <span class="type-tag">{{ deck.archetypeType }}</span>
-            <div class="ink-tags">
-              @for (ink of deck.inks; track ink) {
-                <span class="ink-pip" [class]="'ink-' + ink.toLowerCase()">{{ ink }}</span>
-              }
-            </div>
-          </div>
-          <p class="deck-keys">{{ deck.keyCards.slice(0, 3).join(' · ') }}</p>
-        </div>
-
-        <img [src]="deck.imageUrl" [alt]="deck.name" class="row-thumb" loading="lazy" />
-        <app-favorite-button
-          game="lorcana"
-          [slug]="deck.slug"
-          [name]="deck.name"
-          [subtitle]="'Tier ' + deck.tier + ' · ' + deck.inks.join(' / ')"
-          [imageUrl]="deck.imageUrl"
-          [route]="'/lorcana/' + deck.slug"
-        />
-        <app-icon name="chevron-right" [size]="18" class="arrow-icon" />
-      </a>
-    } @empty {
-      <div class="empty-state">
-        <app-icon name="info" [size]="32" class="empty-icon" />
-        <h2 class="empty-title">{{ 'lorcana.emptyTitle' | t }}</h2>
-        @if (lorcanaService.searchQuery()) {
-          <p class="empty-text">{{ 'lorcana.emptySearch' | t:{ query: lorcanaService.searchQuery() } }}</p>
-        } @else {
-          <p class="empty-text">{{ 'lorcana.emptyFilter' | t }}</p>
-        }
-      </div>
-    }
-  </section>
-</div>
+<app-deck-catalog
+  game="lorcana"
+  guidePath="/lorcana"
+  heading="Lorcana"
+  [description]="'lorcana.desc' | t"
+  [searchPlaceholder]="'lorcana.searchPlaceholder' | t"
+  [query]="lorcanaService.searchQuery()"
+  [swatches]="swatches"
+  [swatchesLabel]="'lorcana.swatches' | t"
+  [selectedSwatch]="lorcanaService.filterInk()"
+  [styleOptions]="styleOptions"
+  [selectedStyle]="lorcanaService.filterArchetype()"
+  [filtered]="filtered()"
+  [decks]="decks()"
+  [maxShare]="maxShare()"
+  [artPosition]="'center 20%'"
+  [emptyTitle]="'lorcana.emptyTitle' | t"
+  [emptyText]="lorcanaService.searchQuery() ? ('lorcana.emptySearch' | t:{ query: lorcanaService.searchQuery() }) : ('lorcana.emptyFilter' | t)"
+  (queryChange)="lorcanaService.setSearch($event)"
+  (swatchPick)="toggleSwatch($event)"
+  (stylePick)="toggleStyle($event)"
+  (clearFilters)="clear()"
+/>

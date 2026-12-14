@@ -1,7 +1,7 @@
 <div class="mobile-container guide">
   @if (deck(); as current) {
     <div class="guide__nav">
-      <app-back-link link="/sideboard" [target]="'sideboard.allDecks' | t" />
+      <app-back-link link="/magic" [target]="'sideboard.allDecks' | t" />
       <app-favorite-button
         game="magic"
         [slug]="current.slug"
@@ -99,7 +99,7 @@
     <div class="guide__missing">
       <h1 class="guide__name">{{ 'sideboard.notFoundTitle' | t }}</h1>
       <p>{{ 'sideboard.notFoundText' | t:{ slug: slug() } }}</p>
-      <a routerLink="/sideboard" class="guide__return touch-target">{{ 'sideboard.returnBtn' | t }}</a>
+      <a routerLink="/magic" class="guide__return touch-target">{{ 'sideboard.returnBtn' | t }}</a>
     </div>
   }
 

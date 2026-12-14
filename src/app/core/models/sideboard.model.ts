@@ -27,6 +27,8 @@ export interface MagicDecklistCard {
 export interface MagicDecklist {
   source: string;
   sourceUrl: string;
+  /** Torneo, puesto, jugador y fecha de la lista. */
+  event?: string;
   creatures: MagicDecklistCard[];
   planeswalkers: MagicDecklistCard[];
   instants: MagicDecklistCard[];

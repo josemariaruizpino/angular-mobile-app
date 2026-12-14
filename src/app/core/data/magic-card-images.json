@@ -5308,5 +5308,59 @@
     "url": "https://cards.scryfall.io/normal/front/c/1/c1c7aa22-51b0-45ee-9a8e-5493a1820d8c.jpg?1783902893",
     "typeLine": "Legendary Creature — Mutant Berserker Hero",
     "manaCost": "{2}{R}{G}"
+  },
+  "custodisquire": {
+    "name": "Custodi Squire",
+    "url": "https://cards.scryfall.io/normal/front/1/7/1771d71b-18b1-44dd-b413-4319519b0778.jpg?1783915725",
+    "typeLine": "Creature — Spirit Cleric",
+    "manaCost": "{4}{W}"
+  },
+  "exclude": {
+    "name": "Exclude",
+    "url": "https://cards.scryfall.io/normal/front/0/1/014bc5a5-4483-42e9-9c14-1ad229b28eb7.jpg?1783915700",
+    "typeLine": "Instant",
+    "manaCost": "{2}{U}"
+  },
+  "mnemonicwall": {
+    "name": "Mnemonic Wall",
+    "url": "https://cards.scryfall.io/normal/front/a/3/a3e6784b-78e8-4f0b-8d27-d49c7cea9252.jpg?1783935545",
+    "typeLine": "Creature — Wall",
+    "manaCost": "{4}{U}"
+  },
+  "moltentributary": {
+    "name": "Molten Tributary",
+    "url": "https://cards.scryfall.io/normal/front/9/c/9c6d0f64-b8e1-41bc-ab86-bd6783daf72a.jpg?1783903726",
+    "typeLine": "Land — Island Mountain",
+    "manaCost": ""
+  },
+  "mysticalteachings": {
+    "name": "Mystical Teachings",
+    "url": "https://cards.scryfall.io/normal/front/3/f/3f88eacf-5c7b-4a35-86f0-af3b0516d4c2.jpg?1783908933",
+    "typeLine": "Instant",
+    "manaCost": "{3}{U}"
+  },
+  "propheticprism": {
+    "name": "Prophetic Prism",
+    "url": "https://cards.scryfall.io/normal/front/2/6/261d621b-4dc3-49a0-a08b-40618270bec6.jpg?1783908606",
+    "typeLine": "Artifact",
+    "manaCost": "{2}"
+  },
+  "stonehorndignitary": {
+    "name": "Stonehorn Dignitary",
+    "url": "https://cards.scryfall.io/normal/front/c/3/c3797f7f-489d-4735-af56-6359e0fa0a6b.jpg?1783941097",
+    "typeLine": "Creature — Rhino Soldier",
+    "manaCost": "{3}{W}"
+  },
+  "unwind": {
+    "name": "Unwind",
+    "url": "https://cards.scryfall.io/normal/front/9/7/97da6607-9131-4f8b-8af3-63439a59b78b.jpg?1783935018",
+    "typeLine": "Instant",
+    "manaCost": "{2}{U}"
+  },
+  "visionarysdance": {
+    "name": "Visionary's Dance",
+    "url": "https://cards.scryfall.io/normal/front/8/4/846a0e79-a530-429e-8f7f-4b87f1b0156e.jpg?1783903625",
+    "typeLine": "Sorcery",
+    "manaCost": "{5}{U}{R}"
   }
 }
