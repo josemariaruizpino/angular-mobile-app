@@ -117,14 +117,12 @@ export const routes: Routes = [
     title: 'Magic • TCG WORLD',
     canActivate: [requireEntryGuard],
     loadComponent: () =>
-      import('./features/home/home.component').then((m) => m.HomeComponent)
+      import('./features/sideboard/sideboard-list.component').then((m) => m.SideboardListComponent)
   },
   {
     path: 'sideboard',
-    title: 'SIDEBOARD • Metagame Magic',
-    canActivate: [requireEntryGuard],
-    loadComponent: () =>
-      import('./features/sideboard/sideboard-list.component').then((m) => m.SideboardListComponent)
+    pathMatch: 'full',
+    redirectTo: 'magic'
   },
   {
     path: 'sideboard/:slug',
@@ -150,6 +148,7 @@ export const routes: Routes = [
   {
     path: 'settings',
     title: 'Ajustes • TCG WORLD',
+    data: { hideGames: true },
     canActivate: [requireEntryGuard],
     loadComponent: () =>
       import('./features/settings/settings.component').then((m) => m.SettingsComponent),

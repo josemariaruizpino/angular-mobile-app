@@ -1,0 +1,138 @@
+<div class="mobile-container catalog">
+  <app-back-link link="/my-games" [target]="'common.gamesTarget' | t" />
+
+  <header class="catalog__header">
+    <h1 class="catalog__title">{{ heading() }}</h1>
+    <p class="catalog__subtitle">{{ description() }}</p>
+  </header>
+
+  <ng-template #swatchGroup>
+    <div class="filters__swatches" [class.filters__swatches--segmented]="segmented()" role="group" [attr.aria-label]="swatchesLabel()" [style.--columns]="swatches().length">
+      @for (option of swatches(); track option.id) {
+        <button
+          type="button"
+          class="filters__option filters__option--swatch"
+          [style.--swatch]="option.color"
+          [attr.aria-pressed]="selectedSwatch() === option.id"
+          [attr.aria-label]="option.icon ? option.label : null"
+          [attr.title]="option.icon ? option.label : null"
+          (click)="swatchPick.emit(option.id)"
+        >
+          @if (option.icon) {
+          <img class="filters__icon" [src]="option.icon" alt="" />
+        } @else {
+          <span class="filters__swatch" aria-hidden="true"></span>
+        }
+          @if (!option.icon) {
+            {{ option.label }}
+          }
+          @if (option.count !== undefined) {
+            <span class="filters__option-count">{{ option.count }}</span>
+          }
+        </button>
+      }
+    </div>
+  </ng-template>
+
+  <ng-template #styleGroup>
+  <div class="filters__styles" role="group" [attr.aria-label]="'riftbound.filterStyle' | t">
+    @for (option of styleOptions(); track option.id) {
+      <button
+        type="button"
+        class="filters__option filters__option--style"
+        [attr.aria-pressed]="selectedStyle() === option.id"
+        (click)="stylePick.emit(option.id)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+  </ng-template>
+
+  <div class="filters">
+    @if (segmented()) {
+      <ng-container [ngTemplateOutlet]="swatchGroup" />
+      <ng-container [ngTemplateOutlet]="styleGroup" />
+    }
+
+    <div class="search">
+      <app-icon name="search" [size]="18" class="search__icon" />
+      <input
+        type="search"
+        class="search__input"
+        [placeholder]="searchPlaceholder()"
+        [attr.aria-label]="searchPlaceholder()"
+        [value]="query()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    @if (!segmented()) {
+      @if (swatches().length) {
+        <ng-container [ngTemplateOutlet]="swatchGroup" />
+      }
+      <ng-container [ngTemplateOutlet]="styleGroup" />
+    }
+
+    <div class="filters__summary">
+      <p class="filters__count" role="status">{{ countKey() | t:{ count: cards().length } }}</p>
+      @if (filtered()) {
+        <button type="button" class="filters__clear" (click)="clearFilters.emit()">
+          {{ 'riftbound.clearFilters' | t }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <ul class="deck-grid">
+    @for (card of cards(); track card.slug) {
+      <li
+        class="deck-card"
+        [style.--stripe]="card.stripe"
+      >
+        <img class="deck-card__art" [src]="card.imageUrl" [style.object-position]="artPosition()" alt="" loading="lazy" />
+
+        <div class="deck-card__body">
+          <h2 class="deck-card__name">
+            <a class="deck-card__link" [routerLink]="card.link">
+              {{ card.title }}
+              @if (card.subtitle) {
+                <span class="deck-card__epithet">{{ card.subtitle }}</span>
+              }
+            </a>
+          </h2>
+          <p class="deck-card__tags">
+            {{ card.traits }}
+            <span class="deck-card__style">{{ card.style }}</span>
+          </p>
+          <div class="deck-card__meta">
+            @if (card.tier) {
+              <span class="deck-card__tier" [class.deck-card__tier--s]="card.tier === 'S'">Tier {{ card.tier }}</span>
+            }
+            <span class="deck-card__share">
+              <strong>{{ card.share }}</strong> {{ 'riftbound.metaShare' | t }}
+            </span>
+          </div>
+          <span class="deck-card__bar" aria-hidden="true">
+            <span class="deck-card__bar-fill" [style.transform]="'scaleX(' + card.ratio + ')'"></span>
+          </span>
+        </div>
+
+        <app-favorite-button
+          class="deck-card__favorite"
+          [game]="game()"
+          [slug]="card.slug"
+          [name]="card.favorite.name"
+          [subtitle]="card.favorite.subtitle"
+          [imageUrl]="card.imageUrl"
+          [route]="card.link"
+        />
+      </li>
+    } @empty {
+      <li class="deck-grid__empty">
+        <h2 class="deck-grid__empty-title">{{ emptyTitle() }}</h2>
+        <p>{{ emptyText() }}</p>
+      </li>
+    }
+  </ul>
+</div>

@@ -2,6 +2,7 @@
   "mono-red-madness": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/deck/7741866#paper",
+    "event": "Pauper Challenge 32 · #3 (7-2) · MisterTwin · 2026-04-19",
     "creatures": [
       {
         "name": "Guttersnipe",
@@ -91,6 +92,7 @@
   "blue-terror": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-blue-terror-2b4f6710-ccb2-4660-b5f9-ea85c8875ec5",
+    "event": "Pauper Challenge 32 · #1 (9-0) · Luminati · 2026-11-30",
     "creatures": [
       {
         "name": "Cryptic Serpent",
@@ -181,135 +183,10 @@
       }
     ]
   },
-  "tron": {
-    "source": "MTGGoldfish",
-    "sourceUrl": "https://www.mtggoldfish.com/archetype/tron-c244ab01-c9e3-400d-8db1-6d717616b7e2",
-    "creatures": [
-      {
-        "name": "Bramble Wurm",
-        "quantity": 4
-      },
-      {
-        "name": "Generous Ent",
-        "quantity": 2
-      },
-      {
-        "name": "Nyxborn Hydra",
-        "quantity": 2
-      },
-      {
-        "name": "Writhing Chrysalis",
-        "quantity": 4
-      }
-    ],
-    "planeswalkers": [],
-    "instants": [
-      {
-        "name": "Crop Rotation",
-        "quantity": 2
-      },
-      {
-        "name": "Plunder the Trollshaws",
-        "quantity": 3
-      },
-      {
-        "name": "Pulse of Murasa",
-        "quantity": 2
-      }
-    ],
-    "sorceries": [
-      {
-        "name": "Kaervek's Torch",
-        "quantity": 1
-      },
-      {
-        "name": "Malevolent Rumble",
-        "quantity": 4
-      }
-    ],
-    "artifacts": [
-      {
-        "name": "Barrels of Blasting Jelly",
-        "quantity": 4
-      },
-      {
-        "name": "Bonder's Ornament",
-        "quantity": 4
-      },
-      {
-        "name": "Expedition Map",
-        "quantity": 4
-      },
-      {
-        "name": "Giant's Boulder",
-        "quantity": 4
-      },
-      {
-        "name": "Soul-Guide Lantern",
-        "quantity": 2
-      }
-    ],
-    "enchantments": [],
-    "lands": [
-      {
-        "name": "Bojuka Bog",
-        "quantity": 1
-      },
-      {
-        "name": "Conduit Pylons",
-        "quantity": 2
-      },
-      {
-        "name": "Forest",
-        "quantity": 2
-      },
-      {
-        "name": "Urza's Mine",
-        "quantity": 4
-      },
-      {
-        "name": "Urza's Power Plant",
-        "quantity": 4
-      },
-      {
-        "name": "Urza's Tower",
-        "quantity": 4
-      },
-      {
-        "name": "Wooded Ridgeline",
-        "quantity": 1
-      }
-    ],
-    "sideboard": [
-      {
-        "name": "Breath Weapon",
-        "quantity": 4
-      },
-      {
-        "name": "Coalition Honor Guard",
-        "quantity": 2
-      },
-      {
-        "name": "Faerie Macabre",
-        "quantity": 2
-      },
-      {
-        "name": "Hydroblast",
-        "quantity": 4
-      },
-      {
-        "name": "Kaervek's Torch",
-        "quantity": 1
-      },
-      {
-        "name": "Vandalblast",
-        "quantity": 2
-      }
-    ]
-  },
   "elves": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/elves-67156d3a-d400-4269-8400-3a0258a274b3",
+    "event": "Pauper Challenge 16 · #1 (8-0) · Shiib · 2026-12-09",
     "creatures": [
       {
         "name": "Avenging Hunter",
@@ -406,6 +283,7 @@
   "grixis-affinity": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-grixis-affinity",
+    "event": "Pauper Challenge 32 · #1 (8-1) · LuffyDoChapeuDePalha · 2026-12-10",
     "creatures": [
       {
         "name": "Krark-Clan Shaman",
@@ -537,6 +415,7 @@
   "bogles": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/bogles-df219f8f-1b57-437c-b4d8-dd4a5c7bdd7c",
+    "event": "Paper Pauper League Monthly Discord Tournament — October 2026 · #1 (7-0) · benjamin!",
     "creatures": [
       {
         "name": "Gladecover Scout",
@@ -642,6 +521,7 @@
   "dimir-faeries": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-dimir-faeries-625747e4-1ba6-4401-af7b-5c8033a12c6c",
+    "event": "Pauper Challenge 32 · #1 (7-2) · LeeMajorsJedi · 2026-12-06",
     "creatures": [
       {
         "name": "Augur of Bolas",
@@ -776,6 +656,7 @@
   "spy-combo": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-spy-combo",
+    "event": "Pauper Challenge 16 · #2 (6-2) · mehanske · 2026-12-09",
     "creatures": [
       {
         "name": "Balustrade Spy",
@@ -904,6 +785,7 @@
   "jund-wildfire": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-jund-wildfire",
+    "event": "Pauper Challenge 32 · #6 (5-2) · _blaze66 · 2026-12-07",
     "creatures": [
       {
         "name": "Krark-Clan Shaman",
@@ -1035,6 +917,7 @@
   "white-aggro": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/mono-white-heroic",
+    "event": "Pauper Challenge 32 · #14 (4-2) · shioray · 2026-12-11",
     "creatures": [
       {
         "name": "Akroan Skyguard",
@@ -1129,6 +1012,7 @@
   "mono-red-rally": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-mono-red-rally",
+    "event": "Pauper Challenge 32 · #3 (6-2) · Clans1 · 2026-12-11",
     "creatures": [
       {
         "name": "Burning-Tree Emissary",
@@ -1235,6 +1119,7 @@
   "esper-affinity": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-esper-affinity",
+    "event": "Pauper Challenge 16 · #2 (6-2) · hetare_ane · 2026-12-12",
     "creatures": [
       {
         "name": "Baleful Strix",
@@ -1357,6 +1242,7 @@
   "golgari-gardens": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-golgari-gardens",
+    "event": "Pauper Challenge 16 · #2 (7-2) · __Noob__ · 2026-12-08",
     "creatures": [
       {
         "name": "Avenging Hunter",
@@ -1470,6 +1356,7 @@
   "mono-blue-faeries": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-mono-blue-faeries-f7d232c7-2c3c-4459-b219-f3e8d9abbec6",
+    "event": "Lega Pauper Lipsia Season 3 Stage 7 · 4-1 · MauermaxMann",
     "creatures": [
       {
         "name": "Faerie Miscreant",
@@ -1577,6 +1464,7 @@
   "grixis-control": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-grixis-control-334e14c5-6fe9-46da-9c9b-799ef8bd1f0f",
+    "event": "Paper Pauper League Monthly Discord Tournament — October 2026 · #3 (5-1) · Olafson",
     "creatures": [
       {
         "name": "Baleful Strix",
@@ -1739,6 +1627,7 @@
   "rakdos-madness": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-rakdos-madness",
+    "event": "Pauper Challenge 32 · #4 (6-2) · Xavier_Armer · 2026-11-30",
     "creatures": [
       {
         "name": "Kitchen Imp",
@@ -1852,6 +1741,7 @@
   "ruby-storm": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-ruby-storm",
+    "event": "Pauper Challenge 32 · #1 (7-2) · Syns · 2026-12-11",
     "creatures": [
       {
         "name": "Goblin Anarchomancer",
@@ -1982,6 +1872,7 @@
   "gruul-ponza": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-gruul-ramp",
+    "event": "Pauper Challenge 32 · #2 (6-3) · outZEROo · 2026-12-11",
     "creatures": [
       {
         "name": "Arbor Elf",
@@ -2088,6 +1979,7 @@
   "familiars": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-familiars",
+    "event": "Pauper League · 5-0 · Raptor56 · 2026-12-10",
     "creatures": [
       {
         "name": "Archaeomancer",
@@ -2210,6 +2102,7 @@
   "jeskai-ephemerate": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-jeskai-ephemerate",
+    "event": "Pauper Challenge 16 · #1 (7-1) · daifuku · 2026-12-05",
     "creatures": [
       {
         "name": "Archaeomancer",
@@ -2336,6 +2229,7 @@
   "dimir-terror": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-dimir-terror",
+    "event": "Mont Weekly FNM Pauper · 2-2 · MarceloSchopenhauer",
     "creatures": [
       {
         "name": "Cryptic Serpent",
@@ -2481,6 +2375,7 @@
   "boros-synthesizer": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-boros-synthesizer",
+    "event": "ATL Pauper League - EAV - Week 8 · 2-1 · TakWrote",
     "creatures": [
       {
         "name": "Clockwork Percussionist",
@@ -2583,6 +2478,7 @@
   "turbo-fog": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-turbo-fog-fe589501-15e6-4511-b259-e066f9f36c51",
+    "event": "Pauper Challenge 32 · #1 (8-1) · WizardHat · 2026-12-07",
     "creatures": [],
     "planeswalkers": [],
     "instants": [
@@ -2724,6 +2620,7 @@
   "walls-combo": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-walls-combo",
+    "event": "Pauper League · 5-0 · MGM80 · 2026-12-03",
     "creatures": [
       {
         "name": "Axebane Guardian",
@@ -2846,6 +2743,7 @@
   "modern-eldrazi": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-eldrazi",
+    "event": "Modern Challenge 32 · #10 (4-2) · TrueHero · 2026-12-06",
     "creatures": [
       {
         "name": "Anticausal Vestige",
@@ -2984,6 +2882,7 @@
   "modern-izzet-prowess": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-izzet-prowess",
+    "event": "Modern Challenge 32 · #2 (7-2) · Grogore · 2026-12-03",
     "creatures": [
       {
         "name": "Dragon's Rage Channeler",
@@ -3102,6 +3001,7 @@
   "modern-eldrazi-ramp": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-eldrazi-ramp",
+    "event": "Modern Challenge 32 · #20 (4-3) · Lightspirit · 2026-12-12",
     "creatures": [
       {
         "name": "Devourer of Destiny",
@@ -3274,6 +3174,7 @@
   "modern-esper-blink": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-esper-blink",
+    "event": "Modern Challenge 32 · #1 (8-1) · RespectTheCat · 2026-12-11",
     "creatures": [
       {
         "name": "Boggart Trawler",
@@ -3412,6 +3313,7 @@
   "modern-affinity": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-affinity",
+    "event": "Modern Challenge 16 · #1 (8-0) · Azzay0 · 2026-12-12",
     "creatures": [
       {
         "name": "Emry, Lurker of the Loch",
@@ -3563,6 +3465,7 @@
   "modern-domain-zoo": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-domain-zoo",
+    "event": "Modern Challenge 32 · #2 (7-3) · Pleyboy · 2026-12-07",
     "creatures": [
       {
         "name": "Phelia, Exuberant Shepherd",
@@ -3710,6 +3613,7 @@
   "modern-boros-energy": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-boros-energy",
+    "event": "Modern Challenge 32 · #1 (8-1) · Gavin5499 · 2026-12-08",
     "creatures": [
       {
         "name": "Ajani, Nacatl Pariah",
@@ -3843,6 +3747,7 @@
   "modern-goryos-vengeance": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-goryo-s-vengeance",
+    "event": "Modern Challenge 32 · #1 (8-1) · Redman1034 · 2026-12-13",
     "creatures": [
       {
         "name": "Emry, Lurker of the Loch",
@@ -4001,6 +3906,7 @@
   "modern-jeskai-energy": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-jeskai-energy",
+    "event": "Modern Challenge 32 · #6 (5-2) · mei0024 · 2026-12-08",
     "creatures": [
       {
         "name": "Solitude",
@@ -4160,6 +4066,7 @@
   "modern-ruby-storm": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-ruby-storm",
+    "event": "Modern Challenge 32 · #2 (7-2) · hugofreitas1 · 2026-12-08",
     "creatures": [
       {
         "name": "Ral, Monsoon Mage",
@@ -4295,6 +4202,7 @@
   "modern-broodscale-combo": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-eldrazi",
+    "event": "Modern Challenge 32 · #10 (4-2) · TrueHero · 2026-12-06",
     "creatures": [
       {
         "name": "Anticausal Vestige",
@@ -4433,6 +4341,7 @@
   "modern-azorius-control": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/wu-68d6e340-6601-4aab-9a70-4bdccc013e7e",
+    "event": "Modern Challenge 32 · #9 (4-2) · WhiteNinja · 2026-12-07",
     "creatures": [
       {
         "name": "Beza, the Bounding Spring",
@@ -4559,6 +4468,7 @@
   "modern-amulet-titan": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/amulet-titan",
+    "event": "Modern Challenge 32 · #1 (8-2) · VitorCarvalho01 · 2026-12-12",
     "creatures": [
       {
         "name": "Aftermath Analyst",
@@ -4730,6 +4640,7 @@
   "modern-tron": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/eldrazi-tron",
+    "event": "Modern Challenge 32 · #3 (7-1) · Odin2015 · 2026-12-06",
     "creatures": [
       {
         "name": "Devourer of Destiny",
@@ -4881,6 +4792,7 @@
   "modern-rakdos-midrange": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/modern-rakdos-midrange",
+    "event": "Modern Challenge 32 · #1 (8-1) · Venom01 · 2026-12-02",
     "creatures": [
       {
         "name": "Dark Matter Manipulator",
@@ -5024,6 +4936,7 @@
   "pioneer-temur-lessons": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-temur-lessons",
+    "event": "Pioneer Showcase Qualifier · #1 (7-1) · jtl005 · 2026-12-06",
     "creatures": [
       {
         "name": "Gran-Gran",
@@ -5169,6 +5082,7 @@
   "pioneer-golgari-midrange": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-golgari-midrange",
+    "event": "Pioneer Challenge 16 · #1 (7-1) · mysteryman21 · 2026-12-05",
     "creatures": [
       {
         "name": "Graveyard Trespasser",
@@ -5301,6 +5215,7 @@
   "pioneer-bant-scapeshift": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-bant-scapeshift",
+    "event": "Pioneer League · 5-0 · AugustRush · 2026-12-13",
     "creatures": [
       {
         "name": "Aftermath Analyst",
@@ -5464,6 +5379,7 @@
   "pioneer-abzan-greasefang": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-abzan-greasefang",
+    "event": "Pioneer Challenge 16 · #1 (9-0) · B-Carp · 2026-12-06",
     "creatures": [
       {
         "name": "Emptiness",
@@ -5626,6 +5542,7 @@
   "pioneer-mono-white-humans": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-mono-white-humans",
+    "event": "Pioneer Last Chance · #1 (5-0) · Skeptic2304 · 2026-12-02",
     "creatures": [
       {
         "name": "Adeline, Resplendent Cathar",
@@ -5759,6 +5676,7 @@
   "pioneer-simic-scapeshift": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-simic-scapeshift",
+    "event": "Pioneer Last Chance · #4 (4-1) · Cachorrowo · 2026-12-02",
     "creatures": [
       {
         "name": "Aftermath Analyst",
@@ -5914,6 +5832,7 @@
   "pioneer-azorius-control": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-azorius-control",
+    "event": "Pioneer League · 5-0 · Wurst_ · 2026-12-12",
     "creatures": [
       {
         "name": "Kutzil's Flanker",
@@ -6073,6 +5992,7 @@
   "pioneer-dimir-aggro": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-dimir-aggro",
+    "event": "Pioneer Challenge 16 · #2 (6-2) · Strongmind · 2026-12-12",
     "creatures": [
       {
         "name": "Enduring Curiosity",
@@ -6219,6 +6139,7 @@
   "pioneer-jund-sacrifice": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-jund-sacrifice-a753541c-3269-45a7-beeb-d907ff98334d",
+    "event": "Pioneer Last Chance · #1 (5-0) · Capitano_CL · 2026-12-02",
     "creatures": [
       {
         "name": "Biotech Specialist",
@@ -6337,6 +6258,7 @@
   "pioneer-jeskai-lessons": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-jeskai-lessons",
+    "event": "Pioneer Challenge 32 · #14 (4-2) · _BigMom_ · 2026-12-03",
     "creatures": [
       {
         "name": "Gran-Gran",
@@ -6462,6 +6384,7 @@
   "pioneer-mono-red-prowess": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-mono-red-prowess",
+    "event": "Pioneer Challenge 16 · #17 (2-3) · esmyth · 2026-12-12",
     "creatures": [
       {
         "name": "Ghitu Lavarunner",
@@ -6571,6 +6494,7 @@
   "pioneer-rakdos-midrange": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/pioneer-rakdos-midrange",
+    "event": "Pioneer Last Chance · #8 (4-1) · digdude13 · 2026-12-02",
     "creatures": [
       {
         "name": "Bloodtithe Harvester",
@@ -6725,6 +6649,7 @@
   "standard-4c-control": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-4c-control-woe",
+    "event": "Standard Challenge 32 · #1 (9-1) · _EzMud1 · 2026-12-07",
     "creatures": [],
     "planeswalkers": [],
     "instants": [
@@ -6886,6 +6811,7 @@
   "standard-azorius-momo": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-azorius-momo-woe",
+    "event": "Standard Challenge 16 · #1 (7-1) · manohito · 2026-12-03",
     "creatures": [
       {
         "name": "Curious Farm Animals",
@@ -7008,6 +6934,7 @@
   "standard-jund-sacrifice": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-jund-sacrifice-woe",
+    "event": "Standard Challenge 16 · #2 (5-3) · duanceyao · 2026-12-03",
     "creatures": [
       {
         "name": "Biotech Specialist",
@@ -7166,6 +7093,7 @@
   "standard-mono-green-landfall": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-mono-green-landfall-woe",
+    "event": "Standard Challenge 16 · #1 (9-0) · morris · 2026-12-10",
     "creatures": [
       {
         "name": "Carnivorous Cultivator",
@@ -7268,6 +7196,7 @@
   "standard-selesnya-aggro": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-selesnya-aggro-woe",
+    "event": "Standard Challenge 32 · #3 (6-2) · bananadisaster · 2026-12-04",
     "creatures": [
       {
         "name": "Ambitious Augmenter",
@@ -7393,6 +7322,7 @@
   "standard-azorius-control": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-azorius-control-woe",
+    "event": "Standard Challenge 16 · #2 (7-2) · TheKG · 2026-12-05",
     "creatures": [
       {
         "name": "Captain Marvel, Earth's Protector",
@@ -7541,6 +7471,7 @@
   "standard-dimir-midrange": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-dimir-midrange-woe",
+    "event": "Standard Challenge 32 · #1 (9-0) · Strongmind · 2026-12-04",
     "creatures": [
       {
         "name": "Dream Beavers",
@@ -7699,6 +7630,7 @@
   "standard-dimir-reanimator": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-dimir-reanimator-woe",
+    "event": "Standard Showcase Qualifier · #1 (7-1) · tchuco · 2026-12-12",
     "creatures": [
       {
         "name": "Deceit",
@@ -7853,6 +7785,7 @@
   "standard-dimir-control": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-dimir-control-woe",
+    "event": "Standard Showcase Qualifier · #2 (6-2) · Arianne · 2026-12-12",
     "creatures": [
       {
         "name": "Deceit",
@@ -8003,6 +7936,7 @@
   "standard-izzet-spellementals": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-izzet-spellementals-woe",
+    "event": "Standard Challenge 16 · #1 (8-1) · Denisevich · 2026-12-05",
     "creatures": [
       {
         "name": "Eddymurk Crab",
@@ -8148,6 +8082,7 @@
   "standard-lifegain": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-lifegain-woe",
+    "event": "Standard Challenge 16 · #1 (6-2) · bubblywubblytubbler · 2026-12-09",
     "creatures": [
       {
         "name": "Amalia Benavides Aguirre",
@@ -8285,6 +8220,7 @@
   "standard-izzet-mission": {
     "source": "MTGGoldfish",
     "sourceUrl": "https://www.mtggoldfish.com/archetype/standard-izzet-mission-woe",
+    "event": "Magic World Championship 32 · #1 · Stefan Schütz",
     "creatures": [],
     "planeswalkers": [
       {
@@ -8433,6 +8369,292 @@
       },
       {
         "name": "Stock Up",
+        "quantity": 2
+      }
+    ]
+  },
+  "flicker-tron": {
+    "source": "MTGGoldfish",
+    "sourceUrl": "https://www.mtggoldfish.com/archetype/pauper-ephemerate-tron",
+    "event": "Pauper Challenge 32 · #11 (4-2) · Heisen01 · 2026-11-30",
+    "creatures": [
+      {
+        "name": "Bramble Wurm",
+        "quantity": 2
+      },
+      {
+        "name": "Custodi Squire",
+        "quantity": 1
+      },
+      {
+        "name": "Mnemonic Wall",
+        "quantity": 3
+      },
+      {
+        "name": "Stonehorn Dignitary",
+        "quantity": 1
+      }
+    ],
+    "planeswalkers": [],
+    "instants": [
+      {
+        "name": "Breath Weapon",
+        "quantity": 1
+      },
+      {
+        "name": "Crop Rotation",
+        "quantity": 1
+      },
+      {
+        "name": "Ephemerate",
+        "quantity": 1
+      },
+      {
+        "name": "Exclude",
+        "quantity": 1
+      },
+      {
+        "name": "Ghostly Flicker",
+        "quantity": 2
+      },
+      {
+        "name": "Moment's Peace",
+        "quantity": 1
+      },
+      {
+        "name": "Mystical Teachings",
+        "quantity": 2
+      },
+      {
+        "name": "Prohibit",
+        "quantity": 1
+      },
+      {
+        "name": "Pulse of Murasa",
+        "quantity": 1
+      },
+      {
+        "name": "Unwind",
+        "quantity": 1
+      },
+      {
+        "name": "Weather the Storm",
+        "quantity": 1
+      }
+    ],
+    "sorceries": [
+      {
+        "name": "Lorien Revealed",
+        "quantity": 2
+      },
+      {
+        "name": "Visionary's Dance",
+        "quantity": 4
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "Bonder's Ornament",
+        "quantity": 4
+      },
+      {
+        "name": "Expedition Map",
+        "quantity": 4
+      },
+      {
+        "name": "Giant's Boulder",
+        "quantity": 4
+      },
+      {
+        "name": "Prophetic Prism",
+        "quantity": 4
+      }
+    ],
+    "enchantments": [],
+    "lands": [
+      {
+        "name": "Bojuka Bog",
+        "quantity": 1
+      },
+      {
+        "name": "Conduit Pylons",
+        "quantity": 1
+      },
+      {
+        "name": "Island",
+        "quantity": 2
+      },
+      {
+        "name": "Molten Tributary",
+        "quantity": 1
+      },
+      {
+        "name": "Tangled Islet",
+        "quantity": 1
+      },
+      {
+        "name": "Urza's Mine",
+        "quantity": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "quantity": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "quantity": 4
+      }
+    ],
+    "sideboard": [
+      {
+        "name": "Blue Elemental Blast",
+        "quantity": 2
+      },
+      {
+        "name": "Bramble Wurm",
+        "quantity": 2
+      },
+      {
+        "name": "Hydroblast",
+        "quantity": 4
+      },
+      {
+        "name": "Pyroblast",
+        "quantity": 3
+      },
+      {
+        "name": "Stonehorn Dignitary",
+        "quantity": 1
+      },
+      {
+        "name": "Vandalblast",
+        "quantity": 3
+      }
+    ]
+  },
+  "monster-tron": {
+    "source": "MTGGoldfish",
+    "sourceUrl": "https://www.mtggoldfish.com/archetype/tron-c244ab01-c9e3-400d-8db1-6d717616b7e2",
+    "event": "Pauper Challenge 32 · #3 (6-2) · FerMTG · 2026-11-30",
+    "creatures": [
+      {
+        "name": "Bramble Wurm",
+        "quantity": 4
+      },
+      {
+        "name": "Generous Ent",
+        "quantity": 2
+      },
+      {
+        "name": "Nyxborn Hydra",
+        "quantity": 2
+      },
+      {
+        "name": "Writhing Chrysalis",
+        "quantity": 4
+      }
+    ],
+    "planeswalkers": [],
+    "instants": [
+      {
+        "name": "Crop Rotation",
+        "quantity": 2
+      },
+      {
+        "name": "Plunder the Trollshaws",
+        "quantity": 3
+      },
+      {
+        "name": "Pulse of Murasa",
+        "quantity": 2
+      }
+    ],
+    "sorceries": [
+      {
+        "name": "Kaervek's Torch",
+        "quantity": 1
+      },
+      {
+        "name": "Malevolent Rumble",
+        "quantity": 4
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "Barrels of Blasting Jelly",
+        "quantity": 4
+      },
+      {
+        "name": "Bonder's Ornament",
+        "quantity": 4
+      },
+      {
+        "name": "Expedition Map",
+        "quantity": 4
+      },
+      {
+        "name": "Giant's Boulder",
+        "quantity": 4
+      },
+      {
+        "name": "Soul-Guide Lantern",
+        "quantity": 2
+      }
+    ],
+    "enchantments": [],
+    "lands": [
+      {
+        "name": "Bojuka Bog",
+        "quantity": 1
+      },
+      {
+        "name": "Conduit Pylons",
+        "quantity": 2
+      },
+      {
+        "name": "Forest",
+        "quantity": 2
+      },
+      {
+        "name": "Urza's Mine",
+        "quantity": 4
+      },
+      {
+        "name": "Urza's Power Plant",
+        "quantity": 4
+      },
+      {
+        "name": "Urza's Tower",
+        "quantity": 4
+      },
+      {
+        "name": "Wooded Ridgeline",
+        "quantity": 1
+      }
+    ],
+    "sideboard": [
+      {
+        "name": "Breath Weapon",
+        "quantity": 4
+      },
+      {
+        "name": "Coalition Honor Guard",
+        "quantity": 2
+      },
+      {
+        "name": "Faerie Macabre",
+        "quantity": 2
+      },
+      {
+        "name": "Hydroblast",
+        "quantity": 4
+      },
+      {
+        "name": "Kaervek's Torch",
+        "quantity": 1
+      },
+      {
+        "name": "Vandalblast",
         "quantity": 2
       }
     ]

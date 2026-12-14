@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="TCG WORLD App Icon">
+  <defs>
+    <mask id="meridian-cut-inv">
+      <rect width="256" height="256" fill="#ffffff"/>
+      <circle cx="52" cy="76" r="144" fill="none" stroke="#000000" stroke-width="18"/>
+    </mask>
+  </defs>
+  <rect width="256" height="256" rx="56" ry="56" fill="#000000"/>
+  <g transform="translate(128 128) scale(0.68) translate(-128 -128) rotate(-10 128 128)">
+    <rect x="53" y="23" width="150" height="210" rx="18" ry="18" fill="#ffffff" mask="url(#meridian-cut-inv)"/>
+  </g>
+</svg>

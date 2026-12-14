@@ -75,4 +75,13 @@ describe('MagicCardImagesService & Magic Decklists', () => {
 
     expect(overlaps).toEqual([]);
   });
+
+  it('should have unique slugs for every Magic deck across all formats', () => {
+    const sideboardService = TestBed.inject(SideboardService);
+    const slugs = sideboardService.decks().map((d) => d.slug);
+    const unique = new Set(slugs);
+    expect(unique.size).toBe(slugs.length);
+    expect(slugs).toContain('flicker-tron');
+    expect(slugs).toContain('monster-tron');
+  });
 });

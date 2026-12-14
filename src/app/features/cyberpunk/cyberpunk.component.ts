@@ -1,50 +1,73 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CyberpunkService } from '../../core/services/cyberpunk.service';
 import { CyberpunkColor } from '../../core/models/cyberpunk.model';
-import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
-import { IconComponent } from '../../shared/components/icon/icon.component';
-import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
+import { CatalogDeck, CatalogOption, DeckCatalogComponent } from '../../shared/components/deck-catalog/deck-catalog.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+
+const RAM_COLORS: Record<CyberpunkColor, string> = {
+  Red: '#e11d48',
+  Blue: '#0284c7',
+  Green: '#16a34a',
+  Yellow: '#eab308'
+};
+
 
 @Component({
   selector: 'app-cyberpunk',
   standalone: true,
-  imports: [RouterLink, BackLinkComponent, IconComponent, FavoriteButtonComponent, TranslatePipe],
+  imports: [DeckCatalogComponent, TranslatePipe],
   templateUrl: './cyberpunk.component.html',
-  styleUrl: './cyberpunk.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CyberpunkComponent {
-  readonly cyberpunkService = inject(CyberpunkService);
+  protected readonly cyberpunkService = inject(CyberpunkService);
 
-  readonly colors: { id: CyberpunkColor | 'all'; label: string }[] = [
-    { id: 'all', label: 'Todos' },
-    { id: 'Red', label: 'Red' },
-    { id: 'Blue', label: 'Blue' },
-    { id: 'Green', label: 'Green' },
-    { id: 'Yellow', label: 'Yellow' }
-  ];
+  protected readonly swatches: readonly CatalogOption[] = Object.entries(RAM_COLORS).map(([id, color]) => ({
+    id,
+    label: id,
+    color
+  }));
+  protected readonly styleOptions: readonly CatalogOption[] = ['Aggro', 'Tempo', 'Midrange', 'Control', 'Combo'].map(
+    (style) => ({ id: style.toLowerCase(), label: style })
+  );
 
-  readonly filters = [
-    { id: 'all', label: 'Todos' },
-    { id: 'aggro', label: 'Aggro' },
-    { id: 'tempo', label: 'Tempo' },
-    { id: 'midrange', label: 'Midrange' },
-    { id: 'control', label: 'Control' },
-    { id: 'combo', label: 'Combo' }
-  ];
+  protected readonly decks = computed<CatalogDeck[]>(() =>
+    this.cyberpunkService.filteredDecks().map((deck) => ({
+      slug: deck.slug,
+      title: deck.shortName,
+      subtitle: deck.name,
+      traits: `${deck.colors.join(' y ')} · RAM ${deck.ramCode}`,
+      favorite: { name: deck.shortName, subtitle: `Tier ${deck.tier} · RAM ${deck.ramCode}` },
+      style: deck.archetypeType,
+      tier: deck.tier,
+      share: deck.metaPercentage,
+      colors: deck.colors.map((color) => RAM_COLORS[color]),
+      imageUrl: deck.imageUrl
+    }))
+  );
+  protected readonly maxShare = computed(() =>
+    Math.max(...this.cyberpunkService.decks().map((deck) => parseFloat(deck.metaPercentage)))
+  );
 
-  onSearch(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.cyberpunkService.setSearch(input.value);
+  protected readonly filtered = computed(
+    () =>
+      !!this.cyberpunkService.searchQuery() ||
+      this.cyberpunkService.filterColor() !== 'all' ||
+      this.cyberpunkService.filterArchetype() !== 'all'
+  );
+
+  /** Volver a pulsar un filtro activo lo desactiva. */
+  protected toggleSwatch(id: string): void {
+    this.cyberpunkService.setColor(this.cyberpunkService.filterColor() === id ? 'all' : (id as CyberpunkColor));
   }
 
-  setFilter(type: string): void {
-    this.cyberpunkService.setFilter(type);
+  protected toggleStyle(id: string): void {
+    this.cyberpunkService.setFilter(this.cyberpunkService.filterArchetype() === id ? 'all' : id);
   }
 
-  setColor(color: CyberpunkColor | 'all'): void {
-    this.cyberpunkService.setColor(color);
+  protected clear(): void {
+    this.cyberpunkService.setSearch('');
+    this.cyberpunkService.setFilter('all');
+    this.cyberpunkService.setColor('all');
   }
 }

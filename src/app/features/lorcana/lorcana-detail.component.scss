@@ -6,26 +6,18 @@
   display: block;
 }
 
-.guide__fact--amber {
-  --swatch: #d97706;
+.guide__fact--ink {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
 }
 
-.guide__fact--amethyst {
-  --swatch: #7c3aed;
-}
+.guide__ink {
+  width: 1.25rem;
+  height: 1.25rem;
 
-.guide__fact--emerald {
-  --swatch: #059669;
-}
-
-.guide__fact--ruby {
-  --swatch: #dc2626;
-}
-
-.guide__fact--sapphire {
-  --swatch: #0284c7;
-}
-
-.guide__fact--steel {
-  --swatch: #64748b;
+  @media (max-width: 767px) {
+    width: 1rem;
+    height: 1rem;
+  }
 }

@@ -6,26 +6,25 @@
   display: block;
 }
 
-.guide__fact--w {
-  --swatch: #e9d9a0;
+.guide__mana {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  &-symbol {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
 }
 
-.guide__fact--u {
-  --swatch: #3f8fd2;
-}
+/* En móvil: el porcentaje va al final y los símbolos, a la altura del texto */
+@media (max-width: 767px) {
+  .guide__fact--meta {
+    order: 3;
+  }
 
-.guide__fact--b {
-  --swatch: #5b5366;
-}
-
-.guide__fact--r {
-  --swatch: #d5533f;
-}
-
-.guide__fact--g {
-  --swatch: #35935f;
-}
-
-.guide__fact--c {
-  --swatch: #9ca3af;
+  .guide__mana-symbol {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
 }

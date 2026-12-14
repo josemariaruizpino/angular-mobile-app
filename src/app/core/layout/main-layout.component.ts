@@ -3,12 +3,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { HeaderComponent } from './header/header.component';
+import { GamesSidebarComponent } from './games-sidebar/games-sidebar.component';
 import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.component';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, SidebarDrawerComponent],
+  imports: [RouterOutlet, HeaderComponent, SidebarDrawerComponent, GamesSidebarComponent],
   template: `
     <div class="app-viewport" [class.app-viewport--bare]="hideChrome()">
       @if (!hideChrome()) {
@@ -19,10 +20,16 @@ import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.componen
         <app-sidebar-drawer />
       }
 
-      <!-- Contenedor Principal de Vistas -->
-      <main class="main-content">
-        <router-outlet />
-      </main>
+      <div class="app-body">
+        @if (!hideChrome() && !hideGames()) {
+          <app-games-sidebar />
+        }
+
+        <!-- Contenedor Principal de Vistas -->
+        <main class="main-content">
+          <router-outlet />
+        </main>
+      </div>
     </div>
   `,
   styles: `
@@ -38,9 +45,14 @@ import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.componen
       --chrome-height: env(safe-area-inset-top, 0px);
     }
 
+    .app-body {
+      flex: 1;
+      display: flex;
+    }
+
     .main-content {
       flex: 1;
-      width: 100%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
     }
@@ -49,7 +61,9 @@ import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.componen
 })
 export class MainLayoutComponent {
   private readonly router = inject(Router);
-  readonly hideChrome = signal<boolean>(this.readHideChrome());
+  readonly hideChrome = signal<boolean>(this.readRouteFlag('hideChrome'));
+  /** Hasta que termina la primera navegación no se sabe la ruta: mejor no mostrarlos que verlos desaparecer. */
+  readonly hideGames = signal<boolean>(!this.router.navigated || this.readRouteFlag('hideGames'));
 
   constructor() {
     this.router.events
@@ -58,15 +72,20 @@ export class MainLayoutComponent {
         takeUntilDestroyed()
       )
       .subscribe(() => {
-        this.hideChrome.set(this.readHideChrome());
+        this.hideChrome.set(this.readRouteFlag('hideChrome'));
+        this.hideGames.set(this.readRouteFlag('hideGames'));
       });
   }
 
-  private readHideChrome(): boolean {
+  /** Basta con que la marque la ruta activa o cualquiera de sus padres. */
+  private readRouteFlag(flag: 'hideChrome' | 'hideGames'): boolean {
     let current = this.router.routerState.snapshot.root;
-    while (current.firstChild) {
-      current = current.firstChild;
+    while (current) {
+      if (current.data?.[flag]) {
+        return true;
+      }
+      current = current.firstChild!;
     }
-    return Boolean(current.data?.['hideChrome']);
+    return false;
   }
 }

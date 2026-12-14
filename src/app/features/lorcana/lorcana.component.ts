@@ -1,52 +1,74 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { LorcanaService } from '../../core/services/lorcana.service';
 import { LorcanaInk } from '../../core/models/lorcana.model';
-import { BackLinkComponent } from '../../shared/components/back-link/back-link.component';
-import { IconComponent } from '../../shared/components/icon/icon.component';
-import { FavoriteButtonComponent } from '../../shared/components/favorite-button/favorite-button.component';
+import { CatalogDeck, CatalogOption, DeckCatalogComponent } from '../../shared/components/deck-catalog/deck-catalog.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+
+const INK_COLORS: Record<LorcanaInk, string> = {
+  Amber: '#d97706',
+  Amethyst: '#7c3aed',
+  Emerald: '#059669',
+  Ruby: '#dc2626',
+  Sapphire: '#0284c7',
+  Steel: '#64748b'
+};
+
 
 @Component({
   selector: 'app-lorcana',
   standalone: true,
-  imports: [RouterLink, BackLinkComponent, IconComponent, FavoriteButtonComponent, TranslatePipe],
+  imports: [DeckCatalogComponent, TranslatePipe],
   templateUrl: './lorcana.component.html',
-  styleUrl: './lorcana.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LorcanaComponent {
-  readonly lorcanaService = inject(LorcanaService);
+  protected readonly lorcanaService = inject(LorcanaService);
 
-  readonly inks: { id: LorcanaInk | 'all'; label: string }[] = [
-    { id: 'all', label: 'Todas' },
-    { id: 'Amber', label: 'Amber' },
-    { id: 'Amethyst', label: 'Amethyst' },
-    { id: 'Emerald', label: 'Emerald' },
-    { id: 'Ruby', label: 'Ruby' },
-    { id: 'Sapphire', label: 'Sapphire' },
-    { id: 'Steel', label: 'Steel' }
-  ];
+  protected readonly swatches: readonly CatalogOption[] = Object.keys(INK_COLORS).map((id) => ({
+    id,
+    label: id,
+    icon: `images/inks/${id.toLowerCase()}.svg`
+  }));
+  protected readonly styleOptions: readonly CatalogOption[] = ['Aggro', 'Tempo', 'Midrange', 'Control', 'Combo'].map(
+    (style) => ({ id: style.toLowerCase(), label: style })
+  );
 
-  readonly filters = [
-    { id: 'all', label: 'Todos' },
-    { id: 'aggro', label: 'Aggro' },
-    { id: 'tempo', label: 'Tempo' },
-    { id: 'midrange', label: 'Midrange' },
-    { id: 'control', label: 'Control' },
-    { id: 'combo', label: 'Combo' }
-  ];
+  protected readonly decks = computed<CatalogDeck[]>(() =>
+    this.lorcanaService.filteredDecks().map((deck) => ({
+      slug: deck.slug,
+      title: deck.name,
+      traits: deck.inks.join(' y '),
+      favorite: { name: deck.name, subtitle: `Tier ${deck.tier} · ${deck.inks.join(' / ')}` },
+      style: deck.archetypeType,
+      tier: deck.tier,
+      share: deck.metaPercentage,
+      colors: deck.inks.map((color) => INK_COLORS[color]),
+      imageUrl: deck.imageUrl
+    }))
+  );
+  protected readonly maxShare = computed(() =>
+    Math.max(...this.lorcanaService.decks().map((deck) => parseFloat(deck.metaPercentage)))
+  );
 
-  onSearch(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.lorcanaService.setSearch(input.value);
+  protected readonly filtered = computed(
+    () =>
+      !!this.lorcanaService.searchQuery() ||
+      this.lorcanaService.filterInk() !== 'all' ||
+      this.lorcanaService.filterArchetype() !== 'all'
+  );
+
+  /** Volver a pulsar un filtro activo lo desactiva. */
+  protected toggleSwatch(id: string): void {
+    this.lorcanaService.setInk(this.lorcanaService.filterInk() === id ? 'all' : (id as LorcanaInk));
   }
 
-  setFilter(type: string): void {
-    this.lorcanaService.setFilter(type);
+  protected toggleStyle(id: string): void {
+    this.lorcanaService.setFilter(this.lorcanaService.filterArchetype() === id ? 'all' : id);
   }
 
-  setInk(ink: LorcanaInk | 'all'): void {
-    this.lorcanaService.setInk(ink);
+  protected clear(): void {
+    this.lorcanaService.setSearch('');
+    this.lorcanaService.setFilter('all');
+    this.lorcanaService.setInk('all');
   }
 }

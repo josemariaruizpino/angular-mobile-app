@@ -50,7 +50,8 @@ MAGIC_DECK_SPECS: dict[str, dict[str, Any]] = {
     # Pauper
     "mono-red-madness": {"format": "pauper", "deckId": "7741866", "keywords": ["red madness", "madness burn", "burn"]},
     "blue-terror": {"format": "pauper", "keywords": ["mono-blue terror", "mono blue terror", "blue terror"]},
-    "tron": {"format": "pauper", "keywords": ["tron", "monster tron", "altar tron", "flicker tron"]},
+    "flicker-tron": {"format": "pauper", "keywords": ["ephemerate tron", "flicker tron", "tron"]},
+    "monster-tron": {"format": "pauper", "keywords": ["monster tron", "tron"]},
     "elves": {"format": "pauper", "keywords": ["elves"]},
     "grixis-affinity": {"format": "pauper", "keywords": ["grixis affinity", "affinity"]},
     "bogles": {"format": "pauper", "keywords": ["bogles"]},
@@ -238,6 +239,40 @@ def extract_deck_id_from_archetype(archetype_url: str) -> str | None:
         return m.group(1)
     m2 = re.search(r"/deck/(\d+)", html_text)
     return m2.group(1) if m2 else None
+
+
+def parse_deck_event(page: str) -> str | None:
+    """Torneo, puesto, récord, jugador y fecha de la página de un mazo, si los publica."""
+    m = re.search(r'Event:\s*<a href="/tournament/\d+">([^<]+)</a>([^<]*)<', page)
+    if not m:
+        return None
+
+    name = html.unescape(m.group(1)).strip()
+    date = ""
+    dated = re.match(r"^(.*?)\s+(\d{4}-\d{2}-\d{2})$", name)
+    if dated:
+        name, date = dated.group(1), dated.group(2)
+
+    place = re.search(r"(\d+)(?:st|nd|rd|th)", m.group(2))
+    record = re.search(r"\b\d+-\d+(?:-\d+)?\b", m.group(2))
+    rank = f"#{place.group(1)}" if place else ""
+    if record:
+        rank = f"{rank} ({record.group(0)})" if rank else record.group(0)
+
+    author = re.search(r"<span class=['\"]author['\"]>by ([^<]+)</span>", page)
+    player = html.unescape(author.group(1)).strip() if author else ""
+
+    return " · ".join(part for part in (name, rank, player, date) if part)
+
+
+def fetch_deck_event(deck_id: str) -> str | None:
+    try:
+        event = parse_deck_event(fetch_text(f"https://www.mtggoldfish.com/deck/{deck_id}"))
+    except Exception as exc:
+        print(f"  [WARN] Sin datos de torneo para el mazo {deck_id}: {exc}")
+        return None
+    time.sleep(0.25)
+    return event
 
 
 def parse_mtgo_decklist(raw_text: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -622,6 +657,7 @@ def sync_format_guides(
                 continue
             raw_items.append({
                 **tile,
+                "event": fetch_deck_event(deck_id),
                 "deckId": deck_id,
                 "rawMain": main,
                 "rawSideboard": side,
@@ -663,6 +699,7 @@ def sync_format_guides(
         existing_decks[item["slug"]] = {
             "source": "MTGGoldfish",
             "sourceUrl": item["archetypeUrl"],
+            **({"event": item["event"]} if item["event"] else {}),
             **groups,
             "sideboard": item["rawSideboard"],
         }
@@ -806,6 +843,7 @@ def sync_pauper_and_modern(existing_decks: dict[str, Any], existing_images: dict
             continue
 
         raw_decks[slug] = {
+            "event": fetch_deck_event(deck_id),
             "source": "MTGGoldfish",
             "sourceUrl": source_url or f"https://www.mtggoldfish.com/deck/{deck_id}#paper",
             "main": main,
@@ -850,6 +888,7 @@ def sync_pauper_and_modern(existing_decks: dict[str, Any], existing_images: dict
         existing_decks[slug] = {
             "source": info["source"],
             "sourceUrl": info["sourceUrl"],
+            **({"event": info["event"]} if info["event"] else {}),
             **groups,
             "sideboard": info["sideboard"],
         }

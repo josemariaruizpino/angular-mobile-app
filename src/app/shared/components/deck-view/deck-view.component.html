@@ -1,12 +1,11 @@
 <section class="decklist">
   <header class="decklist__header">
-    <h2 class="decklist__title">{{ heading() }}</h2>
-    <p class="decklist__summary"><ng-content /></p>
+    <div>
+      <h2 class="decklist__title">{{ heading() }}</h2>
+      <p class="decklist__summary"><ng-content /></p>
+    </div>
     @if (event(); as name) {
-      <p class="decklist__event">
-        <app-icon name="trophy" [size]="16" />
-        <span>{{ name }}</span>
-      </p>
+      <app-deck-event [event]="name" />
     }
   </header>
 

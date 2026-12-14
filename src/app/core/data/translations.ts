@@ -16,6 +16,9 @@ export const TRANSLATIONS = {
     'drawer.ariaLabel': 'Menú de navegación principal',
     'drawer.close': 'Cerrar menú',
     'drawer.gamesSection': 'JUEGOS',
+    'catalog.resultCount': 'Mazos: {count}',
+    'sidebar.collapse': 'Plegar menú',
+    'sidebar.expand': 'Desplegar menú',
     'drawer.sections': 'SECCIONES',
     'drawer.themeDark': 'Tema Oscuro',
     'drawer.themeLight': 'Tema Claro',
@@ -37,7 +40,7 @@ export const TRANSLATIONS = {
     'games.lorcana.desc': 'Core Constructed, mazos campeones, listas y mulligan.',
     'games.pokemon.desc': 'Metagame Standard, listas ganadoras y exportación PTCGL.',
     'games.selectTitle': 'Elige tus juegos',
-    'games.selectLede': 'Selecciona los TCG a los que juegas para mostrarlos en el menú superior. Podrás cambiarlos cuando quieras.',
+    'games.selectLede': 'Selecciona los TCG a los que juegas para mostrarlos en el menú. Podrás cambiarlos cuando quieras.',
     'games.selectAll': 'Seleccionar todos',
     'games.deselectAll': 'Quitar todos',
     'games.selectTag': 'Seleccionar',
@@ -46,8 +49,8 @@ export const TRANSLATIONS = {
     'games.selectedCount': '{count} juegos seleccionados',
     'games.pickAtLeastOne': 'Selecciona al menos un juego para continuar',
     'games.continue': 'Continuar',
-    'games.customize': 'Personalizar juegos',
-    'myGames.title': 'Mis Juegos',
+    'games.customize': 'Administrar TCGs',
+    'myGames.title': 'Mis juegos',
     'myGames.lede': 'Accede directamente a las guías, listas y banquillos de tus juegos seleccionados.',
 
     // Common UI
@@ -84,13 +87,12 @@ export const TRANSLATIONS = {
     'common.noResults': 'Sin resultados',
 
     // Home (Magic formats)
-    'home.chooseFormat': 'Elige tu',
-    'home.formatWord': 'formato',
 
     // Magic Sideboard
     'sideboard.title': 'Guías de Sideboard',
     'sideboard.desc': 'Selecciona el formato para acceder a los arquetipos, planes In/Out y emparejamientos clave.',
     'sideboard.searchPlaceholder': 'Buscar por mazo o carta clave de {format}...',
+    'sideboard.swatches': 'Formato',
     'sideboard.emptyTitle': 'Sin arquetipos encontrados',
     'sideboard.emptySearch': 'No hay mazos de {format} que coincidan con "{query}".',
     'sideboard.emptyFormat': 'Aún no hay mazos de {format}.',
@@ -103,6 +105,11 @@ export const TRANSLATIONS = {
     'sideboard.notFoundText': 'El mazo "{slug}" no existe en la base de datos.',
     'sideboard.returnBtn': 'Volver a Sideboard',
     'magic.decklistTitle': 'Lista de Cartas · {name}',
+    'magic.manaW': 'Maná blanco',
+    'magic.manaU': 'Maná azul',
+    'magic.manaB': 'Maná negro',
+    'magic.manaR': 'Maná rojo',
+    'magic.manaG': 'Maná verde',
     'magic.groupCreatures': 'Criaturas',
     'magic.groupPlaneswalkers': 'Planeswalkers',
     'magic.groupInstants': 'Instantáneos',
@@ -176,6 +183,7 @@ export const TRANSLATIONS = {
     'cyberpunk.notFoundTitle': 'Arquetipo no encontrado',
     'cyberpunk.notFoundText': 'El mazo "{slug}" no existe en la base de datos de Cyberpunk TCG.',
     'cyberpunk.returnBtn': 'Volver a Cyberpunk',
+    'cyberpunk.swatches': 'Color RAM',
     'cyberpunk.emptyTitle': 'Sin arquetipos encontrados',
     'cyberpunk.emptySearch': 'No hay mazos de Cyberpunk TCG que coincidan con "{query}".',
     'cyberpunk.emptyFilter': 'No hay mazos para esta combinación de color y arquetipo.',
@@ -201,6 +209,7 @@ export const TRANSLATIONS = {
     'lorcana.notFoundTitle': 'Mazo no encontrado',
     'lorcana.notFoundText': 'El arquetipo "{slug}" no existe en la base de datos de Disney Lorcana.',
     'lorcana.returnBtn': 'Volver a Lorcana',
+    'lorcana.swatches': 'Tinta',
     'lorcana.emptyTitle': 'Sin mazos encontrados',
     'lorcana.emptySearch': 'No hay mazos de Lorcana que coincidan con "{query}".',
     'lorcana.emptyFilter': 'No hay mazos para esta combinación de tinta y arquetipo.',
@@ -227,6 +236,7 @@ export const TRANSLATIONS = {
     'pokemon.notFoundTitle': 'Mazo no encontrado',
     'pokemon.notFoundText': 'El arquetipo "{slug}" no existe en la base de datos de Pokémon TCG.',
     'pokemon.returnBtn': 'Volver a Pokémon',
+    'pokemon.swatches': 'Tipo de energía',
     'pokemon.emptyTitle': 'Sin mazos encontrados',
     'pokemon.emptySearch': 'No hay mazos de Pokémon TCG que coincidan con "{query}".',
     'pokemon.emptyFilter': 'No hay mazos para esta combinación de tipo y arquetipo.',
@@ -311,7 +321,7 @@ export const TRANSLATIONS = {
     'settings.stdA11y': 'Mobile First, áreas seguras, roles ARIA y objetivos táctiles de 44px+.',
 
     // Nav & Favoritos
-    'nav.favorites.label': 'FAVORITOS',
+    'nav.favorites.label': 'Favoritos',
     'nav.favorites.desc': 'Tus mazos guardados de todos los juegos',
     'favorites.title': 'Mis Favoritos',
     'favorites.desc': 'Todos tus mazos guardados en un solo lugar, organizados por juego para consultarlos al instante en torneo.',
@@ -333,7 +343,7 @@ export const TRANSLATIONS = {
     'favorites.emptySearch': 'Ningún mazo favorito coincide con "{query}".',
 
     // Nav & Mi Colección
-    'nav.collection.label': 'MI COLECCIÓN',
+    'nav.collection.label': 'Mi colección',
     'nav.collection.desc': 'Gestiona las cartas que tienes en propiedad',
     'collection.title': 'Mi Colección',
     'collection.desc': 'Registra las cartas de Riftbound que tienes en propiedad (Normal y Foil), controla el progreso de cada set y estima su valor.',
@@ -382,6 +392,9 @@ export const TRANSLATIONS = {
     'drawer.ariaLabel': 'Main navigation menu',
     'drawer.close': 'Close menu',
     'drawer.gamesSection': 'GAMES',
+    'catalog.resultCount': 'Decks: {count}',
+    'sidebar.collapse': 'Collapse menu',
+    'sidebar.expand': 'Expand menu',
     'drawer.sections': 'SECTIONS',
     'drawer.themeDark': 'Dark Theme',
     'drawer.themeLight': 'Light Theme',
@@ -403,7 +416,7 @@ export const TRANSLATIONS = {
     'games.lorcana.desc': 'Core Constructed, championship decks, lists and mulligans.',
     'games.pokemon.desc': 'Standard metagame, winning lists and PTCGL export.',
     'games.selectTitle': 'Choose your games',
-    'games.selectLede': 'Select the TCGs you play to show them in the top menu. You can change them anytime.',
+    'games.selectLede': 'Select the TCGs you play to show them in the menu. You can change them anytime.',
     'games.selectAll': 'Select all',
     'games.deselectAll': 'Clear all',
     'games.selectTag': 'Select',
@@ -412,8 +425,8 @@ export const TRANSLATIONS = {
     'games.selectedCount': '{count} games selected',
     'games.pickAtLeastOne': 'Select at least one game to continue',
     'games.continue': 'Continue',
-    'games.customize': 'Customize games',
-    'myGames.title': 'My Games',
+    'games.customize': 'Manage TCGs',
+    'myGames.title': 'My games',
     'myGames.lede': 'Jump straight into the guides, decklists, and sideboards for your selected games.',
 
     // Common UI
@@ -450,13 +463,12 @@ export const TRANSLATIONS = {
     'common.noResults': 'No results',
 
     // Home (Magic formats)
-    'home.chooseFormat': 'Choose your',
-    'home.formatWord': 'format',
 
     // Magic Sideboard
     'sideboard.title': 'Sideboard Guides',
     'sideboard.desc': 'Select a format to browse archetypes, In/Out plans and key matchups.',
     'sideboard.searchPlaceholder': 'Search {format} deck or key card...',
+    'sideboard.swatches': 'Format',
     'sideboard.emptyTitle': 'No archetypes found',
     'sideboard.emptySearch': 'No {format} decks match "{query}".',
     'sideboard.emptyFormat': 'No {format} decks available yet.',
@@ -469,6 +481,11 @@ export const TRANSLATIONS = {
     'sideboard.notFoundText': 'The deck "{slug}" does not exist in the database.',
     'sideboard.returnBtn': 'Back to Sideboard',
     'magic.decklistTitle': 'Decklist · {name}',
+    'magic.manaW': 'White mana',
+    'magic.manaU': 'Blue mana',
+    'magic.manaB': 'Black mana',
+    'magic.manaR': 'Red mana',
+    'magic.manaG': 'Green mana',
     'magic.groupCreatures': 'Creatures',
     'magic.groupPlaneswalkers': 'Planeswalkers',
     'magic.groupInstants': 'Instants',
@@ -542,6 +559,7 @@ export const TRANSLATIONS = {
     'cyberpunk.notFoundTitle': 'Archetype not found',
     'cyberpunk.notFoundText': 'The deck "{slug}" does not exist in the Cyberpunk TCG database.',
     'cyberpunk.returnBtn': 'Back to Cyberpunk',
+    'cyberpunk.swatches': 'RAM color',
     'cyberpunk.emptyTitle': 'No archetypes found',
     'cyberpunk.emptySearch': 'No Cyberpunk TCG decks match "{query}".',
     'cyberpunk.emptyFilter': 'No decks match this color and archetype combination.',
@@ -567,6 +585,7 @@ export const TRANSLATIONS = {
     'lorcana.notFoundTitle': 'Deck not found',
     'lorcana.notFoundText': 'The archetype "{slug}" does not exist in the Disney Lorcana database.',
     'lorcana.returnBtn': 'Back to Lorcana',
+    'lorcana.swatches': 'Ink',
     'lorcana.emptyTitle': 'No decks found',
     'lorcana.emptySearch': 'No Lorcana decks match "{query}".',
     'lorcana.emptyFilter': 'No decks match this ink and archetype combination.',
@@ -593,6 +612,7 @@ export const TRANSLATIONS = {
     'pokemon.notFoundTitle': 'Deck not found',
     'pokemon.notFoundText': 'The archetype "{slug}" does not exist in the Pokémon TCG database.',
     'pokemon.returnBtn': 'Back to Pokémon',
+    'pokemon.swatches': 'Energy type',
     'pokemon.emptyTitle': 'No decks found',
     'pokemon.emptySearch': 'No Pokémon TCG decks match "{query}".',
     'pokemon.emptyFilter': 'No decks match this type and archetype combination.',
@@ -677,7 +697,7 @@ export const TRANSLATIONS = {
     'settings.stdA11y': 'Mobile First, safe areas, ARIA roles, and 44px+ touch targets.',
 
     // Nav & Favorites
-    'nav.favorites.label': 'FAVORITES',
+    'nav.favorites.label': 'Favorites',
     'nav.favorites.desc': 'Your saved decks across every game',
     'favorites.title': 'My Favorites',
     'favorites.desc': 'All your saved decks in one place, neatly organized by game for quick tournament lookup.',
@@ -699,7 +719,7 @@ export const TRANSLATIONS = {
     'favorites.emptySearch': 'No favorite decks match "{query}".',
 
     // Nav & My Collection
-    'nav.collection.label': 'MY COLLECTION',
+    'nav.collection.label': 'My collection',
     'nav.collection.desc': 'Track the cards you own across sets',
     'collection.title': 'My Collection',
     'collection.desc': 'Track the Riftbound cards you own (Normal & Foil), monitor set completion progress, and estimate your collection value.',

@@ -6,26 +6,18 @@
   display: block;
 }
 
-.guide__fact--fury {
-  --swatch: var(--dom-fury);
+.guide__fact--rune {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
 }
 
-.guide__fact--calm {
-  --swatch: var(--dom-calm);
-}
+.guide__rune {
+  width: 1.125rem;
+  height: 1.125rem;
 
-.guide__fact--mind {
-  --swatch: var(--dom-mind);
-}
-
-.guide__fact--body {
-  --swatch: var(--dom-body);
-}
-
-.guide__fact--chaos {
-  --swatch: var(--dom-chaos);
-}
-
-.guide__fact--order {
-  --swatch: var(--dom-order);
+  @media (max-width: 767px) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
 }

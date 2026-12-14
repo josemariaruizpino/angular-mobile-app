@@ -1,0 +1,15 @@
+@let info = details();
+<span class="event-tag__icon">
+  <app-icon name="trophy" [size]="18" />
+</span>
+<span class="event-tag__body">
+  <span class="event-tag__name">{{ info.name }}</span>
+  @if (info.result || info.meta) {
+    <span class="event-tag__meta">
+      @if (info.result) {
+        <span class="event-tag__result">{{ info.result }}</span>
+      }
+      {{ info.meta }}
+    </span>
+  }
+</span>

@@ -15,6 +15,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       [copyText]="copyText()"
       [sourceUrl]="decklist().sourceUrl"
       [sourceName]="decklist().source || 'MTGGoldfish'"
+      [event]="decklist().event"
     >
       Main Deck ({{ mainDeckCount() }}) · {{ 'magic.groupLands' | t }} ({{ sumCards(decklist().lands) }}) · Sideboard ({{ sumCards(decklist().sideboard) }})
     </app-deck-view>

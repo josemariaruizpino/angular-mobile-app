@@ -20,6 +20,7 @@
       <!-- <div class="brand-avatar">
         <app-icon name="sparkles" [size]="18" />
       </div> -->
+      <app-brand-mark class="brand-symbol" />
       <div class="brand-info">
         <h2 class="brand-name">TCG WORLD</h2>
         <!-- <span class="brand-tag">Pauper tro</span> -->
@@ -47,7 +48,8 @@
             (click)="onClose()"
             class="nav-link touch-target"
           >
-            <div class="nav-text">
+            <div class="nav-text nav-text--game">
+              <img [src]="game.icon" alt="" width="22" height="22" class="nav-text__mark" />
               <span class="nav-label">{{ game.name }}</span>
             </div>
             <app-icon name="chevron-right" [size]="16" class="nav-arrow" />

@@ -3,6 +3,7 @@ import { TranslationKey } from '../../../core/data/translations';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { IconComponent } from '../icon/icon.component';
 import { CARD_PREVIEW, CardPreviewHoverDirective } from '../matchups/card-preview';
+import { DeckEventComponent } from '../deck-event/deck-event.component';
 
 export interface DeckViewEntry {
   name: string;
@@ -24,7 +25,7 @@ export interface DeckViewGroup {
 @Component({
   selector: 'app-deck-view',
   standalone: true,
-  imports: [IconComponent, TranslatePipe, CardPreviewHoverDirective],
+  imports: [DeckEventComponent, IconComponent, TranslatePipe, CardPreviewHoverDirective],
   templateUrl: './deck-view.component.html',
   styleUrl: './deck-view.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

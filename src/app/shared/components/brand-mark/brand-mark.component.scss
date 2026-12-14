@@ -1,0 +1,12 @@
+/* public/brand/symbol.svg, incrustado para no depender de la ruta base */
+$symbol: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUQ0cgV09STEQgU3ltYm9sIj4KICA8ZGVmcz4KICAgIDxtYXNrIGlkPSJtZXJpZGlhbi1jdXQiPgogICAgICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgZmlsbD0iI2ZmZmZmZiIvPgogICAgICA8Y2lyY2xlIGN4PSI1MiIgY3k9Ijc2IiByPSIxNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgc3Ryb2tlLXdpZHRoPSIxOCIvPgogICAgPC9tYXNrPgogIDwvZGVmcz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMTI4IDEyOCkiPgogICAgPHJlY3QgeD0iNTMiIHk9IjIzIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjIxMCIgcng9IjE4IiByeT0iMTgiIGZpbGw9IiMwMDAwMDAiIG1hc2s9InVybCgjbWVyaWRpYW4tY3V0KSIvPgogIDwvZz4KPC9zdmc+Cg==');
+
+:host {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--brand-mark-size, 1.5rem);
+  height: var(--brand-mark-size, 1.5rem);
+  background-color: currentColor;
+  -webkit-mask: $symbol center / contain no-repeat;
+  mask: $symbol center / contain no-repeat;
+}

@@ -21,3 +21,10 @@
 .guide__fact--yellow {
   --swatch: #ca8a04;
 }
+
+/* la ilustración de estas cartas empieza más abajo: se salta la banda del nombre */
+@media (min-width: 768px) {
+  .guide__art--card {
+    object-position: center 30%;
+  }
+}
