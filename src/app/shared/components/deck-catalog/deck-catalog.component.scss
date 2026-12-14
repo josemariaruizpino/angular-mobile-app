@@ -132,6 +132,12 @@
     border: 2px solid var(--surface-card);
   }
 
+  /* sin texto al lado: el símbolo identifica la opción */
+  &__icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
   &__styles {
     display: flex;
     flex-wrap: wrap;

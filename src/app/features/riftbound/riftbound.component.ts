@@ -17,7 +17,7 @@ export class RiftboundComponent {
   protected readonly riftboundService = inject(RiftboundService);
 
   protected readonly swatches: readonly CatalogOption[] = ['Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order'].map(
-    (domain) => ({ id: domain, label: domain, color: `var(--dom-${domain.toLowerCase()})` })
+    (domain) => ({ id: domain, label: domain, icon: `images/runes/${domain.toLowerCase()}.svg` })
   );
   protected readonly styleOptions: readonly CatalogOption[] = ['Aggro', 'Tempo', 'Midrange', 'Control', 'Combo'].map(
     (style) => ({ id: style, label: style })

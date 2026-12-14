@@ -6,8 +6,25 @@
   display: block;
 }
 
-@each $color in w, u, b, r, g, c {
-  .guide__fact--#{$color} {
-    --swatch: var(--mana-swatch-#{$color});
+.guide__mana {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  &-symbol {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* En móvil: el porcentaje va al final y los símbolos, a la altura del texto */
+@media (max-width: 767px) {
+  .guide__fact--meta {
+    order: 3;
+  }
+
+  .guide__mana-symbol {
+    width: 0.875rem;
+    height: 0.875rem;
   }
 }

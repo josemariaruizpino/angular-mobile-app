@@ -24,10 +24,10 @@ const INK_COLORS: Record<LorcanaInk, string> = {
 export class LorcanaComponent {
   protected readonly lorcanaService = inject(LorcanaService);
 
-  protected readonly swatches: readonly CatalogOption[] = Object.entries(INK_COLORS).map(([id, color]) => ({
+  protected readonly swatches: readonly CatalogOption[] = Object.keys(INK_COLORS).map((id) => ({
     id,
     label: id,
-    color
+    icon: `images/inks/${id.toLowerCase()}.svg`
   }));
   protected readonly styleOptions: readonly CatalogOption[] = ['Aggro', 'Tempo', 'Midrange', 'Control', 'Combo'].map(
     (style) => ({ id: style.toLowerCase(), label: style })

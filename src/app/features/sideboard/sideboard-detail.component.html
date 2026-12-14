@@ -14,47 +14,55 @@
     </div>
 
     <header class="guide__hero">
-      <img class="guide__art" [src]="current.imageUrl" alt="" />
-      <div class="guide__identity">
-        <h1 class="guide__name">
-          {{ current.name }}
-        </h1>
-        <ul class="guide__facts">
-          <li class="guide__fact">{{ current.metaPercentage }} {{ 'riftbound.metaShare' | t }}</li>
-          <li class="guide__fact">{{ current.archetypeType }}</li>
-          @for (item of current.colors; track item) {
-            <li class="guide__fact guide__fact--swatch" [class]="'guide__fact--' + item.toLowerCase()">{{ item }}</li>
-          }
+      <div class="guide__intro">
+        <img class="guide__art" [src]="current.imageUrl" alt="" />
+        <div class="guide__identity">
+          <h1 class="guide__name">
+            {{ current.name }}
+          </h1>
+          <ul class="guide__facts">
+            <li class="guide__fact guide__fact--meta">{{ current.metaPercentage }} {{ 'riftbound.metaShare' | t }}</li>
+            <li class="guide__fact">{{ current.archetypeType }}</li>
+            <li class="guide__fact guide__mana">
+            @for (color of current.colors; track color) {
+              @if (manaSymbols[color]; as symbol) {
+                <img class="guide__mana-symbol" [src]="symbol.src" [alt]="symbol.nameKey | t" [title]="symbol.nameKey | t" />
+              } @else {
+                <span>{{ color }}</span>
+              }
+            }
+          </li>
         </ul>
+        </div>
       </div>
+
+      <details class="sheet">
+        <summary class="sheet__summary">
+          {{ 'guide.deckSheet' | t }}
+          <app-icon name="chevron-right" [size]="18" class="sheet__chevron" />
+        </summary>
+        <p class="sheet__intro">{{ current.description }}</p>
+        @if (current.decklistUrl) {
+          <a class="sheet__link" [href]="current.decklistUrl" target="_blank" rel="noopener noreferrer">
+            {{ 'common.viewOn' | t:{ source: 'MTGGoldfish' } }}
+          </a>
+        }
+      </details>
+
+      <nav class="tabs" [attr.aria-label]="'riftbound.guideSections' | t">
+        @for (tab of tabs(); track tab.id) {
+          <button
+            type="button"
+            class="tabs__tab"
+            [class.tabs__tab--active]="activeSection() === tab.id"
+            [attr.aria-current]="activeSection() === tab.id ? 'true' : null"
+            (click)="setActiveSection(tab.id)"
+          >
+            {{ tab.labelKey | t }}
+          </button>
+        }
+      </nav>
     </header>
-
-    <details class="sheet">
-      <summary class="sheet__summary">
-        {{ 'guide.deckSheet' | t }}
-        <app-icon name="chevron-right" [size]="18" class="sheet__chevron" />
-      </summary>
-      <p class="sheet__intro">{{ current.description }}</p>
-      @if (current.decklistUrl) {
-        <a class="sheet__link" [href]="current.decklistUrl" target="_blank" rel="noopener noreferrer">
-          {{ 'common.viewOn' | t:{ source: 'MTGGoldfish' } }}
-        </a>
-      }
-    </details>
-
-    <nav class="tabs" [attr.aria-label]="'riftbound.guideSections' | t">
-      @for (tab of tabs(); track tab.id) {
-        <button
-          type="button"
-          class="tabs__tab"
-          [class.tabs__tab--active]="activeSection() === tab.id"
-          [attr.aria-current]="activeSection() === tab.id ? 'true' : null"
-          (click)="setActiveSection(tab.id)"
-        >
-          {{ tab.labelKey | t }}
-        </button>
-      }
-    </nav>
 
     @switch (activeSection()) {
       @case ('matchups') {

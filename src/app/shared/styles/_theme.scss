@@ -62,7 +62,12 @@
       }
     }
 
+    /* En móvil la cabecera no crea caja: así las secciones pueden quedar fijas */
     &__hero {
+      display: contents;
+    }
+
+    &__intro {
       display: grid;
       grid-template-columns: 6rem minmax(0, 1fr);
       align-items: center;
@@ -242,6 +247,132 @@
       &--active:hover {
         background: var(--accent);
         color: var(--accent-contrast);
+      }
+    }
+  }
+
+  /* En pantallas anchas las secciones pasan a una columna a la derecha,
+     a la altura de la cabecera del mazo, y acompañan al hacer scroll. */
+  @media (min-width: 1024px) {
+    .guide:has(> .tabs) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 11rem;
+      align-content: start;
+      column-gap: 1.5rem;
+
+      > * {
+        grid-column: 1;
+      }
+
+      > .guide__nav {
+        grid-column: 1 / -1;
+      }
+
+      > .tabs {
+        grid-column: 2;
+        grid-row: 2 / span 20;
+        align-self: start;
+        flex-direction: column;
+        margin: 0;
+        padding: 0.25rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        background: var(--surface-card);
+
+        .tabs__tab {
+          flex: none;
+          padding: 0 0.875rem;
+          text-align: left;
+        }
+      }
+    }
+  }
+
+  /* En pantallas anchas las secciones van en columna dentro de la franja de la
+     cabecera, a su derecha; el resto del contenido usa todo el ancho. */
+  @media (min-width: 1024px) {
+    .guide:has(> .tabs) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 11rem;
+      align-content: start;
+      column-gap: 1.5rem;
+
+      > * {
+        grid-column: 1 / -1;
+      }
+
+      > .guide__hero {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      > .tabs {
+        position: static;
+        grid-column: 2;
+        grid-row: 2;
+        align-self: center;
+        flex-direction: column;
+        gap: 0.125rem;
+        padding: 0.25rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        background: var(--surface-card);
+
+        .tabs__tab {
+          flex: none;
+          min-height: 36px; /* cuatro secciones igualan el alto de la imagen */
+          padding: 0 0.875rem;
+          text-align: left;
+        }
+      }
+    }
+  }
+
+  /* En pantallas anchas la cabecera es una sola tarjeta: imagen, datos y ficha,
+     con las secciones en una columna a la derecha. */
+  @media (min-width: 1024px) {
+    .guide__hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 12rem;
+      column-gap: 1.25rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      background: var(--surface-card);
+
+      > * {
+        grid-column: 1;
+      }
+
+      .guide__intro {
+        margin: 0;
+      }
+
+      .sheet {
+        grid-column: 1 / -1; /* todo el ancho, también bajo las secciones */
+        margin: 0.875rem 0 0;
+        background: var(--surface-subtle);
+        box-shadow: none;
+      }
+
+      /* solo ocupa la fila de la imagen: no se mueve al abrir la ficha */
+      .tabs {
+        position: static;
+        grid-column: 2;
+        grid-row: 1;
+        flex-direction: column;
+        justify-content: center;
+        margin: 0;
+        padding: 0 0 0 1.25rem;
+        border-left: 1px solid var(--border-subtle);
+        background: none;
+
+        .tabs__tab {
+          flex: none;
+          padding: 0 0.875rem;
+          text-align: left;
+        }
       }
     }
   }

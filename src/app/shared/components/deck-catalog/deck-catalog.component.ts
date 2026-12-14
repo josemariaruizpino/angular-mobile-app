@@ -13,6 +13,8 @@ export interface CatalogOption {
   id: string;
   label: string;
   color?: string;
+  /** Símbolo que sustituye al punto de color. */
+  icon?: string;
   count?: number;
 }
 

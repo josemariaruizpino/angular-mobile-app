@@ -14,10 +14,18 @@
           class="filters__option filters__option--swatch"
           [style.--swatch]="option.color"
           [attr.aria-pressed]="selectedSwatch() === option.id"
+          [attr.aria-label]="option.icon ? option.label : null"
+          [attr.title]="option.icon ? option.label : null"
           (click)="swatchPick.emit(option.id)"
         >
+          @if (option.icon) {
+          <img class="filters__icon" [src]="option.icon" alt="" />
+        } @else {
           <span class="filters__swatch" aria-hidden="true"></span>
-          {{ option.label }}
+        }
+          @if (!option.icon) {
+            {{ option.label }}
+          }
           @if (option.count !== undefined) {
             <span class="filters__option-count">{{ option.count }}</span>
           }

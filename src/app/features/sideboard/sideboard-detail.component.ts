@@ -18,6 +18,15 @@ const MAGIC_DECKLISTS = MAGIC_DECKLISTS_RAW as Record<string, MagicDecklist>;
 
 type Section = 'matchups' | 'decklist' | 'tips' | 'maybeboard';
 
+/** Símbolos de maná de Magic (Scryfall), por letra de color. */
+const MANA_SYMBOLS: Partial<Record<string, { src: string; nameKey: TranslationKey }>> = {
+  W: { src: 'images/mana/w.svg', nameKey: 'magic.manaW' },
+  U: { src: 'images/mana/u.svg', nameKey: 'magic.manaU' },
+  B: { src: 'images/mana/b.svg', nameKey: 'magic.manaB' },
+  R: { src: 'images/mana/r.svg', nameKey: 'magic.manaR' },
+  G: { src: 'images/mana/g.svg', nameKey: 'magic.manaG' }
+};
+
 @Component({
   selector: 'app-sideboard-detail',
   standalone: true,
@@ -53,6 +62,7 @@ type Section = 'matchups' | 'decklist' | 'tips' | 'maybeboard';
   ]
 })
 export class SideboardDetailComponent implements OnDestroy {
+  readonly manaSymbols = MANA_SYMBOLS;
   private readonly sideboardService = inject(SideboardService);
   private readonly cardImages = inject(MagicCardImagesService);
 
