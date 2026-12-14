@@ -93,13 +93,10 @@
       }
     }
 
-    /* carta completa: sin recorte */
+    /* carta completa: mismo recorte que el resto, encuadrando la ilustración */
     &__art--card {
-      aspect-ratio: 744 / 1039;
-      object-position: center;
-
       @media (min-width: 768px) {
-        aspect-ratio: 744 / 1039;
+        object-position: center 18%;
       }
     }
 
