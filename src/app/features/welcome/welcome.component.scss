@@ -20,15 +20,12 @@
 .topbar-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
-.brand-gem {
-  width: 10px;
-  height: 10px;
-  background-color: var(--accent);
-  transform: rotate(45deg);
-  display: inline-block;
+.topbar-symbol {
+  color: var(--text-primary);
+  --brand-mark-size: 1.625rem;
 }
 
 .brand-wordmark {

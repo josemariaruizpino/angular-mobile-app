@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="TCG WORLD Symbol">
+  <defs>
+    <mask id="meridian-cut">
+      <rect width="256" height="256" fill="#ffffff"/>
+      <circle cx="52" cy="76" r="144" fill="none" stroke="#000000" stroke-width="18"/>
+    </mask>
+  </defs>
+  <g transform="rotate(-10 128 128)">
+    <rect x="53" y="23" width="150" height="210" rx="18" ry="18" fill="#000000" mask="url(#meridian-cut)"/>
+  </g>
+</svg>

@@ -7,11 +7,12 @@ import { ThemeService } from '../../core/services/theme.service';
 import { AppLanguage } from '../../core/data/translations';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { BrandMarkComponent } from '../../shared/components/brand-mark/brand-mark.component';
 
 @Component({
   selector: 'app-welcome',
   standalone: true,
-  imports: [RouterLink, IconComponent, TranslatePipe],
+  imports: [RouterLink, IconComponent, BrandMarkComponent, TranslatePipe],
   templateUrl: './welcome.component.html',
   styleUrl: './welcome.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

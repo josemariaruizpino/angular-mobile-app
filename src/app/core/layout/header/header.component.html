@@ -17,6 +17,7 @@
 
       <!-- Marca / Logo -->
       <a routerLink="/my-games" class="header-brand">
+        <app-brand-mark class="brand-symbol" />
         <span class="brand-title">TCG WORLD</span>
       </a>
     </div>
@@ -30,6 +31,7 @@
           class="desktop-nav-link"
         >
           <span>{{ game.name }}</span>
+          <img [src]="game.icon" alt="" width="22" height="22" class="desktop-nav-link__mark" />
         </a>
       }
       <a
