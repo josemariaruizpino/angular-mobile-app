@@ -367,3 +367,8 @@ input {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* los avisos quedan justo encima de la barra «Continuar» */
+body:has(.continue-bar) {
+  --toast-offset: 6.5rem;
+}

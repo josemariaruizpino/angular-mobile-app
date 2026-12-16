@@ -111,13 +111,12 @@
     font: inherit;
     font-weight: 700;
 
-    &:hover:not(:disabled) {
+    &:hover:not(.is-inactive) {
       background: var(--accent-hover);
     }
 
-    &:disabled {
+    &.is-inactive {
       opacity: 0.45;
-      cursor: not-allowed;
     }
   }
 }

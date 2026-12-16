@@ -5,11 +5,12 @@ import { filter } from 'rxjs';
 import { HeaderComponent } from './header/header.component';
 import { GamesSidebarComponent } from './games-sidebar/games-sidebar.component';
 import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.component';
+import { ToastComponent } from '../../shared/components/toast/toast.component';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, SidebarDrawerComponent, GamesSidebarComponent],
+  imports: [RouterOutlet, HeaderComponent, SidebarDrawerComponent, GamesSidebarComponent, ToastComponent],
   template: `
     <div class="app-viewport" [class.app-viewport--bare]="hideChrome()">
       @if (!hideChrome()) {
@@ -30,6 +31,9 @@ import { SidebarDrawerComponent } from './sidebar-drawer/sidebar-drawer.componen
           <router-outlet />
         </main>
       </div>
+
+      <!-- Notificaciones Toast globales -->
+      <app-toast />
     </div>
   `,
   styles: `

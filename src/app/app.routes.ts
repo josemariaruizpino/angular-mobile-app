@@ -1,5 +1,10 @@
 import { Routes } from '@angular/router';
-import { entryRedirectGuard, requireEntryGuard } from './core/guards/entry.guard';
+import {
+  entryRedirectGuard,
+  onboardingGuard,
+  requireEntryGuard,
+  requireSelectedGamesGuard
+} from './core/guards/entry.guard';
 
 export const routes: Routes = [
   {
@@ -10,7 +15,15 @@ export const routes: Routes = [
       import('./features/welcome/welcome.component').then((m) => m.WelcomeComponent)
   },
   {
+    path: 'onboarding',
+    title: 'Bienvenida • TCG WORLD',
+    data: { hideChrome: true },
+    loadComponent: () =>
+      import('./features/onboarding/onboarding.component').then((m) => m.OnboardingComponent)
+  },
+  {
     path: 'welcome',
+    canActivate: [onboardingGuard],
     title: 'Acceder • Fase de pensar',
     data: { hideChrome: true },
     loadComponent: () =>
@@ -30,7 +43,7 @@ export const routes: Routes = [
   },
   {
     path: 'games',
-    title: 'Elige tus juegos • TCG WORLD',
+    title: 'Elige tu TCG • TCG WORLD',
     canActivate: [requireEntryGuard],
     loadComponent: () =>
       import('./features/game-select/game-select.component').then((m) => m.GameSelectComponent)
@@ -38,84 +51,84 @@ export const routes: Routes = [
   {
     path: 'my-games',
     title: 'Mis Juegos • TCG WORLD',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/my-games/my-games.component').then((m) => m.MyGamesComponent)
   },
   {
     path: 'favorites',
     title: 'Favoritos • TCG WORLD',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/favorites/favorites.component').then((m) => m.FavoritesComponent)
   },
   {
     path: 'collection',
     title: 'Mi Colección • Riftbound',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/collection/collection.component').then((m) => m.CollectionComponent)
   },
   {
     path: 'riftbound',
     title: 'Riftbound • Metagame y Guías',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/riftbound/riftbound.component').then((m) => m.RiftboundComponent)
   },
   {
     path: 'riftbound/:slug',
     title: 'Guía de Leyenda • Riftbound',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/riftbound/riftbound-detail.component').then((m) => m.RiftboundDetailComponent)
   },
   {
     path: 'cyberpunk',
     title: 'Cyberpunk • Metagame y Guías',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/cyberpunk/cyberpunk.component').then((m) => m.CyberpunkComponent)
   },
   {
     path: 'cyberpunk/:slug',
     title: 'Guía de Arquetipo • Cyberpunk TCG',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/cyberpunk/cyberpunk-detail.component').then((m) => m.CyberpunkDetailComponent)
   },
   {
     path: 'lorcana',
     title: 'Lorcana • Core Constructed',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/lorcana/lorcana.component').then((m) => m.LorcanaComponent)
   },
   {
     path: 'lorcana/:slug',
     title: 'Guía de Mazo • Disney Lorcana',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/lorcana/lorcana-detail.component').then((m) => m.LorcanaDetailComponent)
   },
   {
     path: 'pokemon',
     title: 'Pokémon • Metagame Standard',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/pokemon/pokemon.component').then((m) => m.PokemonComponent)
   },
   {
     path: 'pokemon/:slug',
     title: 'Guía de Mazo • Pokémon TCG',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/pokemon/pokemon-detail.component').then((m) => m.PokemonDetailComponent)
   },
   {
     path: 'magic',
     title: 'Magic • TCG WORLD',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/sideboard/sideboard-list.component').then((m) => m.SideboardListComponent)
   },
@@ -127,21 +140,21 @@ export const routes: Routes = [
   {
     path: 'sideboard/:slug',
     title: 'Guía de Banquillo • SIDEBOARD',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/sideboard/sideboard-detail.component').then((m) => m.SideboardDetailComponent)
   },
   {
     path: 'explore',
     title: 'Explorar • TCG WORLD',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/explore/explore.component').then((m) => m.ExploreComponent)
   },
   {
     path: 'activity',
     title: 'Actividad • TCG WORLD',
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/activity/activity.component').then((m) => m.ActivityComponent)
   },
@@ -149,7 +162,7 @@ export const routes: Routes = [
     path: 'settings',
     title: 'Ajustes • TCG WORLD',
     data: { hideGames: true },
-    canActivate: [requireEntryGuard],
+    canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/settings/settings.component').then((m) => m.SettingsComponent),
     loadChildren: () =>

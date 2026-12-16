@@ -45,7 +45,13 @@
         {{ 'games.pickAtLeastOne' | t }}
       }
     </span>
-    <button type="button" class="continue-bar__button" [disabled]="!canContinue()" (click)="onContinue()">
+    <button
+      type="button"
+      class="continue-bar__button"
+      [class.is-inactive]="!canContinue()"
+      [attr.aria-disabled]="!canContinue()"
+      (click)="onContinue()"
+    >
       {{ 'games.continue' | t }}
       <app-icon name="chevron-right" [size]="18" />
     </button>
