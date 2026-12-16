@@ -1,11 +1,6 @@
 <div class="welcome-shell">
-  <!-- Barra superior minimalista (Idioma + Tema) -->
+  <!-- Barra superior: idioma y tema (la marca va centrada en el cuerpo) -->
   <header class="welcome-topbar">
-    <div class="topbar-brand">
-      <app-brand-mark class="topbar-symbol" />
-      <span class="brand-wordmark">TCG WORLD</span>
-    </div>
-
     <div class="topbar-controls">
       <div class="lang-switch" role="group" [attr.aria-label]="'drawer.language' | t">
         <button
@@ -42,24 +37,19 @@
   <!-- Cuerpo principal centrado -->
   <div class="welcome-body">
     <section class="welcome-card" aria-labelledby="welcome-heading">
-      <div class="card-stripe" aria-hidden="true"></div>
-
       <div class="card-content">
-        <span class="welcome-eyebrow">{{ 'welcome.eyebrow' | t }}</span>
-        <h1 id="welcome-heading" class="welcome-title">{{ 'welcome.title' | t }}</h1>
-        <p class="welcome-subtitle">{{ 'welcome.subtitle' | t }}</p>
+        <div class="welcome-hero">
+          <h1 id="welcome-heading" class="welcome-brand">
+            <app-brand-mark class="welcome-brand__mark" />
+            <span class="welcome-brand__name">TCG WORLD</span>
+          </h1>
 
-        <!-- Lista de ventajas de iniciar sesión -->
-        <ul class="benefits-list">
-          @for (item of benefits; track item.key) {
-            <li>
-              <span class="benefit-icon">
-                <app-icon [name]="item.icon" [size]="16" />
-              </span>
-              <span>{{ item.key | t }}</span>
-            </li>
-          }
-        </ul>
+          <div class="welcome-pitch">
+            <p class="welcome-subtitle">{{ 'welcome.collection' | t }}</p>
+            <p class="welcome-subtitle">{{ 'welcome.subtitle' | t }}</p>
+          </div>
+        </div>
+
 
         <!-- Estado: ya autenticado -->
         @if (authService.user(); as currentUser) {
@@ -125,10 +115,6 @@
               </span>
             </button>
 
-            <div class="divider" aria-hidden="true">
-              <span>{{ 'welcome.or' | t }}</span>
-            </div>
-
             <!-- Acceso como invitado -->
             <button
               type="button"
@@ -173,9 +159,5 @@
         </div>
       </div>
     </section>
-
-    <footer class="welcome-footer">
-      <span>Magic • Riftbound • Cyberpunk • Lorcana • Pokémon</span>
-    </footer>
   </div>
 </div>

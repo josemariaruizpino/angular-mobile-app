@@ -24,11 +24,6 @@ export class WelcomeComponent {
   private readonly selectedGamesService = inject(SelectedGamesService);
   private readonly router = inject(Router);
 
-  readonly benefits = [
-    { icon: 'sparkles', key: 'welcome.benefitFavorites' },
-    { icon: 'grid', key: 'welcome.benefitDefaultGame' },
-    { icon: 'shield', key: 'welcome.benefitPrivacy' }
-  ] as const;
 
   onSetLanguage(lang: AppLanguage): void {
     this.languageService.setLanguage(lang);
