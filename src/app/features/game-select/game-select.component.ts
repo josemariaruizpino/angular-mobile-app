@@ -4,6 +4,7 @@ import { GAMES } from '../../core/data/games';
 import { TranslationKey } from '../../core/data/translations';
 import { GameId } from '../../core/models/game.model';
 import { SelectedGamesService } from '../../core/services/selected-games.service';
+import { ToastService } from '../../core/services/toast.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
@@ -17,6 +18,7 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 })
 export class GameSelectComponent {
   private readonly selectedGamesService = inject(SelectedGamesService);
+  private readonly toastService = inject(ToastService);
   private readonly router = inject(Router);
 
   protected readonly games = GAMES;
@@ -51,7 +53,11 @@ export class GameSelectComponent {
 
   protected async onContinue(): Promise<void> {
     const ids = this.draftIds();
-    if (ids.length === 0) return;
+    if (ids.length === 0) {
+      this.toastService.show('games.mustSelectToast', 'warning');
+      return;
+    }
+    this.toastService.dismiss();
     this.selectedGamesService.confirmSelection(ids);
     await this.router.navigate([this.selectedGamesService.defaultRoute()], { replaceUrl: true });
   }
