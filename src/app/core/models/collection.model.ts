@@ -1,4 +1,6 @@
-export interface RiftboundCatalogCard {
+export type CollectionGameId = 'riftbound' | 'magic';
+
+export interface CollectionCatalogCard {
   readonly id: string;
   readonly name: string;
   readonly set: string;
@@ -14,6 +16,9 @@ export interface RiftboundCatalogCard {
   readonly hasFoil?: boolean;
   readonly orientation?: 'portrait' | 'landscape';
 }
+
+/** Alias retrocompatible para Riftbound */
+export type RiftboundCatalogCard = CollectionCatalogCard;
 
 export interface CardMarketInfo {
   readonly priceEur: number | null;

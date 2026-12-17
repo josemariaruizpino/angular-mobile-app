@@ -3,11 +3,10 @@
   <header class="section-header">
     <div class="header-row">
       <div>
-        <span class="game-pill">RIFTBOUND TCG</span>
         <h1 class="section-title">{{ 'collection.title' | t }}</h1>
       </div>
 
-      @if (collectionService.uniqueOwnedCount() > 0) {
+      @if (activeUniqueOwned() > 0) {
         <button
           type="button"
           class="export-btn touch-target"
@@ -19,17 +18,39 @@
         </button>
       }
     </div>
-    <p class="section-description">{{ 'collection.desc' | t }}</p>
+    <p class="section-description">
+      {{ (activeGame() === 'magic' ? 'collection.descMagic' : 'collection.desc') | t }}
+    </p>
+
+    <!-- Selector de juego dentro de Mi Colección (Riftbound / Magic) -->
+    <div class="game-switcher" role="tablist" [attr.aria-label]="'collection.switchGameAria' | t">
+      @for (tab of gameTabs; track tab.id) {
+        <button
+          type="button"
+          class="game-tab touch-target"
+          [class.active]="activeGame() === tab.id"
+          role="tab"
+          [attr.aria-selected]="activeGame() === tab.id"
+          (click)="setActiveGame(tab.id)"
+        >
+          <img [src]="tab.icon" alt="" class="game-tab-icon" />
+          <span>{{ tab.label }}</span>
+          <span class="game-tab-count tabular-nums">
+            {{ collectionService.getUniqueOwnedCount(tab.id) }}
+          </span>
+        </button>
+      }
+    </div>
 
     <!-- Estado de guardado en perfil -->
     <div class="sync-strip">
       @if (authService.isAuthenticated()) {
-        <span class="sync-pill" [class.is-cloud]="collectionService.syncState() === 'cloud'">
-          <app-icon [name]="collectionService.syncState() === 'cloud' ? 'check' : 'shield'" [size]="14" />
+        <span class="sync-pill" [class.is-cloud]="activeSyncState() === 'cloud'">
+          <app-icon [name]="activeSyncState() === 'cloud' ? 'check' : 'shield'" [size]="14" />
           <span>
-            @if (collectionService.syncState() === 'cloud') {
+            @if (activeSyncState() === 'cloud') {
               {{ 'collection.syncCloud' | t }}
-            } @else if (collectionService.syncState() === 'syncing') {
+            } @else if (activeSyncState() === 'syncing') {
               {{ 'collection.syncing' | t }}
             } @else {
               {{ 'collection.syncAccountLocal' | t }}
@@ -51,7 +72,7 @@
     </div>
   </header>
 
-  <!-- Panel de progreso y estadísticas (estilo RiftMana) -->
+  <!-- Panel de progreso y estadísticas -->
   <section class="stats-dashboard" [attr.aria-label]="'collection.statsAria' | t">
     <div class="stats-grid">
       <div class="stat-card">
@@ -63,11 +84,11 @@
       </div>
       <div class="stat-card">
         <span class="stat-label">{{ 'collection.statTotalCopies' | t }}</span>
-        <span class="stat-value tabular-nums">{{ collectionService.totalCopiesCount() }}</span>
+        <span class="stat-value tabular-nums">{{ activeTotalCopies() }}</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">{{ 'collection.statFoils' | t }}</span>
-        <span class="stat-value tabular-nums">{{ collectionService.totalFoilCount() }}</span>
+        <span class="stat-value tabular-nums">{{ activeTotalFoils() }}</span>
       </div>
       <div class="stat-card">
         <span class="stat-label">{{ 'collection.statValue' | t }}</span>
@@ -99,7 +120,7 @@
       [attr.aria-selected]="selectedSet() === 'all'"
     >
       <span>{{ 'common.all' | t }}</span>
-      <span class="set-count tabular-nums">{{ collectionService.uniqueOwnedCount() }}/{{ catalog.length }}</span>
+      <span class="set-count tabular-nums">{{ activeUniqueOwned() }}/{{ activeCatalog().length }}</span>
     </button>
 
     @for (s of setSummaries(); track s.name) {
@@ -140,12 +161,24 @@
         <input
           type="search"
           class="search-input"
-          [placeholder]="'collection.searchPlaceholder' | t"
+          [placeholder]="(activeGame() === 'magic' ? 'collection.searchMagicPlaceholder' : 'collection.searchPlaceholder') | t"
           [value]="searchQuery()"
           (input)="onSearch($event)"
+          (keydown.enter)="activeGame() === 'magic' ? searchScryfall() : null"
           [attr.aria-label]="'collection.searchPlaceholder' | t"
         />
       </div>
+
+      @if (activeGame() === 'magic' && searchQuery().trim().length >= 2) {
+        <button
+          type="button"
+          class="scryfall-btn touch-target"
+          [disabled]="scryfallLoading()"
+          (click)="searchScryfall()"
+        >
+          {{ (scryfallLoading() ? 'collection.searchingScryfall' : 'collection.searchScryfall') | t }}
+        </button>
+      }
 
       <select
         class="filter-select"
@@ -172,9 +205,9 @@
       </select>
     </div>
 
-    <!-- Dominios -->
+    <!-- Dominios (Riftbound) o Colores (Magic) -->
     <div class="domain-chips">
-      @for (dom of domains; track dom) {
+      @for (dom of domains(); track dom) {
         <button
           type="button"
           class="domain-chip"
@@ -182,7 +215,7 @@
           (click)="setDomainFilter(dom)"
         >
           @if (dom !== 'all') {
-            <span class="dom-dot" [class]="'dot-' + dom.toLowerCase()"></span>
+            <span class="dom-dot" [style.background]="domainColor(dom)"></span>
           }
           <span>{{ dom === 'all' ? ('common.all' | t) : dom }}</span>
         </button>
@@ -202,11 +235,11 @@
     }
   </div>
 
-  <!-- Grid visual de cartas (Binder) -->
+  <!-- Grid visual de cartas -->
   @if (visibleCards().length > 0) {
     <section class="cards-grid" [attr.aria-label]="'collection.gridAria' | t">
       @for (card of visibleCards(); track card.id) {
-        @let own = collectionService.getOwnership(card.id);
+        @let own = collectionService.getOwnership(card.id, activeGame());
         @let isOwned = (own.normal + own.foil) > 0;
         <article class="card-tile" [class.is-owned]="isOwned">
           <button
@@ -230,6 +263,7 @@
 
           <div class="card-meta">
             <h2 class="card-name" [title]="card.name">{{ card.name }}</h2>
+            <span class="card-edition" [title]="card.set">{{ card.set }}</span>
             <div class="card-sub-row">
               <span class="card-rarity">{{ card.rarity }}</span>
               @if (card.priceEur) {
@@ -238,7 +272,6 @@
             </div>
           </div>
 
-          <!-- Controles de cantidad Normal / Foil -->
           <div class="steppers">
             <div class="stepper-row">
               <span class="variant-label">{{ 'collection.normal' | t }}</span>
@@ -247,7 +280,7 @@
                   type="button"
                   class="step-btn"
                   [disabled]="own.normal === 0"
-                  (click)="collectionService.decrement(card.id, 'normal')"
+                  (click)="onDecrement(card, 'normal')"
                   [attr.aria-label]="'-1 ' + card.name"
                 >
                   −
@@ -256,7 +289,7 @@
                 <button
                   type="button"
                   class="step-btn add"
-                  (click)="collectionService.increment(card.id, 'normal')"
+                  (click)="onIncrement(card, 'normal')"
                   [attr.aria-label]="'+1 ' + card.name"
                 >
                   +
@@ -272,7 +305,7 @@
                     type="button"
                     class="step-btn"
                     [disabled]="own.foil === 0"
-                    (click)="collectionService.decrement(card.id, 'foil')"
+                    (click)="onDecrement(card, 'foil')"
                     [attr.aria-label]="'-1 Foil ' + card.name"
                   >
                     −
@@ -281,7 +314,7 @@
                   <button
                     type="button"
                     class="step-btn add"
-                    (click)="collectionService.increment(card.id, 'foil')"
+                    (click)="onIncrement(card, 'foil')"
                     [attr.aria-label]="'+1 Foil ' + card.name"
                   >
                     +
@@ -296,8 +329,12 @@
 
     @if (hasMore()) {
       <div class="load-more-wrap">
-        <button type="button" class="load-more-btn touch-target" (click)="loadMore()">
-          {{ 'collection.loadMore' | t:{ remaining: filteredCards().length - visibleCards().length } }}
+        <button type="button" class="load-more-btn touch-target" [disabled]="scryfallLoading()" (click)="loadMore()">
+          @if (filteredCards().length > visibleCards().length) {
+            {{ 'collection.loadMore' | t:{ remaining: filteredCards().length - visibleCards().length } }}
+          } @else {
+            {{ (scryfallLoading() ? 'collection.searchingScryfall' : 'collection.loadMorePrints') | t }}
+          }
         </button>
       </div>
     }
@@ -306,16 +343,23 @@
       <app-icon name="layers" [size]="32" class="empty-icon" />
       <h2 class="empty-title">{{ 'collection.emptyTitle' | t }}</h2>
       <p class="empty-text">{{ 'collection.emptyDesc' | t }}</p>
-      <button type="button" class="reset-cta touch-target" (click)="resetFilters()">
-        {{ 'collection.resetFilters' | t }}
-      </button>
+      <div class="empty-actions">
+        @if (activeGame() === 'magic' && searchQuery().trim().length >= 2) {
+          <button type="button" class="reset-cta touch-target" [disabled]="scryfallLoading()" (click)="searchScryfall()">
+            {{ (scryfallLoading() ? 'collection.searchingScryfall' : 'collection.searchScryfall') | t }}
+          </button>
+        }
+        <button type="button" class="export-btn touch-target" (click)="resetFilters()">
+          {{ 'collection.resetFilters' | t }}
+        </button>
+      </div>
     </div>
   }
 </div>
 
-<!-- Modal de vista ampliada de carta -->
+<!-- Modal ampliado -->
 @if (previewCard(); as card) {
-  @let own = collectionService.getOwnership(card.id);
+  @let own = collectionService.getOwnership(card.id, activeGame());
   <div class="modal-backdrop" (click)="closePreview()" role="dialog" aria-modal="true" [attr.aria-label]="card.name">
     <div class="modal-card" (click)="$event.stopPropagation()">
       <button type="button" class="modal-close touch-target" (click)="closePreview()" [attr.aria-label]="'common.closePreview' | t">
@@ -350,18 +394,18 @@
           <div class="stepper-row">
             <span class="variant-label">{{ 'collection.normal' | t }}</span>
             <div class="stepper-controls">
-              <button type="button" class="step-btn" [disabled]="own.normal === 0" (click)="collectionService.decrement(card.id, 'normal')">−</button>
+              <button type="button" class="step-btn" [disabled]="own.normal === 0" (click)="onDecrement(card, 'normal')">−</button>
               <span class="step-val tabular-nums">{{ own.normal }}</span>
-              <button type="button" class="step-btn add" (click)="collectionService.increment(card.id, 'normal')">+</button>
+              <button type="button" class="step-btn add" (click)="onIncrement(card, 'normal')">+</button>
             </div>
           </div>
           @if (card.hasFoil) {
             <div class="stepper-row foil-row">
               <span class="variant-label">Foil</span>
               <div class="stepper-controls">
-                <button type="button" class="step-btn" [disabled]="own.foil === 0" (click)="collectionService.decrement(card.id, 'foil')">−</button>
+                <button type="button" class="step-btn" [disabled]="own.foil === 0" (click)="onDecrement(card, 'foil')">−</button>
                 <span class="step-val tabular-nums">{{ own.foil }}</span>
-                <button type="button" class="step-btn add" (click)="collectionService.increment(card.id, 'foil')">+</button>
+                <button type="button" class="step-btn add" (click)="onIncrement(card, 'foil')">+</button>
               </div>
             </div>
           }

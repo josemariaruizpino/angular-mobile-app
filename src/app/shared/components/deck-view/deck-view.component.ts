@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslationKey } from '../../../core/data/translations';
+import { CollectionCatalogCard, CollectionGameId } from '../../../core/models/collection.model';
+import { CollectionService, normalizeRiftboundCardName } from '../../../core/services/collection.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { DeckEventComponent } from '../deck-event/deck-event.component';
 import { IconComponent } from '../icon/icon.component';
 import { CARD_PREVIEW, CardPreviewHoverDirective } from '../matchups/card-preview';
-import { DeckEventComponent } from '../deck-event/deck-event.component';
 
 export interface DeckViewEntry {
   name: string;
@@ -25,13 +28,14 @@ export interface DeckViewGroup {
 @Component({
   selector: 'app-deck-view',
   standalone: true,
-  imports: [DeckEventComponent, IconComponent, TranslatePipe, CardPreviewHoverDirective],
+  imports: [DeckEventComponent, RouterLink, IconComponent, TranslatePipe, CardPreviewHoverDirective],
   templateUrl: './deck-view.component.html',
   styleUrl: './deck-view.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DeckViewComponent {
   private readonly preview = inject(CARD_PREVIEW);
+  private readonly collectionService = inject(CollectionService);
 
   readonly heading = input.required<string>();
   readonly groups = input.required<DeckViewGroup[]>();
@@ -41,13 +45,116 @@ export class DeckViewComponent {
   readonly event = input<string | undefined>(undefined);
   readonly sourceUrl = input<string | undefined>(undefined);
   readonly sourceName = input<string | undefined>(undefined);
+  /** Si se indica ('magic' | 'riftbound'), habilita el botón "Comparar con mi colección". */
+  readonly collectionGame = input<CollectionGameId | null>(null);
 
   readonly viewMode = signal<'list' | 'visual'>('list');
   readonly copied = signal(false);
+  readonly compareMode = signal(false);
+  private readonly baseCatalog = signal<readonly CollectionCatalogCard[]>([]);
+
+  private readonly combinedCatalog = computed<readonly CollectionCatalogCard[]>(() => {
+    const game = this.collectionGame();
+    if (!game) return [];
+    const custom = this.collectionService.getCustomCards(game);
+    return custom.length > 0 ? [...custom, ...this.baseCatalog()] : this.baseCatalog();
+  });
+
+  readonly ownedByName = computed(() => {
+    const game = this.collectionGame();
+    if (!game) return new Map<string, number>();
+    return this.collectionService.buildOwnedByNameMap(this.combinedCatalog(), game);
+  });
+
+  readonly marketByName = computed(() => {
+    const game = this.collectionGame();
+    if (!game) return new Map();
+    return this.collectionService.buildCheapestMarketMap(this.combinedCatalog(), game);
+  });
+
+  readonly comparisonSummary = computed(() => {
+    const ownedMap = this.ownedByName();
+    const marketMap = this.marketByName();
+    const requiredByName = new Map<string, number>();
+
+    for (const group of this.groups()) {
+      for (const c of group.entries) {
+        const key = normalizeRiftboundCardName(c.name);
+        requiredByName.set(key, (requiredByName.get(key) ?? 0) + c.quantity);
+      }
+    }
+
+    let totalCopies = 0;
+    let ownedCopies = 0;
+    let missingCostEur = 0;
+    for (const [key, req] of requiredByName.entries()) {
+      totalCopies += req;
+      const owned = Math.min(req, ownedMap.get(key) ?? 0);
+      ownedCopies += owned;
+      const missing = Math.max(0, req - owned);
+      if (missing > 0) {
+        const unitPrice = marketMap.get(key)?.priceEur;
+        if (unitPrice) {
+          missingCostEur += missing * unitPrice;
+        }
+      }
+    }
+
+    const missingCopies = Math.max(0, totalCopies - ownedCopies);
+    const pct = totalCopies > 0 ? Math.round((ownedCopies / totalCopies) * 100) : 0;
+    return {
+      totalCopies,
+      ownedCopies,
+      missingCopies,
+      pct,
+      missingCostEur: Math.round(missingCostEur * 100) / 100
+    };
+  });
 
   setViewMode(mode: 'list' | 'visual'): void {
     this.preview.hide();
     this.viewMode.set(mode);
+  }
+
+  async toggleCompareCollection(): Promise<void> {
+    const game = this.collectionGame();
+    if (!game) return;
+    if (this.compareMode()) {
+      this.compareMode.set(false);
+      return;
+    }
+    if (this.baseCatalog().length === 0) {
+      if (game === 'magic') {
+        const mod = await import('../../../core/data/magic-catalog.json');
+        this.baseCatalog.set((mod.default ?? mod) as unknown as readonly CollectionCatalogCard[]);
+      } else {
+        const mod = await import('../../../core/data/riftbound-catalog.json');
+        this.baseCatalog.set((mod.default ?? mod) as unknown as readonly CollectionCatalogCard[]);
+      }
+    }
+    this.compareMode.set(true);
+  }
+
+  getOwnedCount(cardName: string): number {
+    return this.ownedByName().get(normalizeRiftboundCardName(cardName)) ?? 0;
+  }
+
+  isCardOwned(cardName: string, requiredQty: number): boolean {
+    return this.getOwnedCount(cardName) >= requiredQty;
+  }
+
+  getMissingCost(cardName: string, requiredQty: number): number | null {
+    const missing = Math.max(0, requiredQty - this.getOwnedCount(cardName));
+    if (missing === 0) return null;
+    const unitPrice = this.marketByName().get(normalizeRiftboundCardName(cardName))?.priceEur;
+    return unitPrice ? Math.round(missing * unitPrice * 100) / 100 : null;
+  }
+
+  getCardmarketUrl(cardName: string): string {
+    const info = this.marketByName().get(normalizeRiftboundCardName(cardName));
+    if (info?.cmUrl) return info.cmUrl;
+    const cmGame = this.collectionGame() === 'magic' ? 'Magic' : 'Riftbound';
+    return `https://www.cardmarket.com/en/${cmGame}/Products/Search?searchString=${encodeURIComponent(cardName)}`;
   }
 
   openCard(cardName: string): void {

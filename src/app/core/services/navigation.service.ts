@@ -18,7 +18,7 @@ export class NavigationService {
   // Navegación principal de la app (reactiva al idioma y contadores)
   readonly items = computed<NavigationItem[]>(() => {
     const favCount = this.favorites.count();
-    const colCount = this.collection.uniqueOwnedCount();
+    const colCount = this.collection.totalUniqueOwnedAllGames();
     return [
       {
         id: 'favorites',

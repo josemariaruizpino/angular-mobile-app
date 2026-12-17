@@ -3,15 +3,31 @@ import { environment } from '../../../environments/environment';
 import {
   CardMarketInfo,
   CardOwnership,
+  CollectionCatalogCard,
+  CollectionGameId,
   CollectionSyncState,
-  GameCollectionMap,
-  RiftboundCatalogCard
+  GameCollectionMap
 } from '../models/collection.model';
 import { AuthService } from './auth.service';
 
-const GUEST_COLLECTION_KEY = 'fdp_collection_riftbound_guest';
-const USER_COLLECTION_PREFIX = 'fdp_collection_riftbound_user_';
 const MAX_COPIES_PER_VARIANT = 99;
+const SUPPORTED_GAMES: readonly CollectionGameId[] = ['riftbound', 'magic'];
+
+function guestKey(game: CollectionGameId): string {
+  return `fdp_collection_${game}_guest`;
+}
+
+function userKey(game: CollectionGameId, uid: string): string {
+  return `fdp_collection_${game}_user_${uid}`;
+}
+
+function guestCustomKey(game: CollectionGameId): string {
+  return `fdp_collection_${game}_custom_guest`;
+}
+
+function userCustomKey(game: CollectionGameId, uid: string): string {
+  return `fdp_collection_${game}_custom_user_${uid}`;
+}
 
 export function normalizeRiftboundCardName(name: string): string {
   return name
@@ -27,107 +43,191 @@ export function normalizeRiftboundCardName(name: string): string {
 export class CollectionService {
   private readonly authService = inject(AuthService);
 
-  private readonly _cards = signal<GameCollectionMap>(this.readFromStorage(GUEST_COLLECTION_KEY));
-  private readonly _syncState = signal<CollectionSyncState>('local');
-  private activeUid: string | null = null;
-  private saveTimer: ReturnType<typeof setTimeout> | null = null;
-
-  readonly cards = this._cards.asReadonly();
-  readonly syncState = this._syncState.asReadonly();
-
-  readonly uniqueOwnedCount = computed(() => Object.keys(this._cards()).length);
-
-  readonly totalCopiesCount = computed(() => {
-    let total = 0;
-    for (const entry of Object.values(this._cards())) {
-      total += entry.normal + entry.foil;
-    }
-    return total;
+  private readonly _cardsByGame = signal<Record<CollectionGameId, GameCollectionMap>>({
+    riftbound: this.readFromStorage(guestKey('riftbound')),
+    magic: this.readFromStorage(guestKey('magic'))
   });
 
-  readonly totalFoilCount = computed(() => {
-    let total = 0;
-    for (const entry of Object.values(this._cards())) {
-      total += entry.foil;
-    }
-    return total;
+  private readonly _customCardsByGame = signal<Record<CollectionGameId, Record<string, CollectionCatalogCard>>>({
+    riftbound: {},
+    magic: this.readCustomFromStorage(guestCustomKey('magic'))
+  });
+
+  private readonly _syncStateByGame = signal<Record<CollectionGameId, CollectionSyncState>>({
+    riftbound: 'local',
+    magic: 'local'
+  });
+
+  private activeUid: string | null = null;
+  private readonly saveTimers: Partial<Record<CollectionGameId, ReturnType<typeof setTimeout>>> = {};
+
+  /** Señales retrocompatibles (apuntan a Riftbound por defecto) */
+  readonly cards = computed(() => this._cardsByGame().riftbound);
+  readonly syncState = computed(() => this._syncStateByGame().riftbound);
+
+  readonly uniqueOwnedCount = computed(() => Object.keys(this._cardsByGame().riftbound).length);
+  readonly totalCopiesCount = computed(() => this.countCopiesInMap(this._cardsByGame().riftbound));
+  readonly totalFoilCount = computed(() => this.countFoilsInMap(this._cardsByGame().riftbound));
+
+  /** Señales multi-juego */
+  readonly cardsByGame = this._cardsByGame.asReadonly();
+  readonly customCardsByGame = this._customCardsByGame.asReadonly();
+  readonly syncStateByGame = this._syncStateByGame.asReadonly();
+
+  readonly totalUniqueOwnedAllGames = computed(() => {
+    const map = this._cardsByGame();
+    return Object.keys(map.riftbound).length + Object.keys(map.magic).length;
   });
 
   constructor() {
-    // Reacciona a cambios de sesión para cargar/sincronizar la colección del perfil
     effect(() => {
       const user = this.authService.user();
       const uid = user?.uid ?? null;
-      if (uid === this.activeUid) {
-        return;
-      }
+      if (uid === this.activeUid) return;
       this.activeUid = uid;
-      if (this.saveTimer) {
-        clearTimeout(this.saveTimer);
-        this.saveTimer = null;
+
+      for (const g of SUPPORTED_GAMES) {
+        const timer = this.saveTimers[g];
+        if (timer) {
+          clearTimeout(timer);
+          delete this.saveTimers[g];
+        }
       }
+
       if (uid) {
-        void this.loadForUser(uid);
+        for (const g of SUPPORTED_GAMES) {
+          void this.loadForUser(g, uid);
+        }
       } else {
-        this._syncState.set('local');
-        this._cards.set(this.readFromStorage(GUEST_COLLECTION_KEY));
+        this._syncStateByGame.set({ riftbound: 'local', magic: 'local' });
+        this._cardsByGame.set({
+          riftbound: this.readFromStorage(guestKey('riftbound')),
+          magic: this.readFromStorage(guestKey('magic'))
+        });
+        this._customCardsByGame.set({
+          riftbound: {},
+          magic: this.readCustomFromStorage(guestCustomKey('magic'))
+        });
       }
     });
   }
 
-  getOwnership(cardId: string): CardOwnership {
-    return this._cards()[cardId] ?? { normal: 0, foil: 0 };
+  getCardsMap(game: CollectionGameId): GameCollectionMap {
+    return this._cardsByGame()[game];
   }
 
-  getTotalOwned(cardId: string): number {
-    const entry = this._cards()[cardId];
+  getSyncState(game: CollectionGameId): CollectionSyncState {
+    return this._syncStateByGame()[game];
+  }
+
+  getUniqueOwnedCount(game: CollectionGameId): number {
+    return Object.keys(this._cardsByGame()[game]).length;
+  }
+
+  getTotalCopiesCount(game: CollectionGameId): number {
+    return this.countCopiesInMap(this._cardsByGame()[game]);
+  }
+
+  getTotalFoilCount(game: CollectionGameId): number {
+    return this.countFoilsInMap(this._cardsByGame()[game]);
+  }
+
+  getCustomCards(game: CollectionGameId): CollectionCatalogCard[] {
+    return Object.values(this._customCardsByGame()[game]);
+  }
+
+  registerCustomCard(game: CollectionGameId, card: CollectionCatalogCard): void {
+    const currentAll = this._customCardsByGame();
+    if (currentAll[game][card.id]) return;
+
+    const updatedGame = { ...currentAll[game], [card.id]: card };
+    this._customCardsByGame.set({ ...currentAll, [game]: updatedGame });
+
+    const uid = this.activeUid;
+    if (uid) {
+      this.writeCustomToStorage(userCustomKey(game, uid), updatedGame);
+    } else {
+      this.writeCustomToStorage(guestCustomKey(game), updatedGame);
+    }
+  }
+
+  getOwnership(cardId: string, game: CollectionGameId = 'riftbound'): CardOwnership {
+    return this._cardsByGame()[game][cardId] ?? { normal: 0, foil: 0 };
+  }
+
+  getTotalOwned(cardId: string, game: CollectionGameId = 'riftbound'): number {
+    const entry = this._cardsByGame()[game][cardId];
     return entry ? entry.normal + entry.foil : 0;
   }
 
-  setQuantity(cardId: string, variant: 'normal' | 'foil', quantity: number): void {
+  setQuantity(
+    cardId: string,
+    variant: 'normal' | 'foil',
+    quantity: number,
+    game: CollectionGameId = 'riftbound',
+    customCardMeta?: CollectionCatalogCard
+  ): void {
     const clamped = Math.max(0, Math.min(MAX_COPIES_PER_VARIANT, Math.floor(quantity)));
-    const current = this.getOwnership(cardId);
+    const current = this.getOwnership(cardId, game);
     const updated: CardOwnership =
       variant === 'normal'
         ? { normal: clamped, foil: current.foil }
         : { normal: current.normal, foil: clamped };
 
-    const next: GameCollectionMap = { ...this._cards() };
+    if (customCardMeta && (updated.normal > 0 || updated.foil > 0)) {
+      this.registerCustomCard(game, customCardMeta);
+    }
+
+    const allGames = this._cardsByGame();
+    const nextGameMap: GameCollectionMap = { ...allGames[game] };
     if (updated.normal === 0 && updated.foil === 0) {
-      delete next[cardId];
+      delete nextGameMap[cardId];
     } else {
-      next[cardId] = updated;
+      nextGameMap[cardId] = updated;
     }
 
-    this._cards.set(next);
-    this.persistCurrent(next);
+    this._cardsByGame.set({ ...allGames, [game]: nextGameMap });
+    this.persistCurrent(game, nextGameMap);
   }
 
-  increment(cardId: string, variant: 'normal' | 'foil' = 'normal'): void {
-    const current = this.getOwnership(cardId);
+  increment(
+    cardId: string,
+    variant: 'normal' | 'foil' = 'normal',
+    game: CollectionGameId = 'riftbound',
+    customCardMeta?: CollectionCatalogCard
+  ): void {
+    const current = this.getOwnership(cardId, game);
     const nextVal = (variant === 'normal' ? current.normal : current.foil) + 1;
-    this.setQuantity(cardId, variant, nextVal);
+    this.setQuantity(cardId, variant, nextVal, game, customCardMeta);
   }
 
-  decrement(cardId: string, variant: 'normal' | 'foil' = 'normal'): void {
-    const current = this.getOwnership(cardId);
+  decrement(
+    cardId: string,
+    variant: 'normal' | 'foil' = 'normal',
+    game: CollectionGameId = 'riftbound'
+  ): void {
+    const current = this.getOwnership(cardId, game);
     const nextVal = (variant === 'normal' ? current.normal : current.foil) - 1;
-    this.setQuantity(cardId, variant, nextVal);
+    this.setQuantity(cardId, variant, nextVal, game);
   }
 
-  toggleQuickOwned(cardId: string): void {
-    if (this.getTotalOwned(cardId) > 0) {
-      const next: GameCollectionMap = { ...this._cards() };
-      delete next[cardId];
-      this._cards.set(next);
-      this.persistCurrent(next);
+  toggleQuickOwned(cardId: string, game: CollectionGameId = 'riftbound'): void {
+    if (this.getTotalOwned(cardId, game) > 0) {
+      const allGames = this._cardsByGame();
+      const nextGameMap: GameCollectionMap = { ...allGames[game] };
+      delete nextGameMap[cardId];
+      this._cardsByGame.set({ ...allGames, [game]: nextGameMap });
+      this.persistCurrent(game, nextGameMap);
     } else {
-      this.setQuantity(cardId, 'normal', 1);
+      this.setQuantity(cardId, 'normal', 1, game);
     }
   }
 
-  computeEstimatedValueEur(catalog: readonly RiftboundCatalogCard[]): number {
-    const map = this._cards();
+  computeEstimatedValueEur(
+    catalog: readonly CollectionCatalogCard[],
+    game: CollectionGameId = 'riftbound'
+  ): number {
+    const map = this._cardsByGame()[game];
     let total = 0;
     for (const card of catalog) {
       const own = map[card.id];
@@ -143,61 +243,85 @@ export class CollectionService {
     return Math.round(total * 100) / 100;
   }
 
-  /**
-   * Suma las copias en propiedad (Normal + Foil) agrupadas por nombre normalizado de carta,
-   * sumando todas las ediciones/versiones de la misma carta en el catálogo.
-   */
-  buildOwnedByNameMap(catalog: readonly RiftboundCatalogCard[]): Map<string, number> {
-    const owned = this._cards();
+  buildOwnedByNameMap(
+    catalog: readonly CollectionCatalogCard[],
+    game: CollectionGameId = 'riftbound'
+  ): Map<string, number> {
+    const owned = this._cardsByGame()[game];
     const byName = new Map<string, number>();
+    const seenIds = new Set<string>();
 
     for (const card of catalog) {
+      if (seenIds.has(card.id)) continue;
+      seenIds.add(card.id);
+
       const entry = owned[card.id];
       if (!entry) continue;
       const qty = entry.normal + entry.foil;
       if (qty <= 0) continue;
-      const key = normalizeRiftboundCardName(card.name);
-      byName.set(key, (byName.get(key) ?? 0) + qty);
+
+      const fullKey = normalizeRiftboundCardName(card.name);
+      byName.set(fullKey, (byName.get(fullKey) ?? 0) + qty);
+
+      if (card.name.includes('//')) {
+        const frontKey = normalizeRiftboundCardName(card.name.split('//')[0]);
+        if (frontKey && frontKey !== fullKey) {
+          byName.set(frontKey, (byName.get(frontKey) ?? 0) + qty);
+        }
+      }
     }
 
     return byName;
   }
 
-  /**
-   * Devuelve para cada carta (clave normalizada) el precio mínimo disponible en Cardmarket (€)
-   * entre todas sus ediciones y el enlace directo a Cardmarket.
-   */
-  buildCheapestMarketMap(catalog: readonly RiftboundCatalogCard[]): Map<string, CardMarketInfo> {
+  buildCheapestMarketMap(
+    catalog: readonly CollectionCatalogCard[],
+    game: CollectionGameId = 'riftbound'
+  ): Map<string, CardMarketInfo> {
     const map = new Map<string, CardMarketInfo>();
+    const cmGame = game === 'magic' ? 'Magic' : 'Riftbound';
 
-    for (const card of catalog) {
-      const key = normalizeRiftboundCardName(card.name);
-      const price = typeof card.priceEur === 'number' && card.priceEur > 0 ? card.priceEur : null;
-      const fallbackUrl = `https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=${encodeURIComponent(card.name)}`;
-      const url = card.cmUrl || fallbackUrl;
+    const upsert = (key: string, price: number | null, url: string, cmUrl?: string) => {
       const existing = map.get(key);
-
       if (!existing) {
         map.set(key, { priceEur: price, cmUrl: url });
       } else if (price !== null && (existing.priceEur === null || price < existing.priceEur)) {
-        map.set(key, { priceEur: price, cmUrl: card.cmUrl || existing.cmUrl });
-      } else if (!existing.cmUrl.includes('/Singles/') && card.cmUrl) {
-        map.set(key, { priceEur: existing.priceEur, cmUrl: card.cmUrl });
+        map.set(key, { priceEur: price, cmUrl: cmUrl || existing.cmUrl });
+      } else if (!existing.cmUrl.includes('/Singles/') && cmUrl) {
+        map.set(key, { priceEur: existing.priceEur, cmUrl });
+      }
+    };
+
+    for (const card of catalog) {
+      const fullKey = normalizeRiftboundCardName(card.name);
+      const price = typeof card.priceEur === 'number' && card.priceEur > 0 ? card.priceEur : null;
+      const fallbackUrl = `https://www.cardmarket.com/en/${cmGame}/Products/Search?searchString=${encodeURIComponent(card.name)}`;
+      const url = card.cmUrl || fallbackUrl;
+
+      upsert(fullKey, price, url, card.cmUrl);
+      if (card.name.includes('//')) {
+        const frontKey = normalizeRiftboundCardName(card.name.split('//')[0]);
+        if (frontKey && frontKey !== fullKey) {
+          upsert(frontKey, price, url, card.cmUrl);
+        }
       }
     }
 
     return map;
   }
 
-  exportCsv(catalog: readonly RiftboundCatalogCard[]): string {
-    const map = this._cards();
+  exportCsv(
+    catalog: readonly CollectionCatalogCard[],
+    game: CollectionGameId = 'riftbound'
+  ): string {
+    const map = this._cardsByGame()[game];
     const lines = ['ID,Name,Set,Rarity,Normal,Foil,EstValueEUR'];
     for (const card of catalog) {
       const own = map[card.id];
       if (!own) continue;
       const val =
-        (own.normal * (card.priceEur ?? 0)) +
-        (own.foil * (card.foilPriceEur ?? card.priceEur ?? 0));
+        own.normal * (card.priceEur ?? 0) +
+        own.foil * (card.foilPriceEur ?? card.priceEur ?? 0);
       const safeName = `"${card.name.replace(/"/g, '""')}"`;
       const safeSet = `"${card.set.replace(/"/g, '""')}"`;
       lines.push(
@@ -207,89 +331,139 @@ export class CollectionService {
     return lines.join('\n');
   }
 
-  clearCollection(): void {
-    this._cards.set({});
-    this.persistCurrent({});
+  clearCollection(game: CollectionGameId = 'riftbound'): void {
+    const allGames = this._cardsByGame();
+    this._cardsByGame.set({ ...allGames, [game]: {} });
+    this.persistCurrent(game, {});
   }
 
-  private persistCurrent(cards: GameCollectionMap): void {
+  private countCopiesInMap(map: GameCollectionMap): number {
+    let total = 0;
+    for (const entry of Object.values(map)) {
+      total += entry.normal + entry.foil;
+    }
+    return total;
+  }
+
+  private countFoilsInMap(map: GameCollectionMap): number {
+    let total = 0;
+    for (const entry of Object.values(map)) {
+      total += entry.foil;
+    }
+    return total;
+  }
+
+  private setSyncState(game: CollectionGameId, state: CollectionSyncState): void {
+    this._syncStateByGame.update((prev) => ({ ...prev, [game]: state }));
+  }
+
+  private persistCurrent(game: CollectionGameId, cards: GameCollectionMap): void {
     const uid = this.activeUid;
     if (uid) {
-      this.writeToStorage(USER_COLLECTION_PREFIX + uid, cards);
-      this.scheduleFirestoreSave(uid, cards);
+      this.writeToStorage(userKey(game, uid), cards);
+      this.scheduleFirestoreSave(game, uid, cards);
     } else {
-      this.writeToStorage(GUEST_COLLECTION_KEY, cards);
+      this.writeToStorage(guestKey(game), cards);
     }
   }
 
-  private scheduleFirestoreSave(uid: string, cards: GameCollectionMap): void {
+  private scheduleFirestoreSave(game: CollectionGameId, uid: string, cards: GameCollectionMap): void {
     if (!this.authService.isConfigured()) return;
-    if (this.saveTimer) {
-      clearTimeout(this.saveTimer);
+    const prevTimer = this.saveTimers[game];
+    if (prevTimer) {
+      clearTimeout(prevTimer);
     }
-    this._syncState.set('syncing');
-    this.saveTimer = setTimeout(() => {
-      this.saveTimer = null;
-      void this.saveToFirestore(uid, cards);
+    this.setSyncState(game, 'syncing');
+    this.saveTimers[game] = setTimeout(() => {
+      delete this.saveTimers[game];
+      void this.saveToFirestore(game, uid, cards);
     }, 350);
   }
 
-  private async loadForUser(uid: string): Promise<void> {
-    const localUser = this.readFromStorage(USER_COLLECTION_PREFIX + uid);
-    const guestCards = this.readFromStorage(GUEST_COLLECTION_KEY);
+  private async loadForUser(game: CollectionGameId, uid: string): Promise<void> {
+    const localUser = this.readFromStorage(userKey(game, uid));
+    const guestCards = this.readFromStorage(guestKey(game));
     const mergedLocal = this.mergeCollections(localUser, guestCards);
 
-    this._cards.set(mergedLocal);
-    this.writeToStorage(USER_COLLECTION_PREFIX + uid, mergedLocal);
+    const localCustom = {
+      ...this.readCustomFromStorage(guestCustomKey(game)),
+      ...this.readCustomFromStorage(userCustomKey(game, uid))
+    };
+
+    this._cardsByGame.update((prev) => ({ ...prev, [game]: mergedLocal }));
+    this._customCardsByGame.update((prev) => ({ ...prev, [game]: localCustom }));
+    this.writeToStorage(userKey(game, uid), mergedLocal);
+    if (Object.keys(localCustom).length > 0) {
+      this.writeCustomToStorage(userCustomKey(game, uid), localCustom);
+    }
 
     if (!this.authService.isConfigured()) {
-      this._syncState.set('local');
+      this.setSyncState(game, 'local');
       return;
     }
 
-    this._syncState.set('syncing');
+    this.setSyncState(game, 'syncing');
     try {
-      const cloudCards = await this.fetchFromFirestore(uid);
+      const { cards: cloudCards, customCards: cloudCustom } = await this.fetchFromFirestore(game, uid);
       if (this.activeUid !== uid) return;
 
       const finalMerged = this.mergeCollections(cloudCards, mergedLocal);
-      this._cards.set(finalMerged);
-      this.writeToStorage(USER_COLLECTION_PREFIX + uid, finalMerged);
+      const finalCustom = { ...cloudCustom, ...localCustom };
 
-      const changed = JSON.stringify(finalMerged) !== JSON.stringify(cloudCards);
+      this._cardsByGame.update((prev) => ({ ...prev, [game]: finalMerged }));
+      this._customCardsByGame.update((prev) => ({ ...prev, [game]: finalCustom }));
+      this.writeToStorage(userKey(game, uid), finalMerged);
+      if (Object.keys(finalCustom).length > 0) {
+        this.writeCustomToStorage(userCustomKey(game, uid), finalCustom);
+      }
+
+      const changed =
+        JSON.stringify(finalMerged) !== JSON.stringify(cloudCards) ||
+        JSON.stringify(finalCustom) !== JSON.stringify(cloudCustom);
+
       if (changed) {
-        await this.saveToFirestore(uid, finalMerged);
+        await this.saveToFirestore(game, uid, finalMerged);
       } else {
-        this._syncState.set('cloud');
+        this.setSyncState(game, 'cloud');
       }
 
       if (Object.keys(guestCards).length > 0) {
-        this.writeToStorage(GUEST_COLLECTION_KEY, {});
+        this.writeToStorage(guestKey(game), {});
       }
     } catch {
       if (this.activeUid === uid) {
-        this._syncState.set('local');
+        this.setSyncState(game, 'local');
       }
     }
   }
 
-  private async fetchFromFirestore(uid: string): Promise<GameCollectionMap> {
+  private async fetchFromFirestore(
+    game: CollectionGameId,
+    uid: string
+  ): Promise<{ cards: GameCollectionMap; customCards: Record<string, CollectionCatalogCard> }> {
     const [{ getApps, getApp, initializeApp }, fsMod] = await Promise.all([
       import('firebase/app'),
       import('firebase/firestore')
     ]);
     const app = getApps().length > 0 ? getApp() : initializeApp(environment.firebase);
     const db = fsMod.getFirestore(app);
-    const docRef = fsMod.doc(db, 'users', uid, 'collections', 'riftbound');
+    const docRef = fsMod.doc(db, 'users', uid, 'collections', game);
     const snap = await fsMod.getDoc(docRef);
     if (!snap.exists()) {
-      return {};
+      return { cards: {}, customCards: {} };
     }
-    const data = snap.data() as { cards?: unknown };
-    return this.sanitizeMap(data.cards);
+    const data = snap.data() as { cards?: unknown; customCards?: unknown };
+    return {
+      cards: this.sanitizeMap(data.cards),
+      customCards: this.sanitizeCustomCards(data.customCards)
+    };
   }
 
-  private async saveToFirestore(uid: string, cards: GameCollectionMap): Promise<void> {
+  private async saveToFirestore(
+    game: CollectionGameId,
+    uid: string,
+    cards: GameCollectionMap
+  ): Promise<void> {
     if (!this.authService.isConfigured()) return;
     try {
       const [{ getApps, getApp, initializeApp }, fsMod] = await Promise.all([
@@ -298,21 +472,32 @@ export class CollectionService {
       ]);
       const app = getApps().length > 0 ? getApp() : initializeApp(environment.firebase);
       const db = fsMod.getFirestore(app);
-      const docRef = fsMod.doc(db, 'users', uid, 'collections', 'riftbound');
+      const docRef = fsMod.doc(db, 'users', uid, 'collections', game);
+
+      // Guardar solo los metadatos custom de cartas que aún están en propiedad
+      const customAll = this._customCardsByGame()[game];
+      const activeCustom: Record<string, CollectionCatalogCard> = {};
+      for (const [id, meta] of Object.entries(customAll)) {
+        if (cards[id]) {
+          activeCustom[id] = meta;
+        }
+      }
+
       await fsMod.setDoc(
         docRef,
         {
           cards,
+          customCards: activeCustom,
           updatedAt: Date.now()
         },
         { merge: true }
       );
       if (this.activeUid === uid) {
-        this._syncState.set('cloud');
+        this.setSyncState(game, 'cloud');
       }
     } catch {
       if (this.activeUid === uid) {
-        this._syncState.set('local');
+        this.setSyncState(game, 'local');
       }
     }
   }
@@ -351,7 +536,32 @@ export class CollectionService {
         localStorage.setItem(key, JSON.stringify(cards));
       }
     } catch {
-      // Ignore storage errors in restricted contexts
+      // Ignore storage errors
+    }
+  }
+
+  private readCustomFromStorage(key: string): Record<string, CollectionCatalogCard> {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return {};
+      return this.sanitizeCustomCards(JSON.parse(raw));
+    } catch {
+      return {};
+    }
+  }
+
+  private writeCustomToStorage(
+    key: string,
+    customCards: Record<string, CollectionCatalogCard>
+  ): void {
+    try {
+      if (Object.keys(customCards).length === 0) {
+        localStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, JSON.stringify(customCards));
+      }
+    } catch {
+      // Ignore storage errors
     }
   }
 
@@ -374,5 +584,31 @@ export class CollectionService {
       }
     }
     return result;
+  }
+
+  private sanitizeCustomCards(raw: unknown): Record<string, CollectionCatalogCard> {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out: Record<string, CollectionCatalogCard> = {};
+    for (const [id, val] of Object.entries(raw as Record<string, unknown>)) {
+      if (!id || !val || typeof val !== 'object') continue;
+      const o = val as Record<string, unknown>;
+      if (typeof o['name'] === 'string' && typeof o['image'] === 'string') {
+        out[id] = {
+          id,
+          name: o['name'],
+          set: typeof o['set'] === 'string' ? o['set'] : 'Magic',
+          setCode: typeof o['setCode'] === 'string' ? o['setCode'] : 'MTG',
+          domains: Array.isArray(o['domains']) ? (o['domains'] as string[]) : ['Colorless'],
+          type: typeof o['type'] === 'string' ? o['type'] : 'Card',
+          rarity: typeof o['rarity'] === 'string' ? o['rarity'] : 'Common',
+          image: o['image'],
+          priceEur: typeof o['priceEur'] === 'number' ? o['priceEur'] : undefined,
+          foilPriceEur: typeof o['foilPriceEur'] === 'number' ? o['foilPriceEur'] : undefined,
+          cmUrl: typeof o['cmUrl'] === 'string' ? o['cmUrl'] : undefined,
+          hasFoil: Boolean(o['hasFoil'])
+        };
+      }
+    }
+    return out;
   }
 }
