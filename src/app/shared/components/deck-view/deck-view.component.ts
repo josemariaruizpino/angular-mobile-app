@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslationKey } from '../../../core/data/translations';
 import { CollectionCatalogCard, CollectionGameId } from '../../../core/models/collection.model';
@@ -24,6 +24,15 @@ export interface DeckViewGroup {
   entries: DeckViewEntry[];
 }
 
+export interface DeckVersionOption {
+  event: string;
+  mainCount: number;
+  sideCount: number;
+  isPrimary?: boolean;
+}
+
+const RESULT_RE = /^(#\d+|\d{1,2}-\d{1,2}(-\d{1,2})?$)/;
+
 /** Lista de cartas en modo lista o visual. El resumen del mazo se proyecta en la cabecera. */
 @Component({
   selector: 'app-deck-view',
@@ -47,11 +56,42 @@ export class DeckViewComponent {
   readonly sourceName = input<string | undefined>(undefined);
   /** Si se indica ('magic' | 'riftbound'), habilita el botón "Comparar con mi colección". */
   readonly collectionGame = input<CollectionGameId | null>(null);
+  /** Versiones alternativas del mazo (torneos/jugadores) para elegir libremente. */
+  readonly versionOptions = input<readonly DeckVersionOption[]>([]);
+  readonly selectedVersionIndex = input<number>(0);
+  readonly selectVersion = output<number>();
 
   readonly viewMode = signal<'list' | 'visual'>('list');
   readonly copied = signal(false);
   readonly compareMode = signal(false);
+  readonly showVersions = signal(false);
   private readonly baseCatalog = signal<readonly CollectionCatalogCard[]>([]);
+
+  readonly parsedVersions = computed(() =>
+    this.versionOptions().map((opt, index) => {
+      const [name, ...rest] = (opt.event || '').split(' · ');
+      const result = rest.find((part) => RESULT_RE.test(part));
+      const meta = rest.filter((part) => part !== result).join(' · ');
+      return {
+        index,
+        name: name || 'MTGGoldfish',
+        result,
+        meta,
+        mainCount: opt.mainCount,
+        sideCount: opt.sideCount,
+        isPrimary: !!opt.isPrimary
+      };
+    })
+  );
+
+  toggleVersions(): void {
+    this.showVersions.update((open) => !open);
+  }
+
+  onSelectVersion(index: number): void {
+    this.preview.hide();
+    this.selectVersion.emit(index);
+  }
 
   private readonly combinedCatalog = computed<readonly CollectionCatalogCard[]>(() => {
     const game = this.collectionGame();

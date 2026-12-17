@@ -1,0 +1,3932 @@
+{
+  "dum-dum-river-ward-royce": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/dum-dum-maelstrom-triggerman-river-ward-detective-on-the-hunt-royce-psycho-on-the-edge",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Dum Dum: Maelstrom Triggerman",
+          "River Ward: Detective on the Hunt",
+          "Royce: Psycho on the Edge"
+        ],
+        "units": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 3
+          },
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 3
+          },
+          {
+            "name": "Augmented Negotiators",
+            "quantity": 3
+          },
+          {
+            "name": "Maelstrom Goons",
+            "quantity": 1
+          },
+          {
+            "name": "Swordwise Huscle",
+            "quantity": 1
+          },
+          {
+            "name": "Viktor Vektor: Drop Your Illusions",
+            "quantity": 1
+          },
+          {
+            "name": "Alt Cunningham: Mother of Daemons",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Kiroshi Optics",
+            "quantity": 2
+          },
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 2
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Adrenaline Converter",
+            "quantity": 1
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 2
+          },
+          {
+            "name": "The Relic: Experimental Biochip",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 2
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 2
+          },
+          {
+            "name": "The Heist",
+            "quantity": 2
+          },
+          {
+            "name": "Cyberpsychosis",
+            "quantity": 2
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 2
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Viktor Vektor: You Might Feel a Little Pinch",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          },
+          {
+            "name": "Caliber: Totentanz's Top Dog",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/dum-dum-maelstrom-triggerman-river-ward-detective-on-the-hunt-royce-psycho-on-the-edge",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Dum Dum: Maelstrom Triggerman",
+          "River Ward: Detective on the Hunt",
+          "Royce: Psycho on the Edge"
+        ],
+        "units": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 2
+          },
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 2
+          },
+          {
+            "name": "Augmented Negotiators",
+            "quantity": 2
+          },
+          {
+            "name": "Maelstrom Goons",
+            "quantity": 2
+          },
+          {
+            "name": "Swordwise Huscle",
+            "quantity": 2
+          },
+          {
+            "name": "Viktor Vektor: Drop Your Illusions",
+            "quantity": 1
+          },
+          {
+            "name": "Alt Cunningham: Mother of Daemons",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Kiroshi Optics",
+            "quantity": 2
+          },
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 2
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Adrenaline Converter",
+            "quantity": 1
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 2
+          },
+          {
+            "name": "The Relic: Experimental Biochip",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 3
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 3
+          },
+          {
+            "name": "The Heist",
+            "quantity": 2
+          },
+          {
+            "name": "Cyberpsychosis",
+            "quantity": 2
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Viktor Vektor: You Might Feel a Little Pinch",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          },
+          {
+            "name": "Caliber: Totentanz's Top Dog",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/dum-dum-maelstrom-triggerman-river-ward-detective-on-the-hunt-royce-psycho-on-the-edge",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Dum Dum: Maelstrom Triggerman",
+          "River Ward: Detective on the Hunt",
+          "Royce: Psycho on the Edge"
+        ],
+        "units": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 3
+          },
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 2
+          },
+          {
+            "name": "Augmented Negotiators",
+            "quantity": 2
+          },
+          {
+            "name": "Maelstrom Goons",
+            "quantity": 2
+          },
+          {
+            "name": "Swordwise Huscle",
+            "quantity": 2
+          },
+          {
+            "name": "Viktor Vektor: Drop Your Illusions",
+            "quantity": 1
+          },
+          {
+            "name": "Alt Cunningham: Mother of Daemons",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Kiroshi Optics",
+            "quantity": 2
+          },
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 2
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Adrenaline Converter",
+            "quantity": 1
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 2
+          },
+          {
+            "name": "The Relic: Experimental Biochip",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 2
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 2
+          },
+          {
+            "name": "The Heist",
+            "quantity": 2
+          },
+          {
+            "name": "Cyberpsychosis",
+            "quantity": 2
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 2
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Viktor Vektor: You Might Feel a Little Pinch",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          },
+          {
+            "name": "Caliber: Totentanz's Top Dog",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "alt-hanako-jackie-control": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-hanako-arasaka-daughter-of-the-emperor-jackie-welles-pour-one-out-for-me",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Hanako Arasaka: Daughter of the Emperor",
+          "Jackie Welles: Pour One Out For Me"
+        ],
+        "units": [
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 3
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 3
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 3
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 3
+          },
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 3
+          },
+          {
+            "name": "Modded Kusanagi",
+            "quantity": 1
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 1
+          }
+        ],
+        "gears": [],
+        "programs": [
+          {
+            "name": "Floor It",
+            "quantity": 3
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Take Control",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 2
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 2
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 2
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-hanako-arasaka-daughter-of-the-emperor-jackie-welles-pour-one-out-for-me",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Hanako Arasaka: Daughter of the Emperor",
+          "Jackie Welles: Pour One Out For Me"
+        ],
+        "units": [
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 2
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 3
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 3
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 2
+          },
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 3
+          },
+          {
+            "name": "Modded Kusanagi",
+            "quantity": 1
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 2
+          }
+        ],
+        "gears": [],
+        "programs": [
+          {
+            "name": "Floor It",
+            "quantity": 3
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Take Control",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 3
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 2
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 2
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-hanako-arasaka-daughter-of-the-emperor-jackie-welles-pour-one-out-for-me",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Hanako Arasaka: Daughter of the Emperor",
+          "Jackie Welles: Pour One Out For Me"
+        ],
+        "units": [
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 3
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 3
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 3
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 2
+          },
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 3
+          },
+          {
+            "name": "Modded Kusanagi",
+            "quantity": 1
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 1
+          }
+        ],
+        "gears": [],
+        "programs": [
+          {
+            "name": "Floor It",
+            "quantity": 3
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Take Control",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 2
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 3
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 2
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 2
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "goro-saburo-yorinobu-arasaka": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/goro-takemura-hands-unclean-saburo-arasaka-stubborn-patriarch-yorinobu-arasaka-embracing-destruction",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Goro Takemura: Hands Unclean",
+          "Saburo Arasaka: Stubborn Patriarch",
+          "Yorinobu Arasaka: Embracing Destruction"
+        ],
+        "units": [
+          {
+            "name": "Field Operator",
+            "quantity": 3
+          },
+          {
+            "name": "La Llorona: Ghost of the Past",
+            "quantity": 3
+          },
+          {
+            "name": "Swordwise Huscle",
+            "quantity": 3
+          },
+          {
+            "name": "Goro Takemura: Losing His Way",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 3
+          },
+          {
+            "name": "Minotaur",
+            "quantity": 1
+          },
+          {
+            "name": "Sandayu Oda: Hanako's Guardian",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Sandevistan",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Detonate",
+            "quantity": 3
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Corporate Surveillance",
+            "quantity": 2
+          },
+          {
+            "name": "Wild in the Streets",
+            "quantity": 2
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 2
+          },
+          {
+            "name": "Corpo Security",
+            "quantity": 2
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "Emergency Atlus",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/goro-takemura-hands-unclean-saburo-arasaka-stubborn-patriarch-yorinobu-arasaka-embracing-destruction",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Goro Takemura: Hands Unclean",
+          "Saburo Arasaka: Stubborn Patriarch",
+          "Yorinobu Arasaka: Embracing Destruction"
+        ],
+        "units": [
+          {
+            "name": "Field Operator",
+            "quantity": 2
+          },
+          {
+            "name": "La Llorona: Ghost of the Past",
+            "quantity": 2
+          },
+          {
+            "name": "Swordwise Huscle",
+            "quantity": 2
+          },
+          {
+            "name": "Goro Takemura: Losing His Way",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          },
+          {
+            "name": "Minotaur",
+            "quantity": 2
+          },
+          {
+            "name": "Sandayu Oda: Hanako's Guardian",
+            "quantity": 3
+          }
+        ],
+        "gears": [
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Sandevistan",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Detonate",
+            "quantity": 3
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Corporate Surveillance",
+            "quantity": 3
+          },
+          {
+            "name": "Wild in the Streets",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 2
+          },
+          {
+            "name": "Corpo Security",
+            "quantity": 2
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "Emergency Atlus",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/goro-takemura-hands-unclean-saburo-arasaka-stubborn-patriarch-yorinobu-arasaka-embracing-destruction",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Goro Takemura: Hands Unclean",
+          "Saburo Arasaka: Stubborn Patriarch",
+          "Yorinobu Arasaka: Embracing Destruction"
+        ],
+        "units": [
+          {
+            "name": "Field Operator",
+            "quantity": 3
+          },
+          {
+            "name": "La Llorona: Ghost of the Past",
+            "quantity": 2
+          },
+          {
+            "name": "Swordwise Huscle",
+            "quantity": 3
+          },
+          {
+            "name": "Goro Takemura: Losing His Way",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          },
+          {
+            "name": "Minotaur",
+            "quantity": 2
+          },
+          {
+            "name": "Sandayu Oda: Hanako's Guardian",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Sandevistan",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Detonate",
+            "quantity": 3
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Corporate Surveillance",
+            "quantity": 2
+          },
+          {
+            "name": "Wild in the Streets",
+            "quantity": 2
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 2
+          },
+          {
+            "name": "Corpo Security",
+            "quantity": 2
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "Emergency Atlus",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "alt-judy-v-streetkid": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-judy-a-lvarez-braindance-maestro-v-streetkid",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Judy Álvarez: Braindance Maestro",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 3
+          },
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 3
+          },
+          {
+            "name": "Hacked Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 3
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 1
+          },
+          {
+            "name": "Screw: Lovelorn Fool",
+            "quantity": 1
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 2
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 2
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 2
+          },
+          {
+            "name": "All is Lost",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-judy-a-lvarez-braindance-maestro-v-streetkid",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Judy Álvarez: Braindance Maestro",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 2
+          },
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 2
+          },
+          {
+            "name": "Hacked Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 2
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 2
+          },
+          {
+            "name": "Screw: Lovelorn Fool",
+            "quantity": 2
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 2
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 2
+          },
+          {
+            "name": "All is Lost",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-judy-a-lvarez-braindance-maestro-v-streetkid",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Judy Álvarez: Braindance Maestro",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 2
+          },
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 3
+          },
+          {
+            "name": "Hacked Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 2
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 2
+          },
+          {
+            "name": "Screw: Lovelorn Fool",
+            "quantity": 2
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 2
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 2
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 2
+          },
+          {
+            "name": "All is Lost",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "adam-smasher-padre-v-streetkid": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-padre-man-of-the-cross-v-streetkid",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "Padre: Man of the Cross",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Valentino Street Racer",
+            "quantity": 3
+          },
+          {
+            "name": "6th Street Recruits",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 3
+          },
+          {
+            "name": "Animals Wrecker",
+            "quantity": 2
+          },
+          {
+            "name": "Yorinobu Arasaka: Steel Dragon",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Bonnie and Clyde",
+            "quantity": 3
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          },
+          {
+            "name": "Carnage at the Colosseum",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 2
+          },
+          {
+            "name": "Maelstrom Zealots",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-padre-man-of-the-cross-v-streetkid",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "Padre: Man of the Cross",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Valentino Street Racer",
+            "quantity": 2
+          },
+          {
+            "name": "6th Street Recruits",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 3
+          },
+          {
+            "name": "Animals Wrecker",
+            "quantity": 3
+          },
+          {
+            "name": "Yorinobu Arasaka: Steel Dragon",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Bonnie and Clyde",
+            "quantity": 3
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          },
+          {
+            "name": "Carnage at the Colosseum",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 2
+          },
+          {
+            "name": "Maelstrom Zealots",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-padre-man-of-the-cross-v-streetkid",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "Padre: Man of the Cross",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Valentino Street Racer",
+            "quantity": 2
+          },
+          {
+            "name": "6th Street Recruits",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 3
+          },
+          {
+            "name": "Animals Wrecker",
+            "quantity": 3
+          },
+          {
+            "name": "Yorinobu Arasaka: Steel Dragon",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Bonnie and Clyde",
+            "quantity": 3
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          },
+          {
+            "name": "Carnage at the Colosseum",
+            "quantity": 3
+          },
+          {
+            "name": "Detonate",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 2
+          },
+          {
+            "name": "Maelstrom Zealots",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "adam-smasher-river-ward-viktor": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-river-ward-detective-on-the-hunt-viktor-vektor-sit-down-and-relax",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "River Ward: Detective on the Hunt",
+          "Viktor Vektor: Sit Down and Relax"
+        ],
+        "units": [
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 3
+          },
+          {
+            "name": "6th Street Recruits",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac Suppression Team",
+            "quantity": 3
+          },
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 1
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Adrenaline Converter",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Live with the Aftermath",
+            "quantity": 3
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 1
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 2
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 2
+          },
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 2
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 2
+          },
+          {
+            "name": "Heywood Ripperdoc",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-river-ward-detective-on-the-hunt-viktor-vektor-sit-down-and-relax",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "River Ward: Detective on the Hunt",
+          "Viktor Vektor: Sit Down and Relax"
+        ],
+        "units": [
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 2
+          },
+          {
+            "name": "6th Street Recruits",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac Suppression Team",
+            "quantity": 3
+          },
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 1
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 3
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Adrenaline Converter",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Detonate",
+            "quantity": 3
+          },
+          {
+            "name": "Live with the Aftermath",
+            "quantity": 3
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 2
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 2
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 2
+          },
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 2
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 2
+          },
+          {
+            "name": "Heywood Ripperdoc",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-river-ward-detective-on-the-hunt-viktor-vektor-sit-down-and-relax",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "River Ward: Detective on the Hunt",
+          "Viktor Vektor: Sit Down and Relax"
+        ],
+        "units": [
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 3
+          },
+          {
+            "name": "6th Street Recruits",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac Suppression Team",
+            "quantity": 3
+          },
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 1
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Adrenaline Converter",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Live with the Aftermath",
+            "quantity": 3
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 1
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 3
+          },
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 2
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 2
+          },
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 2
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 2
+          },
+          {
+            "name": "Heywood Ripperdoc",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "jackie-v-corpo-viktor": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/jackie-welles-pour-one-out-for-me-v-corporate-exile-viktor-vektor-sit-down-and-relax",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Jackie Welles: Pour One Out For Me",
+          "V: Corporate Exile",
+          "Viktor Vektor: Sit Down and Relax"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 3
+          },
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 3
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 3
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 3
+          },
+          {
+            "name": "Offduty Malfini",
+            "quantity": 2
+          },
+          {
+            "name": "Psycho Squad",
+            "quantity": 2
+          },
+          {
+            "name": "T-Bug: Amateur Philosopher",
+            "quantity": 2
+          },
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 1
+          },
+          {
+            "name": "Heywood Ripperdoc",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Kiroshi Optics",
+            "quantity": 3
+          },
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Tetratronic Rippler",
+            "quantity": 2
+          },
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 2
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 2
+          },
+          {
+            "name": "Floor It",
+            "quantity": 3
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 2
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Viktor Vektor: You Might Feel a Little Pinch",
+            "quantity": 2
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Cyberpsychosis",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/jackie-welles-pour-one-out-for-me-v-corporate-exile-viktor-vektor-sit-down-and-relax",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Jackie Welles: Pour One Out For Me",
+          "V: Corporate Exile",
+          "Viktor Vektor: Sit Down and Relax"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 2
+          },
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 2
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 2
+          },
+          {
+            "name": "Offduty Malfini",
+            "quantity": 2
+          },
+          {
+            "name": "Psycho Squad",
+            "quantity": 2
+          },
+          {
+            "name": "T-Bug: Amateur Philosopher",
+            "quantity": 2
+          },
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 2
+          },
+          {
+            "name": "Heywood Ripperdoc",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Kiroshi Optics",
+            "quantity": 3
+          },
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Tetratronic Rippler",
+            "quantity": 2
+          },
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 2
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 3
+          },
+          {
+            "name": "Floor It",
+            "quantity": 3
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Viktor Vektor: You Might Feel a Little Pinch",
+            "quantity": 2
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Cyberpsychosis",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/jackie-welles-pour-one-out-for-me-v-corporate-exile-viktor-vektor-sit-down-and-relax",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Jackie Welles: Pour One Out For Me",
+          "V: Corporate Exile",
+          "Viktor Vektor: Sit Down and Relax"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 3
+          },
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 2
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 3
+          },
+          {
+            "name": "Offduty Malfini",
+            "quantity": 2
+          },
+          {
+            "name": "Psycho Squad",
+            "quantity": 2
+          },
+          {
+            "name": "T-Bug: Amateur Philosopher",
+            "quantity": 2
+          },
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 2
+          },
+          {
+            "name": "Heywood Ripperdoc",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Kiroshi Optics",
+            "quantity": 3
+          },
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Tetratronic Rippler",
+            "quantity": 2
+          },
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 2
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 2
+          },
+          {
+            "name": "Floor It",
+            "quantity": 3
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 2
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Viktor Vektor: You Might Feel a Little Pinch",
+            "quantity": 2
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Cyberpsychosis",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "adam-smasher-saburo-v-streetkid": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-saburo-arasaka-stubborn-patriarch-v-streetkid",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "Saburo Arasaka: Stubborn Patriarch",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Maelstrom Zealots",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          },
+          {
+            "name": "Animals Wrecker",
+            "quantity": 1
+          },
+          {
+            "name": "Minotaur",
+            "quantity": 1
+          },
+          {
+            "name": "Yorinobu Arasaka: Steel Dragon",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 3
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 1
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Bonnie and Clyde",
+            "quantity": 2
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 2
+          },
+          {
+            "name": "Carnage at the Colosseum",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "6th Street Recruits",
+            "quantity": 2
+          },
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-saburo-arasaka-stubborn-patriarch-v-streetkid",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "Saburo Arasaka: Stubborn Patriarch",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Maelstrom Zealots",
+            "quantity": 1
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          },
+          {
+            "name": "Animals Wrecker",
+            "quantity": 2
+          },
+          {
+            "name": "Minotaur",
+            "quantity": 1
+          },
+          {
+            "name": "Yorinobu Arasaka: Steel Dragon",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 3
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 2
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Bonnie and Clyde",
+            "quantity": 3
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 2
+          },
+          {
+            "name": "Carnage at the Colosseum",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "6th Street Recruits",
+            "quantity": 2
+          },
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/adam-smasher-ender-of-legends-saburo-arasaka-stubborn-patriarch-v-streetkid",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Adam Smasher: Ender of Legends",
+          "Saburo Arasaka: Stubborn Patriarch",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Maelstrom Zealots",
+            "quantity": 1
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          },
+          {
+            "name": "Animals Wrecker",
+            "quantity": 2
+          },
+          {
+            "name": "Minotaur",
+            "quantity": 1
+          },
+          {
+            "name": "Yorinobu Arasaka: Steel Dragon",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Arasaka Emergency Radioport",
+            "quantity": 3
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Industrial Assembly",
+            "quantity": 3
+          },
+          {
+            "name": "Peace Offering",
+            "quantity": 1
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 3
+          },
+          {
+            "name": "Bonnie and Clyde",
+            "quantity": 2
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 2
+          },
+          {
+            "name": "Carnage at the Colosseum",
+            "quantity": 3
+          },
+          {
+            "name": "6th Street Recruits",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "6th Street Recruits",
+            "quantity": 2
+          },
+          {
+            "name": "Detonate",
+            "quantity": 2
+          },
+          {
+            "name": "Over the Edge",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "jackie-padre-v-streetkid": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/jackie-welles-mama-s-favorite-padre-man-of-the-cross-v-streetkid",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Jackie Welles: Mama's Favorite",
+          "Padre: Man of the Cross",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Corpo Security",
+            "quantity": 2
+          },
+          {
+            "name": "La Llorona: Ghost of the Past",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac Squadron",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 2
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 2
+          },
+          {
+            "name": "Sandevistan",
+            "quantity": 3
+          },
+          {
+            "name": "Overwatch: Panam's Gift",
+            "quantity": 2
+          }
+        ],
+        "programs": [
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Fool on the Hill",
+            "quantity": 1
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          },
+          {
+            "name": "Wild in the Streets",
+            "quantity": 3
+          },
+          {
+            "name": "(Don't Fear) The Reaper",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 2
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 2
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 2
+          },
+          {
+            "name": "Valentino Street Racer",
+            "quantity": 2
+          },
+          {
+            "name": "We Gotta Live Together",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/jackie-welles-mama-s-favorite-padre-man-of-the-cross-v-streetkid",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Jackie Welles: Mama's Favorite",
+          "Padre: Man of the Cross",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Corpo Security",
+            "quantity": 1
+          },
+          {
+            "name": "La Llorona: Ghost of the Past",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac Squadron",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 3
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 3
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 2
+          },
+          {
+            "name": "Sandevistan",
+            "quantity": 3
+          },
+          {
+            "name": "Overwatch: Panam's Gift",
+            "quantity": 2
+          }
+        ],
+        "programs": [
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Fool on the Hill",
+            "quantity": 2
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          },
+          {
+            "name": "Wild in the Streets",
+            "quantity": 3
+          },
+          {
+            "name": "(Don't Fear) The Reaper",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 2
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 2
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 2
+          },
+          {
+            "name": "Valentino Street Racer",
+            "quantity": 2
+          },
+          {
+            "name": "We Gotta Live Together",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/jackie-welles-mama-s-favorite-padre-man-of-the-cross-v-streetkid",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Jackie Welles: Mama's Favorite",
+          "Padre: Man of the Cross",
+          "V: Streetkid"
+        ],
+        "units": [
+          {
+            "name": "Corpo Security",
+            "quantity": 1
+          },
+          {
+            "name": "La Llorona: Ghost of the Past",
+            "quantity": 2
+          },
+          {
+            "name": "MaxTac Squadron",
+            "quantity": 3
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 3
+          },
+          {
+            "name": "MaxTac AV",
+            "quantity": 3
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Riot Shield",
+            "quantity": 2
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 2
+          },
+          {
+            "name": "Sandevistan",
+            "quantity": 3
+          },
+          {
+            "name": "Overwatch: Panam's Gift",
+            "quantity": 2
+          }
+        ],
+        "programs": [
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Fool on the Hill",
+            "quantity": 1
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          },
+          {
+            "name": "Wild in the Streets",
+            "quantity": 3
+          },
+          {
+            "name": "(Don't Fear) The Reaper",
+            "quantity": 3
+          },
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Pepe Najarro: Working Doubles",
+            "quantity": 2
+          },
+          {
+            "name": "Synapse Burnout",
+            "quantity": 2
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 2
+          },
+          {
+            "name": "Valentino Street Racer",
+            "quantity": 2
+          },
+          {
+            "name": "We Gotta Live Together",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "alt-hanako-judy-triple-blue": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-hanako-arasaka-daughter-of-the-emperor-judy-a-lvarez-braindance-maestro",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Hanako Arasaka: Daughter of the Emperor",
+          "Judy Álvarez: Braindance Maestro"
+        ],
+        "units": [
+          {
+            "name": "Corpo Security",
+            "quantity": 3
+          },
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 3
+          },
+          {
+            "name": "Misty Olszewski: Mender of Broken Spirits",
+            "quantity": 3
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 2
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 3
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 1
+          },
+          {
+            "name": "Rogue Amendiares: Queen of the Afterlife",
+            "quantity": 1
+          }
+        ],
+        "gears": [],
+        "programs": [
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 3
+          },
+          {
+            "name": "Take Control",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 3
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 2
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 2
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-hanako-arasaka-daughter-of-the-emperor-judy-a-lvarez-braindance-maestro",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Hanako Arasaka: Daughter of the Emperor",
+          "Judy Álvarez: Braindance Maestro"
+        ],
+        "units": [
+          {
+            "name": "Corpo Security",
+            "quantity": 3
+          },
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 2
+          },
+          {
+            "name": "Misty Olszewski: Mender of Broken Spirits",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 2
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 3
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Rogue Amendiares: Queen of the Afterlife",
+            "quantity": 2
+          }
+        ],
+        "gears": [],
+        "programs": [
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 3
+          },
+          {
+            "name": "Take Control",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 3
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 2
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 2
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/alt-cunningham-soulkiller-architect-hanako-arasaka-daughter-of-the-emperor-judy-a-lvarez-braindance-maestro",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Alt Cunningham: Soulkiller Architect",
+          "Hanako Arasaka: Daughter of the Emperor",
+          "Judy Álvarez: Braindance Maestro"
+        ],
+        "units": [
+          {
+            "name": "Corpo Security",
+            "quantity": 3
+          },
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 2
+          },
+          {
+            "name": "Misty Olszewski: Mender of Broken Spirits",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 2
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 3
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Rogue Amendiares: Queen of the Afterlife",
+            "quantity": 1
+          }
+        ],
+        "gears": [],
+        "programs": [
+          {
+            "name": "Peace Offering",
+            "quantity": 3
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 3
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 3
+          },
+          {
+            "name": "Take Control",
+            "quantity": 3
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 3
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 3
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 3
+          },
+          {
+            "name": "Memory Relapse",
+            "quantity": 3
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 2
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 2
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 2
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "johnny-kerry-rogue-samurai": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/johnny-silverhand-rocking-renegade-kerry-eurodyne-axe-attitude-audience-rogue-amendiares-preem-solo",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Johnny Silverhand: Rocking Renegade",
+          "Kerry Eurodyne: Axe, Attitude, Audience",
+          "Rogue Amendiares: Preem Solo"
+        ],
+        "units": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 3
+          },
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 3
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 3
+          },
+          {
+            "name": "Kerry Eurodyne: The Last Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "V: Roamer of the Badlands",
+            "quantity": 1
+          },
+          {
+            "name": "Jackie Welles: Ride or Die Choom",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 2
+          },
+          {
+            "name": "All is Lost",
+            "quantity": 3
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 2
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 2
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 2
+          },
+          {
+            "name": "Augmented Negotiators",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/johnny-silverhand-rocking-renegade-kerry-eurodyne-axe-attitude-audience-rogue-amendiares-preem-solo",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Johnny Silverhand: Rocking Renegade",
+          "Kerry Eurodyne: Axe, Attitude, Audience",
+          "Rogue Amendiares: Preem Solo"
+        ],
+        "units": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 2
+          },
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 2
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 2
+          },
+          {
+            "name": "Kerry Eurodyne: The Last Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "V: Roamer of the Badlands",
+            "quantity": 1
+          },
+          {
+            "name": "Jackie Welles: Ride or Die Choom",
+            "quantity": 2
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 3
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 3
+          },
+          {
+            "name": "All is Lost",
+            "quantity": 3
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 3
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 3
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 2
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 2
+          },
+          {
+            "name": "Augmented Negotiators",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/johnny-silverhand-rocking-renegade-kerry-eurodyne-axe-attitude-audience-rogue-amendiares-preem-solo",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Johnny Silverhand: Rocking Renegade",
+          "Kerry Eurodyne: Axe, Attitude, Audience",
+          "Rogue Amendiares: Preem Solo"
+        ],
+        "units": [
+          {
+            "name": "Secondhand Bombus",
+            "quantity": 3
+          },
+          {
+            "name": "Sketchy Ripper",
+            "quantity": 2
+          },
+          {
+            "name": "Dexter DeShawn: One Last Chance",
+            "quantity": 2
+          },
+          {
+            "name": "Kerry Eurodyne: The Last Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Meredith Stout: Stone Cold Corpo",
+            "quantity": 2
+          },
+          {
+            "name": "V: Roamer of the Badlands",
+            "quantity": 1
+          },
+          {
+            "name": "Jackie Welles: Ride or Die Choom",
+            "quantity": 3
+          },
+          {
+            "name": "Johnny Silverhand: Never Stop Fighting",
+            "quantity": 2
+          }
+        ],
+        "gears": [
+          {
+            "name": "Mandibular Upgrade",
+            "quantity": 3
+          },
+          {
+            "name": "Mantis Blades",
+            "quantity": 3
+          },
+          {
+            "name": "Satori: Sword of Saburo",
+            "quantity": 3
+          },
+          {
+            "name": "Gorilla Arms",
+            "quantity": 3
+          }
+        ],
+        "programs": [
+          {
+            "name": "Afterparty at Lizzie's",
+            "quantity": 2
+          },
+          {
+            "name": "All is Lost",
+            "quantity": 3
+          },
+          {
+            "name": "Safety Override",
+            "quantity": 2
+          },
+          {
+            "name": "Bootleg Black Sapphire Show",
+            "quantity": 3
+          },
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "Rockn' Rockerboy",
+            "quantity": 2
+          },
+          {
+            "name": "Zetatech Faceplate",
+            "quantity": 2
+          },
+          {
+            "name": "Industrial Assembly",
+            "quantity": 2
+          },
+          {
+            "name": "Augmented Negotiators",
+            "quantity": 2
+          },
+          {
+            "name": "Shattered Memories",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ],
+  "evelyn-judy-v-corpo-braindance": [
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/evelyn-parker-beautiful-enigma-judy-a-lvarez-braindance-maestro-v-corporate-exile",
+      "event": "Night City Meta · Ajuste Anti-Aggro · Tech",
+      "decklist": {
+        "legends": [
+          "Evelyn Parker: Beautiful Enigma",
+          "Judy Álvarez: Braindance Maestro",
+          "V: Corporate Exile"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 2
+          },
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 3
+          },
+          {
+            "name": "Delamain: Rideshare AI",
+            "quantity": 1
+          },
+          {
+            "name": "Misty Olszewski: Mender of Broken Spirits",
+            "quantity": 1
+          },
+          {
+            "name": "Mox Inciters",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 1
+          },
+          {
+            "name": "Hacked Corpo",
+            "quantity": 1
+          },
+          {
+            "name": "Psycho Squad",
+            "quantity": 1
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 1
+          },
+          {
+            "name": "Westbrook Netrunner",
+            "quantity": 1
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 1
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 1
+          },
+          {
+            "name": "Modded Muramasa",
+            "quantity": 1
+          },
+          {
+            "name": "Rogue Amendiares: Queen of the Afterlife",
+            "quantity": 1
+          },
+          {
+            "name": "Judy Álvarez: Nothing to Doubt",
+            "quantity": 1
+          },
+          {
+            "name": "Modded Kusanagi",
+            "quantity": 1
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Tetratronic Rippler",
+            "quantity": 2
+          },
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 2
+          },
+          {
+            "name": "NetWatch Netdriver",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Floor It",
+            "quantity": 1
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 1
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 1
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 2
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 1
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 2
+          },
+          {
+            "name": "Unlikely Bond",
+            "quantity": 1
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 2
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/evelyn-parker-beautiful-enigma-judy-a-lvarez-braindance-maestro-v-corporate-exile",
+      "event": "Night City Meta · Ajuste Anti-Control · Tech",
+      "decklist": {
+        "legends": [
+          "Evelyn Parker: Beautiful Enigma",
+          "Judy Álvarez: Braindance Maestro",
+          "V: Corporate Exile"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 1
+          },
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain: Rideshare AI",
+            "quantity": 1
+          },
+          {
+            "name": "Misty Olszewski: Mender of Broken Spirits",
+            "quantity": 1
+          },
+          {
+            "name": "Mox Inciters",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 2
+          },
+          {
+            "name": "Hacked Corpo",
+            "quantity": 1
+          },
+          {
+            "name": "Psycho Squad",
+            "quantity": 1
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 1
+          },
+          {
+            "name": "Westbrook Netrunner",
+            "quantity": 1
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 1
+          },
+          {
+            "name": "Modded Muramasa",
+            "quantity": 1
+          },
+          {
+            "name": "Rogue Amendiares: Queen of the Afterlife",
+            "quantity": 1
+          },
+          {
+            "name": "Judy Álvarez: Nothing to Doubt",
+            "quantity": 1
+          },
+          {
+            "name": "Modded Kusanagi",
+            "quantity": 1
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Tetratronic Rippler",
+            "quantity": 2
+          },
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 2
+          },
+          {
+            "name": "NetWatch Netdriver",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Floor It",
+            "quantity": 2
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 2
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 1
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 2
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 1
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 1
+          },
+          {
+            "name": "Unlikely Bond",
+            "quantity": 1
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 1
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "source": "Ripperdeck",
+      "sourceUrl": "https://ripperdeck.gg/decks/archetypes/evelyn-parker-beautiful-enigma-judy-a-lvarez-braindance-maestro-v-corporate-exile",
+      "event": "Night City Meta · Configuración Torneo · Tech",
+      "decklist": {
+        "legends": [
+          "Evelyn Parker: Beautiful Enigma",
+          "Judy Álvarez: Braindance Maestro",
+          "V: Corporate Exile"
+        ],
+        "units": [
+          {
+            "name": "Evelyn Parker: Scheming Siren",
+            "quantity": 1
+          },
+          {
+            "name": "Jacked-In Voodoo Boy",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain: Rideshare AI",
+            "quantity": 1
+          },
+          {
+            "name": "Misty Olszewski: Mender of Broken Spirits",
+            "quantity": 1
+          },
+          {
+            "name": "Mox Inciters",
+            "quantity": 2
+          },
+          {
+            "name": "Delamain Cab",
+            "quantity": 2
+          },
+          {
+            "name": "Hacked Corpo",
+            "quantity": 1
+          },
+          {
+            "name": "Psycho Squad",
+            "quantity": 1
+          },
+          {
+            "name": "Rita Wheeler: No Stupid Questions",
+            "quantity": 1
+          },
+          {
+            "name": "Westbrook Netrunner",
+            "quantity": 1
+          },
+          {
+            "name": "Lizzy Wizzy: Delicate Weapon",
+            "quantity": 2
+          },
+          {
+            "name": "Maman Brigitte: Spirit of Death",
+            "quantity": 1
+          },
+          {
+            "name": "Modded Muramasa",
+            "quantity": 1
+          },
+          {
+            "name": "Rogue Amendiares: Queen of the Afterlife",
+            "quantity": 1
+          },
+          {
+            "name": "Judy Álvarez: Nothing to Doubt",
+            "quantity": 1
+          },
+          {
+            "name": "Modded Kusanagi",
+            "quantity": 1
+          },
+          {
+            "name": "Placide: Voodoo Sentinel",
+            "quantity": 1
+          }
+        ],
+        "gears": [
+          {
+            "name": "Tetratronic Rippler",
+            "quantity": 2
+          },
+          {
+            "name": "Dying Night: V's Pistol",
+            "quantity": 2
+          },
+          {
+            "name": "NetWatch Netdriver",
+            "quantity": 1
+          }
+        ],
+        "programs": [
+          {
+            "name": "Floor It",
+            "quantity": 1
+          },
+          {
+            "name": "Trust No One",
+            "quantity": 1
+          },
+          {
+            "name": "Reboot Optics",
+            "quantity": 1
+          },
+          {
+            "name": "Three Mouths, One Desire",
+            "quantity": 2
+          },
+          {
+            "name": "Chrome Reverie",
+            "quantity": 2
+          },
+          {
+            "name": "Nocturne OP55 N1",
+            "quantity": 1
+          },
+          {
+            "name": "Pyramid Song",
+            "quantity": 2
+          },
+          {
+            "name": "Unlikely Bond",
+            "quantity": 1
+          },
+          {
+            "name": "Les Élémens",
+            "quantity": 2
+          },
+          {
+            "name": "Towerfall",
+            "quantity": 1
+          }
+        ],
+        "sideboard": [
+          {
+            "name": "MT0D12 Flathead",
+            "quantity": 2
+          }
+        ]
+      }
+    }
+  ]
+}

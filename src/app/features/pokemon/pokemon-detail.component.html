@@ -78,6 +78,7 @@
       }
       @case ('decklist') {
         <app-pokemon-decklist
+          [slug]="current.slug"
           [deckTitle]="current.name"
           [decklist]="current.decklist"
           [decklistUrl]="current.decklistUrl"

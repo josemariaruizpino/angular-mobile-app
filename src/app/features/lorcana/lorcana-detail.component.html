@@ -81,6 +81,7 @@
       }
       @case ('decklist') {
         <app-lorcana-decklist
+          [slug]="current.slug"
           [deckTitle]="current.name"
           [decklist]="current.decklist"
           [decklistUrl]="current.decklistUrl"

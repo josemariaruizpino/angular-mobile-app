@@ -74,7 +74,7 @@
       }
       @case ('decklist') {
         @if (decklist(); as list) {
-          <app-magic-decklist [deckName]="current.name" [decklist]="list" />
+          <app-magic-decklist [slug]="current.slug" [deckName]="current.name" [decklist]="list" />
         }
       }
       @case ('tips') {

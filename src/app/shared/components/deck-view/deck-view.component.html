@@ -4,10 +4,61 @@
       <h2 class="decklist__title">{{ heading() }}</h2>
       <p class="decklist__summary"><ng-content /></p>
     </div>
-    @if (event(); as name) {
-      <app-deck-event [event]="name" />
+    @if (event() || parsedVersions().length > 1) {
+      <div class="decklist__header-meta">
+        @if (event(); as name) {
+          <app-deck-event [event]="name" />
+        }
+        @if (parsedVersions().length > 1) {
+          <button
+            type="button"
+            class="versions-toggle"
+            [attr.aria-expanded]="showVersions()"
+            (click)="toggleVersions()"
+          >
+            <app-icon name="layers" [size]="16" />
+            <span>{{ (showVersions() ? 'magic.hideVersions' : 'magic.exploreVersions') | t }}</span>
+            <span class="versions-toggle__count tabular-nums">{{ parsedVersions().length }}</span>
+          </button>
+        }
+      </div>
     }
   </header>
+
+  @if (showVersions() && parsedVersions().length > 1) {
+    <div class="versions-row" role="listbox" [attr.aria-label]="'magic.versionsAria' | t">
+      @for (ver of parsedVersions(); track ver.index) {
+        @let isSelected = selectedVersionIndex() === ver.index;
+        <button
+          type="button"
+          class="version-card"
+          [class.version-card--active]="isSelected"
+          role="option"
+          [attr.aria-selected]="isSelected"
+          (click)="onSelectVersion(ver.index)"
+        >
+          <span class="version-card__top">
+            @if (ver.result) {
+              <span class="version-card__result">{{ ver.result }}</span>
+            }
+            @if (ver.isPrimary) {
+              <span class="version-card__badge">{{ 'magic.primaryVersion' | t }}</span>
+            }
+            @if (isSelected) {
+              <span class="version-card__check" aria-hidden="true">
+                <app-icon name="check" [size]="14" />
+              </span>
+            }
+          </span>
+          <span class="version-card__name">{{ ver.name }}</span>
+          <span class="version-card__footer">
+            <span class="version-card__meta">{{ ver.meta }}</span>
+            <span class="version-card__counts tabular-nums">{{ ver.sideCount > 0 ? ver.mainCount + '+' + ver.sideCount : ver.mainCount }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  }
 
   <div class="decklist__views" role="group">
     <button type="button" class="decklist__view" [attr.aria-pressed]="viewMode() === 'list'" (click)="setViewMode('list')">
