@@ -24,7 +24,8 @@
     "magic:sync-lists": "python3 scripts/sync_magic_decklists.py",
     "magic:sync-pioneer": "python3 scripts/sync_magic_decklists.py --pioneer",
     "magic:sync-standard": "python3 scripts/sync_magic_decklists.py --standard",
-    "magic:catalog": "python3 scripts/sync_magic_catalog.py"
+    "magic:catalog": "python3 scripts/sync_magic_catalog.py",
+    "magic:variants": "python3 scripts/sync_magic_variants.py"
   },
   "private": true,
   "dependencies": {

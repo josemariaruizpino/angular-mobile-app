@@ -4,8 +4,8 @@ import MAGIC_CARD_IMAGES_RAW from '../data/magic-card-images.json';
 export interface MagicCardImage {
   name: string;
   url: string;
-  typeLine: string;
-  manaCost: string;
+  typeLine?: string;
+  manaCost?: string;
 }
 
 export interface MagicCardPreviewState {

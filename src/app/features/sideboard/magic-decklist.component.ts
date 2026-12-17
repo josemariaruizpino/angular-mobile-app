@@ -1,8 +1,21 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
 import { MagicDecklist, MagicDecklistCard } from '../../core/models/sideboard.model';
 import { MagicCardImagesService } from '../../core/services/magic-card-images.service';
-import { DeckViewComponent, DeckViewGroup } from '../../shared/components/deck-view/deck-view.component';
+import { DeckVersionOption, DeckViewComponent, DeckViewGroup } from '../../shared/components/deck-view/deck-view.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+
+type MagicVariantsMap = Record<string, MagicDecklist[]>;
+
+let variantsCachePromise: Promise<MagicVariantsMap> | null = null;
+
+function loadMagicVariants(): Promise<MagicVariantsMap> {
+  if (!variantsCachePromise) {
+    variantsCachePromise = import('../../core/data/magic-decklist-variants.json')
+      .then((m) => (m.default ?? m) as unknown as MagicVariantsMap)
+      .catch(() => ({}));
+  }
+  return variantsCachePromise;
+}
 
 @Component({
   selector: 'app-magic-decklist',
@@ -13,12 +26,15 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       [heading]="'magic.decklistTitle' | t:{ name: deckName() }"
       [groups]="groups()"
       [copyText]="copyText()"
-      [sourceUrl]="decklist().sourceUrl"
-      [sourceName]="decklist().source || 'MTGGoldfish'"
-      [event]="decklist().event"
+      [sourceUrl]="activeDecklist().sourceUrl"
+      [sourceName]="activeDecklist().source || 'MTGGoldfish'"
+      [event]="activeDecklist().event"
+      [versionOptions]="versionOptions()"
+      [selectedVersionIndex]="selectedVersionIndex()"
+      (selectVersion)="onSelectVersion($event)"
       collectionGame="magic"
     >
-      Main Deck ({{ mainDeckCount() }}) · {{ 'magic.groupLands' | t }} ({{ sumCards(decklist().lands) }}) · Sideboard ({{ sumCards(decklist().sideboard) }})
+      Main Deck ({{ mainDeckCount() }}) · {{ 'magic.groupLands' | t }} ({{ sumCards(activeDecklist().lands) }}) · Sideboard ({{ sumCards(activeDecklist().sideboard) }})
     </app-deck-view>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -26,24 +42,51 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 export class MagicDecklistComponent {
   private readonly cardImages = inject(MagicCardImagesService);
 
+  readonly slug = input.required<string>();
   readonly deckName = input.required<string>();
   readonly decklist = input.required<MagicDecklist>();
 
-  readonly mainDeckCount = computed(() => {
-    const dl = this.decklist();
-    return (
-      this.sumCards(dl.creatures) +
-      this.sumCards(dl.planeswalkers) +
-      this.sumCards(dl.instants) +
-      this.sumCards(dl.sorceries) +
-      this.sumCards(dl.artifacts) +
-      this.sumCards(dl.enchantments) +
-      this.sumCards(dl.lands)
-    );
+  private readonly extraVariants = signal<readonly MagicDecklist[]>([]);
+
+  readonly selectedVersionIndex = linkedSignal<string, number>({
+    source: this.slug,
+    computation: () => 0
   });
 
+  constructor() {
+    effect(() => {
+      const currentSlug = this.slug();
+      this.extraVariants.set([]);
+      void loadMagicVariants().then((all) => {
+        if (this.slug() === currentSlug) {
+          this.extraVariants.set(all[currentSlug] ?? []);
+        }
+      });
+    });
+  }
+
+  readonly allVersions = computed<readonly MagicDecklist[]>(() => [
+    this.decklist(),
+    ...this.extraVariants()
+  ]);
+
+  readonly activeDecklist = computed<MagicDecklist>(
+    () => this.allVersions()[this.selectedVersionIndex()] ?? this.decklist()
+  );
+
+  readonly versionOptions = computed<readonly DeckVersionOption[]>(() =>
+    this.allVersions().map((dl, index) => ({
+      event: dl.event || dl.source || 'MTGGoldfish',
+      mainCount: this.countMain(dl),
+      sideCount: this.sumCards(dl.sideboard),
+      isPrimary: index === 0
+    }))
+  );
+
+  readonly mainDeckCount = computed(() => this.countMain(this.activeDecklist()));
+
   readonly groups = computed<DeckViewGroup[]>(() => {
-    const dl = this.decklist();
+    const dl = this.activeDecklist();
     return [
       this.group('creatures', { titleKey: 'magic.groupCreatures' }, dl.creatures),
       this.group('planeswalkers', { titleKey: 'magic.groupPlaneswalkers' }, dl.planeswalkers),
@@ -55,6 +98,22 @@ export class MagicDecklistComponent {
       this.group('sideboard', { title: 'Sideboard' }, dl.sideboard)
     ].filter((group) => group.entries.length > 0);
   });
+
+  onSelectVersion(index: number): void {
+    this.selectedVersionIndex.set(index);
+  }
+
+  private countMain(dl: MagicDecklist): number {
+    return (
+      this.sumCards(dl.creatures) +
+      this.sumCards(dl.planeswalkers) +
+      this.sumCards(dl.instants) +
+      this.sumCards(dl.sorceries) +
+      this.sumCards(dl.artifacts) +
+      this.sumCards(dl.enchantments) +
+      this.sumCards(dl.lands)
+    );
+  }
 
   private group(
     id: string,
@@ -76,7 +135,7 @@ export class MagicDecklistComponent {
   }
 
   readonly copyText = computed(() => {
-    const dl = this.decklist();
+    const dl = this.activeDecklist();
     const mainCards = [
       ...dl.creatures,
       ...dl.planeswalkers,

@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import MAGIC_DECKLISTS_RAW from '../data/magic-decklists.json';
+import MAGIC_VARIANTS_RAW from '../data/magic-decklist-variants.json';
 import { MagicDecklist } from '../models/sideboard.model';
 import { MagicCardImagesService, normalizeMagicCardKey } from './magic-card-images.service';
 import { SideboardService } from './sideboard.service';
 
 const MAGIC_DECKLISTS = MAGIC_DECKLISTS_RAW as Record<string, MagicDecklist>;
+const MAGIC_VARIANTS = MAGIC_VARIANTS_RAW as unknown as Record<string, MagicDecklist[]>;
 
 describe('MagicCardImagesService & Magic Decklists', () => {
   let service: MagicCardImagesService;
@@ -83,5 +85,28 @@ describe('MagicCardImagesService & Magic Decklists', () => {
     expect(unique.size).toBe(slugs.length);
     expect(slugs).toContain('flicker-tron');
     expect(slugs).toContain('monster-tron');
+  });
+
+  it('should provide valid alternative tournament decklist versions for Magic archetypes', () => {
+    const slugs = Object.keys(MAGIC_VARIANTS);
+    expect(slugs.length).toBeGreaterThanOrEqual(1);
+    expect(MAGIC_VARIANTS['mono-red-madness']?.length).toBeGreaterThanOrEqual(2);
+
+    for (const slug of slugs) {
+      for (const variant of MAGIC_VARIANTS[slug]) {
+        const mainCount = [
+          ...variant.creatures,
+          ...variant.planeswalkers,
+          ...variant.instants,
+          ...variant.sorceries,
+          ...variant.artifacts,
+          ...variant.enchantments,
+          ...variant.lands
+        ].reduce((acc, c) => acc + c.quantity, 0);
+        expect(mainCount).toBeGreaterThanOrEqual(60);
+        expect(variant.event).toBeTruthy();
+        expect(variant.sourceUrl).toContain('mtggoldfish.com/deck/');
+      }
+    }
   });
 });
