@@ -53,7 +53,7 @@
           <span class="version-card__name">{{ ver.name }}</span>
           <span class="version-card__footer">
             <span class="version-card__meta">{{ ver.meta }}</span>
-            <span class="version-card__counts tabular-nums">{{ ver.mainCount }}+{{ ver.sideCount }}</span>
+            <span class="version-card__counts tabular-nums">{{ ver.sideCount > 0 ? ver.mainCount + '+' + ver.sideCount : ver.mainCount }}</span>
           </span>
         </button>
       }

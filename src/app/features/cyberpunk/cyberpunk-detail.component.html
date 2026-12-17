@@ -77,6 +77,7 @@
       }
       @case ('decklist') {
         <app-cyberpunk-decklist
+          [slug]="current.slug"
           [deckTitle]="current.shortName"
           [decklist]="current.decklist"
           [decklistUrl]="current.decklistUrl"

@@ -1,0 +1,3555 @@
+{
+  "world-champ-core-jacob-frank": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/2026-world-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aladdin - Doing His Part",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Siren Singer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ariel - Ethereal Voice",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Chernabog - Unnatural Force",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Don Karnage - Debonair Pirate",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Lenny - Toy Binoculars",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Chart Topper",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Karaoke Star",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Rebellious Teen",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Meilin Lee - Losing Control",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Milo Thatch - Getting His Hands Dirty",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Prince Phillip - Vanquisher of Foes",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Tod - Clever Fox",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Vanessa",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Akood et Emuti",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Circle of Life",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Malicious, Mean, and Scary",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Strike a Good Match",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "To Wither a Flower",
+            "quantity": 2,
+            "inkable": false
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 11,
+        "inkableCount": 49
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/2026-world-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aladdin - Doing His Part",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Siren Singer",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Ariel - Ethereal Voice",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Chernabog - Unnatural Force",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Don Karnage - Debonair Pirate",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Lenny - Toy Binoculars",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Chart Topper",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Karaoke Star",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Rebellious Teen",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Meilin Lee - Losing Control",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Milo Thatch - Getting His Hands Dirty",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Prince Phillip - Vanquisher of Foes",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Tod - Clever Fox",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Vanessa",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Akood et Emuti",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Circle of Life",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Malicious, Mean, and Scary",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Strike a Good Match",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "To Wither a Flower",
+            "quantity": 4,
+            "inkable": false
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 12,
+        "inkableCount": 48
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/2026-world-championship-recap/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aladdin - Doing His Part",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Siren Singer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ariel - Ethereal Voice",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Chernabog - Unnatural Force",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Don Karnage - Debonair Pirate",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Lenny - Toy Binoculars",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Chart Topper",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Karaoke Star",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Max Goof - Rebellious Teen",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Meilin Lee - Losing Control",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Milo Thatch - Getting His Hands Dirty",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Prince Phillip - Vanquisher of Foes",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Tod - Clever Fox",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Vanessa",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Akood et Emuti",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Circle of Life",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Malicious, Mean, and Scary",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Strike a Good Match",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "To Wither a Flower",
+            "quantity": 2,
+            "inkable": false
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 12,
+        "inkableCount": 48
+      }
+    }
+  ],
+  "world-finalist-core-wojciech": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/2026-world-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Lionheart - Incumbent Mayor",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Amber Champion",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Best in Town",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Expedition Leader",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 16,
+        "inkableCount": 44
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/2026-world-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Lionheart - Incumbent Mayor",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Amber Champion",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Best in Town",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Expedition Leader",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 16,
+        "inkableCount": 44
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/2026-world-championship-recap/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Lionheart - Incumbent Mayor",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Amber Champion",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Best in Town",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mickey Mouse - Expedition Leader",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 16,
+        "inkableCount": 44
+      }
+    }
+  ],
+  "amber-emerald-royalty": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Bobby Zimuruski - Spray Cheese Kid",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Rapunzel - Tower Defender",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 16,
+        "inkableCount": 44
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Bobby Zimuruski - Spray Cheese Kid",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Rapunzel - Tower Defender",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 15,
+        "inkableCount": 45
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Bobby Zimuruski - Spray Cheese Kid",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Rapunzel - Tower Defender",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 16,
+        "inkableCount": 44
+      }
+    }
+  ],
+  "amber-amethyst-ramp": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Eilonwy - Princess of Llyr",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamm - Piggy Bank",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dumbo - Ninth Wonder of the Universe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Tigger - Bouncing All the Way",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Sven - Leaping Reindeer",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Agustin Madrigal - Exceptionally Kind",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mrs. Incredible - Super Stretchy",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Sulley - The New Boss",
+            "quantity": 1,
+            "inkable": false
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 9,
+        "inkableCount": 51
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Eilonwy - Princess of Llyr",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamm - Piggy Bank",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dumbo - Ninth Wonder of the Universe",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Tigger - Bouncing All the Way",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Sven - Leaping Reindeer",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Agustin Madrigal - Exceptionally Kind",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mrs. Incredible - Super Stretchy",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Sulley - The New Boss",
+            "quantity": 1,
+            "inkable": false
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 9,
+        "inkableCount": 51
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Eilonwy - Princess of Llyr",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamm - Piggy Bank",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dumbo - Ninth Wonder of the Universe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Tigger - Bouncing All the Way",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Sven - Leaping Reindeer",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Agustin Madrigal - Exceptionally Kind",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mrs. Incredible - Super Stretchy",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Sulley - The New Boss",
+            "quantity": 1,
+            "inkable": false
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 9,
+        "inkableCount": 51
+      }
+    }
+  ],
+  "amber-steel-songs": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Stitch - Protector of Frogs",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Lilo - Snow Artist",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Siren Singer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Vanessa",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Meilin Lee - Losing Control",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Lilo - Best Explorer Ever",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ariel - Ethereal Voice",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Lilo & Stitch - Fun-Loving Friends",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Stitch - Carefree Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Akood et Emuti",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Look at This Family",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 10,
+        "inkableCount": 50
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Stitch - Protector of Frogs",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Lilo - Snow Artist",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Siren Singer",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Vanessa",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Meilin Lee - Losing Control",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Lilo - Best Explorer Ever",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ariel - Ethereal Voice",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Lilo & Stitch - Fun-Loving Friends",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Stitch - Carefree Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Akood et Emuti",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Look at This Family",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 10,
+        "inkableCount": 50
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Stitch - Protector of Frogs",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Lilo - Snow Artist",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Siren Singer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Vanessa",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Meilin Lee - Losing Control",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Lilo - Best Explorer Ever",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ariel - Ethereal Voice",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Lilo & Stitch - Fun-Loving Friends",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Stitch - Carefree Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Akood et Emuti",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Look at This Family",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 10,
+        "inkableCount": 50
+      }
+    }
+  ],
+  "ruby-amethyst-evasive": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dash Parr - Dodgeball Dynamo",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Tinker Bell - Fancy Footwork",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Scrooge McDuck - Ghostly Ebenezer",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Jebidiah Farnsworth - Cookie",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Randall Boggs - Envious Coworker",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Vixey - Expert Fisher",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Dumbo - Ninth Wonder of the Universe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Hercules - Mighty Leader",
+            "quantity": 1,
+            "inkable": false
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mrs. Incredible - Super Stretchy",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Peter Pan & Tinker Bell - Fast Friends",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Red Alert",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Petrify",
+            "quantity": 1,
+            "inkable": false
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 10,
+        "inkableCount": 50
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Dash Parr - Dodgeball Dynamo",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Tinker Bell - Fancy Footwork",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Scrooge McDuck - Ghostly Ebenezer",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Jebidiah Farnsworth - Cookie",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Randall Boggs - Envious Coworker",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Vixey - Expert Fisher",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Dumbo - Ninth Wonder of the Universe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Hercules - Mighty Leader",
+            "quantity": 1,
+            "inkable": false
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mrs. Incredible - Super Stretchy",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Peter Pan & Tinker Bell - Fast Friends",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Red Alert",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Petrify",
+            "quantity": 2,
+            "inkable": false
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 11,
+        "inkableCount": 49
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dash Parr - Dodgeball Dynamo",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Tinker Bell - Fancy Footwork",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Scrooge McDuck - Ghostly Ebenezer",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Jebidiah Farnsworth - Cookie",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Randall Boggs - Envious Coworker",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Vixey - Expert Fisher",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Dumbo - Ninth Wonder of the Universe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Hercules - Mighty Leader",
+            "quantity": 1,
+            "inkable": false
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Mrs. Incredible - Super Stretchy",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Peter Pan & Tinker Bell - Fast Friends",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Red Alert",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Petrify",
+            "quantity": 1,
+            "inkable": false
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 10,
+        "inkableCount": 50
+      }
+    }
+  ],
+  "amber-ruby-boost": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Hercules - Spectral Demigod",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Scrooge McDuck - Ghostly Ebenezer",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Liquidator - Iced Over",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ares - God of War",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Aladdin - Barreling Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Agustin Madrigal - Exceptionally Kind",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Sulley - The New Boss",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Sulley & Boo - Scare Buddies",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Copper - On the Scent",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Maleficent - Monstrous Dragon",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Olaf - Snowman of Action",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Raging Storm",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Red Alert",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "items": [
+          {
+            "name": "Webby's Diary",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Medallion Weights",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "locations": [
+          {
+            "name": "Scrooge's Counting House - Ebenezer's Office",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "uninkableCount": 11,
+        "inkableCount": 49
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Hercules - Spectral Demigod",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Scrooge McDuck - Ghostly Ebenezer",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Liquidator - Iced Over",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Ares - God of War",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Aladdin - Barreling Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Agustin Madrigal - Exceptionally Kind",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Sulley - The New Boss",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Sulley & Boo - Scare Buddies",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Copper - On the Scent",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Maleficent - Monstrous Dragon",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Olaf - Snowman of Action",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Raging Storm",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Red Alert",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "items": [
+          {
+            "name": "Webby's Diary",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Medallion Weights",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "locations": [
+          {
+            "name": "Scrooge's Counting House - Ebenezer's Office",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "uninkableCount": 10,
+        "inkableCount": 50
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Hercules - Spectral Demigod",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Scrooge McDuck - Ghostly Ebenezer",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Liquidator - Iced Over",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ares - God of War",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Aladdin - Barreling Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Agustin Madrigal - Exceptionally Kind",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Sulley - The New Boss",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Sulley & Boo - Scare Buddies",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Copper - On the Scent",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Maleficent - Monstrous Dragon",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Olaf - Snowman of Action",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Raging Storm",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Red Alert",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "World's Greatest Criminal Mind",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "items": [
+          {
+            "name": "Webby's Diary",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Medallion Weights",
+            "quantity": 1,
+            "inkable": true
+          }
+        ],
+        "locations": [
+          {
+            "name": "Scrooge's Counting House - Ebenezer's Office",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "uninkableCount": 11,
+        "inkableCount": 49
+      }
+    }
+  ],
+  "amethyst-steel-omnidroid": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Omnidroid - V.8",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Violet Parr - At Wits' End",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Incrediboy - Buddy Pine",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Morph - Little Imitator",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - V.9",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Violet Parr - Super Resilient",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Syndrome - Out for Revenge",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - V.10",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - Ultimate Iteration",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Colors of the Wind",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "You Broke My Smolder",
+            "quantity": 1,
+            "inkable": false
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 9,
+        "inkableCount": 51
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Omnidroid - V.8",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Violet Parr - At Wits' End",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Incrediboy - Buddy Pine",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Morph - Little Imitator",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - V.9",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Violet Parr - Super Resilient",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Syndrome - Out for Revenge",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - V.10",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - Ultimate Iteration",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Colors of the Wind",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "You Broke My Smolder",
+            "quantity": 1,
+            "inkable": false
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 9,
+        "inkableCount": 51
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/six-top-decks-for-post-rotation-core-constructed/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Omnidroid - V.8",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Violet Parr - At Wits' End",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Incrediboy - Buddy Pine",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Morph - Little Imitator",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - V.9",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Violet Parr - Super Resilient",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Syndrome - Out for Revenge",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - V.10",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Omnidroid - Ultimate Iteration",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Colors of the Wind",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "You Broke My Smolder",
+            "quantity": 1,
+            "inkable": false
+          }
+        ],
+        "items": [
+          {
+            "name": "Junior Woodchuck Guidebook",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "locations": [],
+        "uninkableCount": 9,
+        "inkableCount": 51
+      }
+    }
+  ],
+  "europe-champ-wojciech": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/europe-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Bobby Zimuruski - Spray Cheese Kid",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mickey Mouse - Expedition Leader",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Mushu - Stealthy Dragon",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 16,
+        "inkableCount": 44
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/europe-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Bobby Zimuruski - Spray Cheese Kid",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mickey Mouse - Expedition Leader",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Mushu - Stealthy Dragon",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 16,
+        "inkableCount": 44
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/europe-championship-recap/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Aurora - Holding Court",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Bobby Zimuruski - Spray Cheese Kid",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dale - Ready for His Shot",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "David - Protective Snowboarder",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mickey Mouse - Expedition Leader",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Mike Wazowski - Heroic Climber",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mowgli - Man Cub",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Mushu - Stealthy Dragon",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "Nani - Stage Manager",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Pocahontas - Guiding the Tribe",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Regal Monarch",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Thomas - Wide-Eyed Recruit",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 2,
+            "inkable": true
+          }
+        ],
+        "actions": [],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 16,
+        "inkableCount": 44
+      }
+    }
+  ],
+  "na-champ-emerald-steel": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/north-america-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Angela - Night Warrior",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Broadway - Sturdy and Strong",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Darkwing Duck - Crime Fighter",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Darkwing Duck - Shadowy Superhero",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamish, Hubert & Harris - Troublemaking Triplets",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Launchpad - Trusty Sidekick",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mushu - Stealthy Dragon",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Tod - All Alone",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Vixey - Forest Friend",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "White Rabbit - Late Again",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "The Terror That Flaps in the Night",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 12,
+        "inkableCount": 48
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/north-america-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Angela - Night Warrior",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Broadway - Sturdy and Strong",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Darkwing Duck - Crime Fighter",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Darkwing Duck - Shadowy Superhero",
+            "quantity": 1,
+            "inkable": false
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamish, Hubert & Harris - Troublemaking Triplets",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Launchpad - Trusty Sidekick",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mushu - Stealthy Dragon",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Tod - All Alone",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Vixey - Forest Friend",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "White Rabbit - Late Again",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Terror That Flaps in the Night",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 12,
+        "inkableCount": 48
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/north-america-championship-recap/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Angel - Experiment 624",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Angela - Night Warrior",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Broadway - Sturdy and Strong",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Darkwing Duck - Crime Fighter",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Darkwing Duck - Shadowy Superhero",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Elinor - Renowned Diplomat",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamish, Hubert & Harris - Troublemaking Triplets",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Launchpad - Trusty Sidekick",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Mushu - Stealthy Dragon",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "The Queen - Devious Disguise",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "Tod - All Alone",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ursula - Deceiver",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Vixey - Forest Friend",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "White Rabbit - Late Again",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "He Hurled His Thunderbolt",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Strength of a Raging Fire",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "The Terror That Flaps in the Night",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 12,
+        "inkableCount": 48
+      }
+    }
+  ],
+  "na-champ-amber-amethyst": [
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/north-america-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Aggro · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dumbo - The Flying Elephant",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamm - Piggy Bank",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Nakoma - Waiting Out the Storm",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Rafiki - Mystical Fighter",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Stitch - Carefree Surfer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Sven - Leaping Reindeer",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Tigger - Bouncing All the Way",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Besties, Assemble!",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 10,
+        "inkableCount": 50
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/north-america-championship-recap/",
+      "event": "Core Constructed · Ajuste Anti-Control · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Dumbo - The Flying Elephant",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamm - Piggy Bank",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Nakoma - Waiting Out the Storm",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Rafiki - Mystical Fighter",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Stitch - Carefree Surfer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Sven - Leaping Reindeer",
+            "quantity": 3,
+            "inkable": false
+          },
+          {
+            "name": "Tigger - Bouncing All the Way",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Besties, Assemble!",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 2,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 11,
+        "inkableCount": 49
+      }
+    },
+    {
+      "source": "Lorcana.gg",
+      "sourceUrl": "https://lorcana.gg/north-america-championship-recap/",
+      "event": "Core Constructed · Curva Consistente · Meta Tech",
+      "decklist": {
+        "characters": [
+          {
+            "name": "Cheshire Cat - Inexplicable",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Demona - Scourge of the Wyvern Clan",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Dumbo - The Flying Elephant",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Gaston - Superior Archer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Grandmother Willow - Ancient Advisor",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Hamm - Piggy Bank",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Isis Vanderchill - Ice Queen of St. Canard",
+            "quantity": 4,
+            "inkable": false
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Luisa Madrigal - Pushing Through",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Nakoma - Waiting Out the Storm",
+            "quantity": 3,
+            "inkable": true
+          },
+          {
+            "name": "Rafiki - Mystical Fighter",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Stitch - Carefree Surfer",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Sven - Leaping Reindeer",
+            "quantity": 2,
+            "inkable": false
+          },
+          {
+            "name": "Tigger - Bouncing All the Way",
+            "quantity": 4,
+            "inkable": true
+          }
+        ],
+        "actions": [
+          {
+            "name": "Besties, Assemble!",
+            "quantity": 4,
+            "inkable": true
+          },
+          {
+            "name": "Ohana Means Family",
+            "quantity": 1,
+            "inkable": true
+          },
+          {
+            "name": "The Horseman Strikes!",
+            "quantity": 3,
+            "inkable": true
+          }
+        ],
+        "items": [],
+        "locations": [],
+        "uninkableCount": 10,
+        "inkableCount": 50
+      }
+    }
+  ]
+}

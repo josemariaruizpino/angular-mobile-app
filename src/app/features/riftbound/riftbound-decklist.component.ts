@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslationKey } from '../../core/data/translations';
 import { RiftboundCatalogCard } from '../../core/models/collection.model';
 import { DecklistCard, RiftboundDecklist } from '../../core/models/riftbound.model';
 import { CollectionService, normalizeRiftboundCardName } from '../../core/services/collection.service';
 import { RiftboundCardImage, RiftboundCardImagesService } from '../../core/services/riftbound-card-images.service';
-import { IconComponent } from '../../shared/components/icon/icon.component';
-import { RiftboundCardHoverDirective } from './riftbound-card-hover.directive';
-import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { DeckEventComponent } from '../../shared/components/deck-event/deck-event.component';
+import { IconComponent } from '../../shared/components/icon/icon.component';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+import { RiftboundCardHoverDirective } from './riftbound-card-hover.directive';
 
 interface DeckEntry {
   name: string;
@@ -24,6 +24,28 @@ interface DeckGroup {
   entries: DeckEntry[];
 }
 
+interface RiftboundDeckVariant {
+  source: string;
+  sourceUrl: string;
+  event: string;
+  decklist: RiftboundDecklist;
+}
+
+type RiftboundVariantsMap = Record<string, RiftboundDeckVariant[]>;
+
+const RESULT_RE = /^(#\d+|\d{1,2}-\d{1,2}(-\d{1,2})?$)/;
+
+let variantsCachePromise: Promise<RiftboundVariantsMap> | null = null;
+
+function loadRiftboundVariants(): Promise<RiftboundVariantsMap> {
+  if (!variantsCachePromise) {
+    variantsCachePromise = import('../../core/data/riftbound-decklist-variants.json')
+      .then((m) => (m.default ?? m) as unknown as RiftboundVariantsMap)
+      .catch(() => ({}));
+  }
+  return variantsCachePromise;
+}
+
 @Component({
   selector: 'app-riftbound-decklist',
   standalone: true,
@@ -36,6 +58,7 @@ export class RiftboundDecklistComponent {
   private readonly cardImages = inject(RiftboundCardImagesService);
   private readonly collectionService = inject(CollectionService);
 
+  readonly slug = input.required<string>();
   readonly champion = input.required<string>();
   readonly decklist = input.required<RiftboundDecklist>();
   readonly decklistUrl = input<string | undefined>(undefined);
@@ -45,7 +68,64 @@ export class RiftboundDecklistComponent {
   readonly viewMode = signal<'list' | 'visual'>('list');
   readonly copiedList = signal<boolean>(false);
   readonly compareMode = signal<boolean>(false);
+  readonly showVersions = signal<boolean>(false);
   private readonly catalog = signal<readonly RiftboundCatalogCard[]>([]);
+  private readonly extraVariants = signal<readonly RiftboundDeckVariant[]>([]);
+
+  readonly selectedVersionIndex = linkedSignal<string, number>({
+    source: this.slug,
+    computation: () => 0
+  });
+
+  constructor() {
+    effect(() => {
+      const currentSlug = this.slug();
+      this.extraVariants.set([]);
+      this.showVersions.set(false);
+      void loadRiftboundVariants().then((all) => {
+        if (this.slug() === currentSlug) {
+          this.extraVariants.set(all[currentSlug] ?? []);
+        }
+      });
+    });
+  }
+
+  readonly allVersions = computed<readonly RiftboundDeckVariant[]>(() => [
+    {
+      source: this.decklistSource() || 'Riftwatch',
+      sourceUrl: this.decklistUrl() || '',
+      event: this.decklistEvent() || 'Riftwatch Tournament',
+      decklist: this.decklist()
+    },
+    ...this.extraVariants()
+  ]);
+
+  readonly activeVersion = computed<RiftboundDeckVariant>(
+    () => this.allVersions()[this.selectedVersionIndex()] ?? this.allVersions()[0]
+  );
+
+  readonly activeDecklist = computed<RiftboundDecklist>(() => this.activeVersion().decklist);
+
+  readonly parsedVersions = computed(() =>
+    this.allVersions().map((v, index) => {
+      const [name, ...rest] = (v.event || '').split(' · ');
+      const result = rest.find((part) => RESULT_RE.test(part));
+      const meta = rest.filter((part) => part !== result).join(' · ');
+      const mainCount =
+        this.sumCards(v.decklist.units) +
+        this.sumCards(v.decklist.spells) +
+        this.sumCards(v.decklist.gears);
+      return {
+        index,
+        name: name || v.source || 'Riftwatch',
+        result,
+        meta,
+        mainCount,
+        sideCount: this.sumCards(v.decklist.sideboard),
+        isPrimary: index === 0
+      };
+    })
+  );
 
   readonly ownedByName = computed(() =>
     this.collectionService.buildOwnedByNameMap(this.catalog())
@@ -56,7 +136,7 @@ export class RiftboundDecklistComponent {
   );
 
   readonly comparisonSummary = computed(() => {
-    const dl = this.decklist();
+    const dl = this.activeDecklist();
     const ownedMap = this.ownedByName();
     const marketMap = this.marketByName();
     const requiredByName = new Map<string, number>();
@@ -99,13 +179,13 @@ export class RiftboundDecklistComponent {
   });
 
   readonly mainDeckCount = computed(() => {
-    const dl = this.decklist();
+    const dl = this.activeDecklist();
     return this.sumCards(dl.units) + this.sumCards(dl.spells) + this.sumCards(dl.gears);
   });
 
   /** Un único modelo de grupos para las vistas de lista y visual. */
   readonly groups = computed<DeckGroup[]>(() => {
-    const dl = this.decklist();
+    const dl = this.activeDecklist();
     const group = (id: string, titleKey: TranslationKey, cards: readonly (DecklistCard & Pick<DeckEntry, 'role'>)[]): DeckGroup => ({
       id,
       titleKey,
@@ -126,6 +206,15 @@ export class RiftboundDecklistComponent {
       group('sideboard', 'riftbound.groupSideboard', dl.sideboard)
     ].filter((g) => g.entries.length > 0);
   });
+
+  toggleVersions(): void {
+    this.showVersions.update((open) => !open);
+  }
+
+  onSelectVersion(index: number): void {
+    this.cardImages.clear();
+    this.selectedVersionIndex.set(index);
+  }
 
   setViewMode(mode: 'list' | 'visual'): void {
     this.cardImages.clear();
@@ -174,7 +263,7 @@ export class RiftboundDecklistComponent {
   }
 
   copyDecklist(): void {
-    const dl = this.decklist();
+    const dl = this.activeDecklist();
     if (typeof navigator === 'undefined' || !navigator.clipboard) return;
 
     const formatGroup = (title: string, cards: DecklistCard[]) =>

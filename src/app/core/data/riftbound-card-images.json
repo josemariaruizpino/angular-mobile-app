@@ -1549,5 +1549,305 @@
   "zaunwarrens": {
     "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/458ee40086c77b43b98c2decbaf33a4aa2359bb9-1038x744.png?accountingTag=RB&w=372&fm=webp&q=80",
     "orientation": "landscape"
+  },
+  "dredgeup": {
+    "name": "Dredge Up",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-049.webp",
+    "orientation": "portrait"
+  },
+  "losttothesands": {
+    "name": "Lost to the Sands",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-013.webp",
+    "orientation": "portrait"
+  },
+  "existentialdread": {
+    "name": "Existential Dread",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-134.webp",
+    "orientation": "portrait"
+  },
+  "ravenbloomprefect": {
+    "name": "Ravenbloom Prefect",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-102.webp",
+    "orientation": "portrait"
+  },
+  "kharox": {
+    "name": "Kharox",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-114.webp",
+    "orientation": "portrait"
+  },
+  "inverttimelines": {
+    "name": "Invert Timelines",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-201.webp",
+    "orientation": "portrait"
+  },
+  "commandattack": {
+    "name": "Command: Attack",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-033.webp",
+    "orientation": "portrait"
+  },
+  "forgefirecape": {
+    "name": "Forgefire Cape",
+    "url": "https://static.dotgg.gg/riftbound/cards/SFD-190.webp",
+    "orientation": "portrait"
+  },
+  "amateurrecital": {
+    "name": "Amateur Recital",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-207.webp",
+    "orientation": "landscape"
+  },
+  "diananolongerhuman": {
+    "name": "Diana - No Longer Human",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-149.webp",
+    "orientation": "portrait"
+  },
+  "sirenssong": {
+    "name": "Siren's Song",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-098.webp",
+    "orientation": "portrait"
+  },
+  "upfromthedeep": {
+    "name": "Up from the Deep",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-100.webp",
+    "orientation": "portrait"
+  },
+  "rengarunseen": {
+    "name": "Rengar - Unseen",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-024.webp",
+    "orientation": "portrait"
+  },
+  "boneskewer": {
+    "name": "Bone Skewer",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-139.webp",
+    "orientation": "portrait"
+  },
+  "emperorsdivide": {
+    "name": "Emperor's Divide",
+    "url": "https://static.dotgg.gg/riftbound/cards/SFD-043.webp",
+    "orientation": "portrait"
+  },
+  "bandletree": {
+    "name": "Bandle Tree",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-278.webp",
+    "orientation": "landscape"
+  },
+  "mutatedmouser": {
+    "name": "Mutated Mouser",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-036.webp",
+    "orientation": "portrait"
+  },
+  "huntingblind": {
+    "name": "Hunting Blind",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-044.webp",
+    "orientation": "portrait"
+  },
+  "gustmonk": {
+    "name": "Gust Monk",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-101.webp",
+    "orientation": "portrait"
+  },
+  "ziggsexplosive": {
+    "name": "Ziggs - Explosive",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-112.webp",
+    "orientation": "portrait"
+  },
+  "mageseekerwarden": {
+    "name": "Mageseeker Warden",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-070.webp",
+    "orientation": "portrait"
+  },
+  "blastconefae": {
+    "name": "Blastcone Fae",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-097.webp",
+    "orientation": "portrait"
+  },
+  "resonatingstrike": {
+    "name": "Resonating Strike",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-034.webp",
+    "orientation": "portrait"
+  },
+  "riptiderex": {
+    "name": "Riptide Rex",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-092.webp",
+    "orientation": "portrait"
+  },
+  "crescentstrike": {
+    "name": "Crescent Strike",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-072.webp",
+    "orientation": "portrait"
+  },
+  "consulttheheavens": {
+    "name": "Consult the Heavens",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-025.webp",
+    "orientation": "portrait"
+  },
+  "helmofsuppression": {
+    "name": "Helm of Suppression",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-045.webp",
+    "orientation": "portrait"
+  },
+  "cannonbarrage": {
+    "name": "Cannon Barrage",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-127.webp",
+    "orientation": "portrait"
+  },
+  "forgeofthefuture": {
+    "name": "Forge of the Future",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-212.webp",
+    "orientation": "portrait"
+  },
+  "forgottenlibrary": {
+    "name": "Forgotten Library",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-211.webp",
+    "orientation": "landscape"
+  },
+  "grimresolve": {
+    "name": "Grim Resolve",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-095.webp",
+    "orientation": "portrait"
+  },
+  "akshanmischievous": {
+    "name": "Akshan - Mischievous",
+    "url": "https://static.dotgg.gg/riftbound/cards/SFD-109.webp",
+    "orientation": "portrait"
+  },
+  "disposalorder": {
+    "name": "Disposal Order",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-103.webp",
+    "orientation": "portrait"
+  },
+  "dragonsoulsage": {
+    "name": "Dragonsoul Sage",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-093.webp",
+    "orientation": "portrait"
+  },
+  "confront": {
+    "name": "Confront",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-129.webp",
+    "orientation": "portrait"
+  },
+  "dragunder": {
+    "name": "Drag Under",
+    "url": "https://static.dotgg.gg/riftbound/cards/SFD-164.webp",
+    "orientation": "portrait"
+  },
+  "thepapertree": {
+    "name": "The Papertree",
+    "url": "https://static.dotgg.gg/riftbound/cards/SFD-219.webp",
+    "orientation": "landscape"
+  },
+  "shenkinkou": {
+    "name": "Shen - Kinkou",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-241.webp",
+    "orientation": "portrait"
+  },
+  "dunedevourer": {
+    "name": "Dune Devourer",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-125.webp",
+    "orientation": "portrait"
+  },
+  "facebreaker": {
+    "name": "Facebreaker",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-220.webp",
+    "orientation": "portrait"
+  },
+  "whiteflameprotector": {
+    "name": "Whiteflame Protector",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-082.webp",
+    "orientation": "portrait"
+  },
+  "supernova": {
+    "name": "Supernova",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-059.webp",
+    "orientation": "portrait"
+  },
+  "rippersbay": {
+    "name": "Ripper's Bay",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-214.webp",
+    "orientation": "landscape"
+  },
+  "fiorapeerless": {
+    "name": "Fiora - Peerless",
+    "url": "https://static.dotgg.gg/riftbound/cards/SFD-110.webp",
+    "orientation": "portrait"
+  },
+  "clocktowerguardian": {
+    "name": "Clocktower Guardian",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-067.webp",
+    "orientation": "portrait"
+  },
+  "harnesseddragon": {
+    "name": "Harnessed Dragon",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-234.webp",
+    "orientation": "portrait"
+  },
+  "atakhan": {
+    "name": "Atakhan",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-170.webp",
+    "orientation": "portrait"
+  },
+  "protectorsshield": {
+    "name": "Protector's Shield",
+    "url": "https://static.dotgg.gg/riftbound/cards/RAD-123.webp",
+    "orientation": "portrait"
+  },
+  "tacticalretreat": {
+    "name": "Tactical Retreat",
+    "url": "https://static.dotgg.gg/riftbound/cards/UNL-175.webp",
+    "orientation": "portrait"
+  },
+  "mournfulwitness": {
+    "name": "Mournful Witness",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-028.webp",
+    "orientation": "portrait"
+  },
+  "pendulumblade": {
+    "name": "Pendulum Blade",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-011.webp",
+    "orientation": "portrait"
+  },
+  "backalleybar": {
+    "name": "Back-Alley Bar",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-277.webp",
+    "orientation": "landscape"
+  },
+  "yasuoremorseful": {
+    "name": "Yasuo - Remorseful",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-076.webp",
+    "orientation": "portrait"
+  },
+  "noxiandemolitionist": {
+    "name": "Noxian Demolitionist",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-080.webp",
+    "orientation": "portrait"
+  },
+  "repairspecialist": {
+    "name": "Repair Specialist",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-076.webp",
+    "orientation": "portrait"
+  },
+  "angleshot": {
+    "name": "Angle Shot",
+    "url": "https://static.dotgg.gg/riftbound/cards/SFD-011.webp",
+    "orientation": "portrait"
+  },
+  "boneshiver": {
+    "name": "Boneshiver",
+    "url": "https://static.dotgg.gg/riftbound/cards/SFD-118.webp",
+    "orientation": "portrait"
+  },
+  "jaycehammerinhand": {
+    "name": "Jayce - Hammer in Hand",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-088.webp",
+    "orientation": "portrait"
+  },
+  "mysticvortex": {
+    "name": "Mystic Vortex",
+    "url": "https://static.dotgg.gg/riftbound/cards/VEN-160.webp",
+    "orientation": "landscape"
+  },
+  "flurryofblades": {
+    "name": "Flurry of Blades",
+    "url": "https://static.dotgg.gg/riftbound/cards/OGN-133.webp",
+    "orientation": "portrait"
   }
 }

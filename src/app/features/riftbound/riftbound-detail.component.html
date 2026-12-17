@@ -78,6 +78,7 @@
       @case ('decklist') {
         @if (current.decklist; as list) {
           <app-riftbound-decklist
+            [slug]="current.slug"
             [champion]="current.champion"
             [decklist]="list"
             [decklistUrl]="current.decklistUrl"

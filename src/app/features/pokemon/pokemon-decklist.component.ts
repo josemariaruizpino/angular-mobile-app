@@ -1,8 +1,28 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
 import { PokemonCardEntry, PokemonDecklist } from '../../core/models/pokemon.model';
 import { PokemonCardImagesService } from '../../core/services/pokemon-card-images.service';
-import { DeckViewComponent, DeckViewGroup } from '../../shared/components/deck-view/deck-view.component';
+import { DeckVersionOption, DeckViewComponent, DeckViewGroup } from '../../shared/components/deck-view/deck-view.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+
+interface PokemonDeckVariant {
+  source: string;
+  sourceUrl: string;
+  event: string;
+  decklist: PokemonDecklist;
+}
+
+type PokemonVariantsMap = Record<string, PokemonDeckVariant[]>;
+
+let variantsCachePromise: Promise<PokemonVariantsMap> | null = null;
+
+function loadPokemonVariants(): Promise<PokemonVariantsMap> {
+  if (!variantsCachePromise) {
+    variantsCachePromise = import('../../core/data/pokemon-decklist-variants.json')
+      .then((m) => (m.default ?? m) as unknown as PokemonVariantsMap)
+      .catch(() => ({}));
+  }
+  return variantsCachePromise;
+}
 
 @Component({
   selector: 'app-pokemon-decklist',
@@ -13,13 +33,16 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
       [heading]="'riftbound.decklistTitle' | t:{ name: deckTitle() }"
       [groups]="groups()"
       [copyText]="copyText()"
-      [sourceUrl]="decklistUrl()"
-      [sourceName]="decklistSource() || 'Limitless TCG'"
-      [event]="eventBadge()"
+      [sourceUrl]="activeVersion().sourceUrl"
+      [sourceName]="activeVersion().source || 'Limitless TCG'"
+      [event]="activeVersion().event"
+      [versionOptions]="versionOptions()"
+      [selectedVersionIndex]="selectedVersionIndex()"
+      (selectVersion)="onSelectVersion($event)"
       copyKey="common.copyPtcgl"
       copiedKey="common.ptcglCopied"
     >
-      Total ({{ totalCount() }}) · Pokémon ({{ sumCards(decklist().pokemon) }}) · {{ 'pokemon.groupTrainers' | t }} ({{ sumCards(decklist().trainers) }}) · {{ 'pokemon.groupEnergy' | t }} ({{ sumCards(decklist().energy) }})
+      Total ({{ totalCount() }}) · Pokémon ({{ sumCards(activeDecklist().pokemon) }}) · {{ 'pokemon.groupTrainers' | t }} ({{ sumCards(activeDecklist().trainers) }}) · {{ 'pokemon.groupEnergy' | t }} ({{ sumCards(activeDecklist().energy) }})
     </app-deck-view>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -27,28 +50,78 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 export class PokemonDecklistComponent {
   private readonly cardImages = inject(PokemonCardImagesService);
 
+  readonly slug = input.required<string>();
   readonly deckTitle = input.required<string>();
   readonly decklist = input.required<PokemonDecklist>();
   readonly decklistUrl = input<string | undefined>(undefined);
   readonly decklistSource = input<string | undefined>(undefined);
   readonly eventBadge = input<string | undefined>(undefined);
 
-  readonly totalCount = computed(() => {
-    const dl = this.decklist();
-    return this.sumCards(dl.pokemon) + this.sumCards(dl.trainers) + this.sumCards(dl.energy);
+  private readonly extraVariants = signal<readonly PokemonDeckVariant[]>([]);
+
+  readonly selectedVersionIndex = linkedSignal<string, number>({
+    source: this.slug,
+    computation: () => 0
   });
+
+  constructor() {
+    effect(() => {
+      const currentSlug = this.slug();
+      this.extraVariants.set([]);
+      void loadPokemonVariants().then((all) => {
+        if (this.slug() === currentSlug) {
+          this.extraVariants.set(all[currentSlug] ?? []);
+        }
+      });
+    });
+  }
+
+  readonly allVersions = computed<readonly PokemonDeckVariant[]>(() => [
+    {
+      source: this.decklistSource() || 'Limitless TCG',
+      sourceUrl: this.decklistUrl() || '',
+      event: this.eventBadge() || 'Limitless Standard',
+      decklist: this.decklist()
+    },
+    ...this.extraVariants()
+  ]);
+
+  readonly activeVersion = computed<PokemonDeckVariant>(
+    () => this.allVersions()[this.selectedVersionIndex()] ?? this.allVersions()[0]
+  );
+
+  readonly activeDecklist = computed<PokemonDecklist>(() => this.activeVersion().decklist);
+
+  readonly versionOptions = computed<readonly DeckVersionOption[]>(() =>
+    this.allVersions().map((v, index) => ({
+      event: v.event,
+      mainCount: this.countTotal(v.decklist),
+      sideCount: 0,
+      isPrimary: index === 0
+    }))
+  );
+
+  readonly totalCount = computed(() => this.countTotal(this.activeDecklist()));
 
   private readonly setTag = (card: PokemonCardEntry) =>
     card.setCode ? `${card.setCode} ${card.cardNumber}` : undefined;
 
   readonly groups = computed<DeckViewGroup[]>(() => {
-    const dl = this.decklist();
+    const dl = this.activeDecklist();
     return [
       this.group('pokemon', { title: 'Pokémon' }, dl.pokemon, this.setTag),
       this.group('trainers', { titleKey: 'pokemon.groupTrainers' }, dl.trainers, this.setTag),
       this.group('energy', { titleKey: 'pokemon.groupEnergy' }, dl.energy, this.setTag)
     ].filter((group) => group.entries.length > 0);
   });
+
+  onSelectVersion(index: number): void {
+    this.selectedVersionIndex.set(index);
+  }
+
+  private countTotal(dl: PokemonDecklist): number {
+    return this.sumCards(dl.pokemon) + this.sumCards(dl.trainers) + this.sumCards(dl.energy);
+  }
 
   private group(
     id: string,
@@ -70,11 +143,11 @@ export class PokemonDecklistComponent {
   }
 
   readonly copyText = computed(() => {
-    const dl = this.decklist();
+    const dl = this.activeDecklist();
     const fmt = (c: PokemonCardEntry) =>
       c.setCode && c.cardNumber ? `${c.quantity} ${c.name} ${c.setCode} ${c.cardNumber}` : `${c.quantity} ${c.name}`;
 
-    const text = [
+    return [
       `Pokémon: ${this.sumCards(dl.pokemon)}`,
       ...dl.pokemon.map(fmt),
       '',
@@ -84,7 +157,6 @@ export class PokemonDecklistComponent {
       `Energy: ${this.sumCards(dl.energy)}`,
       ...dl.energy.map(fmt)
     ].join('\n');
-    return text;
   });
 
   sumCards(cards: PokemonCardEntry[]): number {

@@ -2,12 +2,63 @@
   <header class="decklist__header">
     <div>
       <h2 class="decklist__title">{{ 'riftbound.decklistTitle' | t:{ name: champion() } }}</h2>
-      <p class="decklist__summary">Main Deck: {{ mainDeckCount() }} · Sideboard: {{ sumCards(decklist().sideboard) }}</p>
+      <p class="decklist__summary">Main Deck: {{ mainDeckCount() }} · Sideboard: {{ sumCards(activeDecklist().sideboard) }}</p>
     </div>
-    @if (decklistEvent(); as event) {
-      <app-deck-event [event]="event" />
+    @if (activeVersion().event || parsedVersions().length > 1) {
+      <div class="decklist__header-meta">
+        @if (activeVersion().event; as event) {
+          <app-deck-event [event]="event" />
+        }
+        @if (parsedVersions().length > 1) {
+          <button
+            type="button"
+            class="versions-toggle"
+            [attr.aria-expanded]="showVersions()"
+            (click)="toggleVersions()"
+          >
+            <app-icon name="layers" [size]="16" />
+            <span>{{ (showVersions() ? 'magic.hideVersions' : 'magic.exploreVersions') | t }}</span>
+            <span class="versions-toggle__count tabular-nums">{{ parsedVersions().length }}</span>
+          </button>
+        }
+      </div>
     }
   </header>
+
+  @if (showVersions() && parsedVersions().length > 1) {
+    <div class="versions-row" role="listbox" [attr.aria-label]="'magic.versionsAria' | t">
+      @for (ver of parsedVersions(); track ver.index) {
+        @let isSelected = selectedVersionIndex() === ver.index;
+        <button
+          type="button"
+          class="version-card"
+          [class.version-card--active]="isSelected"
+          role="option"
+          [attr.aria-selected]="isSelected"
+          (click)="onSelectVersion(ver.index)"
+        >
+          <span class="version-card__top">
+            @if (ver.result) {
+              <span class="version-card__result">{{ ver.result }}</span>
+            }
+            @if (ver.isPrimary) {
+              <span class="version-card__badge">{{ 'magic.primaryVersion' | t }}</span>
+            }
+            @if (isSelected) {
+              <span class="version-card__check" aria-hidden="true">
+                <app-icon name="check" [size]="14" />
+              </span>
+            }
+          </span>
+          <span class="version-card__name">{{ ver.name }}</span>
+          <span class="version-card__footer">
+            <span class="version-card__meta">{{ ver.meta }}</span>
+            <span class="version-card__counts tabular-nums">{{ ver.mainCount }}+{{ ver.sideCount }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  }
 
   <div class="decklist__views" role="group">
     <button type="button" class="decklist__view" [attr.aria-pressed]="viewMode() === 'list'" (click)="setViewMode('list')">
@@ -29,10 +80,10 @@
       <app-icon name="layers" [size]="16" />
       {{ (compareMode() ? 'riftbound.compareActive' : 'riftbound.compareCollection') | t }}
     </button>
-    @if (decklistUrl(); as url) {
+    @if (activeVersion().sourceUrl; as url) {
       <a class="decklist__action" [href]="url" target="_blank" rel="noopener noreferrer">
         <app-icon name="external-link" [size]="16" />
-        {{ decklistSource() || 'Riftwatch' }}
+        {{ activeVersion().source || 'Riftwatch' }}
       </a>
     }
   </div>
