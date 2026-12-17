@@ -1,18 +1,29 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import MAGIC_CATALOG_RAW from '../../core/data/magic-catalog.json';
 import RIFTBOUND_CATALOG_RAW from '../../core/data/riftbound-catalog.json';
+import { TranslationKey } from '../../core/data/translations';
 import {
-  OwnershipFilter,
-  RiftboundCatalogCard
+  CollectionCatalogCard,
+  CollectionGameId,
+  OwnershipFilter
 } from '../../core/models/collection.model';
 import { AuthService } from '../../core/services/auth.service';
 import { CollectionService } from '../../core/services/collection.service';
-import { TranslationKey } from '../../core/data/translations';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
-const RIFTBOUND_CATALOG = RIFTBOUND_CATALOG_RAW as unknown as readonly RiftboundCatalogCard[];
+const RIFTBOUND_CATALOG = RIFTBOUND_CATALOG_RAW as unknown as readonly CollectionCatalogCard[];
+const MAGIC_CATALOG = MAGIC_CATALOG_RAW as unknown as readonly CollectionCatalogCard[];
 const PAGE_SIZE = 48;
+
+const MTG_COLOR_MAP: Record<string, string> = {
+  W: 'White',
+  U: 'Blue',
+  B: 'Black',
+  R: 'Red',
+  G: 'Green'
+};
 
 export interface SetSummary {
   readonly name: string;
@@ -31,9 +42,27 @@ export interface SetSummary {
 export class CollectionComponent {
   readonly collectionService = inject(CollectionService);
   readonly authService = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
 
-  readonly catalog = RIFTBOUND_CATALOG;
-  readonly domains = ['all', 'Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order'] as const;
+  private scryfallTimer: ReturnType<typeof setTimeout> | null = null;
+  private scryfallAbort: AbortController | null = null;
+
+  constructor() {
+    const initialGame = this.route.snapshot.queryParamMap.get('game');
+    if (initialGame === 'magic' || initialGame === 'riftbound') {
+      this.activeGame.set(initialGame);
+    }
+    this.destroyRef.onDestroy(() => this.cancelPendingScryfall());
+  }
+
+  readonly activeGame = signal<CollectionGameId>('riftbound');
+
+  readonly gameTabs: readonly { id: CollectionGameId; label: string; icon: string }[] = [
+    { id: 'riftbound', label: 'Riftbound', icon: 'images/games/riftbound-icon.png' },
+    { id: 'magic', label: 'Magic: The Gathering', icon: 'images/games/magic-icon.png' }
+  ];
+
   readonly ownershipFilters: readonly { id: OwnershipFilter; labelKey: TranslationKey }[] = [
     { id: 'all', labelKey: 'collection.filter.all' },
     { id: 'owned', labelKey: 'collection.filter.owned' },
@@ -48,25 +77,65 @@ export class CollectionComponent {
   readonly ownershipFilter = signal<OwnershipFilter>('all');
   readonly searchQuery = signal<string>('');
   readonly visibleLimit = signal<number>(PAGE_SIZE);
-  readonly previewCard = signal<RiftboundCatalogCard | null>(null);
+  readonly previewCard = signal<CollectionCatalogCard | null>(null);
+
+  /** Resultados de búsqueda en vivo en Scryfall (todas las ediciones de Magic) */
+  readonly scryfallResults = signal<CollectionCatalogCard[]>([]);
+  readonly scryfallNextPage = signal<string | null>(null);
+  readonly scryfallLoading = signal<boolean>(false);
+  readonly scryfallError = signal<boolean>(false);
+
+  readonly domains = computed<readonly string[]>(() =>
+    this.activeGame() === 'magic'
+      ? ['all', 'White', 'Blue', 'Black', 'Red', 'Green', 'Colorless']
+      : ['all', 'Fury', 'Calm', 'Mind', 'Body', 'Chaos', 'Order']
+  );
+
+  /** Catálogo activo (incluye cartas extra guardadas desde Scryfall para Magic) */
+  readonly activeCatalog = computed<readonly CollectionCatalogCard[]>(() => {
+    const game = this.activeGame();
+    const base = game === 'magic' ? MAGIC_CATALOG : RIFTBOUND_CATALOG;
+    const custom = this.collectionService.getCustomCards(game);
+    const live = game === 'magic' ? this.scryfallResults() : [];
+
+    if (custom.length === 0 && live.length === 0) {
+      return base;
+    }
+
+    const seen = new Set<string>(base.map((c) => c.id));
+    const extras: CollectionCatalogCard[] = [];
+    for (const c of [...custom, ...live]) {
+      if (!seen.has(c.id)) {
+        seen.add(c.id);
+        extras.push(c);
+      }
+    }
+    return [...extras, ...base];
+  });
+
+  readonly activeCardsMap = computed(() => this.collectionService.getCardsMap(this.activeGame()));
+  readonly activeSyncState = computed(() => this.collectionService.getSyncState(this.activeGame()));
+  readonly activeUniqueOwned = computed(() => this.collectionService.getUniqueOwnedCount(this.activeGame()));
+  readonly activeTotalCopies = computed(() => this.collectionService.getTotalCopiesCount(this.activeGame()));
+  readonly activeTotalFoils = computed(() => this.collectionService.getTotalFoilCount(this.activeGame()));
 
   readonly rarities = computed<string[]>(() => {
     const set = new Set<string>();
-    for (const c of this.catalog) set.add(c.rarity);
+    for (const c of this.activeCatalog()) set.add(c.rarity);
     return Array.from(set).sort();
   });
 
   readonly cardTypes = computed<string[]>(() => {
     const set = new Set<string>();
-    for (const c of this.catalog) set.add(c.type);
+    for (const c of this.activeCatalog()) set.add(c.type);
     return Array.from(set).sort();
   });
 
   readonly setSummaries = computed<SetSummary[]>(() => {
-    const ownedMap = this.collectionService.cards();
+    const ownedMap = this.activeCardsMap();
     const bySet = new Map<string, { total: number; owned: number }>();
 
-    for (const card of this.catalog) {
+    for (const card of this.activeCatalog()) {
       const current = bySet.get(card.set) ?? { total: 0, owned: 0 };
       current.total += 1;
       if (ownedMap[card.id]) {
@@ -77,17 +146,17 @@ export class CollectionComponent {
 
     return Array.from(bySet.entries())
       .map(([name, stats]) => ({ name, ...stats }))
-      .sort((a, b) => b.total - a.total);
+      .sort((a, b) => b.owned - a.owned || b.total - a.total)
+      .slice(0, 24);
   });
 
-  /** Progreso de completado del set seleccionado (o colección completa) */
   readonly activeScopeStats = computed(() => {
-    const ownedMap = this.collectionService.cards();
+    const ownedMap = this.activeCardsMap();
     const setFilter = this.selectedSet();
     let total = 0;
     let owned = 0;
 
-    for (const card of this.catalog) {
+    for (const card of this.activeCatalog()) {
       if (setFilter !== 'all' && card.set !== setFilter) continue;
       total += 1;
       if (ownedMap[card.id]) owned += 1;
@@ -98,19 +167,23 @@ export class CollectionComponent {
   });
 
   readonly estimatedValueEur = computed(() =>
-    this.collectionService.computeEstimatedValueEur(this.catalog)
+    this.collectionService.computeEstimatedValueEur(this.activeCatalog(), this.activeGame())
   );
 
-  readonly filteredCards = computed<RiftboundCatalogCard[]>(() => {
-    const ownedMap = this.collectionService.cards();
+  readonly filteredCards = computed<CollectionCatalogCard[]>(() => {
+    const ownedMap = this.activeCardsMap();
     const setFilter = this.selectedSet();
     const domainFilter = this.selectedDomain();
     const rarityFilter = this.selectedRarity();
     const typeFilter = this.selectedType();
     const ownFilter = this.ownershipFilter();
     const query = this.searchQuery().trim().toLowerCase();
+    const liveIds =
+      this.activeGame() === 'magic' && query.length >= 2
+        ? new Set(this.scryfallResults().map((c) => c.id))
+        : null;
 
-    return this.catalog.filter((card) => {
+    return this.activeCatalog().filter((card) => {
       if (setFilter !== 'all' && card.set !== setFilter) return false;
       if (domainFilter !== 'all' && !card.domains.includes(domainFilter)) return false;
       if (rarityFilter !== 'all' && card.rarity !== rarityFilter) return false;
@@ -122,7 +195,7 @@ export class CollectionComponent {
       if (ownFilter === 'missing' && totalOwned > 0) return false;
       if (ownFilter === 'foil' && (!own || own.foil === 0)) return false;
 
-      if (query) {
+      if (query && !(liveIds && liveIds.has(card.id))) {
         const matches =
           card.name.toLowerCase().includes(query) ||
           card.id.toLowerCase().includes(query) ||
@@ -134,11 +207,38 @@ export class CollectionComponent {
     });
   });
 
-  readonly visibleCards = computed<RiftboundCatalogCard[]>(() =>
+  readonly visibleCards = computed<CollectionCatalogCard[]>(() =>
     this.filteredCards().slice(0, this.visibleLimit())
   );
 
-  readonly hasMore = computed(() => this.filteredCards().length > this.visibleLimit());
+  readonly hasMore = computed(
+    () =>
+      this.filteredCards().length > this.visibleLimit() ||
+      (this.activeGame() === 'magic' && this.scryfallNextPage() !== null)
+  );
+
+  private readonly domainColors: Record<string, string> = {
+    Fury: 'var(--dom-fury)', Red: 'var(--dom-fury)',
+    Calm: 'var(--dom-calm)', Green: 'var(--dom-calm)',
+    Mind: 'var(--dom-mind)', Blue: 'var(--dom-mind)',
+    Body: 'var(--dom-body)', Chaos: 'var(--dom-chaos)', Order: 'var(--dom-order)',
+    White: '#e8e2c8', Black: '#222', Colorless: '#9ca3af'
+  };
+
+  domainColor(domain: string): string {
+    return this.domainColors[domain] ?? 'var(--text-muted)';
+  }
+
+  setActiveGame(game: CollectionGameId): void {
+    if (this.activeGame() === game) return;
+    this.cancelPendingScryfall();
+    this.activeGame.set(game);
+    this.previewCard.set(null);
+    this.scryfallResults.set([]);
+    this.scryfallNextPage.set(null);
+    this.scryfallError.set(false);
+    this.resetFilters();
+  }
 
   setSetFilter(setName: string): void {
     this.selectedSet.set(setName);
@@ -166,25 +266,196 @@ export class CollectionComponent {
   }
 
   onSearch(event: Event): void {
-    this.searchQuery.set((event.target as HTMLInputElement).value);
+    const value = (event.target as HTMLInputElement).value;
+    this.searchQuery.set(value);
+    this.scryfallError.set(false);
     this.visibleLimit.set(PAGE_SIZE);
+
+    if (this.activeGame() === 'magic') {
+      this.cancelPendingScryfall();
+      const trimmed = value.trim();
+      if (trimmed.length < 2) {
+        this.scryfallResults.set([]);
+        this.scryfallNextPage.set(null);
+        return;
+      }
+      if (trimmed.length >= 3) {
+        this.scryfallTimer = setTimeout(() => {
+          void this.searchScryfall();
+        }, 420);
+      }
+    }
   }
 
   loadMore(): void {
-    this.visibleLimit.update((n) => n + PAGE_SIZE);
+    const nextLimit = this.visibleLimit() + PAGE_SIZE;
+    this.visibleLimit.set(nextLimit);
+    if (
+      this.activeGame() === 'magic' &&
+      this.scryfallNextPage() &&
+      nextLimit >= this.filteredCards().length
+    ) {
+      void this.loadMoreScryfall();
+    }
   }
 
   resetFilters(): void {
+    this.cancelPendingScryfall();
     this.selectedSet.set('all');
     this.selectedDomain.set('all');
     this.selectedRarity.set('all');
     this.selectedType.set('all');
     this.ownershipFilter.set('all');
     this.searchQuery.set('');
+    this.scryfallResults.set([]);
+    this.scryfallNextPage.set(null);
+    this.scryfallError.set(false);
     this.visibleLimit.set(PAGE_SIZE);
   }
 
-  openPreview(card: RiftboundCatalogCard): void {
+  onIncrement(card: CollectionCatalogCard, variant: 'normal' | 'foil'): void {
+    const game = this.activeGame();
+    const isCustom = game === 'magic' && !MAGIC_CATALOG.some((c) => c.id === card.id);
+    this.collectionService.increment(card.id, variant, game, isCustom ? card : undefined);
+  }
+
+  onDecrement(card: CollectionCatalogCard, variant: 'normal' | 'foil'): void {
+    this.collectionService.decrement(card.id, variant, this.activeGame());
+  }
+
+  /** Búsqueda en vivo en Scryfall mostrando TODAS las ediciones impresas de cada carta */
+  async searchScryfall(): Promise<void> {
+    const q = this.searchQuery().trim();
+    if (this.activeGame() !== 'magic' || q.length < 2) return;
+
+    this.cancelPendingScryfall();
+    const controller = new AbortController();
+    this.scryfallAbort = controller;
+
+    this.scryfallLoading.set(true);
+    this.scryfallError.set(false);
+    try {
+      const scopedQuery = /\bgame:/i.test(q) ? q : `${q} game:paper`;
+      const url = `https://api.scryfall.com/cards/search?q=${encodeURIComponent(scopedQuery)}&unique=prints&order=released`;
+      await this.fetchScryfallPage(url, controller.signal, false);
+    } finally {
+      if (this.scryfallAbort === controller) {
+        this.scryfallAbort = null;
+        this.scryfallLoading.set(false);
+      }
+    }
+  }
+
+  private async loadMoreScryfall(): Promise<void> {
+    const nextUrl = this.scryfallNextPage();
+    if (!nextUrl || this.scryfallLoading()) return;
+
+    const controller = new AbortController();
+    this.scryfallAbort = controller;
+    this.scryfallLoading.set(true);
+    try {
+      await this.fetchScryfallPage(nextUrl, controller.signal, true);
+    } finally {
+      if (this.scryfallAbort === controller) {
+        this.scryfallAbort = null;
+        this.scryfallLoading.set(false);
+      }
+    }
+  }
+
+  private async fetchScryfallPage(url: string, signal: AbortSignal, append: boolean): Promise<void> {
+    try {
+      const resp = await fetch(url, { signal });
+      if (!resp.ok) {
+        if (!append) {
+          this.scryfallResults.set([]);
+          this.scryfallNextPage.set(null);
+          this.scryfallError.set(true);
+        }
+        return;
+      }
+      const data = (await resp.json()) as {
+        data?: Record<string, unknown>[];
+        has_more?: boolean;
+        next_page?: string;
+      };
+      const parsed = this.parseScryfallCards(data.data ?? []);
+
+      if (append) {
+        const existing = this.scryfallResults();
+        const seen = new Set(existing.map((c) => c.id));
+        this.scryfallResults.set([...existing, ...parsed.filter((c) => !seen.has(c.id))]);
+      } else {
+        this.scryfallResults.set(parsed);
+      }
+      this.scryfallNextPage.set(data.has_more && data.next_page ? data.next_page : null);
+      if (!append && parsed.length === 0) {
+        this.scryfallError.set(true);
+      }
+    } catch (err) {
+      if ((err as { name?: string })?.name === 'AbortError') return;
+      if (!append) {
+        this.scryfallError.set(true);
+      }
+    }
+  }
+
+  private parseScryfallCards(items: Record<string, unknown>[]): CollectionCatalogCard[] {
+    const parsed: CollectionCatalogCard[] = [];
+    for (const raw of items) {
+      const setCode = String(raw['set'] ?? 'MTG').toUpperCase();
+      const num = String(raw['collector_number'] ?? '');
+      const id = num ? `${setCode}-${num}` : String(raw['id'] ?? '').slice(0, 12);
+      const name = String(raw['name'] ?? '');
+      const set = String(raw['set_name'] ?? setCode);
+      const typeLine = String(raw['type_line'] ?? '');
+      const rarityRaw = String(raw['rarity'] ?? 'common');
+      const rarity = rarityRaw.charAt(0).toUpperCase() + rarityRaw.slice(1);
+
+      const imageUris = raw['image_uris'] as Record<string, string> | undefined;
+      const faces = raw['card_faces'] as Array<{ image_uris?: Record<string, string>; colors?: string[] }> | undefined;
+      const image = imageUris?.['normal'] ?? faces?.[0]?.image_uris?.['normal'] ?? '';
+      if (!id || !name || !image) continue;
+
+      const rawColors = (raw['colors'] as string[] | undefined) ?? faces?.[0]?.colors ?? [];
+      const domains = rawColors.map((c) => MTG_COLOR_MAP[c]).filter(Boolean);
+      const prices = (raw['prices'] as Record<string, string | null> | undefined) ?? {};
+      const priceEur = Number(prices['eur'] ?? prices['usd'] ?? 0) || undefined;
+      const foilPriceEur = Number(prices['eur_foil'] ?? prices['usd_foil'] ?? 0) || undefined;
+      const purchaseUris = (raw['purchase_uris'] as Record<string, string> | undefined) ?? {};
+      const finishes = raw['finishes'] as string[] | undefined;
+      const hasFoil = finishes ? finishes.includes('foil') || finishes.includes('etched') : true;
+
+      parsed.push({
+        id,
+        name,
+        set,
+        setCode,
+        domains: domains.length > 0 ? domains : ['Colorless'],
+        type: this.extractPrimaryType(typeLine),
+        rarity,
+        image,
+        priceEur,
+        foilPriceEur,
+        cmUrl: purchaseUris['cardmarket'],
+        hasFoil
+      });
+    }
+    return parsed;
+  }
+
+  private cancelPendingScryfall(): void {
+    if (this.scryfallTimer !== null) {
+      clearTimeout(this.scryfallTimer);
+      this.scryfallTimer = null;
+    }
+    if (this.scryfallAbort) {
+      this.scryfallAbort.abort();
+      this.scryfallAbort = null;
+    }
+  }
+
+  openPreview(card: CollectionCatalogCard): void {
     this.previewCard.set(card);
   }
 
@@ -193,13 +464,26 @@ export class CollectionComponent {
   }
 
   onExportCsv(): void {
-    const csv = this.collectionService.exportCsv(this.catalog);
+    const game = this.activeGame();
+    const csv = this.collectionService.exportCsv(this.activeCatalog(), game);
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'riftbound-collection.csv';
+    a.download = `${game}-collection.csv`;
     a.click();
     URL.revokeObjectURL(url);
+  }
+
+  private extractPrimaryType(typeLine: string): string {
+    const tl = typeLine.toLowerCase();
+    if (tl.includes('land') && !tl.includes('creature')) return 'Land';
+    if (tl.includes('creature')) return 'Creature';
+    if (tl.includes('planeswalker')) return 'Planeswalker';
+    if (tl.includes('instant')) return 'Instant';
+    if (tl.includes('sorcery')) return 'Sorcery';
+    if (tl.includes('artifact')) return 'Artifact';
+    if (tl.includes('enchantment')) return 'Enchantment';
+    return 'Card';
   }
 }

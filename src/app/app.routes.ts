@@ -64,7 +64,7 @@ export const routes: Routes = [
   },
   {
     path: 'collection',
-    title: 'Mi Colección • Riftbound',
+    title: 'Mi Colección • TCG WORLD',
     canActivate: [requireSelectedGamesGuard],
     loadComponent: () =>
       import('./features/collection/collection.component').then((m) => m.CollectionComponent)
