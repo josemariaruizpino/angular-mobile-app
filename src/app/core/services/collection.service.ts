@@ -190,6 +190,52 @@ export class CollectionService {
     this.persistCurrent(game, nextGameMap);
   }
 
+  /** Importación en bloque (CSV ManaBox / Moxfield / etc.) con una sola escritura a caché/Firestore. */
+  importEntries(
+    game: CollectionGameId,
+    entries: Record<string, CardOwnership>,
+    customCards: readonly CollectionCatalogCard[] = [],
+    mode: 'merge' | 'replace' = 'merge'
+  ): { uniqueCards: number; totalCopies: number } {
+    if (customCards.length > 0) {
+      const currentCustomAll = this._customCardsByGame();
+      const nextCustomGame: Record<string, CollectionCatalogCard> =
+        mode === 'replace' ? {} : { ...currentCustomAll[game] };
+      for (const card of customCards) {
+        nextCustomGame[card.id] = card;
+      }
+      this._customCardsByGame.set({ ...currentCustomAll, [game]: nextCustomGame });
+      const uid = this.activeUid;
+      if (uid) {
+        this.writeCustomToStorage(userCustomKey(game, uid), nextCustomGame);
+      } else {
+        this.writeCustomToStorage(guestCustomKey(game), nextCustomGame);
+      }
+    }
+
+    const allGames = this._cardsByGame();
+    const nextGameMap: GameCollectionMap = mode === 'replace' ? {} : { ...allGames[game] };
+    let uniqueCards = 0;
+    let totalCopies = 0;
+
+    for (const [cardId, own] of Object.entries(entries)) {
+      const addNormal = Math.max(0, Math.floor(own.normal));
+      const addFoil = Math.max(0, Math.floor(own.foil));
+      if (addNormal === 0 && addFoil === 0) continue;
+
+      const prev = nextGameMap[cardId] ?? { normal: 0, foil: 0 };
+      const normal = Math.min(MAX_COPIES_PER_VARIANT, prev.normal + addNormal);
+      const foil = Math.min(MAX_COPIES_PER_VARIANT, prev.foil + addFoil);
+      nextGameMap[cardId] = { normal, foil };
+      uniqueCards += 1;
+      totalCopies += addNormal + addFoil;
+    }
+
+    this._cardsByGame.set({ ...allGames, [game]: nextGameMap });
+    this.persistCurrent(game, nextGameMap);
+    return { uniqueCards, totalCopies };
+  }
+
   increment(
     cardId: string,
     variant: 'normal' | 'foil' = 'normal',

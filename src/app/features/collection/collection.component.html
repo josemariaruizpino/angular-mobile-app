@@ -6,17 +6,31 @@
         <h1 class="section-title">{{ 'collection.title' | t }}</h1>
       </div>
 
-      @if (activeUniqueOwned() > 0) {
-        <button
-          type="button"
-          class="export-btn touch-target"
-          (click)="onExportCsv()"
-          [title]="'collection.exportCsv' | t"
-        >
-          <app-icon name="download" [size]="16" />
-          <span>CSV</span>
-        </button>
-      }
+      <div class="header-actions-group">
+        @if (activeGame() === 'magic') {
+          <button
+            type="button"
+            class="export-btn touch-target"
+            (click)="openImportModal()"
+            [title]="'collection.importCsv' | t"
+          >
+            <app-icon name="upload" [size]="16" />
+            <span>{{ 'collection.importBtn' | t }}</span>
+          </button>
+        }
+
+        @if (activeUniqueOwned() > 0) {
+          <button
+            type="button"
+            class="export-btn touch-target"
+            (click)="onExportCsv()"
+            [title]="'collection.exportCsv' | t"
+          >
+            <app-icon name="download" [size]="16" />
+            <span>Exportar</span>
+          </button>
+        }
+      </div>
     </div>
     <p class="section-description">
       {{ (activeGame() === 'magic' ? 'collection.descMagic' : 'collection.desc') | t }}
@@ -410,6 +424,58 @@
             </div>
           }
         </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal de importación CSV (ManaBox, Moxfield, Archidekt, etc.) -->
+@if (importModalOpen()) {
+  <div class="modal-backdrop" (click)="closeImportModal()" role="dialog" aria-modal="true" [attr.aria-label]="'collection.importTitle' | t">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close touch-target" [disabled]="importing()" (click)="closeImportModal()" [attr.aria-label]="'common.closePreview' | t">
+        <app-icon name="close" [size]="20" />
+      </button>
+
+      <div class="modal-details">
+        <span class="modal-set">Magic: The Gathering · CSV</span>
+        <h2 class="modal-title">{{ 'collection.importTitle' | t }}</h2>
+        <p class="empty-text">{{ 'collection.importDesc' | t }}</p>
+
+        <div class="ownership-tabs" style="grid-template-columns:1fr 1fr;margin-bottom:.8rem" role="radiogroup">
+          <button
+            type="button"
+            class="own-tab"
+            [class.active]="importMode() === 'merge'"
+            [disabled]="importing()"
+            (click)="setImportMode('merge')"
+          >
+            {{ 'collection.importMerge' | t }}
+          </button>
+          <button
+            type="button"
+            class="own-tab"
+            [class.active]="importMode() === 'replace'"
+            [disabled]="importing()"
+            (click)="setImportMode('replace')"
+          >
+            {{ 'collection.importReplace' | t }}
+          </button>
+        </div>
+
+        @if (importError()) {
+          <p style="font-size:.84rem;font-weight:700;color:var(--mark-unfavorable,#c93b3b);margin:0 0 .6rem" role="alert">{{ importError() }}</p>
+        }
+
+        @if (importing()) {
+          <p class="progress-pct" style="font-size:.84rem;font-weight:700;margin:0" role="status">{{ importProgress() }}</p>
+        } @else {
+          <label class="reset-cta touch-target" style="width:100%">
+            <app-icon name="upload" [size]="16" />
+            <span>{{ 'collection.importSelectFile' | t }}</span>
+            <input type="file" accept=".csv,.txt,text/csv" hidden (change)="onImportCsvFile($event)" />
+          </label>
+        }
       </div>
     </div>
   </div>
