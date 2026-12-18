@@ -18,7 +18,7 @@ import { IconComponent } from '../icon/icon.component';
         <span class="toast-icon">
           <app-icon [name]="toast.tone === 'info' ? 'info' : 'alert'" [size]="20" />
         </span>
-        <span class="toast-text">{{ toast.messageKey | t }}</span>
+        <span class="toast-text">{{ toast.messageKey | t:toast.params }}</span>
         <button
           type="button"
           class="toast-close"

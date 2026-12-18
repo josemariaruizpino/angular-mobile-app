@@ -7,6 +7,7 @@ export interface ToastMessage {
   readonly id: number;
   readonly messageKey: TranslationKey;
   readonly tone: ToastTone;
+  readonly params?: Record<string, string | number>;
 }
 
 @Injectable({
@@ -19,14 +20,19 @@ export class ToastService {
 
   readonly current = this._current.asReadonly();
 
-  show(messageKey: TranslationKey, tone: ToastTone = 'warning', durationMs = 5000): void {
+  show(
+    messageKey: TranslationKey,
+    tone: ToastTone = 'warning',
+    durationMs = 5000,
+    params?: Record<string, string | number>
+  ): void {
     if (this.timer) {
       clearTimeout(this.timer);
       this.timer = null;
     }
 
     const id = this.nextId++;
-    this._current.set({ id, messageKey, tone });
+    this._current.set({ id, messageKey, tone, params });
 
     this.timer = setTimeout(() => {
       if (this._current()?.id === id) {

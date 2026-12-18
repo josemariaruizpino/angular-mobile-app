@@ -9,7 +9,10 @@ import {
   OwnershipFilter
 } from '../../core/models/collection.model';
 import { AuthService } from '../../core/services/auth.service';
-import { CollectionService } from '../../core/services/collection.service';
+import { CollectionService, normalizeRiftboundCardName } from '../../core/services/collection.service';
+import { LanguageService } from '../../core/services/language.service';
+import { ToastService } from '../../core/services/toast.service';
+import { ParsedMagicImportRow, parseMagicCollectionCsv } from '../../core/utils/magic-csv-import';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
@@ -42,6 +45,8 @@ export interface SetSummary {
 export class CollectionComponent {
   readonly collectionService = inject(CollectionService);
   readonly authService = inject(AuthService);
+  private readonly toastService = inject(ToastService);
+  private readonly langService = inject(LanguageService);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -84,6 +89,13 @@ export class CollectionComponent {
   readonly scryfallNextPage = signal<string | null>(null);
   readonly scryfallLoading = signal<boolean>(false);
   readonly scryfallError = signal<boolean>(false);
+
+  /** Estado del modal de importación CSV (ManaBox, Moxfield, Archidekt, etc.) */
+  readonly importModalOpen = signal<boolean>(false);
+  readonly importMode = signal<'merge' | 'replace'>('merge');
+  readonly importing = signal<boolean>(false);
+  readonly importProgress = signal<string>('');
+  readonly importError = signal<string>('');
 
   readonly domains = computed<readonly string[]>(() =>
     this.activeGame() === 'magic'
@@ -461,6 +473,161 @@ export class CollectionComponent {
 
   closePreview(): void {
     this.previewCard.set(null);
+  }
+
+  openImportModal(): void {
+    this.importError.set('');
+    this.importProgress.set('');
+    this.importModalOpen.set(true);
+  }
+
+  closeImportModal(): void {
+    if (this.importing()) return;
+    this.importModalOpen.set(false);
+  }
+
+  setImportMode(mode: 'merge' | 'replace'): void {
+    this.importMode.set(mode);
+  }
+
+  async onImportCsvFile(event: Event): Promise<void> {
+    const inputEl = event.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
+    if (!file) return;
+
+    this.importing.set(true);
+    this.importError.set('');
+    this.importProgress.set(this.langService.translate('collection.importParsing'));
+
+    try {
+      const rawText = await file.text();
+      const parsed = parseMagicCollectionCsv(rawText);
+      if (parsed.rows.length === 0) {
+        this.importError.set(this.langService.translate('collection.importEmptyError'));
+        return;
+      }
+
+      const catalogById = new Map<string, CollectionCatalogCard>();
+      const catalogByName = new Map<string, CollectionCatalogCard>();
+      for (const c of [...MAGIC_CATALOG, ...this.collectionService.getCustomCards('magic')]) {
+        catalogById.set(c.id.toUpperCase(), c);
+        const nk = normalizeRiftboundCardName(c.name);
+        if (!catalogByName.has(nk)) catalogByName.set(nk, c);
+      }
+
+      const entries: Record<string, { normal: number; foil: number }> = {};
+      const customCards: CollectionCatalogCard[] = [];
+      const toResolve: ParsedMagicImportRow[] = [];
+
+      const addEntry = (cardId: string, normal: number, foil: number) => {
+        const prev = entries[cardId] ?? { normal: 0, foil: 0 };
+        entries[cardId] = { normal: prev.normal + normal, foil: prev.foil + foil };
+      };
+
+      for (const row of parsed.rows) {
+        const direct = row.id ? catalogById.get(row.id.toUpperCase()) : undefined;
+        if (direct) {
+          addEntry(direct.id, row.normal, row.foil);
+          continue;
+        }
+        if (!row.setCode && !row.scryfallId) {
+          const byName = catalogByName.get(normalizeRiftboundCardName(row.name));
+          if (byName) {
+            addEntry(byName.id, row.normal, row.foil);
+            continue;
+          }
+        }
+        toResolve.push(row);
+      }
+
+      // Resolver ediciones faltantes en Scryfall en lotes de 75 cartas
+      for (let i = 0; i < toResolve.length; i += 75) {
+        const batch = toResolve.slice(i, i + 75);
+        this.importProgress.set(
+          this.langService.translate('collection.importResolving', {
+            done: Math.min(i + batch.length, toResolve.length),
+            total: toResolve.length
+          })
+        );
+
+        const identifiers = batch.map((r) => {
+          if (r.scryfallId) return { id: r.scryfallId };
+          if (r.setCode && r.collectorNumber) {
+            return { set: r.setCode.toLowerCase(), collector_number: r.collectorNumber };
+          }
+          return { name: r.name };
+        });
+
+        try {
+          const resp = await fetch('https://api.scryfall.com/cards/collection', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ identifiers })
+          });
+
+          const resolvedById = new Map<string, CollectionCatalogCard>();
+          const resolvedByScry = new Map<string, CollectionCatalogCard>();
+          const resolvedByName = new Map<string, CollectionCatalogCard>();
+
+          if (resp.ok) {
+            const payload = (await resp.json()) as { data?: Record<string, unknown>[] };
+            const rawItems = payload.data ?? [];
+            const cards = this.parseScryfallCards(rawItems);
+            rawItems.forEach((raw, idx) => {
+              const card = cards[idx];
+              if (!card) return;
+              resolvedById.set(card.id.toUpperCase(), card);
+              const sid = String(raw['id'] ?? '').toLowerCase();
+              if (sid) resolvedByScry.set(sid, card);
+              const nk = normalizeRiftboundCardName(card.name);
+              if (!resolvedByName.has(nk)) resolvedByName.set(nk, card);
+            });
+          }
+
+          for (const row of batch) {
+            const match =
+              (row.scryfallId ? resolvedByScry.get(row.scryfallId.toLowerCase()) : undefined) ??
+              (row.id ? resolvedById.get(row.id.toUpperCase()) : undefined) ??
+              resolvedByName.get(normalizeRiftboundCardName(row.name)) ??
+              catalogByName.get(normalizeRiftboundCardName(row.name));
+
+            if (match) {
+              if (!catalogById.has(match.id.toUpperCase())) {
+                customCards.push(match);
+                catalogById.set(match.id.toUpperCase(), match);
+              }
+              addEntry(match.id, row.normal, row.foil);
+            }
+          }
+        } catch {
+          // Si falla un lote de red, intentamos emparejar con el catálogo local por nombre
+          for (const row of batch) {
+            const fallback = catalogByName.get(normalizeRiftboundCardName(row.name));
+            if (fallback) {
+              addEntry(fallback.id, row.normal, row.foil);
+            }
+          }
+        }
+      }
+
+      const result = this.collectionService.importEntries('magic', entries, customCards, this.importMode());
+      if (result.uniqueCards === 0) {
+        this.importError.set(this.langService.translate('collection.importEmptyError'));
+        return;
+      }
+
+      this.importModalOpen.set(false);
+      this.toastService.show('collection.importSuccess', 'info', 4500, {
+        unique: result.uniqueCards,
+        copies: result.totalCopies
+      });
+    } catch {
+      this.importError.set(this.langService.translate('collection.importReadError'));
+    } finally {
+      this.importing.set(false);
+      this.importProgress.set('');
+    }
   }
 
   onExportCsv(): void {
