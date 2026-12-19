@@ -33,8 +33,10 @@ export class SelectedGamesService {
     if (ids.length === 0) {
       return GAMES;
     }
-    const idSet = new Set<GameId>(ids);
-    const filtered = GAMES.filter((g) => idSet.has(g.id));
+    // Respeta el orden elegido: el primero es el juego con el que se entra
+    const filtered = ids
+      .map((id) => GAMES.find((g) => g.id === id))
+      .filter((g): g is Game => !!g);
     return filtered.length > 0 ? filtered : GAMES;
   });
 

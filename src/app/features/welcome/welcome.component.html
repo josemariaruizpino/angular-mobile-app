@@ -1,17 +1,19 @@
-<div class="welcome-shell">
+<div class="welcome-shell" [class.is-email]="emailPanelOpen() && !authService.user()">
   <!-- Cuerpo principal centrado -->
   <div class="welcome-body">
     <section class="welcome-card" aria-labelledby="welcome-heading">
       <div class="card-content">
+        @if (emailPanelOpen() && !authService.user()) {
+          <button type="button" class="back-btn" [attr.aria-label]="'auth.backToOptions' | t" [disabled]="authService.isLoading()" (click)="closeEmailPanel()">
+            <app-icon name="arrow-left" [size]="24" />
+          </button>
+        }
         <div class="welcome-hero">
           <h1 id="welcome-heading" class="welcome-brand">
             <app-brand-mark class="welcome-brand__mark" />
             <span class="welcome-brand__name">TCG WORLD</span>
           </h1>
 
-          <div class="welcome-pitch">
-            <p class="welcome-subtitle">{{ 'welcome.collection' | t }}</p>
-          </div>
         </div>
 
 
@@ -57,27 +59,8 @@
         } @else if (emailPanelOpen()) {
           <!-- Panel de inicio de sesión / registro con email y contraseña -->
           <div class="email-auth-panel">
-            <div class="email-mode-tabs" role="tablist" [attr.aria-label]="'welcome.continueWithEmail' | t">
-              <button
-                type="button"
-                role="tab"
-                class="email-mode-tab touch-target"
-                [class.active]="emailMode() === 'login'"
-                [attr.aria-selected]="emailMode() === 'login'"
-                (click)="setEmailMode('login')"
-              >
-                {{ 'auth.tabLogin' | t }}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                class="email-mode-tab touch-target"
-                [class.active]="emailMode() === 'register'"
-                [attr.aria-selected]="emailMode() === 'register'"
-                (click)="setEmailMode('register')"
-              >
-                {{ 'auth.tabRegister' | t }}
-              </button>
+            <div class="email-head">
+              <h2 class="email-title">{{ (emailMode() === 'register' ? 'auth.registerTitle' : 'auth.loginTitle') | t }}</h2>
             </div>
 
             <form class="email-form" [formGroup]="emailForm" (ngSubmit)="onEmailSubmit()" novalidate>
@@ -206,15 +189,12 @@
               </div>
             }
 
-            <button
-              type="button"
-              class="ghost-cta touch-target"
-              [disabled]="authService.isLoading()"
-              (click)="closeEmailPanel()"
-            >
-              <app-icon name="arrow-left" [size]="16" />
-              <span>{{ 'auth.backToOptions' | t }}</span>
-            </button>
+            <p class="switch-mode">
+              {{ (emailMode() === 'register' ? 'auth.haveAccount' : 'auth.noAccount') | t }}
+              <button type="button" class="text-link-btn" (click)="setEmailMode(emailMode() === 'register' ? 'login' : 'register')">
+                {{ (emailMode() === 'register' ? 'auth.tabLogin' : 'auth.tabRegister') | t }}
+              </button>
+            </p>
           </div>
         } @else {
           <!-- Acciones de acceso -->
@@ -248,20 +228,22 @@
               [disabled]="authService.isLoading() || authService.isInitializing()"
               (click)="openEmailPanel('login')"
             >
-              <app-icon name="mail" [size]="19" />
+              <app-icon name="mail" [size]="20" />
               <span>{{ 'welcome.continueWithEmail' | t }}</span>
             </button>
 
-            <!-- Acceso como invitado -->
+            <div class="or-divider" aria-hidden="true"><span>{{ 'welcome.or' | t }}</span></div>
+
+            <!-- Acceso como invitado: opción secundaria -->
             <button
               type="button"
-              class="guest-btn touch-target"
+              class="guest-link touch-target"
               [disabled]="authService.isLoading()"
               (click)="onContinueAsGuest()"
             >
-              <span>{{ 'welcome.continueAsGuest' | t }}</span>
-              <app-icon name="chevron-right" [size]="16" />
+              {{ 'welcome.continueAsGuest' | t }}
             </button>
+            <p class="guest-hint">{{ 'welcome.guestHint' | t }}</p>
           </div>
 
           <!-- Aviso de error de autenticación -->

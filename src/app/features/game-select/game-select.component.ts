@@ -56,6 +56,12 @@ export class GameSelectComponent {
     this.draftIds.set(this.allSelected() ? [] : GAMES.map((game) => game.id));
   }
 
+  /** Paso 2: con 2 o más juegos, se elige con cuál empezar. */
+  protected readonly step = signal<'pick' | 'first'>('pick');
+  protected readonly firstId = signal<GameId | null>(null);
+  protected readonly draftGames = computed(() => GAMES.filter((g) => this.draftIds().includes(g.id)));
+  protected readonly firstGame = computed(() => GAMES.find((g) => g.id === this.firstId()) ?? null);
+
   protected async onContinue(): Promise<void> {
     const ids = this.draftIds();
     if (ids.length === 0) {
@@ -63,6 +69,23 @@ export class GameSelectComponent {
       return;
     }
     this.toastService.dismiss();
+    if (ids.length === 1) {
+      await this.finish(ids);
+      return;
+    }
+    const current = this.selectedGamesService.selectedIds()[0];
+    this.firstId.set(ids.includes(current) ? current : this.draftGames()[0].id);
+    this.step.set('first');
+  }
+
+  protected async onStart(): Promise<void> {
+    const first = this.firstId();
+    if (!first) return;
+    const ordered = [first, ...this.draftGames().map((g) => g.id).filter((id) => id !== first)];
+    await this.finish(ordered);
+  }
+
+  private async finish(ids: GameId[]): Promise<void> {
     this.selectedGamesService.confirmSelection(ids);
     await this.router.navigate([this.selectedGamesService.defaultRoute()], { replaceUrl: true });
   }

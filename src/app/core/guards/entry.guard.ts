@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn, GuardResult, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { NavigationService } from '../services/navigation.service';
 import { PreferencesService } from '../services/preferences.service';
@@ -19,8 +19,9 @@ export const entryRedirectGuard: CanActivateFn = async () => {
 
   await authService.waitForInit();
 
+  // En la web, quien aún no ha entrado ve la home (que le invita a crear su perfil)
   if (!authService.hasEnteredApp()) {
-    return router.createUrlTree(['/welcome']);
+    return router.createUrlTree([isDesktopViewport() ? '/home' : '/welcome']);
   }
 
   if (!selectedGamesService.hasCompletedSelection()) {
@@ -99,4 +100,28 @@ export const onboardingGuard: CanActivateFn = async () => {
   }
 
   return true;
+};
+
+function isDesktopViewport(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+}
+
+/**
+ * Guard de /home: en la web es pública (portada para visitantes);
+ * en móvil se comporta como el resto de rutas internas.
+ */
+export const homeGuard: CanActivateFn = async (route, state) => {
+  const authService = inject(AuthService);
+  const selectedGamesService = inject(SelectedGamesService);
+  const router = inject(Router);
+
+  await authService.waitForInit();
+
+  if (isDesktopViewport()) {
+    if (authService.hasEnteredApp() && !selectedGamesService.hasCompletedSelection()) {
+      return router.createUrlTree(['/games']);
+    }
+    return true;
+  }
+  return (await requireSelectedGamesGuard(route, state)) as GuardResult;
 };

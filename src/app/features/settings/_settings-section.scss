@@ -74,3 +74,9 @@
     }
   }
 }
+
+/* Más aire entre bloques y su título */
+@mixin section-spacing {
+  .section { margin-bottom: 2.25rem; }
+  .section__heading { margin-bottom: 0.875rem; }
+}

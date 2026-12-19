@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { Game, GameId } from '../../core/models/game.model';
 import { GAMES } from '../../core/data/games';
 import { AuthService } from '../../core/services/auth.service';
 import { SelectedGamesService } from '../../core/services/selected-games.service';
@@ -19,6 +20,29 @@ export class HomeComponent {
   private readonly selectedGamesService = inject(SelectedGamesService);
   protected readonly games = this.selectedGamesService.selectedGames;
   protected readonly allGames = GAMES;
+  private readonly router = inject(Router);
+  /** Juego pulsado que el usuario aún no tiene añadido. */
+  protected readonly pending = signal<Game | null>(null);
+
+  protected isAdded(id: GameId): boolean {
+    const ids = this.selectedGamesService.selectedIds();
+    return ids.length === 0 || ids.includes(id);
+  }
+
+  protected openGame(game: Game): void {
+    if (this.isAdded(game.id)) {
+      void this.router.navigateByUrl(game.path);
+    } else {
+      this.pending.set(this.pending()?.id === game.id ? null : game);
+    }
+  }
+
+  protected addAndOpen(game: Game): void {
+    this.selectedGamesService.confirmSelection([...this.selectedGamesService.selectedIds(), game.id]);
+    this.pending.set(null);
+    void this.router.navigateByUrl(game.path);
+  }
+
   protected readonly firstGamePath = computed(() => this.games()[0]?.path ?? '/games');
 
   /** Un personaje de cada juego para la portada (índice en GAMES). */

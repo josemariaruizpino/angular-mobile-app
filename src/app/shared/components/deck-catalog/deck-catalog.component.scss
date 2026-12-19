@@ -469,3 +469,10 @@
     margin-bottom: 1rem;
   }
 }
+
+/* ---- Más aire entre filtros, contador y lista ---- */
+.catalog__header { margin-bottom: 1.25rem; }
+.filters { gap: 1rem; margin-bottom: 1.25rem; }
+.filters__swatches, .filters__styles { gap: 0.625rem; }
+.filters__summary { margin-top: 0.25rem; }
+.deck-grid { gap: 1rem; }

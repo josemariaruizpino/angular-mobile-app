@@ -230,3 +230,33 @@
 
 .game-list--mobile { @media (min-width: 768px) { display: none; } }
 .game-tiles { @media (max-width: 767px) { display: none; } }
+
+/* Paso 2: elegir el juego inicial */
+.first-step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  animation: first-in 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+
+  &__back {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0.5rem -10px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-primary);
+    cursor: pointer;
+
+    &:hover { background: var(--surface-hover); }
+  }
+
+  &__list { display: grid; }
+}
+
+@keyframes first-in { from { opacity: 0; translate: 16px 0; } }
+
+/* el paso 2 usa la lista también en escritorio */
+.first-step .game-list { display: grid !important; }

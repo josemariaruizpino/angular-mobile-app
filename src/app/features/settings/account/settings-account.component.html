@@ -3,17 +3,7 @@
     @if (authService.user(); as currentUser) {
       <!-- Foto de perfil: se toca para cambiarla -->
       <div class="profile">
-        <label class="profile__photo">
-          @if (photo(); as src) {
-            <img [src]="src" alt="" class="profile__avatar" referrerpolicy="no-referrer" />
-          } @else {
-            <span class="profile__avatar profile__avatar--initials">{{ authService.userInitials() }}</span>
-          }
-          <span class="profile__photo-badge" aria-hidden="true"><app-icon name="camera" [size]="16" /></span>
-          <input type="file" accept="image/*" class="visually-hidden" (change)="onPhotoPick($event)" />
-          <span class="visually-hidden">{{ 'profile.changePhoto' | t }}</span>
-        </label>
-        <span class="profile__email">{{ currentUser.email }}</span>
+<span class="profile__avatar profile__avatar--initials" aria-hidden="true">{{ authService.userInitials() }}</span>
       </div>
 
       <div class="fields">
@@ -21,23 +11,30 @@
           <span class="field__label">{{ 'profile.name' | t }}</span>
           <input class="field__input" type="text" autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
         </label>
-        <label class="field">
-          <span class="field__label">{{ 'profile.email' | t }}</span>
-          <input class="field__input" type="email" [value]="currentUser.email" readonly />
-        </label>
+@if (authService.isPasswordUser() || authService.isMockAuth()) {
+          @if (passwordOpen()) {
         <label class="field">
           <span class="field__label">{{ 'profile.newPassword' | t }}</span>
-          <input class="field__input" type="password" autocomplete="new-password" [placeholder]="'profile.passwordPlaceholder' | t" [value]="password()" (input)="password.set($any($event.target).value)" />
+          <input class="field__input" type="password" autocomplete="new-password" autofocus [placeholder]="'profile.passwordPlaceholder' | t" [value]="password()" (input)="password.set($any($event.target).value)" />
           @if (passwordTooShort()) {
             <span class="field__error">{{ 'profile.passwordShort' | t }}</span>
           }
         </label>
+          } @else {
+            <button type="button" class="change-password" (click)="passwordOpen.set(true)">
+              <app-icon name="lock" [size]="18" />
+              <span>{{ 'profile.changePassword' | t }}</span>
+            </button>
+          }
+        }
       </div>
 
+      @if (isDirty()) {
       <div class="form-actions">
         <button type="button" class="button" [disabled]="!isDirty()" (click)="resetForm()">{{ 'settings.cancel' | t }}</button>
         <button type="button" class="button button--primary" [disabled]="!isDirty() || passwordTooShort() || authService.isLoading()" (click)="onSaveProfile()">{{ 'profile.save' | t }}</button>
       </div>
+      }
 
       <div class="account-zone">
         <button

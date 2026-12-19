@@ -90,7 +90,11 @@
           <p class="notes__intro">{{ 'cyberpunk.tipsSub' | t:{ name: current.name } }}</p>
           <ol class="notes__list">
             @for (tip of current.proTips; track tip) {
-              <li class="notes__item">{{ tip }}</li>
+              <li class="notes__item notes__item--tip">
+                <app-icon name="lightbulb" [size]="20" class="notes__bulb" />
+                @let cut = tip.indexOf(':');
+                <span>@if (cut > 0 && cut < 90) {<strong class="notes__lead">{{ tip.slice(0, cut + 1) }}</strong>{{ tip.slice(cut + 1) }}} @else {{{ tip }}}</span>
+              </li>
             }
           </ol>
         </section>

@@ -220,3 +220,33 @@
     max-width: 68ch;
   }
 }
+
+/* ---- Más aire: filtros, buscador y lista ---- */
+.matchups { gap: 1rem; }
+.matchups__filters { gap: 0.5rem; }
+.matchups__filter { padding-inline: 0.25rem; min-width: 0; font-size: 0.875rem; overflow-wrap: anywhere; }
+.matchups__list { gap: 0.75rem; }
+
+/* Filtros como fila de chips (número + texto) que se desliza si no cabe */
+.matchups__filters {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  margin-inline: -1.25rem;
+  padding: 0.125rem 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.matchups__filter {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem !important;
+  border-radius: 999px !important;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.matchups__filter-count { font-size: 1rem; }

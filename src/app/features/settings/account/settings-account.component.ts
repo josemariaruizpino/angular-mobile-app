@@ -25,6 +25,7 @@ export class SettingsAccountComponent {
   readonly name = signal('');
   readonly photo = signal<string | null>(null);
   readonly password = signal('');
+  readonly passwordOpen = signal(false);
   readonly passwordTooShort = computed(() => this.password().length > 0 && this.password().length < 6);
   readonly isDirty = computed(() => {
     const user = this.authService.user();
@@ -45,6 +46,7 @@ export class SettingsAccountComponent {
     this.name.set(user?.displayName ?? '');
     this.photo.set(user?.photoURL ?? null);
     this.password.set('');
+    this.passwordOpen.set(false);
   }
 
   /** La foto se reduce a 160 px antes de guardarla, para que pese poco. */

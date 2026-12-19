@@ -98,20 +98,18 @@
     </section>
   }
 
+  <!-- Mostrar: siempre visible, fuera de la caja de filtros -->
+  <div class="ownership-tabs ownership-tabs--outside" role="tablist" [attr.aria-label]="'collection.ownershipFilter' | t">
+    @for (f of ownershipFilters; track f.id) {
+      <button type="button" class="own-tab" [class.active]="ownershipFilter() === f.id" (click)="setOwnershipFilter(f.id)" role="tab" [attr.aria-selected]="ownershipFilter() === f.id">
+        {{ f.labelKey | t }}
+      </button>
+    }
+  </div>
+
   <!-- Filtros (ocultos tras el botón) -->
   @if (filtersOpen()) {
     <section class="filters-sheet">
-      <div class="filters-sheet__group">
-        <span class="filters-sheet__label">{{ 'collection.show' | t }}</span>
-        <div class="ownership-tabs" role="tablist" [attr.aria-label]="'collection.ownershipFilter' | t">
-          @for (f of ownershipFilters; track f.id) {
-            <button type="button" class="own-tab" [class.active]="ownershipFilter() === f.id" (click)="setOwnershipFilter(f.id)" role="tab" [attr.aria-selected]="ownershipFilter() === f.id">
-              {{ f.labelKey | t }}
-            </button>
-          }
-        </div>
-      </div>
-
       <div class="filters-sheet__group">
         <span class="filters-sheet__label">{{ 'collection.set' | t }}</span>
         <div class="sets-row" role="tablist" [attr.aria-label]="'collection.filterBySet' | t">
@@ -160,16 +158,19 @@
     </section>
   }
 
+  <!-- Limpiar filtros: fuera de la caja, visible en cuanto hay algo filtrado -->
+  @if (selectedSet() !== 'all' || selectedDomain() !== 'all' || selectedRarity() !== 'all' || selectedType() !== 'all' || ownershipFilter() !== 'all' || searchQuery()) {
+    <button type="button" class="clear-filters" (click)="resetFilters()">
+      <app-icon name="close" [size]="16" />
+      <span>{{ 'collection.resetFilters' | t }}</span>
+    </button>
+  }
+
   <!-- Contador de resultados -->
   <div class="results-bar">
     <span class="results-count tabular-nums">
       {{ 'collection.showingCount' | t:{ shown: visibleCards().length, total: filteredCards().length } }}
     </span>
-    @if (selectedSet() !== 'all' || selectedDomain() !== 'all' || selectedRarity() !== 'all' || selectedType() !== 'all' || ownershipFilter() !== 'all' || searchQuery()) {
-      <button type="button" class="reset-btn" (click)="resetFilters()">
-        {{ 'collection.resetFilters' | t }}
-      </button>
-    }
   </div>
 
   <!-- Grid visual de cartas -->

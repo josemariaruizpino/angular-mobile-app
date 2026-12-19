@@ -56,5 +56,11 @@ export class GameTabsComponent {
     return match?.id ?? null;
   });
 
-  protected readonly visible = computed(() => this.games().length > 1 && this.activeId() !== null);
+  /** Solo en la portada de cada juego (el catálogo), no dentro de un mazo. */
+  private readonly onGameRoot = computed(() => {
+    const path = this.url().split(/[?#]/)[0].replace(/\/$/, '');
+    return this.games().some((game) => path === game.path);
+  });
+
+  protected readonly visible = computed(() => this.games().length > 1 && this.activeId() !== null && this.onGameRoot());
 }

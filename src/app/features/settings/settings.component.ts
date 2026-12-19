@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { SETTINGS_SECTIONS } from './settings-sections';
 
@@ -10,7 +11,7 @@ import { SETTINGS_SECTIONS } from './settings-sections';
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [RouterOutlet, TranslatePipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, IconComponent, TranslatePipe],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

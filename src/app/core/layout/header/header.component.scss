@@ -223,3 +223,95 @@
 
   @media (max-width: 1023px) { display: none; }
 }
+
+/* Ajustes: acceso directo en escritorio (en móvil va en el menú) */
+.settings-btn {
+  display: inline-grid;
+  place-items: center;
+  color: inherit;
+  border-radius: 50%;
+
+  &.is-active { background: rgba(255, 255, 255, 0.16); }
+  @media (max-width: 1023px) { display: none; }
+}
+
+/* ---- Selector de juego (móvil) ---- */
+.game-switch {
+  position: relative;
+
+  @media (min-width: 1024px) { display: none; }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0 0.5rem 0 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+
+    img { width: 26px; height: 26px; object-fit: contain; }
+    &[aria-expanded='true'] { background: rgba(255, 255, 255, 0.18); }
+  }
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    border: 0;
+    background: transparent;
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 41;
+    display: grid;
+    min-width: 14rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-lg, 0 16px 40px rgba(0, 0, 0, 0.45));
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+
+    img { width: 24px; height: 24px; object-fit: contain; }
+    span { flex: 1; }
+    app-icon { color: var(--accent); }
+    &:hover { background: var(--surface-hover); }
+    &.is-active { background: var(--accent-soft); }
+  }
+
+  &__edit {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0.75rem 0;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+/* En móvil el perfil está en el menú: el avatar solo en escritorio */
+@media (max-width: 1023px) {
+  .account-link--desktop { display: none !important; }
+}

@@ -72,7 +72,7 @@ export class CollectionComponent {
   /** Filtros aplicados (sin contar la búsqueda), para el número del botón Filtros. */
   readonly activeFilterCount = computed(
     () =>
-      [this.selectedSet(), this.selectedDomain(), this.selectedRarity(), this.selectedType(), this.ownershipFilter()].filter(
+      [this.selectedSet(), this.selectedDomain(), this.selectedRarity(), this.selectedType()].filter(
         (value) => value !== 'all'
       ).length
   );

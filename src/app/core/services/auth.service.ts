@@ -110,7 +110,8 @@ export class AuthService {
     if (parts.length >= 2) {
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
-    return source.slice(0, 2).toUpperCase();
+    // Un solo nombre: su inicial (Pablo -> P)
+    return source.trim().charAt(0).toUpperCase();
   });
 
   /** true cuando el login es simulado (sin Firebase). */

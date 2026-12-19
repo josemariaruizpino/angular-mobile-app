@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter, map, startWith } from 'rxjs';
 import { SelectedGamesService } from '../../services/selected-games.service';
 import { ThemeService } from '../../services/theme.service';
 import { NavigationService } from '../../services/navigation.service';
@@ -21,6 +23,33 @@ export class HeaderComponent {
   readonly authService = inject(AuthService);
   readonly selectedGamesService = inject(SelectedGamesService);
   readonly themeService = inject(ThemeService);
+
+  private readonly router = inject(Router);
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      startWith(null),
+      map(() => this.router.url)
+    ),
+    { initialValue: this.router.url }
+  );
+
+  /** Juego actual: el de la URL o, si no, el elegido para empezar. */
+  readonly currentGame = computed(() => {
+    const games = this.selectedGamesService.selectedGames();
+    const url = this.url();
+    return (
+      games.find((g) => url.startsWith(g.path) || (g.id === 'magic' && url.startsWith('/sideboard'))) ??
+      games[0] ??
+      null
+    );
+  });
+
+  readonly gameMenuOpen = signal(false);
+
+  constructor() {
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => this.gameMenuOpen.set(false));
+  }
 
   onToggleDrawer(): void {
     this.navService.toggleDrawer();

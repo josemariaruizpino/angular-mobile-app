@@ -103,3 +103,39 @@
     }
   }
 }
+
+/* ---- Web: "Mi perfil" con índice lateral ---- */
+.settings__title--desktop { display: none; }
+.profile-index { display: none; }
+
+@media (min-width: 1024px) {
+  .settings__title--mobile { display: none; }
+  .settings__title--desktop { display: block; }
+
+  .settings__layout {
+    grid-template-columns: 15rem minmax(0, 1fr) !important;
+    gap: 3rem !important;
+  }
+
+  .profile-index {
+    position: sticky;
+    top: calc(var(--chrome-height, 64px) + 1.5rem);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .profile-index__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0 1rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { background: var(--surface-hover); color: var(--text-primary); }
+    &.is-active { background: var(--accent-soft); color: var(--text-primary); box-shadow: inset 3px 0 0 var(--accent); }
+  }
+}

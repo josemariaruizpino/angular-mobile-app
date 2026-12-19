@@ -4,7 +4,6 @@ import { TranslationKey } from '../../../core/data/translations';
 import { CollectionCatalogCard, CollectionGameId } from '../../../core/models/collection.model';
 import { CollectionService, normalizeRiftboundCardName } from '../../../core/services/collection.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
-import { DeckEventComponent } from '../deck-event/deck-event.component';
 import { IconComponent } from '../icon/icon.component';
 import { CARD_PREVIEW, CardPreviewHoverDirective } from '../matchups/card-preview';
 
@@ -37,7 +36,7 @@ const RESULT_RE = /^(#\d+|\d{1,2}-\d{1,2}(-\d{1,2})?$)/;
 @Component({
   selector: 'app-deck-view',
   standalone: true,
-  imports: [DeckEventComponent, RouterLink, IconComponent, TranslatePipe, CardPreviewHoverDirective],
+  imports: [RouterLink, IconComponent, TranslatePipe, CardPreviewHoverDirective],
   templateUrl: './deck-view.component.html',
   styleUrl: './deck-view.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -83,6 +82,16 @@ export class DeckViewComponent {
       };
     })
   );
+
+  /** Origen de la lista actual: jugador, resultado y torneo. */
+  readonly source = computed(() => {
+    const ev = this.event();
+    if (!ev) return null;
+    const [name, ...rest] = ev.split(' · ');
+    const result = rest.find((part) => RESULT_RE.test(part));
+    const others = rest.filter((part) => part !== result && !/^\d{4}-\d{2}-\d{2}$/.test(part));
+    return { name, result, player: others[0] ?? null };
+  });
 
   toggleVersions(): void {
     this.showVersions.update((open) => !open);

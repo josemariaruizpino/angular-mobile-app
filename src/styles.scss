@@ -227,7 +227,7 @@ input {
   max-width: 640px;
   margin-left: auto;
   margin-right: auto;
-  padding: 1rem 1rem calc(2.5rem + var(--safe-bottom));
+  padding: 1.5rem 1.25rem calc(2.5rem + var(--safe-bottom));
 
   @media (min-width: 768px) {
     max-width: 900px;
@@ -372,3 +372,224 @@ input {
 body:has(.continue-bar) {
   --toast-offset: 6.5rem;
 }
+
+/* Ritmo vertical común: título de página separado de lo que sigue */
+.mobile-container > header,
+.mobile-container > .page-header { margin-bottom: 1.5rem; }
+
+
+/* ===== Ficha de mazo compacta (los cinco juegos) ===== */
+/* "Ficha del mazo": de tarjeta a enlace discreto que despliega el texto */
+.guide .sheet.sheet {
+  margin: 0 0 0.75rem;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+
+  .sheet__summary {
+    display: inline-flex;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0;
+    color: var(--accent);
+    font-size: 0.875rem;
+  }
+
+  .sheet__intro, .sheet__data, .sheet__link {
+    margin: 0;
+    padding: 0 0 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+}
+
+/* Consejos y Extras: filas ligeras con separador, sin cajas */
+.guide .notes.notes {
+  .notes__title { font-size: 1.25rem; }
+  .notes__intro { display: none; }
+
+  .notes__list { gap: 0; margin-top: 0.75rem; }
+
+  .notes__item {
+    position: relative;
+    padding: 0.875rem 0 0.875rem 2.5rem;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    line-height: 1.55;
+
+    &:last-child { border-bottom: 0; }
+
+    p { margin: 0.125rem 0 0; }
+  }
+
+  /* (antes: número en círculo; ahora bombilla por consejo) */
+  ol.notes__list .notes__item--x::before {
+    counter-increment: tip;
+    content: counter(tip);
+    position: absolute;
+    left: 0;
+    top: 0.875rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+
+  /* Extras: punto de color en lugar de número */
+  .notes__list--cards .notes__item::before {
+    content: '';
+    position: absolute;
+    left: 0.625rem;
+    top: 1.375rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .notes__card { min-height: 0; font-size: 1rem; }
+}
+
+.guide .notes.notes .notes__item--tip {
+  padding-left: 2.25rem;
+
+  .notes__bulb { position: absolute; left: 0; top: 0.95rem; color: #f2b23a; }
+  .notes__lead { color: var(--text-primary); font-weight: 700; }
+}
+
+/* =====================================================================
+   SISTEMA DE COMPONENTES COMÚN
+   Cada tipo de control tiene UN solo aspecto en toda la app:
+   1. Pestañas  -> texto con subrayado (formatos, secciones del mazo)
+   2. Selector  -> píldora segmentada (Todas/Tengo…, Lista/Visual, idioma, tema)
+   3. Chips     -> píldoras con borde para filtrar (estilos, rivales, sets…)
+   4. Botón de herramienta -> rectángulo con borde 44 px (Filtros, Resumen, copiar…)
+   ===================================================================== */
+
+/* 1. Pestañas */
+html body .guide .tabs {
+  display: flex !important;
+  gap: 1.25rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+html body .guide .tabs .tabs__tab {
+  flex: 0 0 auto !important;
+  min-height: 44px !important;
+  padding: 0 0.125rem !important;
+  border: 0 !important;
+  border-bottom: 3px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+html body .guide .tabs .tabs__tab.tabs__tab--active {
+  border-bottom-color: var(--accent) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 2. Selector segmentado */
+html body :is(.ownership-tabs, .deck-bar__views, .choices) {
+  display: flex !important;
+  gap: 0.25rem !important;
+  padding: 0.25rem !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 999px !important;
+  background: var(--surface-card) !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html body :is(.own-tab, .deck-bar__views .deck-bar__btn, .choices__option) {
+  flex: 1 1 0 !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.375rem !important;
+  min-width: 44px;
+  width: auto !important;
+  min-height: 40px !important;
+  height: auto !important;
+  padding: 0 0.875rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-secondary) !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+}
+html body :is(.own-tab.active, .deck-bar__views .deck-bar__btn[aria-pressed='true'], .choices__option[aria-pressed='true']) {
+  background: var(--accent) !important;
+  color: var(--accent-contrast) !important;
+}
+html body .deck-bar__views { flex: 0 0 auto; }
+html body .deck-bar__views .deck-bar__btn { flex: 0 0 auto !important; }
+
+/* 3. Chips de filtro */
+html body :is(.filters .filters__styles .filters__option, .matchups__filter, .set-pill, .domain-chip, .clear-filters) {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.375rem !important;
+  min-height: 40px !important;
+  padding: 0 0.875rem !important;
+  border: 1px solid var(--border-hover) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  font-family: inherit !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+html body :is(.filters .filters__styles .filters__option[aria-pressed='true'], .matchups__filter[aria-pressed='true'], .set-pill.active, .domain-chip.active) {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 4. Botón de herramienta */
+html body :is(.tool-btn, .deck-bar__btn--solo) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.375rem !important;
+  min-width: 44px !important;
+  width: auto !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 0 0.75rem !important;
+  border: 1px solid var(--border-hover) !important;
+  border-radius: var(--radius-sm) !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+}
+html body :is(.tool-btn.is-on, .deck-bar__btn--solo[aria-pressed='true']) {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+html body :is(.own-tab, .choices__option) { white-space: nowrap; padding: 0 0.5rem !important; }

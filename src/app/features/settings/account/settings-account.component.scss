@@ -315,3 +315,49 @@
     color: var(--mark-unfavorable);
   }
 }
+
+/* Compacto: todo, incluidas las acciones de cuenta, cabe sin scroll */
+.profile { padding: 0 0 0.75rem; }
+.profile__avatar { width: 80px; height: 80px; }
+.fields { gap: 0.75rem; }
+
+/* Cancelar/Guardar solo aparecen al cambiar algo, fijos abajo */
+.form-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0;
+  background: var(--bg-app, var(--surface-page));
+  animation: actions-in 0.18s ease;
+}
+
+@keyframes actions-in { from { opacity: 0; transform: translateY(8px); } }
+
+.account-zone {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+}
+
+.change-password {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover { background: var(--surface-hover); }
+}

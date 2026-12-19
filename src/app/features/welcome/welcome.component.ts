@@ -48,6 +48,7 @@ export class WelcomeComponent {
     this.route.snapshot.queryParamMap.get('auth') === 'email'
   );
   readonly emailMode = signal<EmailAuthMode>('login');
+  private readonly initialMode = this.route.snapshot.queryParamMap.get('mode') === 'register' ? 'register' : 'login';
   readonly showPassword = signal<boolean>(false);
   readonly resetSent = signal<boolean>(false);
   readonly submitted = signal<boolean>(false);
@@ -63,6 +64,12 @@ export class WelcomeComponent {
 
   onSetLanguage(lang: AppLanguage): void {
     this.languageService.setLanguage(lang);
+  }
+
+  constructor() {
+    if (this.emailPanelOpen() && this.initialMode === 'register') {
+      this.setEmailMode('register');
+    }
   }
 
   private nextEntryRoute(): string {

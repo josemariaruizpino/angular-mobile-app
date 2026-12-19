@@ -6,8 +6,13 @@
       <h1 class="hero__title">{{ 'home.heroTitle' | t }}</h1>
       <p class="hero__lede">{{ 'home.heroLede' | t }}</p>
       <div class="hero__ctas">
-        <a class="btn btn--primary" [routerLink]="firstGamePath()">{{ 'home.ctaMeta' | t }}</a>
-        <a class="btn btn--ghost" routerLink="/collection">{{ 'nav.collection' | t }}</a>
+        @if (authService.hasEnteredApp()) {
+          <a class="btn btn--primary" [routerLink]="firstGamePath()">{{ 'home.ctaMeta' | t }}</a>
+          <a class="btn btn--ghost" routerLink="/collection">{{ 'nav.collection' | t }}</a>
+        } @else {
+          <a class="btn btn--primary" routerLink="/welcome" [queryParams]="{ auth: 'email', mode: 'register' }">{{ 'home.createAccount' | t }}</a>
+          <a class="btn btn--ghost" routerLink="/welcome">{{ 'home.signIn' | t }}</a>
+        }
       </div>
     </div>
     <div class="hero__art" aria-hidden="true">
@@ -19,10 +24,29 @@
     </div>
   </section>
 
-  <!-- Juegos disponibles -->
+  <!-- Juegos disponibles: cada logo lleva a su juego -->
   <section class="games-strip" [attr.aria-label]="'home.allGames' | t">
-    @for (game of allGames; track game.id) {
-      <img class="games-strip__logo" [src]="game.logo" [alt]="game.name" />
+    <h2 class="games-strip__title">{{ 'home.allGames' | t }}</h2>
+    <ul class="games-strip__list">
+      @for (game of allGames; track game.id) {
+        <li>
+          <button type="button" class="game-tile" [class.is-missing]="!isAdded(game.id)" [class.is-open]="pending()?.id === game.id" (click)="openGame(game)">
+            <img [src]="game.logo" [alt]="game.name" />
+            @if (!isAdded(game.id)) {
+              <span class="game-tile__badge">{{ 'home.notAdded' | t }}</span>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+    @if (pending(); as game) {
+      <div class="add-game" role="status">
+        <p>{{ 'home.notAddedText' | t: { game: game.name } }}</p>
+        <div class="add-game__actions">
+          <button type="button" class="btn btn--ghost" (click)="pending.set(null)">{{ 'settings.cancel' | t }}</button>
+          <button type="button" class="btn btn--primary" (click)="addAndOpen(game)">{{ 'home.addGame' | t: { game: game.name } }}</button>
+        </div>
+      </div>
     }
   </section>
 
@@ -107,20 +131,16 @@
     </div>
   </section>
 
-  <!-- Acceso directo a tus juegos -->
-  <section class="your-games">
-    <div class="your-games__head">
-      <h2 class="feature__title">{{ 'home.games' | t }}</h2>
-      <a class="feature__link" routerLink="/games">{{ 'home.editGames' | t }}</a>
-    </div>
-    <ul class="your-games__list">
-      @for (game of games(); track game.id) {
-        <li>
-          <a class="game-card" [routerLink]="game.path">
-            <img [src]="game.logo" [alt]="game.name" />
-          </a>
-        </li>
-      }
-    </ul>
-  </section>
+
+  <!-- Visitantes: invitación final a crear el perfil -->
+  @if (!authService.hasEnteredApp()) {
+    <section class="join">
+      <h2 class="feature__title">{{ 'home.guestTitle' | t }}</h2>
+      <p class="feature__lede">{{ 'home.guestLede' | t }}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" routerLink="/welcome" [queryParams]="{ auth: 'email', mode: 'register' }">{{ 'home.createAccount' | t }}</a>
+        <a class="btn btn--ghost" routerLink="/welcome">{{ 'home.signIn' | t }}</a>
+      </div>
+    </section>
+  }
 </div>

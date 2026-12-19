@@ -617,3 +617,159 @@
 .legal-links {
   text-align: center;
 }
+
+/* ================= Rediseño: jerarquía clara ================= */
+.auth-actions { gap: 12px; }
+
+.auth-actions__lead {
+  margin: 0 0 4px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Email: secundario, mismo tamaño que Google pero contorneado */
+.email-btn {
+  border-color: var(--border-hover);
+  background-color: transparent;
+  color: var(--text-primary);
+
+  &:hover:not(:disabled) { background-color: var(--surface-hover); }
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle);
+  }
+}
+
+/* Invitado: terciario, como enlace */
+.guest-link {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.guest-hint {
+  margin: -8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- Panel de email: aprovecha toda la pantalla ---------- */
+.card-content { position: relative; }
+
+.back-btn {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  margin: 8px 0 0 -10px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+
+  &:hover { background: var(--surface-hover); }
+}
+
+.is-email {
+  .welcome-hero {
+    flex: none;
+    margin: 8px 0 8px;
+  }
+
+  .welcome-brand { flex-direction: row; gap: 10px; }
+  .welcome-brand__mark { --brand-mark-size: 2.25rem; }
+  .welcome-brand__name { font-size: 1.375rem; }
+  .welcome-pitch { display: none; }
+
+  .card-content { gap: 0; }
+  .legal-links { margin-top: 24px; }
+}
+
+.email-auth-panel {
+  flex: 1;
+  gap: 20px;
+  margin-top: 16px;
+  animation: email-in 0.35s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+@keyframes email-in { from { opacity: 0; translate: 0 8px; } }
+
+.email-head { display: grid; gap: 6px; text-align: center; }
+
+.email-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.email-lede {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.email-form { gap: 18px; }
+.form-field { gap: 8px; }
+.field-label { font-size: 0.875rem; color: var(--text-secondary); }
+
+.field-input {
+  min-height: 52px;
+  padding: 12px 14px;
+  border-color: var(--border-hover);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+  font-size: 1rem;
+}
+
+.password-toggle-btn { right: 6px; width: 44px; height: 44px; }
+.field-input--password { padding-right: 52px; }
+.field-error { font-size: 0.875rem; }
+.forgot-row { margin-top: -8px; }
+.text-link-btn { font-size: 0.875rem; min-height: 44px; }
+
+.email-form .primary-cta { margin-top: 6px; }
+
+.switch-mode {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  text-align: center;
+
+  .text-link-btn { font-size: 1rem; font-weight: 700; }
+}
+
+/* Marca y acciones juntas, centradas en la pantalla; los términos abajo */
+.welcome-shell:not(.is-email) {
+  .welcome-hero { flex: none; margin-top: auto; margin-bottom: 40px; }
+  .auth-actions { margin-bottom: auto; }
+  .legal-links { margin-top: 24px; }
+}
+
+/* Más aire entre el logo y "Inicia sesión" */
+.is-email .welcome-hero { margin: 24px 0 40px; }
+.is-email .email-auth-panel { margin-top: 0; gap: 28px; }

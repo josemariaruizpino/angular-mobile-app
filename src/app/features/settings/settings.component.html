@@ -1,10 +1,19 @@
 <div class="mobile-container settings">
   <header class="settings__header">
-    <!-- Perfil y Ajustes son pantallas separadas: el título sale de la ruta -->
-    <h1 class="settings__title">{{ (isProfile() ? 'drawer.profile' : 'drawer.settings') | t }}</h1>
+    <!-- Móvil: Perfil y Ajustes son pantallas separadas. Web: todo bajo "Mi perfil" con índice -->
+    <h1 class="settings__title settings__title--mobile">{{ (isProfile() ? 'drawer.profile' : 'drawer.settings') | t }}</h1>
+    <h1 class="settings__title settings__title--desktop">{{ 'drawer.profile' | t }}</h1>
   </header>
 
   <div class="settings__layout">
+    <nav class="profile-index" [attr.aria-label]="'drawer.profile' | t">
+      <a routerLink="/settings/account" routerLinkActive="is-active" class="profile-index__link">
+        <app-icon name="user" [size]="20" />{{ 'profile.personalData' | t }}
+      </a>
+      <a routerLink="/settings/appearance" routerLinkActive="is-active" class="profile-index__link">
+        <app-icon name="sliders" [size]="20" />{{ 'drawer.settings' | t }}
+      </a>
+    </nav>
     <div class="settings__content">
       <router-outlet />
     </div>
