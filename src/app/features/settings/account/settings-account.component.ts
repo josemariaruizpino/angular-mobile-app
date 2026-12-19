@@ -18,6 +18,7 @@ export class SettingsAccountComponent {
   private readonly router = inject(Router);
 
   readonly confirmDeleteOpen = signal<boolean>(false);
+  readonly deletePassword = signal<string>('');
   readonly statusMessageKey = signal<TranslationKey | null>(null);
 
   async onSignInWithGoogle(): Promise<void> {
@@ -25,8 +26,14 @@ export class SettingsAccountComponent {
     await this.authService.signInWithGoogle();
   }
 
+  async onSignInWithEmail(): Promise<void> {
+    this.statusMessageKey.set(null);
+    await this.router.navigate(['/welcome'], { queryParams: { auth: 'email' } });
+  }
+
   async onSignOut(): Promise<void> {
     this.confirmDeleteOpen.set(false);
+    this.deletePassword.set('');
     this.statusMessageKey.set(null);
     await this.authService.signOut();
     await this.router.navigate(['/welcome']);
@@ -34,17 +41,28 @@ export class SettingsAccountComponent {
 
   onRequestDeleteAccount(): void {
     this.confirmDeleteOpen.set(true);
+    this.deletePassword.set('');
     this.statusMessageKey.set(null);
   }
 
   onCancelDeleteAccount(): void {
     this.confirmDeleteOpen.set(false);
+    this.deletePassword.set('');
+  }
+
+  onDeletePasswordInput(event: Event): void {
+    const value = (event.target as HTMLInputElement | null)?.value ?? '';
+    this.deletePassword.set(value);
   }
 
   async onConfirmDeleteAccount(): Promise<void> {
-    const deleted = await this.authService.deleteAccount();
+    const password = this.authService.isPasswordUser()
+      ? this.deletePassword() || undefined
+      : undefined;
+    const deleted = await this.authService.deleteAccount(password);
     if (deleted) {
       this.confirmDeleteOpen.set(false);
+      this.deletePassword.set('');
       await this.router.navigate(['/welcome']);
     }
   }

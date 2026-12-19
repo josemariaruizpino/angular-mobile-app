@@ -16,4 +16,10 @@ export type AuthErrorKey =
   | 'auth.error.unauthorizedDomain'
   | 'auth.error.operationNotAllowed'
   | 'auth.error.requiresRecentLogin'
+  | 'auth.error.invalidEmail'
+  | 'auth.error.emailInUse'
+  | 'auth.error.weakPassword'
+  | 'auth.error.invalidCredentials'
+  | 'auth.error.tooManyRequests'
+  | 'auth.error.userDisabled'
   | 'auth.error.generic';

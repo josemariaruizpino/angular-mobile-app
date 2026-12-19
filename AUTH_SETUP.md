@@ -44,8 +44,12 @@ La app ya soporta **Firebase App Check** de forma automática en `AuthService`:
 2. Añade la *Site Key* pública de reCAPTCHA v3 en `.env` y en el Secret de GitHub `FIREBASE_APPCHECK_SITE_KEY`.
 3. Cuando verifiques tráfico legítimo, activa **Enforce** en Firebase Console para rechazar peticiones de scripts o clientes no autorizados.
 
-### Capa 4 — Dominios Autorizados y Reglas de Seguridad de Firestore
-1. En Firebase Console → **Authentication → Sign-in method**: activa **Google**.
+### Capa 4 — Proveedores, Dominios Autorizados y Reglas de Seguridad de Firestore
+1. En Firebase Console → **Authentication → Sign-in method**:
+   - Activa **Google**.
+   - Activa **Correo electrónico/contraseña (Email/Password)** para permitir el registro e inicio de sesión clásico.
+   - *(Seguridad de credenciales)*: Las contraseñas **nunca** se guardan en texto plano ni en Cloud Firestore. Firebase Authentication las transmite por TLS/HTTPS y las almacena en servidor usando **scrypt** modificado con *salt* criptográfico único por usuario y clave de proyecto gestionada por Google Cloud.
+   - *(Opcional recomendado)*: En **Authentication → Settings → User actions**, mantén activada **Email enumeration protection** para impedir que terceros comprueben qué emails existen registrados.
 2. En **Authentication → Settings → Authorized domains**: deja únicamente `localhost` y `josemariaruizpino.github.io` (o tu dominio).
 3. Cuando actives **Cloud Firestore** para guardar mazos favoritos y juego predeterminado, aplica estas **Reglas de Seguridad** (aislamiento estricto por usuario autenticado):
 
