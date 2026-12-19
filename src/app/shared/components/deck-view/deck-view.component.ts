@@ -99,6 +99,7 @@ export class DeckViewComponent {
 
   onSelectVersion(index: number): void {
     this.preview.hide();
+    this.showVersions.set(false);
     this.selectVersion.emit(index);
   }
 
