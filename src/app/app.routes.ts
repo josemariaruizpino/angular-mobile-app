@@ -49,6 +49,13 @@ export const routes: Routes = [
       import('./features/game-select/game-select.component').then((m) => m.GameSelectComponent)
   },
   {
+    path: 'home',
+    title: 'Inicio • TCG WORLD',
+    data: { hideGames: true },
+    canActivate: [requireSelectedGamesGuard],
+    loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent)
+  },
+  {
     path: 'my-games',
     title: 'Mis Juegos • TCG WORLD',
     canActivate: [requireSelectedGamesGuard],

@@ -198,7 +198,7 @@
     &__term {
       margin-top: 0.625rem;
       color: var(--text-muted);
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       font-weight: 700;
 
       &:first-child {
@@ -469,7 +469,7 @@
       border-radius: var(--radius-sm);
       color: var(--text-primary);
       font: inherit;
-      font-size: 0.9375rem;
+      font-size: 1rem;
       font-weight: 700;
     }
 
@@ -635,7 +635,7 @@
     &__role {
       white-space: nowrap;
       color: var(--text-muted);
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
     }
 
     &__owned {
@@ -825,7 +825,7 @@
       padding: 0.0625rem 0.4375rem;
       border-radius: var(--radius-full);
       background: var(--surface-subtle);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
     }
 
     &__description {
@@ -849,7 +849,7 @@
       &__tagline {
         display: block;
         text-align: right;
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         color: var(--text-muted);
       }
     }

@@ -6,7 +6,23 @@
     </div>
   </header>
 
-  <ul class="game-list" [attr.aria-label]="'games.ariaList' | t">
+  <!-- Estado de la selección, pegado a la lista: dice qué falta y cuántos llevas -->
+  <div class="pick-status">
+    <span class="pick-status__count" [class.is-done]="canContinue()" role="status">
+      @if (selectedCount() === 0) {
+        {{ 'games.pickAtLeastOne' | t }}
+      } @else {
+        <app-icon name="check" [size]="14" [strokeWidth]="3" />
+        {{ 'games.pickedOf' | t:{ count: selectedCount(), total: games.length } }}
+      }
+    </span>
+    <button type="button" class="pick-status__all" (click)="toggleAll()">
+      {{ (allSelected() ? 'games.deselectAll' : 'games.selectAll') | t }}
+    </button>
+  </div>
+
+  <!-- Móvil: lista -->
+  <ul class="game-list game-list--mobile" [attr.aria-label]="'games.ariaList' | t">
     @for (game of games; track game.id) {
       @let selected = isDraftSelected(game.id);
       <li class="game-list__item">
@@ -15,16 +31,8 @@
             <img [src]="game.icon" alt="" width="32" height="32" />
           </span>
           <span class="game-row__text">
-            <span class="game-row__name">
-              {{ game.name }}
-              @if (game.comingSoon) {
-                <span class="game-row__badge">{{ 'games.comingSoon' | t }}</span>
-              }
-            </span>
-            <span class="game-row__description">{{ descKey(game.id) | t }}</span>
+            <span class="game-row__name">{{ game.name }}</span>
           </span>
-          <span class="game-row__tagline">{{ game.tagline }}</span>
-          <!-- La casilla sigue siendo nativa; lo que se ve es la marca -->
           <input type="checkbox" class="game-row__input" [checked]="selected" (change)="toggleGame(game.id)" />
           <span class="game-row__check" aria-hidden="true">
             <app-icon name="check" [size]="16" [strokeWidth]="3" />
@@ -34,17 +42,24 @@
     }
   </ul>
 
-  <!-- Barra inferior con botón Continuar -->
+  <!-- Escritorio: tarjetas con el logo completo -->
+  <ul class="game-tiles" [attr.aria-label]="'games.ariaList' | t">
+    @for (game of games; track game.id) {
+      @let selected = isDraftSelected(game.id);
+      <li>
+        <label class="game-tile" [class.is-selected]="selected">
+          <img class="game-tile__logo" [src]="game.logo" [alt]="game.name" />
+          <input type="checkbox" class="game-tile__input" [checked]="selected" (change)="toggleGame(game.id)" />
+          <span class="game-tile__check" aria-hidden="true">
+            <app-icon name="check" [size]="14" [strokeWidth]="3" />
+          </span>
+        </label>
+      </li>
+    }
+  </ul>
+
+  <!-- Abajo, solo el botón -->
   <div class="continue-bar">
-    <span class="continue-bar__hint" role="status">
-      @if (selectedCount() === 1) {
-        {{ 'games.selectedOne' | t }}
-      } @else if (selectedCount() > 1) {
-        {{ 'games.selectedCount' | t:{ count: selectedCount() } }}
-      } @else {
-        {{ 'games.pickAtLeastOne' | t }}
-      }
-    </span>
     <button
       type="button"
       class="continue-bar__button"
@@ -53,7 +68,6 @@
       (click)="onContinue()"
     >
       {{ 'games.continue' | t }}
-      <app-icon name="chevron-right" [size]="18" />
     </button>
   </div>
 </div>

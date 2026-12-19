@@ -1,28 +1,10 @@
 <div class="mobile-container settings">
   <header class="settings__header">
-    <h1 class="settings__title">{{ 'settings.title' | t }}</h1>
-    <p class="settings__intro">{{ 'settings.description' | t }}</p>
+    <!-- Perfil y Ajustes son pantallas separadas: el título sale de la ruta -->
+    <h1 class="settings__title">{{ (isProfile() ? 'drawer.profile' : 'drawer.settings') | t }}</h1>
   </header>
 
   <div class="settings__layout">
-    <nav class="settings-nav" [attr.aria-label]="'settings.navLabel' | t">
-      <ul class="settings-nav__list">
-        @for (section of sections; track section.path) {
-          <li>
-            <a
-              class="settings-nav__link"
-              [routerLink]="section.path"
-              routerLinkActive="settings-nav__link--active"
-              ariaCurrentWhenActive="page"
-            >
-              <app-icon [name]="section.icon" [size]="20" />
-              <span>{{ section.labelKey | t }}</span>
-            </a>
-          </li>
-        }
-      </ul>
-    </nav>
-
     <div class="settings__content">
       <router-outlet />
     </div>

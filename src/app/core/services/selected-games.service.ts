@@ -40,7 +40,8 @@ export class SelectedGamesService {
 
   readonly defaultRoute = computed<string>(() => {
     const list = this.selectedGames();
-    if (this._selectedIds().length === 1 && list[0]) {
+    // Se entra directamente al primer juego elegido; si hay varios, se cambia con las pestañas.
+    if (list[0]) {
       return list[0].path;
     }
     return '/my-games';

@@ -53,7 +53,8 @@ export class ThemeService {
         return saved;
       }
     }
-    return 'system';
+    // Por defecto, modo oscuro (app y web)
+    return 'dark';
   }
 
   private updateEffectiveTheme(mode: ThemeMode): void {

@@ -10,22 +10,32 @@
       <app-brand-mark class="onboarding__symbol" />
       TCG WORLD
     </span>
-    <span class="onboarding__tools">
-      <button
-        type="button"
-        class="onboarding__link"
-        [attr.aria-label]="'drawer.language' | t"
-        (click)="languageService.setLanguage(languageService.lang() === 'es' ? 'en' : 'es')"
-      >
-        {{ languageService.lang() === 'es' ? 'EN' : 'ES' }}
-      </button>
-      @if (!isLast()) {
-        <button type="button" class="onboarding__link onboarding__skip" (click)="finish()">
-          {{ 'onboarding.skip' | t }}
-        </button>
-      }
-    </span>
   </header>
+
+  <!-- Navegación entre el logo y la imagen; huecos fijos para que nada se mueva -->
+  <nav class="onboarding__nav">
+    <button
+      type="button"
+      class="onboarding__link onboarding__prev"
+      [class.is-hidden]="index() === 0"
+      [attr.aria-hidden]="index() === 0"
+      [attr.tabindex]="index() === 0 ? -1 : null"
+      [attr.aria-label]="'onboarding.back' | t"
+      (click)="goTo(index() - 1)"
+    >
+      <app-icon name="arrow-left" [size]="22" />
+    </button>
+    <button
+      type="button"
+      class="onboarding__link onboarding__skip"
+      [class.is-hidden]="isLast()"
+      [attr.aria-hidden]="isLast()"
+      [attr.tabindex]="isLast() ? -1 : null"
+      (click)="finish()"
+    >
+      {{ 'onboarding.skip' | t }}
+    </button>
+  </nav>
 
   <div class="onboarding__track" #track (scroll)="onScroll()">
     @for (slide of slides; track slide.id; let i = $index) {
@@ -33,68 +43,59 @@
         <div class="slide__art" aria-hidden="true">
           @switch (slide.id) {
             @case ('meta') {
-              <div class="slide__games">
-                @for (game of games; track game.id) {
-                  <span class="slide__game"><img [src]="game.icon" alt="" /></span>
+              <!-- Un personaje de cada juego, en abanico como una mano de cartas -->
+              <div class="hand">
+                @for (card of heroCards; track card.game; let i = $index) {
+                  <figure class="hand__card" [style.--i]="i - 2">
+                    <img class="hand__art" [src]="card.url" alt="" />
+                  </figure>
                 }
               </div>
-              @for (row of metaSample; track row.deck) {
-                <div class="mock mock--row">
-                  <img class="mock__icon" [src]="row.game.icon" alt="" />
-                  <span class="mock__name">{{ row.deck }}</span>
-                  <span class="mock__muted">{{ row.share }}% {{ 'onboarding.share' | t }}</span>
-                  <span class="mock__bar"><span [style.width.%]="row.share * 3"></span></span>
-                </div>
-              }
+              <!-- Los juegos, bajo las cartas -->
+              <ul class="game-icons">
+                @for (game of games; track game.id) {
+                  <li><img [src]="game.icon" [alt]="game.name" /></li>
+                }
+              </ul>
             }
             @case ('sideboard') {
-              <div class="mock mock--match">
-                <span class="mock__name">vs Mono Red</span>
-                <span class="mock__tag">Favorable</span>
-              </div>
-              <div class="slide__swaps">
-                <div class="mock mock--in">
-                  <span class="mock__heading">{{ 'onboarding.in' | t }}</span>
-                  @for (card of swaps.in; track card) {
-                    <span>{{ card }}</span>
-                  }
-                </div>
-                <div class="mock mock--out">
-                  <span class="mock__heading">{{ 'onboarding.out' | t }}</span>
-                  @for (card of swaps.out; track card) {
-                    <span>{{ card }}</span>
-                  }
-                </div>
+              <!-- Una carta sale, otra entra -->
+              <div class="swap">
+                <figure class="swap__card swap__card--out">
+                  <img class="tcg-card" [src]="art.stitch" alt="" />
+                  <span class="pill pill--out">− {{ 'onboarding.out' | t }}</span>
+                </figure>
+                <span class="swap__icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 8h14l-4-4M20 16H6l4 4" />
+                  </svg>
+                </span>
+                <figure class="swap__card swap__card--in">
+                  <img class="tcg-card" [src]="art.sheoldred" alt="" />
+                  <span class="pill pill--in">+ {{ 'onboarding.in' | t }}</span>
+                </figure>
               </div>
             }
             @case ('lists') {
-              <app-deck-event class="slide__event" event="Pauper Challenge 32 · #1 (9-0)" />
-              <div class="mock mock--list">
-                <span class="mock__title">
-                  <span class="mock__name">Blue Terror</span>
-                  <app-icon name="heart-filled" [size]="20" class="mock__heart" />
-                </span>
-                @for (card of listSample; track card) {
-                  <span class="mock__line">{{ card }}</span>
-                }
+              <!-- La lista ganadora: tres cartas y su resultado -->
+              <div class="winner">
+                <span class="pill pill--gold">#1 · 9-0</span>
+                <div class="winner__fan">
+                  <img class="tcg-card winner__card" style="--i:-1" [src]="art.ragavan" alt="" />
+                  <img class="tcg-card winner__card" style="--i:1" [src]="art.judy" alt="" />
+                  <img class="tcg-card winner__card" style="--i:0" [src]="art.maleficent" alt="" />
+                </div>
               </div>
             }
             @case ('collection') {
-              <div class="mock mock--list">
-                <span class="mock__title">
-                  <img class="mock__icon" [src]="games[1].icon" alt="" />
-                  <span class="mock__name mock__name--grow">Kai’Sa</span>
-                  <app-icon name="layers" [size]="20" class="mock__heart" />
-                </span>
-                <span>{{ 'onboarding.owned' | t:{ owned: 36, total: 39 } }}</span>
-                <span class="mock__bar"><span [style.width.%]="92"></span></span>
-              </div>
-              <div class="mock mock--out">
-                <span class="mock__heading">{{ 'onboarding.missing' | t }}</span>
-                @for (card of missingSample; track card) {
-                  <span>{{ card }}</span>
+              <!-- Tu colección: cartas que tienes y la que te falta -->
+              <div class="binder">
+                @for (url of binder; track $index) {
+                  <img class="tcg-card binder__card" [src]="url" alt="" />
                 }
+                <span class="binder__missing">+</span>
               </div>
+              <span class="pill pill--soft">5 / 6</span>
             }
           }
         </div>
@@ -115,14 +116,8 @@
       }
     </div>
     <div class="onboarding__actions">
-      @if (index() > 0) {
-        <button type="button" class="onboarding__back" (click)="goTo(index() - 1)">
-          {{ 'onboarding.back' | t }}
-        </button>
-      }
       <button type="button" class="onboarding__next" (click)="isLast() ? finish() : goTo(index() + 1)">
         {{ (isLast() ? 'onboarding.start' : 'onboarding.next') | t }}
-        <app-icon name="chevron-right" [size]="18" />
       </button>
     </div>
   </footer>

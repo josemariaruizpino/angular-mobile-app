@@ -28,7 +28,7 @@
     background: var(--surface-card);
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
 
     &--favorable { --tone: var(--mark-favorable); }
     &--even { --tone: var(--mark-even); }
@@ -110,13 +110,13 @@
     display: block;
     color: var(--text-muted);
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 400;
   }
 
   &__verdict {
     color: var(--tone);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 700;
   }
 

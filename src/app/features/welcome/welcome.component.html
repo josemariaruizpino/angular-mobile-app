@@ -1,39 +1,4 @@
 <div class="welcome-shell">
-  <!-- Barra superior: idioma y tema (la marca va centrada en el cuerpo) -->
-  <header class="welcome-topbar">
-    <div class="topbar-controls">
-      <div class="lang-switch" role="group" [attr.aria-label]="'drawer.language' | t">
-        <button
-          type="button"
-          class="lang-btn"
-          [class.active]="languageService.lang() === 'es'"
-          (click)="onSetLanguage('es')"
-          [attr.aria-pressed]="languageService.lang() === 'es'"
-        >
-          ES
-        </button>
-        <button
-          type="button"
-          class="lang-btn"
-          [class.active]="languageService.lang() === 'en'"
-          (click)="onSetLanguage('en')"
-          [attr.aria-pressed]="languageService.lang() === 'en'"
-        >
-          EN
-        </button>
-      </div>
-
-      <button
-        type="button"
-        class="icon-pill touch-target"
-        [attr.aria-label]="(themeService.isDark() ? 'header.switchToLight' : 'header.switchToDark') | t"
-        (click)="themeService.toggleTheme()"
-      >
-        <app-icon [name]="themeService.isDark() ? 'sun' : 'moon'" [size]="18" />
-      </button>
-    </div>
-  </header>
-
   <!-- Cuerpo principal centrado -->
   <div class="welcome-body">
     <section class="welcome-card" aria-labelledby="welcome-heading">
@@ -46,7 +11,6 @@
 
           <div class="welcome-pitch">
             <p class="welcome-subtitle">{{ 'welcome.collection' | t }}</p>
-            <p class="welcome-subtitle">{{ 'welcome.subtitle' | t }}</p>
           </div>
         </div>
 
@@ -135,28 +99,13 @@
             </div>
           }
 
-          <!-- Aviso informativo si faltan las claves de Firebase -->
-          @if (!authService.isConfigured()) {
-            <div class="status-banner status-info" role="status">
-              <app-icon name="lock" [size]="16" />
-              <span>{{ 'welcome.firebaseSetupHint' | t }}</span>
-            </div>
-          }
         }
 
-        <!-- Transparencia RGPD y enlaces legales obligatorios -->
-        <div class="legal-block">
-          <p class="privacy-note">
-            <app-icon name="shield" [size]="14" />
-            <span>{{ 'welcome.privacySummary' | t }}</span>
-          </p>
-          <p class="legal-links">
-            {{ 'welcome.legalConsentPrefix' | t }}
-            <a routerLink="/terms">{{ 'legal.termsLink' | t }}</a>
-            {{ 'welcome.legalConsentAnd' | t }}
-            <a routerLink="/privacy">{{ 'legal.privacyLink' | t }}</a>.
-          </p>
-        </div>
+        <!-- Solo el enlace a los términos -->
+        <p class="legal-links">
+          {{ 'welcome.legalConsentPrefix' | t }}
+          <a routerLink="/terms">{{ 'legal.termsLink' | t }}</a>.
+        </p>
       </div>
     </section>
   </div>

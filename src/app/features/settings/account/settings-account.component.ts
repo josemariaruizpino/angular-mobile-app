@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslationKey } from '../../../core/data/translations';
 import { AuthService } from '../../../core/services/auth.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
@@ -8,7 +8,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 @Component({
   selector: 'app-settings-account',
   standalone: true,
-  imports: [RouterLink, IconComponent, TranslatePipe],
+  imports: [IconComponent, TranslatePipe],
   templateUrl: './settings-account.component.html',
   styleUrl: './settings-account.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -19,6 +19,65 @@ export class SettingsAccountComponent {
 
   readonly confirmDeleteOpen = signal<boolean>(false);
   readonly statusMessageKey = signal<TranslationKey | null>(null);
+
+  // Formulario del perfil: los cambios solo se guardan al pulsar Guardar
+  readonly name = signal('');
+  readonly photo = signal<string | null>(null);
+  readonly password = signal('');
+  readonly passwordTooShort = computed(() => this.password().length > 0 && this.password().length < 6);
+  readonly isDirty = computed(() => {
+    const user = this.authService.user();
+    if (!user) return false;
+    return (
+      this.name().trim() !== (user.displayName ?? '') ||
+      this.photo() !== user.photoURL ||
+      this.password().length > 0
+    );
+  });
+
+  constructor() {
+    effect(() => this.resetForm());
+  }
+
+  resetForm(): void {
+    const user = this.authService.user();
+    this.name.set(user?.displayName ?? '');
+    this.photo.set(user?.photoURL ?? null);
+    this.password.set('');
+  }
+
+  /** La foto se reduce a 160 px antes de guardarla, para que pese poco. */
+  onPhotoPick(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const size = 160;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const side = Math.min(img.width, img.height);
+      canvas
+        .getContext('2d')
+        ?.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+      this.photo.set(canvas.toDataURL('image/jpeg', 0.8));
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  }
+
+  async onSaveProfile(): Promise<void> {
+    if (!this.isDirty() || this.passwordTooShort()) return;
+    const ok = await this.authService.updateProfileData({
+      displayName: this.name().trim(),
+      photoURL: this.photo(),
+      password: this.password() || undefined
+    });
+    if (ok) {
+      this.password.set('');
+      this.statusMessageKey.set('profile.saved');
+    }
+  }
 
   async onSignInWithGoogle(): Promise<void> {
     this.statusMessageKey.set(null);

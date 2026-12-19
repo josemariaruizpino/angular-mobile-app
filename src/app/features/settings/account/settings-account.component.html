@@ -1,26 +1,45 @@
 <section class="section">
-  <h2 class="section__heading">{{ 'settings.accountGroup' | t }}</h2>
   <div class="panel">
     @if (authService.user(); as currentUser) {
-      <div class="account">
-        @if (currentUser.photoURL) {
-          <img
-            [src]="currentUser.photoURL"
-            [alt]="currentUser.displayName || 'Avatar'"
-            class="account__avatar"
-            referrerpolicy="no-referrer"
-          />
-        } @else {
-          <span class="account__avatar account__avatar--initials">{{ authService.userInitials() }}</span>
-        }
-        <div class="row__info">
-          <span class="row__title">{{ currentUser.displayName || ('auth.googleUser' | t) }}</span>
-          <span class="row__subtitle">{{ currentUser.email }}</span>
-        </div>
-        <span class="account__provider">Google</span>
+      <!-- Foto de perfil: se toca para cambiarla -->
+      <div class="profile">
+        <label class="profile__photo">
+          @if (photo(); as src) {
+            <img [src]="src" alt="" class="profile__avatar" referrerpolicy="no-referrer" />
+          } @else {
+            <span class="profile__avatar profile__avatar--initials">{{ authService.userInitials() }}</span>
+          }
+          <span class="profile__photo-badge" aria-hidden="true"><app-icon name="camera" [size]="16" /></span>
+          <input type="file" accept="image/*" class="visually-hidden" (change)="onPhotoPick($event)" />
+          <span class="visually-hidden">{{ 'profile.changePhoto' | t }}</span>
+        </label>
+        <span class="profile__email">{{ currentUser.email }}</span>
       </div>
 
-      <div class="panel__actions">
+      <div class="fields">
+        <label class="field">
+          <span class="field__label">{{ 'profile.name' | t }}</span>
+          <input class="field__input" type="text" autocomplete="name" [value]="name()" (input)="name.set($any($event.target).value)" />
+        </label>
+        <label class="field">
+          <span class="field__label">{{ 'profile.email' | t }}</span>
+          <input class="field__input" type="email" [value]="currentUser.email" readonly />
+        </label>
+        <label class="field">
+          <span class="field__label">{{ 'profile.newPassword' | t }}</span>
+          <input class="field__input" type="password" autocomplete="new-password" [placeholder]="'profile.passwordPlaceholder' | t" [value]="password()" (input)="password.set($any($event.target).value)" />
+          @if (passwordTooShort()) {
+            <span class="field__error">{{ 'profile.passwordShort' | t }}</span>
+          }
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="button" [disabled]="!isDirty()" (click)="resetForm()">{{ 'settings.cancel' | t }}</button>
+        <button type="button" class="button button--primary" [disabled]="!isDirty() || passwordTooShort() || authService.isLoading()" (click)="onSaveProfile()">{{ 'profile.save' | t }}</button>
+      </div>
+
+      <div class="account-zone">
         <button
           type="button"
           class="button"
@@ -111,20 +130,5 @@
       </div>
     }
 
-    <a routerLink="/privacy" class="row row--link">
-      <div class="row__info">
-        <span class="row__title">{{ 'legal.privacyLink' | t }}</span>
-        <span class="row__subtitle">{{ 'settings.privacyDesc' | t }}</span>
-      </div>
-      <app-icon name="chevron-right" [size]="18" />
-    </a>
-
-    <a routerLink="/terms" class="row row--link">
-      <div class="row__info">
-        <span class="row__title">{{ 'legal.termsLink' | t }}</span>
-        <span class="row__subtitle">{{ 'settings.termsDesc' | t }}</span>
-      </div>
-      <app-icon name="chevron-right" [size]="18" />
-    </a>
   </div>
 </section>

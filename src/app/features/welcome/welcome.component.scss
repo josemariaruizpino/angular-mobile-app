@@ -37,7 +37,7 @@
   min-height: 42px;
   padding: 6px 10px;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--text-muted);
   background: transparent;
@@ -113,7 +113,7 @@
 }
 
 .welcome-brand__mark {
-  --brand-mark-size: 7rem;
+  --brand-mark-size: 4.5rem;
 }
 
 .welcome-brand__name {
@@ -312,14 +312,14 @@
 .user-name {
   font-weight: 600;
   color: var(--text-primary);
-  font-size: 0.925rem;
+  font-size: 1rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .user-email {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -332,7 +332,7 @@
   gap: 8px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   text-align: left;
 }
@@ -358,7 +358,7 @@
 .privacy-note,
 .legal-links {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: var(--text-muted);
   text-wrap: balance;
@@ -405,7 +405,7 @@
   }
 
   .welcome-subtitle {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .google-btn,
@@ -428,4 +428,8 @@
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
   }
+}
+
+.legal-links {
+  text-align: center;
 }

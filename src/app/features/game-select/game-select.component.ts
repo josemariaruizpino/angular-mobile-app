@@ -26,6 +26,7 @@ export class GameSelectComponent {
 
   protected readonly selectedCount = computed(() => this.draftIds().length);
   protected readonly canContinue = computed(() => this.draftIds().length > 0);
+  protected readonly allSelected = computed(() => this.draftIds().length === GAMES.length);
 
   constructor() {
     // Si las preferencias del perfil llegan desde Firestore tras montar, sincronizamos si el borrador sigue vacío
@@ -49,6 +50,10 @@ export class GameSelectComponent {
     this.draftIds.update((current) =>
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
     );
+  }
+
+  protected toggleAll(): void {
+    this.draftIds.set(this.allSelected() ? [] : GAMES.map((game) => game.id));
   }
 
   protected async onContinue(): Promise<void> {

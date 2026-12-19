@@ -1,0 +1,126 @@
+<div class="home">
+  <!-- Portada -->
+  <section class="hero">
+    <div class="hero__text">
+      <span class="eyebrow">{{ 'home.eyebrow' | t }}</span>
+      <h1 class="hero__title">{{ 'home.heroTitle' | t }}</h1>
+      <p class="hero__lede">{{ 'home.heroLede' | t }}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" [routerLink]="firstGamePath()">{{ 'home.ctaMeta' | t }}</a>
+        <a class="btn btn--ghost" routerLink="/collection">{{ 'nav.collection' | t }}</a>
+      </div>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="hand">
+        @for (card of heroCards; track card.game; let i = $index) {
+          <img class="hand__card tcg-card" [style.--i]="i - 2" [src]="card.url" alt="" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Juegos disponibles -->
+  <section class="games-strip" [attr.aria-label]="'home.allGames' | t">
+    @for (game of allGames; track game.id) {
+      <img class="games-strip__logo" [src]="game.logo" [alt]="game.name" />
+    }
+  </section>
+
+  <!-- Qué puedes hacer -->
+  <section class="feature">
+    <div class="feature__text">
+      <span class="eyebrow">01</span>
+      <h2 class="feature__title">{{ 'onboarding.title1' | t }}</h2>
+      <p class="feature__lede">{{ 'home.f1' | t }}</p>
+      <a class="feature__link" [routerLink]="firstGamePath()">{{ 'home.ctaMeta' | t }} →</a>
+    </div>
+    <div class="feature__art" aria-hidden="true">
+      <div class="meta">
+        @for (deck of metaSample; track deck.name) {
+          <div class="meta__row">
+            <span class="meta__name">{{ deck.name }}</span>
+            <span class="meta__share">{{ deck.share }}%</span>
+            <span class="meta__bar"><span [style.width.%]="deck.share * 7"></span></span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="feature feature--reverse">
+    <div class="feature__text">
+      <span class="eyebrow">02</span>
+      <h2 class="feature__title">{{ 'onboarding.title2' | t }}</h2>
+      <p class="feature__lede">{{ 'home.f2' | t }}</p>
+      <a class="feature__link" [routerLink]="firstGamePath()">{{ 'home.ctaGuides' | t }} →</a>
+    </div>
+    <div class="feature__art" aria-hidden="true">
+      <div class="swap">
+        <figure class="swap__card swap__card--out">
+          <img class="tcg-card" [src]="art.jhin" alt="" />
+          <span class="pill pill--out">− {{ 'onboarding.out' | t }}</span>
+        </figure>
+        <span class="swap__icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4" /></svg>
+        </span>
+        <figure class="swap__card swap__card--in">
+          <img class="tcg-card" [src]="art.ekko" alt="" />
+          <span class="pill pill--in">+ {{ 'onboarding.in' | t }}</span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="feature__text">
+      <span class="eyebrow">03</span>
+      <h2 class="feature__title">{{ 'onboarding.title3' | t }}</h2>
+      <p class="feature__lede">{{ 'home.f3' | t }}</p>
+      <a class="feature__link" routerLink="/favorites">{{ 'nav.favorites' | t }} →</a>
+    </div>
+    <div class="feature__art" aria-hidden="true">
+      <div class="winner">
+        <span class="pill pill--gold">#1 · 9-0</span>
+        <div class="winner__fan">
+          <img class="tcg-card winner__card" style="--i:-1" [src]="art.ragavan" alt="" />
+          <img class="tcg-card winner__card" style="--i:1" [src]="art.judy" alt="" />
+          <img class="tcg-card winner__card" style="--i:0" [src]="art.maleficent" alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature feature--reverse">
+    <div class="feature__text">
+      <span class="eyebrow">04</span>
+      <h2 class="feature__title">{{ 'onboarding.title4' | t }}</h2>
+      <p class="feature__lede">{{ 'home.f4' | t }}</p>
+      <a class="feature__link" routerLink="/collection">{{ 'nav.collection' | t }} →</a>
+    </div>
+    <div class="feature__art" aria-hidden="true">
+      <div class="binder">
+        @for (url of binder; track $index) {
+          <img class="tcg-card" [src]="url" alt="" />
+        }
+        <span class="binder__missing">+</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acceso directo a tus juegos -->
+  <section class="your-games">
+    <div class="your-games__head">
+      <h2 class="feature__title">{{ 'home.games' | t }}</h2>
+      <a class="feature__link" routerLink="/games">{{ 'home.editGames' | t }}</a>
+    </div>
+    <ul class="your-games__list">
+      @for (game of games(); track game.id) {
+        <li>
+          <a class="game-card" [routerLink]="game.path">
+            <img [src]="game.logo" [alt]="game.name" />
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

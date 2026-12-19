@@ -27,7 +27,9 @@ export const entryRedirectGuard: CanActivateFn = async () => {
     return router.createUrlTree(['/games']);
   }
 
-  return router.createUrlTree([selectedGamesService.defaultRoute()]);
+  // En la web (escritorio) se entra a la página de inicio; en móvil, directo al primer juego.
+  const isDesktop = typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+  return router.createUrlTree([isDesktop ? '/home' : selectedGamesService.defaultRoute()]);
 };
 
 /**
@@ -89,7 +91,10 @@ export const onboardingGuard: CanActivateFn = async () => {
 
   await authService.waitForInit();
 
-  if (!authService.hasEnteredApp() && !preferences.onboardingSeen()) {
+  // La presentación solo existe en móvil; en escritorio se va directo a la bienvenida.
+  const isMobile = typeof window === 'undefined' || window.matchMedia('(max-width: 767px)').matches;
+
+  if (isMobile && !authService.hasEnteredApp() && !preferences.onboardingSeen()) {
     return router.createUrlTree(['/onboarding']);
   }
 

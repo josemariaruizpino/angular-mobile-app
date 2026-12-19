@@ -5,6 +5,11 @@ import { environment } from '../../../environments/environment';
 import { AuthErrorKey, AuthUser } from '../models/auth.model';
 
 const GUEST_STORAGE_KEY = 'fdp_guest_mode';
+/**
+ * MODO PRUEBA (solo sin Firebase configurado, p. ej. en local): cualquier dato en el
+ * login crea un usuario ficticio en este navegador para poder probar el flujo de cuenta.
+ */
+const DEV_USER_KEY = 'fdp_dev_user';
 
 function isValidFirebaseConfig(): boolean {
   const cfg = environment.firebase;
@@ -87,7 +92,13 @@ export class AuthService {
     return source.slice(0, 2).toUpperCase();
   });
 
+  /** true cuando el login es simulado (sin Firebase). */
+  readonly isMockAuth = computed(() => !this._isConfigured());
+
   constructor() {
+    if (!this._isConfigured()) {
+      this._user.set(this.readDevUser());
+    }
     this.initPromise = this._isConfigured() ? this.initializeFirebaseAuth() : Promise.resolve();
   }
 
@@ -148,8 +159,9 @@ export class AuthService {
     this._errorKey.set(null);
 
     if (!this._isConfigured()) {
-      this._errorKey.set('auth.error.notConfigured');
-      return false;
+      // Modo prueba: entra con un usuario ficticio de Google
+      this.signInDevUser('Usuario de prueba', 'prueba@gmail.com', 'google.com');
+      return true;
     }
 
     this._isLoading.set(true);
@@ -180,6 +192,143 @@ export class AuthService {
     }
   }
 
+  /** Inicio de sesión con correo y contraseña (Firebase Email/Password). */
+  async signInWithEmail(email: string, password: string): Promise<boolean> {
+    if (!this._isConfigured()) {
+      this.signInDevUser('', email, 'password');
+      return true;
+    }
+    return this.runEmailAuth(async (authMod, auth) => {
+      const credential = await authMod.signInWithEmailAndPassword(auth, email.trim(), password);
+      return credential.user;
+    });
+  }
+
+  /** Registro con correo y contraseña; guarda el nombre visible en el perfil. */
+  async registerWithEmail(name: string, email: string, password: string): Promise<boolean> {
+    if (!this._isConfigured()) {
+      this.signInDevUser(name, email, 'password');
+      return true;
+    }
+    return this.runEmailAuth(async (authMod, auth) => {
+      const credential = await authMod.createUserWithEmailAndPassword(auth, email.trim(), password);
+      const displayName = name.trim();
+      if (displayName) {
+        await authMod.updateProfile(credential.user, { displayName });
+      }
+      return credential.user;
+    });
+  }
+
+  private async runEmailAuth(
+    action: (authMod: typeof import('firebase/auth'), auth: Auth) => Promise<User | null>
+  ): Promise<boolean> {
+    this._errorKey.set(null);
+    this._isLoading.set(true);
+    try {
+      await this.initPromise;
+      if (!this.firebaseAuth) {
+        this._errorKey.set('auth.error.generic');
+        return false;
+      }
+      const authMod = await import('firebase/auth');
+      const fbUser = await action(authMod, this.firebaseAuth);
+      if (fbUser) {
+        this._user.set(mapFirebaseUser(fbUser));
+        this.writeGuestFlag(false);
+      }
+      return true;
+    } catch (err: unknown) {
+      const code = typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : undefined;
+      this._errorKey.set(mapFirebaseErrorCode(code));
+      return false;
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  /**
+   * Actualiza nombre, foto y (opcional) contraseña del perfil.
+   * En modo de prueba se guarda en este dispositivo. Con Firebase se usa updateProfile/updatePassword;
+   * la foto real necesitará Firebase Storage (de momento solo se acepta una URL corta).
+   */
+  async updateProfileData(changes: { displayName: string; photoURL: string | null; password?: string }): Promise<boolean> {
+    const current = this._user();
+    if (!current) return false;
+    this._errorKey.set(null);
+
+    if (!this._isConfigured()) {
+      const next: AuthUser = { ...current, displayName: changes.displayName, photoURL: changes.photoURL };
+      this._user.set(next);
+      this.writeDevUser(next);
+      return true;
+    }
+
+    this._isLoading.set(true);
+    try {
+      await this.initPromise;
+      const fbUser = this.firebaseAuth?.currentUser;
+      if (!fbUser) return false;
+      const authMod = await import('firebase/auth');
+      const photo = changes.photoURL && changes.photoURL.length < 2000 ? changes.photoURL : fbUser.photoURL;
+      await authMod.updateProfile(fbUser, { displayName: changes.displayName, photoURL: photo });
+      if (changes.password) {
+        await authMod.updatePassword(fbUser, changes.password);
+      }
+      this._user.set(mapFirebaseUser(fbUser));
+      return true;
+    } catch (err: unknown) {
+      const code = typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : undefined;
+      this._errorKey.set(mapFirebaseErrorCode(code));
+      return false;
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  private signInDevUser(name: string, email: string, providerId: string): void {
+    this._errorKey.set(null);
+    const cleanEmail = email.trim() || 'prueba@ejemplo.com';
+    const now = new Date().toUTCString();
+    const user: AuthUser = {
+      uid: 'dev-' + cleanEmail.toLowerCase(),
+      displayName: name.trim() || cleanEmail.split('@')[0],
+      email: cleanEmail,
+      photoURL: null,
+      providerId,
+      createdAt: now,
+      lastSignInAt: now
+    };
+    this._user.set(user);
+    this.writeDevUser(user);
+    this.writeGuestFlag(false);
+  }
+
+  private readDevUser(): AuthUser | null {
+    try {
+      const raw = localStorage.getItem(DEV_USER_KEY);
+      return raw ? (JSON.parse(raw) as AuthUser) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private writeDevUser(user: AuthUser | null): void {
+    try {
+      if (user) {
+        localStorage.setItem(DEV_USER_KEY, JSON.stringify(user));
+      } else {
+        localStorage.removeItem(DEV_USER_KEY);
+      }
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
   continueAsGuest(): void {
     this._errorKey.set(null);
     this.writeGuestFlag(true);
@@ -194,6 +343,7 @@ export class AuthService {
         await authMod.signOut(this.firebaseAuth);
       }
       this._user.set(null);
+      this.writeDevUser(null);
       this.writeGuestFlag(false);
     } catch {
       this._errorKey.set('auth.error.generic');

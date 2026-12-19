@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+/* Solo en móvil: en escritorio ya está la barra lateral de juegos */
+@media (min-width: 768px) {
+  :host {
+    display: none;
+  }
+}
+
+.game-tabs {
+  position: sticky;
+  top: var(--chrome-height, 0px);
+  z-index: 5;
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.625rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--surface-page, var(--bg-primary));
+  border-bottom: 1px solid var(--border-subtle);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.game-tabs__tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  &.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text-primary);
+  }
+}
