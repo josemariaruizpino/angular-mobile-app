@@ -66,7 +66,7 @@
                 <span class="user-avatar-fallback">{{ authService.userInitials() }}</span>
               }
               <div class="user-meta">
-                <span class="user-name">{{ currentUser.displayName || ('auth.googleUser' | t) }}</span>
+                <span class="user-name">{{ currentUser.displayName || currentUser.email || ('auth.defaultUser' | t) }}</span>
                 <span class="user-email">{{ currentUser.email }}</span>
               </div>
             </div>
@@ -88,6 +88,168 @@
             >
               <app-icon name="log-out" [size]="16" />
               <span>{{ 'auth.signOut' | t }}</span>
+            </button>
+          </div>
+        } @else if (emailPanelOpen()) {
+          <!-- Panel de inicio de sesión / registro con email y contraseña -->
+          <div class="email-auth-panel">
+            <div class="email-mode-tabs" role="tablist" [attr.aria-label]="'welcome.continueWithEmail' | t">
+              <button
+                type="button"
+                role="tab"
+                class="email-mode-tab touch-target"
+                [class.active]="emailMode() === 'login'"
+                [attr.aria-selected]="emailMode() === 'login'"
+                (click)="setEmailMode('login')"
+              >
+                {{ 'auth.tabLogin' | t }}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="email-mode-tab touch-target"
+                [class.active]="emailMode() === 'register'"
+                [attr.aria-selected]="emailMode() === 'register'"
+                (click)="setEmailMode('register')"
+              >
+                {{ 'auth.tabRegister' | t }}
+              </button>
+            </div>
+
+            <form class="email-form" [formGroup]="emailForm" (ngSubmit)="onEmailSubmit()" novalidate>
+              <div class="form-field">
+                <label class="field-label" for="auth-email">{{ 'auth.emailLabel' | t }}</label>
+                <input
+                  id="auth-email"
+                  type="email"
+                  formControlName="email"
+                  class="field-input"
+                  [placeholder]="'auth.emailPlaceholder' | t"
+                  autocomplete="email"
+                  inputmode="email"
+                  [attr.aria-invalid]="emailForm.controls.email.invalid && (emailForm.controls.email.touched || submitted())"
+                  aria-describedby="auth-email-error"
+                />
+                @if (emailForm.controls.email.invalid && (emailForm.controls.email.touched || submitted())) {
+                  <span id="auth-email-error" class="field-error" role="alert">
+                    @if (emailForm.controls.email.hasError('required')) {
+                      {{ 'auth.validation.emailRequired' | t }}
+                    } @else {
+                      {{ 'auth.validation.emailInvalid' | t }}
+                    }
+                  </span>
+                }
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="auth-password">{{ 'auth.passwordLabel' | t }}</label>
+                <div class="password-input-wrap">
+                  <input
+                    id="auth-password"
+                    [type]="showPassword() ? 'text' : 'password'"
+                    formControlName="password"
+                    class="field-input field-input--password"
+                    [placeholder]="'auth.passwordPlaceholder' | t"
+                    [autocomplete]="emailMode() === 'register' ? 'new-password' : 'current-password'"
+                    [attr.aria-invalid]="emailForm.controls.password.invalid && (emailForm.controls.password.touched || submitted())"
+                    aria-describedby="auth-password-error"
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle-btn"
+                    [attr.aria-label]="(showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | t"
+                    [attr.aria-pressed]="showPassword()"
+                    (click)="togglePasswordVisibility()"
+                  >
+                    <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="18" />
+                  </button>
+                </div>
+                @if (emailForm.controls.password.invalid && (emailForm.controls.password.touched || submitted())) {
+                  <span id="auth-password-error" class="field-error" role="alert">
+                    @if (emailForm.controls.password.hasError('required')) {
+                      {{ 'auth.validation.passwordRequired' | t }}
+                    } @else if (emailForm.controls.password.hasError('minlength')) {
+                      {{ 'auth.validation.passwordMinLength' | t }}
+                    }
+                  </span>
+                }
+              </div>
+
+              @if (emailMode() === 'register') {
+                <div class="form-field">
+                  <label class="field-label" for="auth-confirm-password">{{ 'auth.confirmPasswordLabel' | t }}</label>
+                  <input
+                    id="auth-confirm-password"
+                    [type]="showPassword() ? 'text' : 'password'"
+                    formControlName="confirmPassword"
+                    class="field-input"
+                    [placeholder]="'auth.confirmPasswordPlaceholder' | t"
+                    autocomplete="new-password"
+                    [attr.aria-invalid]="(emailForm.controls.confirmPassword.invalid || emailForm.hasError('passwordsMismatch')) && (emailForm.controls.confirmPassword.touched || submitted())"
+                    aria-describedby="auth-confirm-error"
+                  />
+                  @if ((emailForm.controls.confirmPassword.invalid || emailForm.hasError('passwordsMismatch')) && (emailForm.controls.confirmPassword.touched || submitted())) {
+                    <span id="auth-confirm-error" class="field-error" role="alert">
+                      @if (emailForm.controls.confirmPassword.hasError('required')) {
+                        {{ 'auth.validation.passwordRequired' | t }}
+                      } @else {
+                        {{ 'auth.validation.passwordsMismatch' | t }}
+                      }
+                    </span>
+                  }
+                </div>
+              }
+
+              @if (emailMode() === 'login') {
+                <div class="forgot-row">
+                  <button
+                    type="button"
+                    class="text-link-btn"
+                    [disabled]="authService.isLoading()"
+                    (click)="onForgotPassword()"
+                  >
+                    {{ 'auth.forgotPassword' | t }}
+                  </button>
+                </div>
+              }
+
+              <button
+                type="submit"
+                class="primary-cta touch-target"
+                [disabled]="authService.isLoading() || authService.isInitializing()"
+              >
+                @if (authService.isLoading()) {
+                  <span>{{ 'auth.signingIn' | t }}</span>
+                } @else if (emailMode() === 'register') {
+                  <span>{{ 'auth.submitRegister' | t }}</span>
+                } @else {
+                  <span>{{ 'auth.submitLogin' | t }}</span>
+                }
+              </button>
+            </form>
+
+            @if (resetSent()) {
+              <div class="status-banner status-ok" role="status">
+                <app-icon name="check" [size]="16" />
+                <span>{{ 'auth.resetSent' | t }}</span>
+              </div>
+            }
+
+            @if (authService.errorKey(); as errKey) {
+              <div class="status-banner status-error" role="alert">
+                <app-icon name="info" [size]="16" />
+                <span>{{ errKey | t }}</span>
+              </div>
+            }
+
+            <button
+              type="button"
+              class="ghost-cta touch-target"
+              [disabled]="authService.isLoading()"
+              (click)="closeEmailPanel()"
+            >
+              <app-icon name="arrow-left" [size]="16" />
+              <span>{{ 'auth.backToOptions' | t }}</span>
             </button>
           </div>
         } @else {
@@ -113,6 +275,17 @@
                   {{ 'welcome.continueWithGoogle' | t }}
                 }
               </span>
+            </button>
+
+            <!-- Botón de login / registro con email y contraseña -->
+            <button
+              type="button"
+              class="email-btn touch-target"
+              [disabled]="authService.isLoading() || authService.isInitializing()"
+              (click)="openEmailPanel('login')"
+            >
+              <app-icon name="mail" [size]="19" />
+              <span>{{ 'welcome.continueWithEmail' | t }}</span>
             </button>
 
             <!-- Acceso como invitado -->

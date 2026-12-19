@@ -120,7 +120,7 @@
             <span class="drawer-avatar-initials">{{ authService.userInitials() }}</span>
           }
           <div class="drawer-account-meta">
-            <span class="drawer-account-name">{{ currentUser.displayName || ('auth.googleUser' | t) }}</span>
+            <span class="drawer-account-name">{{ currentUser.displayName || currentUser.email || ('auth.defaultUser' | t) }}</span>
             <span class="drawer-account-email">{{ currentUser.email }}</span>
           </div>
           <app-icon name="chevron-right" [size]="16" class="nav-arrow" />
@@ -128,7 +128,7 @@
       } @else {
         <a routerLink="/welcome" (click)="onClose()" class="drawer-signin-cta touch-target">
           <app-icon name="log-in" [size]="16" />
-          <span>{{ 'welcome.continueWithGoogle' | t }}</span>
+          <span>{{ 'auth.signIn' | t }}</span>
         </a>
       }
     </div>

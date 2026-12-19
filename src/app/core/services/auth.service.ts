@@ -20,7 +20,7 @@ function isValidFirebaseConfig(): boolean {
 }
 
 function mapFirebaseUser(fbUser: User): AuthUser {
-  const providerId = fbUser.providerData[0]?.providerId ?? 'google.com';
+  const providerId = fbUser.providerData[0]?.providerId ?? 'password';
   return {
     uid: fbUser.uid,
     displayName: fbUser.displayName,
@@ -30,6 +30,12 @@ function mapFirebaseUser(fbUser: User): AuthUser {
     createdAt: fbUser.metadata.creationTime ?? null,
     lastSignInAt: fbUser.metadata.lastSignInTime ?? null
   };
+}
+
+function extractFirebaseErrorCode(err: unknown): string | undefined {
+  return typeof err === 'object' && err !== null && 'code' in err
+    ? String((err as { code?: unknown }).code)
+    : undefined;
 }
 
 function mapFirebaseErrorCode(code: string | undefined): AuthErrorKey {
@@ -47,6 +53,20 @@ function mapFirebaseErrorCode(code: string | undefined): AuthErrorKey {
       return 'auth.error.operationNotAllowed';
     case 'auth/requires-recent-login':
       return 'auth.error.requiresRecentLogin';
+    case 'auth/invalid-email':
+      return 'auth.error.invalidEmail';
+    case 'auth/email-already-in-use':
+      return 'auth.error.emailInUse';
+    case 'auth/weak-password':
+      return 'auth.error.weakPassword';
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'auth.error.invalidCredentials';
+    case 'auth/too-many-requests':
+      return 'auth.error.tooManyRequests';
+    case 'auth/user-disabled':
+      return 'auth.error.userDisabled';
     default:
       return 'auth.error.generic';
   }
@@ -75,6 +95,7 @@ export class AuthService {
   readonly errorKey = this._errorKey.asReadonly();
 
   readonly isAuthenticated = computed(() => this._user() !== null);
+  readonly isPasswordUser = computed(() => this._user()?.providerId === 'password');
   readonly hasEnteredApp = computed(() => this._user() !== null || this._isGuest());
   readonly userInitials = computed(() => {
     const u = this._user();
@@ -170,10 +191,125 @@ export class AuthService {
       this.writeGuestFlag(false);
       return true;
     } catch (err: unknown) {
-      const code = typeof err === 'object' && err !== null && 'code' in err
-        ? String((err as { code?: unknown }).code)
-        : undefined;
-      this._errorKey.set(mapFirebaseErrorCode(code));
+      this._errorKey.set(mapFirebaseErrorCode(extractFirebaseErrorCode(err)));
+      return false;
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  /**
+   * Registro estándar con email y contraseña a través de Firebase Authentication.
+   * Firebase transmite las credenciales sobre TLS y almacena la contraseña con hash scrypt + salt único en servidor.
+   */
+  async registerWithEmail(email: string, password: string): Promise<boolean> {
+    this._errorKey.set(null);
+
+    if (!this._isConfigured()) {
+      this._errorKey.set('auth.error.notConfigured');
+      return false;
+    }
+
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail || !password) {
+      this._errorKey.set('auth.error.invalidCredentials');
+      return false;
+    }
+
+    this._isLoading.set(true);
+    try {
+      await this.initPromise;
+      if (!this.firebaseAuth) {
+        this._errorKey.set('auth.error.generic');
+        return false;
+      }
+
+      const authMod = await import('firebase/auth');
+      const credential = await authMod.createUserWithEmailAndPassword(
+        this.firebaseAuth,
+        normalizedEmail,
+        password
+      );
+      this._user.set(mapFirebaseUser(credential.user));
+      this.writeGuestFlag(false);
+      return true;
+    } catch (err: unknown) {
+      this._errorKey.set(mapFirebaseErrorCode(extractFirebaseErrorCode(err)));
+      return false;
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  /**
+   * Inicio de sesión con email y contraseña registrados en Firebase Authentication.
+   */
+  async signInWithEmail(email: string, password: string): Promise<boolean> {
+    this._errorKey.set(null);
+
+    if (!this._isConfigured()) {
+      this._errorKey.set('auth.error.notConfigured');
+      return false;
+    }
+
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail || !password) {
+      this._errorKey.set('auth.error.invalidCredentials');
+      return false;
+    }
+
+    this._isLoading.set(true);
+    try {
+      await this.initPromise;
+      if (!this.firebaseAuth) {
+        this._errorKey.set('auth.error.generic');
+        return false;
+      }
+
+      const authMod = await import('firebase/auth');
+      const credential = await authMod.signInWithEmailAndPassword(
+        this.firebaseAuth,
+        normalizedEmail,
+        password
+      );
+      this._user.set(mapFirebaseUser(credential.user));
+      this.writeGuestFlag(false);
+      return true;
+    } catch (err: unknown) {
+      this._errorKey.set(mapFirebaseErrorCode(extractFirebaseErrorCode(err)));
+      return false;
+    } finally {
+      this._isLoading.set(false);
+    }
+  }
+
+  async sendPasswordReset(email: string): Promise<boolean> {
+    this._errorKey.set(null);
+
+    if (!this._isConfigured()) {
+      this._errorKey.set('auth.error.notConfigured');
+      return false;
+    }
+
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
+      this._errorKey.set('auth.error.invalidEmail');
+      return false;
+    }
+
+    this._isLoading.set(true);
+    try {
+      await this.initPromise;
+      if (!this.firebaseAuth) {
+        this._errorKey.set('auth.error.generic');
+        return false;
+      }
+
+      const authMod = await import('firebase/auth');
+      await authMod.sendPasswordResetEmail(this.firebaseAuth, normalizedEmail);
+      return true;
+    } catch (err: unknown) {
+      this._errorKey.set(mapFirebaseErrorCode(extractFirebaseErrorCode(err)));
       return false;
     } finally {
       this._isLoading.set(false);
@@ -204,9 +340,9 @@ export class AuthService {
 
   /**
    * Derecho de supresión (RGPD Art. 17) y política de eliminación de cuentas de Google Play / App Store.
-   * Reautentica de forma segura con Google si Firebase exige login reciente antes de borrar la cuenta.
+   * Reautentica de forma segura (Google popup o credencial de contraseña) si Firebase exige login reciente.
    */
-  async deleteAccount(): Promise<boolean> {
+  async deleteAccount(password?: string): Promise<boolean> {
     this._errorKey.set(null);
     if (!this.firebaseAuth || !this.firebaseAuth.currentUser) {
       return false;
@@ -216,18 +352,27 @@ export class AuthService {
     try {
       const authMod = await import('firebase/auth');
       const currentUser = this.firebaseAuth.currentUser;
+      const isPassword = currentUser.providerData.some((p) => p.providerId === 'password');
 
       try {
         await authMod.deleteUser(currentUser);
       } catch (err: unknown) {
-        const code = typeof err === 'object' && err !== null && 'code' in err
-          ? String((err as { code?: unknown }).code)
-          : undefined;
+        const code = extractFirebaseErrorCode(err);
         if (code === 'auth/requires-recent-login') {
-          const provider = new authMod.GoogleAuthProvider();
-          provider.setCustomParameters({ prompt: 'select_account' });
-          await authMod.reauthenticateWithPopup(currentUser, provider);
-          await authMod.deleteUser(currentUser);
+          if (isPassword) {
+            if (!password || !currentUser.email) {
+              this._errorKey.set('auth.error.requiresRecentLogin');
+              return false;
+            }
+            const cred = authMod.EmailAuthProvider.credential(currentUser.email, password);
+            await authMod.reauthenticateWithCredential(currentUser, cred);
+            await authMod.deleteUser(currentUser);
+          } else {
+            const provider = new authMod.GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+            await authMod.reauthenticateWithPopup(currentUser, provider);
+            await authMod.deleteUser(currentUser);
+          }
         } else {
           throw err;
         }
@@ -237,10 +382,7 @@ export class AuthService {
       this.writeGuestFlag(false);
       return true;
     } catch (err: unknown) {
-      const code = typeof err === 'object' && err !== null && 'code' in err
-        ? String((err as { code?: unknown }).code)
-        : undefined;
-      this._errorKey.set(mapFirebaseErrorCode(code));
+      this._errorKey.set(mapFirebaseErrorCode(extractFirebaseErrorCode(err)));
       return false;
     } finally {
       this._isLoading.set(false);
