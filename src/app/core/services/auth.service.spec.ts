@@ -46,4 +46,23 @@ describe('AuthService', () => {
     expect(service.isGuest()).toBeFalse();
     expect(localStorage.getItem('fdp_guest_mode')).toBeNull();
   });
+
+  it('should reject empty credentials on registerWithEmail and signInWithEmail', async () => {
+    const regOk = await service.registerWithEmail('   ', '');
+    expect(regOk).toBeFalse();
+    expect(service.errorKey()).toBe('auth.error.invalidCredentials');
+
+    service.clearError();
+    expect(service.errorKey()).toBeNull();
+
+    const signOk = await service.signInWithEmail('', 'secret123');
+    expect(signOk).toBeFalse();
+    expect(service.errorKey()).toBe('auth.error.invalidCredentials');
+  });
+
+  it('should reject empty email on sendPasswordReset', async () => {
+    const ok = await service.sendPasswordReset('   ');
+    expect(ok).toBeFalse();
+    expect(service.errorKey()).toBe('auth.error.invalidEmail');
+  });
 });

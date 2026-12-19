@@ -67,6 +67,21 @@
         <div class="confirm" role="alertdialog" [attr.aria-label]="'settings.deleteConfirmTitle' | t">
           <p class="confirm__title">{{ 'settings.deleteConfirmTitle' | t }}</p>
           <p class="confirm__text">{{ 'settings.deleteConfirmBody' | t }}</p>
+          @if (authService.isPasswordUser()) {
+            <div class="confirm__field">
+              <label class="confirm__label" for="delete-account-password">
+                {{ 'settings.deletePasswordPrompt' | t }}
+              </label>
+              <input
+                id="delete-account-password"
+                type="password"
+                class="confirm__input"
+                autocomplete="current-password"
+                [value]="deletePassword()"
+                (input)="onDeletePasswordInput($event)"
+              />
+            </div>
+          }
           <div class="confirm__actions">
             <button
               type="button"
@@ -104,6 +119,15 @@
         >
           <app-icon name="log-in" [size]="16" />
           <span>{{ 'welcome.continueWithGoogle' | t }}</span>
+        </button>
+        <button
+          type="button"
+          class="button"
+          [disabled]="authService.isLoading()"
+          (click)="onSignInWithEmail()"
+        >
+          <app-icon name="mail" [size]="16" />
+          <span>{{ 'welcome.continueWithEmail' | t }}</span>
         </button>
         <button
           type="button"
