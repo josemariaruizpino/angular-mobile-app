@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { GAMES } from '../../core/data/games';
 import { GameId } from '../../core/models/game.model';
+import { AuthService } from '../../core/services/auth.service';
 import { SelectedGamesService } from '../../core/services/selected-games.service';
 import { ToastService } from '../../core/services/toast.service';
 import { IconComponent } from '../../shared/components/icon/icon.component';
@@ -16,14 +17,24 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class GameSelectComponent {
+  private readonly authService = inject(AuthService);
   private readonly selectedGamesService = inject(SelectedGamesService);
   private readonly toastService = inject(ToastService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  private readonly startAtFirst = this.route.snapshot.queryParamMap.get('step') === 'first';
 
   protected readonly games = GAMES;
-  protected readonly draftIds = signal<GameId[]>([...this.selectedGamesService.selectedIds()]);
-  protected readonly step = signal<'pick' | 'first'>('pick');
-  protected readonly firstId = signal<GameId | null>(null);
+  protected readonly draftIds = signal<GameId[]>(
+    this.startAtFirst
+      ? GAMES.map((g) => g.id)
+      : [...this.selectedGamesService.selectedIds()]
+  );
+  protected readonly step = signal<'pick' | 'first'>(this.startAtFirst ? 'first' : 'pick');
+  protected readonly firstId = signal<GameId | null>(
+    this.startAtFirst ? (this.selectedGamesService.selectedIds()[0] ?? GAMES[0].id) : null
+  );
 
   protected readonly selectedCount = computed(() => this.draftIds().length);
   protected readonly canContinue = computed(() => this.draftIds().length > 0);
@@ -78,6 +89,9 @@ export class GameSelectComponent {
   }
 
   private async finish(ids: GameId[]): Promise<void> {
+    if (!this.authService.isAuthenticated()) {
+      this.authService.continueAsGuest();
+    }
     this.selectedGamesService.confirmSelection(ids);
     await this.router.navigate([this.selectedGamesService.defaultRoute()], { replaceUrl: true });
   }

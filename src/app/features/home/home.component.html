@@ -5,27 +5,34 @@
       <span class="home__eyebrow">{{ 'home.eyebrow' | t }}</span>
       <h1 class="home-hero__title">{{ 'home.heroTitle' | t }}</h1>
       <p class="home-hero__lede">{{ 'home.heroLede' | t }}</p>
-      <div class="home-hero__ctas">
-        @if (authService.hasEnteredApp()) {
+      @if (authService.isAuthenticated()) {
+        <div class="home-hero__ctas">
           <a class="home-btn home-btn--primary" [routerLink]="firstGamePath()">
             {{ 'home.ctaMeta' | t }}
           </a>
           <a class="home-btn home-btn--ghost" routerLink="/collection">
             {{ 'nav.collection' | t }}
           </a>
-        } @else {
-          <a
-            class="home-btn home-btn--primary"
-            routerLink="/welcome"
-            [queryParams]="{ auth: 'email', mode: 'register' }"
-          >
-            {{ 'home.createAccount' | t }}
-          </a>
-          <a class="home-btn home-btn--ghost" routerLink="/welcome">
-            {{ 'home.signIn' | t }}
-          </a>
-        }
-      </div>
+        </div>
+      } @else {
+        <div class="home-hero__actions">
+          <div class="home-hero__ctas">
+            <a
+              class="home-btn home-btn--primary"
+              routerLink="/welcome"
+              [queryParams]="{ auth: 'email', mode: 'register' }"
+            >
+              {{ 'home.createAccount' | t }}
+            </a>
+            <a class="home-btn home-btn--ghost" routerLink="/welcome">
+              {{ 'home.signIn' | t }}
+            </a>
+          </div>
+          <button type="button" class="home-guest-link" (click)="continueAsGuest()">
+            {{ 'welcome.continueAsGuest' | t }} →
+          </button>
+        </div>
+      }
     </div>
 
     <div class="home-hero__art" aria-hidden="true">
@@ -168,8 +175,8 @@
     </div>
   </section>
 
-  <!-- Visitantes: invitación final a crear el perfil -->
-  @if (!authService.hasEnteredApp()) {
+  <!-- Visitantes / invitados sin cuenta: invitación final a crear el perfil -->
+  @if (!authService.isAuthenticated()) {
     <section class="home-join">
       <h2 class="home-feature__title">{{ 'home.guestTitle' | t }}</h2>
       <p class="home-feature__lede home-join__lede">{{ 'home.guestLede' | t }}</p>
@@ -185,6 +192,9 @@
           {{ 'home.signIn' | t }}
         </a>
       </div>
+      <button type="button" class="home-guest-link home-join__guest" (click)="continueAsGuest()">
+        {{ 'welcome.continueAsGuest' | t }} →
+      </button>
     </section>
   }
 </div>

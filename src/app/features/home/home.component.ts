@@ -85,4 +85,8 @@ export class HomeComponent {
     this.pending.set(null);
     void this.router.navigateByUrl(game.path);
   }
+
+  protected continueAsGuest(): void {
+    void this.router.navigate(['/games'], { queryParams: { step: 'first' } });
+  }
 }

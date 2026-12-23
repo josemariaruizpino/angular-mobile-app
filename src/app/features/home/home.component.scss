@@ -56,6 +56,25 @@
   }
 }
 
+.home-guest-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 .home-card {
   display: block;
   aspect-ratio: 63 / 88;
@@ -99,6 +118,12 @@
     color: var(--text-muted);
     font-size: 1.125rem;
     line-height: 1.6;
+  }
+
+  &__actions {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
   }
 
   &__ctas {
