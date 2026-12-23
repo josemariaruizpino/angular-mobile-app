@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { TranslationKey } from '../../../core/data/translations';
 import { AuthService } from '../../../core/services/auth.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
@@ -8,7 +8,7 @@ import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 @Component({
   selector: 'app-settings-account',
   standalone: true,
-  imports: [RouterLink, IconComponent, TranslatePipe],
+  imports: [IconComponent, TranslatePipe],
   templateUrl: './settings-account.component.html',
   styleUrl: './settings-account.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

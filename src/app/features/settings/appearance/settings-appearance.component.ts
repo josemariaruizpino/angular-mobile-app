@@ -1,14 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AppLanguage, TranslationKey } from '../../../core/data/translations';
 import { LanguageService } from '../../../core/services/language.service';
 import { ThemeMode, ThemeService } from '../../../core/services/theme.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
+import { SettingsPreferencesComponent } from '../preferences/settings-preferences.component';
 
 @Component({
   selector: 'app-settings-appearance',
   standalone: true,
-  imports: [IconComponent, TranslatePipe],
+  imports: [IconComponent, RouterLink, SettingsPreferencesComponent, TranslatePipe],
   templateUrl: './settings-appearance.component.html',
   styleUrl: './settings-appearance.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

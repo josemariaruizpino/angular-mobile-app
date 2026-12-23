@@ -30,3 +30,19 @@
     }
   </div>
 </section>
+
+<app-settings-preferences />
+
+<section class="section">
+  <h2 class="section__heading">{{ 'settings.legal' | t }}</h2>
+  <div class="legal-list">
+    <a routerLink="/terms" class="legal-list__link">
+      <span>{{ 'legal.termsLink' | t }}</span>
+      <app-icon name="chevron-right" [size]="16" />
+    </a>
+    <a routerLink="/privacy" class="legal-list__link">
+      <span>{{ 'legal.privacyLink' | t }}</span>
+      <app-icon name="chevron-right" [size]="16" />
+    </a>
+  </div>
+</section>

@@ -7,14 +7,14 @@ import {
   Validators
 } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AppLanguage } from '../../core/data/translations';
 import { AuthService } from '../../core/services/auth.service';
 import { LanguageService } from '../../core/services/language.service';
 import { SelectedGamesService } from '../../core/services/selected-games.service';
 import { ThemeService } from '../../core/services/theme.service';
-import { AppLanguage } from '../../core/data/translations';
+import { BrandMarkComponent } from '../../shared/components/brand-mark/brand-mark.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
-import { BrandMarkComponent } from '../../shared/components/brand-mark/brand-mark.component';
 
 type EmailAuthMode = 'login' | 'register';
 
@@ -48,6 +48,8 @@ export class WelcomeComponent {
     this.route.snapshot.queryParamMap.get('auth') === 'email'
   );
   readonly emailMode = signal<EmailAuthMode>('login');
+  private readonly initialMode: EmailAuthMode =
+    this.route.snapshot.queryParamMap.get('mode') === 'register' ? 'register' : 'login';
   readonly showPassword = signal<boolean>(false);
   readonly resetSent = signal<boolean>(false);
   readonly submitted = signal<boolean>(false);
@@ -61,11 +63,22 @@ export class WelcomeComponent {
     { validators: passwordMatchValidator }
   );
 
+  constructor() {
+    if (this.emailPanelOpen() && this.initialMode === 'register') {
+      this.setEmailMode('register');
+    }
+  }
+
   onSetLanguage(lang: AppLanguage): void {
     this.languageService.setLanguage(lang);
   }
 
   private nextEntryRoute(): string {
+    const isDesktop =
+      typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+    if (isDesktop) {
+      return '/home';
+    }
     return this.selectedGamesService.hasCompletedSelection()
       ? this.selectedGamesService.defaultRoute()
       : '/games';

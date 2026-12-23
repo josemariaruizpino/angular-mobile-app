@@ -27,7 +27,7 @@ describe('SelectedGamesService', () => {
     expect(service.hasCompletedSelection()).toBeTrue();
     expect(service.selectedIds()).toEqual(['riftbound', 'pokemon']);
     expect(service.selectedGames().map((g) => g.id)).toEqual(['riftbound', 'pokemon']);
-    expect(service.defaultRoute()).toBe('/my-games');
+    expect(service.defaultRoute()).toBe('/riftbound');
     expect(localStorage.getItem('fdp_selected_games_guest')).toContain('riftbound');
   });
 

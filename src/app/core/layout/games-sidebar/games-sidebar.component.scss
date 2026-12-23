@@ -1,15 +1,6 @@
-/* Solo en escritorio; por debajo los juegos viven en el menú desplegable */
+/* Los juegos viven ahora en la cabecera de escritorio y en el menú/selector móvil */
 :host {
   display: none;
-
-  @media (min-width: 1024px) {
-    display: block;
-    flex: none;
-    align-self: flex-start;
-    position: sticky;
-    top: var(--chrome-height);
-    height: calc(100dvh - var(--chrome-height));
-  }
 }
 
 .games-sidebar {
@@ -41,7 +32,7 @@
     margin-left: auto;
     padding: 0 0.4375rem;
     border-radius: var(--radius-full);
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
     background-color: var(--badge-bg);
     color: var(--badge-text);
   }

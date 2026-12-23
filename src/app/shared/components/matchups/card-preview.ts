@@ -38,11 +38,9 @@ export function provideCardPreview(token: ProviderToken<CardImagesService>): Pro
 @Directive({
   selector: '[appCardPreviewHover]',
   standalone: true,
+  // Sin vista previa al pasar el ratón: la carta se abre solo al pulsar
   host: {
     '[class.has-card-preview]': 'hasImage()',
-    '(pointerenter)': 'onPointerEnter($event)',
-    '(pointermove)': 'onPointerMove($event)',
-    '(pointerleave)': 'onPointerLeave($event)',
     '(click)': 'onClick($event)'
   }
 })

@@ -1,88 +1,58 @@
-<div class="welcome-shell">
-  <!-- Barra superior: idioma y tema (la marca va centrada en el cuerpo) -->
-  <header class="welcome-topbar">
-    <div class="topbar-controls">
-      <div class="lang-switch" role="group" [attr.aria-label]="'drawer.language' | t">
-        <button
-          type="button"
-          class="lang-btn"
-          [class.active]="languageService.lang() === 'es'"
-          (click)="onSetLanguage('es')"
-          [attr.aria-pressed]="languageService.lang() === 'es'"
-        >
-          ES
-        </button>
-        <button
-          type="button"
-          class="lang-btn"
-          [class.active]="languageService.lang() === 'en'"
-          (click)="onSetLanguage('en')"
-          [attr.aria-pressed]="languageService.lang() === 'en'"
-        >
-          EN
-        </button>
-      </div>
+<div class="welcome" [class.welcome--email]="emailPanelOpen() && !authService.user()">
+  <div class="welcome__body">
+    <section class="welcome__card" aria-labelledby="welcome-heading">
+      <div class="welcome__content">
+        @if (emailPanelOpen() && !authService.user()) {
+          <button
+            type="button"
+            class="welcome__back"
+            [attr.aria-label]="'auth.backToOptions' | t"
+            [disabled]="authService.isLoading()"
+            (click)="closeEmailPanel()"
+          >
+            <app-icon name="arrow-left" [size]="24" />
+          </button>
+        }
 
-      <button
-        type="button"
-        class="icon-pill touch-target"
-        [attr.aria-label]="(themeService.isDark() ? 'header.switchToLight' : 'header.switchToDark') | t"
-        (click)="themeService.toggleTheme()"
-      >
-        <app-icon [name]="themeService.isDark() ? 'sun' : 'moon'" [size]="18" />
-      </button>
-    </div>
-  </header>
-
-  <!-- Cuerpo principal centrado -->
-  <div class="welcome-body">
-    <section class="welcome-card" aria-labelledby="welcome-heading">
-      <div class="card-content">
-        <div class="welcome-hero">
-          <h1 id="welcome-heading" class="welcome-brand">
-            <app-brand-mark class="welcome-brand__mark" />
-            <span class="welcome-brand__name">TCG WORLD</span>
+        <div class="welcome__hero">
+          <h1 id="welcome-heading" class="welcome__brand">
+            <app-brand-mark class="welcome__mark" />
+            <span class="welcome__name">TCG WORLD</span>
           </h1>
-
-          <div class="welcome-pitch">
-            <p class="welcome-subtitle">{{ 'welcome.collection' | t }}</p>
-            <p class="welcome-subtitle">{{ 'welcome.subtitle' | t }}</p>
-          </div>
         </div>
-
 
         <!-- Estado: ya autenticado -->
         @if (authService.user(); as currentUser) {
-          <div class="signed-in-box">
-            <div class="signed-in-user">
+          <div class="welcome-signed-in">
+            <div class="welcome-signed-in__user">
               @if (currentUser.photoURL) {
                 <img
                   [src]="currentUser.photoURL"
                   [alt]="currentUser.displayName || 'Avatar'"
-                  class="user-avatar"
+                  class="welcome-signed-in__avatar"
                   referrerpolicy="no-referrer"
                 />
               } @else {
-                <span class="user-avatar-fallback">{{ authService.userInitials() }}</span>
+                <span class="welcome-signed-in__avatar welcome-signed-in__avatar--fallback">
+                  {{ authService.userInitials() }}
+                </span>
               }
-              <div class="user-meta">
-                <span class="user-name">{{ currentUser.displayName || currentUser.email || ('auth.defaultUser' | t) }}</span>
-                <span class="user-email">{{ currentUser.email }}</span>
+              <div class="welcome-signed-in__meta">
+                <span class="welcome-signed-in__name">
+                  {{ currentUser.displayName || currentUser.email || ('auth.defaultUser' | t) }}
+                </span>
+                <span class="welcome-signed-in__email">{{ currentUser.email }}</span>
               </div>
             </div>
 
-            <button
-              type="button"
-              class="primary-cta touch-target"
-              (click)="onEnterApp()"
-            >
+            <button type="button" class="welcome-cta touch-target" (click)="onEnterApp()">
               <span>{{ 'welcome.enterApp' | t }}</span>
               <app-icon name="chevron-right" [size]="18" />
             </button>
 
             <button
               type="button"
-              class="ghost-cta touch-target"
+              class="welcome-ghost touch-target"
               [disabled]="authService.isLoading()"
               (click)="onSignOut()"
             >
@@ -92,46 +62,31 @@
           </div>
         } @else if (emailPanelOpen()) {
           <!-- Panel de inicio de sesión / registro con email y contraseña -->
-          <div class="email-auth-panel">
-            <div class="email-mode-tabs" role="tablist" [attr.aria-label]="'welcome.continueWithEmail' | t">
-              <button
-                type="button"
-                role="tab"
-                class="email-mode-tab touch-target"
-                [class.active]="emailMode() === 'login'"
-                [attr.aria-selected]="emailMode() === 'login'"
-                (click)="setEmailMode('login')"
-              >
-                {{ 'auth.tabLogin' | t }}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                class="email-mode-tab touch-target"
-                [class.active]="emailMode() === 'register'"
-                [attr.aria-selected]="emailMode() === 'register'"
-                (click)="setEmailMode('register')"
-              >
-                {{ 'auth.tabRegister' | t }}
-              </button>
+          <div class="welcome-email">
+            <div class="welcome-email__head">
+              <h2 class="welcome-email__title">
+                {{ (emailMode() === 'register' ? 'auth.registerTitle' : 'auth.loginTitle') | t }}
+              </h2>
             </div>
 
-            <form class="email-form" [formGroup]="emailForm" (ngSubmit)="onEmailSubmit()" novalidate>
-              <div class="form-field">
-                <label class="field-label" for="auth-email">{{ 'auth.emailLabel' | t }}</label>
+            <form class="welcome-email__form" [formGroup]="emailForm" (ngSubmit)="onEmailSubmit()" novalidate>
+              <div class="welcome-field">
+                <label class="welcome-field__label" for="auth-email">{{ 'auth.emailLabel' | t }}</label>
                 <input
                   id="auth-email"
                   type="email"
                   formControlName="email"
-                  class="field-input"
+                  class="welcome-field__input"
                   [placeholder]="'auth.emailPlaceholder' | t"
                   autocomplete="email"
                   inputmode="email"
-                  [attr.aria-invalid]="emailForm.controls.email.invalid && (emailForm.controls.email.touched || submitted())"
+                  [attr.aria-invalid]="
+                    emailForm.controls.email.invalid && (emailForm.controls.email.touched || submitted())
+                  "
                   aria-describedby="auth-email-error"
                 />
                 @if (emailForm.controls.email.invalid && (emailForm.controls.email.touched || submitted())) {
-                  <span id="auth-email-error" class="field-error" role="alert">
+                  <span id="auth-email-error" class="welcome-field__error" role="alert">
                     @if (emailForm.controls.email.hasError('required')) {
                       {{ 'auth.validation.emailRequired' | t }}
                     } @else {
@@ -141,22 +96,24 @@
                 }
               </div>
 
-              <div class="form-field">
-                <label class="field-label" for="auth-password">{{ 'auth.passwordLabel' | t }}</label>
-                <div class="password-input-wrap">
+              <div class="welcome-field">
+                <label class="welcome-field__label" for="auth-password">{{ 'auth.passwordLabel' | t }}</label>
+                <div class="welcome-field__password-wrap">
                   <input
                     id="auth-password"
                     [type]="showPassword() ? 'text' : 'password'"
                     formControlName="password"
-                    class="field-input field-input--password"
+                    class="welcome-field__input welcome-field__input--password"
                     [placeholder]="'auth.passwordPlaceholder' | t"
                     [autocomplete]="emailMode() === 'register' ? 'new-password' : 'current-password'"
-                    [attr.aria-invalid]="emailForm.controls.password.invalid && (emailForm.controls.password.touched || submitted())"
+                    [attr.aria-invalid]="
+                      emailForm.controls.password.invalid && (emailForm.controls.password.touched || submitted())
+                    "
                     aria-describedby="auth-password-error"
                   />
                   <button
                     type="button"
-                    class="password-toggle-btn"
+                    class="welcome-field__toggle"
                     [attr.aria-label]="(showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | t"
                     [attr.aria-pressed]="showPassword()"
                     (click)="togglePasswordVisibility()"
@@ -165,7 +122,7 @@
                   </button>
                 </div>
                 @if (emailForm.controls.password.invalid && (emailForm.controls.password.touched || submitted())) {
-                  <span id="auth-password-error" class="field-error" role="alert">
+                  <span id="auth-password-error" class="welcome-field__error" role="alert">
                     @if (emailForm.controls.password.hasError('required')) {
                       {{ 'auth.validation.passwordRequired' | t }}
                     } @else if (emailForm.controls.password.hasError('minlength')) {
@@ -176,20 +133,28 @@
               </div>
 
               @if (emailMode() === 'register') {
-                <div class="form-field">
-                  <label class="field-label" for="auth-confirm-password">{{ 'auth.confirmPasswordLabel' | t }}</label>
+                <div class="welcome-field">
+                  <label class="welcome-field__label" for="auth-confirm-password">
+                    {{ 'auth.confirmPasswordLabel' | t }}
+                  </label>
                   <input
                     id="auth-confirm-password"
                     [type]="showPassword() ? 'text' : 'password'"
                     formControlName="confirmPassword"
-                    class="field-input"
+                    class="welcome-field__input"
                     [placeholder]="'auth.confirmPasswordPlaceholder' | t"
                     autocomplete="new-password"
-                    [attr.aria-invalid]="(emailForm.controls.confirmPassword.invalid || emailForm.hasError('passwordsMismatch')) && (emailForm.controls.confirmPassword.touched || submitted())"
+                    [attr.aria-invalid]="
+                      (emailForm.controls.confirmPassword.invalid || emailForm.hasError('passwordsMismatch')) &&
+                      (emailForm.controls.confirmPassword.touched || submitted())
+                    "
                     aria-describedby="auth-confirm-error"
                   />
-                  @if ((emailForm.controls.confirmPassword.invalid || emailForm.hasError('passwordsMismatch')) && (emailForm.controls.confirmPassword.touched || submitted())) {
-                    <span id="auth-confirm-error" class="field-error" role="alert">
+                  @if (
+                    (emailForm.controls.confirmPassword.invalid || emailForm.hasError('passwordsMismatch')) &&
+                    (emailForm.controls.confirmPassword.touched || submitted())
+                  ) {
+                    <span id="auth-confirm-error" class="welcome-field__error" role="alert">
                       @if (emailForm.controls.confirmPassword.hasError('required')) {
                         {{ 'auth.validation.passwordRequired' | t }}
                       } @else {
@@ -201,10 +166,10 @@
               }
 
               @if (emailMode() === 'login') {
-                <div class="forgot-row">
+                <div class="welcome-email__forgot">
                   <button
                     type="button"
-                    class="text-link-btn"
+                    class="welcome-link"
                     [disabled]="authService.isLoading()"
                     (click)="onForgotPassword()"
                   >
@@ -215,7 +180,7 @@
 
               <button
                 type="submit"
-                class="primary-cta touch-target"
+                class="welcome-cta welcome-email__submit touch-target"
                 [disabled]="authService.isLoading() || authService.isInitializing()"
               >
                 @if (authService.isLoading()) {
@@ -229,40 +194,40 @@
             </form>
 
             @if (resetSent()) {
-              <div class="status-banner status-ok" role="status">
+              <div class="welcome-banner welcome-banner--ok" role="status">
                 <app-icon name="check" [size]="16" />
                 <span>{{ 'auth.resetSent' | t }}</span>
               </div>
             }
 
             @if (authService.errorKey(); as errKey) {
-              <div class="status-banner status-error" role="alert">
+              <div class="welcome-banner welcome-banner--error" role="alert">
                 <app-icon name="info" [size]="16" />
                 <span>{{ errKey | t }}</span>
               </div>
             }
 
-            <button
-              type="button"
-              class="ghost-cta touch-target"
-              [disabled]="authService.isLoading()"
-              (click)="closeEmailPanel()"
-            >
-              <app-icon name="arrow-left" [size]="16" />
-              <span>{{ 'auth.backToOptions' | t }}</span>
-            </button>
+            <p class="welcome-email__switch">
+              {{ (emailMode() === 'register' ? 'auth.haveAccount' : 'auth.noAccount') | t }}
+              <button
+                type="button"
+                class="welcome-link welcome-link--strong"
+                (click)="setEmailMode(emailMode() === 'register' ? 'login' : 'register')"
+              >
+                {{ (emailMode() === 'register' ? 'auth.tabLogin' : 'auth.tabRegister') | t }}
+              </button>
+            </p>
           </div>
         } @else {
           <!-- Acciones de acceso -->
-          <div class="auth-actions">
-            <!-- Botón oficial de Google Sign-In -->
+          <div class="welcome-auth">
             <button
               type="button"
-              class="google-btn touch-target"
+              class="welcome-auth__google touch-target"
               [disabled]="authService.isLoading() || authService.isInitializing()"
               (click)="onGoogleSignIn()"
             >
-              <svg class="google-g-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <svg class="welcome-auth__google-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
@@ -277,59 +242,52 @@
               </span>
             </button>
 
-            <!-- Botón de login / registro con email y contraseña -->
             <button
               type="button"
-              class="email-btn touch-target"
+              class="welcome-auth__email touch-target"
               [disabled]="authService.isLoading() || authService.isInitializing()"
               (click)="openEmailPanel('login')"
             >
-              <app-icon name="mail" [size]="19" />
+              <app-icon name="mail" [size]="20" />
               <span>{{ 'welcome.continueWithEmail' | t }}</span>
             </button>
 
-            <!-- Acceso como invitado -->
+            <div class="welcome-auth__divider" aria-hidden="true">
+              <span>{{ 'welcome.or' | t }}</span>
+            </div>
+
             <button
               type="button"
-              class="guest-btn touch-target"
+              class="welcome-auth__guest touch-target"
               [disabled]="authService.isLoading()"
               (click)="onContinueAsGuest()"
             >
-              <span>{{ 'welcome.continueAsGuest' | t }}</span>
-              <app-icon name="chevron-right" [size]="16" />
+              {{ 'welcome.continueAsGuest' | t }}
             </button>
+            <p class="welcome-auth__hint">{{ 'welcome.guestHint' | t }}</p>
           </div>
 
-          <!-- Aviso de error de autenticación -->
           @if (authService.errorKey(); as errKey) {
-            <div class="status-banner status-error" role="alert">
+            <div class="welcome-banner welcome-banner--error" role="alert">
               <app-icon name="info" [size]="16" />
               <span>{{ errKey | t }}</span>
             </div>
           }
 
-          <!-- Aviso informativo si faltan las claves de Firebase -->
           @if (!authService.isConfigured()) {
-            <div class="status-banner status-info" role="status">
+            <div class="welcome-banner welcome-banner--info" role="status">
               <app-icon name="lock" [size]="16" />
               <span>{{ 'welcome.firebaseSetupHint' | t }}</span>
             </div>
           }
         }
 
-        <!-- Transparencia RGPD y enlaces legales obligatorios -->
-        <div class="legal-block">
-          <p class="privacy-note">
-            <app-icon name="shield" [size]="14" />
-            <span>{{ 'welcome.privacySummary' | t }}</span>
-          </p>
-          <p class="legal-links">
-            {{ 'welcome.legalConsentPrefix' | t }}
-            <a routerLink="/terms">{{ 'legal.termsLink' | t }}</a>
-            {{ 'welcome.legalConsentAnd' | t }}
-            <a routerLink="/privacy">{{ 'legal.privacyLink' | t }}</a>.
-          </p>
-        </div>
+        <p class="welcome__legal">
+          {{ 'welcome.legalConsentPrefix' | t }}
+          <a class="welcome__legal-link" routerLink="/terms">{{ 'legal.termsLink' | t }}</a>
+          {{ 'welcome.legalConsentAnd' | t }}
+          <a class="welcome__legal-link" routerLink="/privacy">{{ 'legal.privacyLink' | t }}</a>.
+        </p>
       </div>
     </section>
   </div>

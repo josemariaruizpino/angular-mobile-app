@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import MAGIC_CATALOG_RAW from '../../core/data/magic-catalog.json';
 import RIFTBOUND_CATALOG_RAW from '../../core/data/riftbound-catalog.json';
 import { TranslationKey } from '../../core/data/translations';
@@ -37,7 +37,7 @@ export interface SetSummary {
 @Component({
   selector: 'app-collection',
   standalone: true,
-  imports: [RouterLink, IconComponent, TranslatePipe],
+  imports: [IconComponent, TranslatePipe],
   templateUrl: './collection.component.html',
   styleUrl: './collection.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -57,15 +57,51 @@ export class CollectionComponent {
     const initialGame = this.route.snapshot.queryParamMap.get('game');
     if (initialGame === 'magic' || initialGame === 'riftbound') {
       this.activeGame.set(initialGame);
+      this.gamePicked.set(true);
     }
     this.destroyRef.onDestroy(() => this.cancelPendingScryfall());
   }
 
   readonly activeGame = signal<CollectionGameId>('riftbound');
 
+  /** Primero se elige el juego; después aparece su colección. */
+  readonly gamePicked = signal<boolean>(false);
+  readonly filtersOpen = signal<boolean>(false);
+  readonly summaryOpen = signal<boolean>(false);
+  readonly activeTab = computed(
+    () => this.gameTabs.find((tab) => tab.id === this.activeGame()) ?? this.gameTabs[0]
+  );
+  readonly activeFilterCount = computed(
+    () =>
+      [this.selectedSet(), this.selectedDomain(), this.selectedRarity(), this.selectedType()].filter(
+        (value) => value !== 'all'
+      ).length
+  );
+
+  pickGame(game: CollectionGameId): void {
+    this.setActiveGame(game);
+    this.gamePicked.set(true);
+  }
+
+  changeGame(): void {
+    this.gamePicked.set(false);
+    this.filtersOpen.set(false);
+    this.summaryOpen.set(false);
+  }
+
+  toggleFilters(): void {
+    this.filtersOpen.update((open) => !open);
+    this.summaryOpen.set(false);
+  }
+
+  toggleSummary(): void {
+    this.summaryOpen.update((open) => !open);
+    this.filtersOpen.set(false);
+  }
+
   readonly gameTabs: readonly { id: CollectionGameId; label: string; icon: string }[] = [
     { id: 'riftbound', label: 'Riftbound', icon: 'images/games/riftbound-icon.png' },
-    { id: 'magic', label: 'Magic: The Gathering', icon: 'images/games/magic-icon.png' }
+    { id: 'magic', label: 'Magic', icon: 'images/games/magic-icon.png' }
   ];
 
   readonly ownershipFilters: readonly { id: OwnershipFilter; labelKey: TranslationKey }[] = [

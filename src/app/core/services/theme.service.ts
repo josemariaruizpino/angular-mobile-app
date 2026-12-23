@@ -53,7 +53,7 @@ export class ThemeService {
         return saved;
       }
     }
-    return 'system';
+    return 'dark';
   }
 
   private updateEffectiveTheme(mode: ThemeMode): void {
