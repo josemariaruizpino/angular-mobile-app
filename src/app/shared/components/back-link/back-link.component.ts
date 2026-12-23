@@ -10,8 +10,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
   imports: [RouterLink, IconComponent, TranslatePipe],
   template: `
     <a [routerLink]="link()" class="back-link touch-target" [attr.aria-label]="'common.backTo' | t:{ target: target() }">
-      <app-icon name="arrow-left" [size]="20" />
-      <span>{{ 'common.back' | t }}</span>
+      <app-icon name="arrow-left" [size]="24" />
     </a>
   `,
   styles: `
@@ -28,11 +27,12 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
     }
 
     .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-      margin-left: -0.5rem;
-      padding: 0 0.5rem;
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-left: -0.625rem;
+      border-radius: 50%;
       color: var(--text-primary);
       font-family: var(--font-display);
       font-size: 1.125rem;

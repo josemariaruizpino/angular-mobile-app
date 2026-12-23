@@ -1,34 +1,27 @@
-<!-- Backdrop translúcido con desenfoque -->
+<!-- Backdrop translúcido -->
 <div
-  class="drawer-backdrop"
-  [class.is-visible]="navService.isDrawerOpen()"
-  (click)="onBackdropClick($event)"
+  class="sidebar-drawer__backdrop"
+  [class.sidebar-drawer__backdrop--visible]="navService.isDrawerOpen()"
+  (click)="onClose()"
   aria-hidden="true"
 ></div>
 
-<!-- Panel del Menú Lateral Desplegable -->
+<!-- Panel lateral deslizable -->
 <aside
-  class="drawer-panel"
-  [class.is-open]="navService.isDrawerOpen()"
+  class="sidebar-drawer__panel"
+  [class.sidebar-drawer__panel--open]="navService.isDrawerOpen()"
   role="dialog"
   aria-modal="true"
   [attr.aria-label]="'drawer.ariaLabel' | t"
 >
-  <!-- Cabecera del Drawer -->
-  <div class="drawer-header">
-    <div class="drawer-brand">
-      <!-- <div class="brand-avatar">
-        <app-icon name="sparkles" [size]="18" />
-      </div> -->
-      <app-brand-mark class="brand-symbol" />
-      <div class="brand-info">
-        <h2 class="brand-name">TCG WORLD</h2>
-        <!-- <span class="brand-tag">Pauper tro</span> -->
-      </div>
+  <div class="sidebar-drawer__header">
+    <div class="sidebar-drawer__brand">
+      <app-brand-mark class="sidebar-drawer__mark" />
+      <h2 class="sidebar-drawer__title">TCG WORLD</h2>
     </div>
     <button
       type="button"
-      class="close-btn touch-target"
+      class="sidebar-drawer__close touch-target"
       [attr.aria-label]="'drawer.close' | t"
       (click)="onClose()"
     >
@@ -36,132 +29,85 @@
     </button>
   </div>
 
-  <!-- Navegación y Secciones -->
-  <nav class="drawer-nav">
-    <!-- <span class="nav-section-title">{{ 'drawer.gamesSection' | t }}</span> -->
-    <ul class="nav-list">
-      @for (game of games(); track game.id) {
-        <li class="nav-item">
+  <nav class="sidebar-drawer__nav">
+    <!-- Tus juegos: cuadrícula de 3 columnas -->
+    <div class="drawer-games">
+      <div class="drawer-games__head">
+        <span class="drawer-games__title">{{ 'drawer.yourGames' | t }}</span>
+        <a routerLink="/games" (click)="onClose()" class="drawer-games__edit">
+          {{ 'drawer.editGames' | t }}
+        </a>
+      </div>
+      <ul class="drawer-games__grid">
+        @for (game of games(); track game.id) {
+          <li>
+            <a
+              [routerLink]="game.path"
+              routerLinkActive="drawer-games__tile--active"
+              (click)="onClose()"
+              class="drawer-games__tile"
+            >
+              <img class="drawer-games__icon" [src]="game.icon" alt="" width="32" height="32" />
+              <span>{{ game.name }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Secciones principales -->
+    <ul class="drawer-nav">
+      @for (item of navService.items(); track item.id) {
+        <li>
           <a
-            [routerLink]="game.path"
-            routerLinkActive="active"
+            [routerLink]="item.path"
+            routerLinkActive="drawer-nav__link--active"
             (click)="onClose()"
-            class="nav-link touch-target"
+            class="drawer-nav__link touch-target"
           >
-            <div class="nav-text nav-text--game">
-              <img [src]="game.icon" alt="" width="22" height="22" class="nav-text__mark" />
-              <span class="nav-label">{{ game.name }}</span>
-            </div>
-            <app-icon name="chevron-right" [size]="16" class="nav-arrow" />
+            <span class="drawer-nav__icon">
+              <app-icon [name]="item.icon" [size]="20" />
+            </span>
+            <span class="drawer-nav__label">{{ item.label }}</span>
+            @if (item.badge) {
+              <span class="drawer-nav__badge">{{ item.badge }}</span>
+            }
+            <app-icon name="chevron-right" [size]="16" class="drawer-nav__arrow" />
           </a>
         </li>
       }
-      <li class="nav-item">
+    </ul>
+
+    <!-- Perfil y ajustes -->
+    <ul class="drawer-nav drawer-nav--secondary">
+      <li>
         <a
-          routerLink="/games"
-          routerLinkActive="active"
+          routerLink="/settings/account"
+          routerLinkActive="drawer-nav__link--active"
           (click)="onClose()"
-          class="nav-link touch-target"
+          class="drawer-nav__link touch-target"
         >
-          <div class="nav-icon-wrapper">
-            <app-icon name="sliders" [size]="18" />
-          </div>
-          <div class="nav-text">
-            <span class="nav-label">{{ 'games.customize' | t }}</span>
-          </div>
-          <app-icon name="chevron-right" [size]="16" class="nav-arrow" />
+          <span class="drawer-nav__icon">
+            <app-icon name="user" [size]="20" />
+          </span>
+          <span class="drawer-nav__label">{{ 'drawer.profile' | t }}</span>
+          <app-icon name="chevron-right" [size]="16" class="drawer-nav__arrow" />
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/settings/appearance"
+          routerLinkActive="drawer-nav__link--active"
+          (click)="onClose()"
+          class="drawer-nav__link touch-target"
+        >
+          <span class="drawer-nav__icon">
+            <app-icon name="sliders" [size]="20" />
+          </span>
+          <span class="drawer-nav__label">{{ 'drawer.settings' | t }}</span>
+          <app-icon name="chevron-right" [size]="16" class="drawer-nav__arrow" />
         </a>
       </li>
     </ul>
-
-    <!-- <span class="nav-section-title">{{ 'drawer.sections' | t }}</span> -->
-    <ul class="nav-list">
-      @for (item of navService.items(); track item.id) {
-        <li class="nav-item">
-          <a
-            [routerLink]="item.path"
-            routerLinkActive="active"
-            (click)="onClose()"
-            class="nav-link touch-target"
-          >
-            <div class="nav-icon-wrapper">
-              <app-icon [name]="item.icon" [size]="20" />
-            </div>
-            <div class="nav-text">
-              <span class="nav-label">{{ item.label }}</span>
-              @if (item.description) {
-                <span class="nav-desc">{{ item.description }}</span>
-              }
-            </div>
-            @if (item.badge) {
-              <span class="nav-badge">{{ item.badge }}</span>
-            }
-            <app-icon name="chevron-right" [size]="16" class="nav-arrow" />
-          </a>
-        </li>
-      }
-    </ul>
   </nav>
-
-  <!-- Pie del Drawer -->
-  <div class="drawer-footer">
-    <!-- Estado de cuenta -->
-    <div class="drawer-account-row">
-      @if (authService.user(); as currentUser) {
-        <a routerLink="/settings" (click)="onClose()" class="drawer-account-card touch-target">
-          @if (currentUser.photoURL) {
-            <img
-              [src]="currentUser.photoURL"
-              [alt]="currentUser.displayName || 'Avatar'"
-              class="drawer-avatar"
-              referrerpolicy="no-referrer"
-            />
-          } @else {
-            <span class="drawer-avatar-initials">{{ authService.userInitials() }}</span>
-          }
-          <div class="drawer-account-meta">
-            <span class="drawer-account-name">{{ currentUser.displayName || currentUser.email || ('auth.defaultUser' | t) }}</span>
-            <span class="drawer-account-email">{{ currentUser.email }}</span>
-          </div>
-          <app-icon name="chevron-right" [size]="16" class="nav-arrow" />
-        </a>
-      } @else {
-        <a routerLink="/welcome" (click)="onClose()" class="drawer-signin-cta touch-target">
-          <app-icon name="log-in" [size]="16" />
-          <span>{{ 'auth.signIn' | t }}</span>
-        </a>
-      }
-    </div>
-
-    <div class="theme-switch-row">
-      <span class="footer-label">{{ (themeService.isDark() ? 'drawer.themeDark' : 'drawer.themeLight') | t }}</span>
-      <button
-        type="button"
-        class="theme-toggle-pill touch-target"
-        (click)="themeService.toggleTheme()"
-        [attr.aria-label]="(themeService.isDark() ? 'header.switchToLight' : 'header.switchToDark') | t"
-      >
-        <app-icon [name]="themeService.isDark() ? 'moon' : 'sun'" [size]="16" />
-        <span>{{ (themeService.isDark() ? 'header.nightMode' : 'header.dayMode') | t }}</span>
-      </button>
-    </div>
-    <div class="theme-switch-row">
-      <span class="footer-label">{{ 'drawer.language' | t }}</span>
-      <button
-        type="button"
-        class="theme-toggle-pill touch-target"
-        (click)="languageService.toggleLanguage()"
-      >
-        <span>{{ languageService.lang() === 'es' ? 'Español (ES)' : 'English (EN)' }}</span>
-      </button>
-    </div>
-    <div class="drawer-legal-links">
-      <a routerLink="/privacy" (click)="onClose()">{{ 'legal.privacyLink' | t }}</a>
-      <span aria-hidden="true">•</span>
-      <a routerLink="/terms" (click)="onClose()">{{ 'legal.termsLink' | t }}</a>
-    </div>
-    <div class="footer-meta">
-      <span>Jose Maria Ruiz • 2026.</span>
-    </div>
-  </div>
 </aside>

@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn, GuardResult, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { NavigationService } from '../services/navigation.service';
 import { PreferencesService } from '../services/preferences.service';
@@ -8,9 +8,11 @@ import { ToastService } from '../services/toast.service';
 
 /**
  * Guard de la ruta raíz (''):
- * 1. Si no ha iniciado sesión ni elegido invitado -> /welcome
- * 2. Si ya entró pero aún no ha seleccionado sus juegos -> /games
- * 3. Si ya seleccionó sus juegos -> /my-games (o el juego único si eligió solo 1)
+ * - En escritorio: entra directo a /home sin forzar /welcome ni /games.
+ * - En móvil:
+ *   1. Si no ha iniciado sesión ni elegido invitado -> /welcome
+ *   2. Si ya entró pero aún no ha seleccionado sus juegos -> /games
+ *   3. Si ya seleccionó sus juegos -> su juego inicial
  */
 export const entryRedirectGuard: CanActivateFn = async () => {
   const authService = inject(AuthService);
@@ -18,6 +20,10 @@ export const entryRedirectGuard: CanActivateFn = async () => {
   const router = inject(Router);
 
   await authService.waitForInit();
+
+  if (isDesktopViewport()) {
+    return router.createUrlTree(['/home']);
+  }
 
   if (!authService.hasEnteredApp()) {
     return router.createUrlTree(['/welcome']);
@@ -32,13 +38,17 @@ export const entryRedirectGuard: CanActivateFn = async () => {
 
 /**
  * Guard para /games:
- * Exige haber iniciado sesión o elegido modo invitado.
+ * En escritorio es accesible libremente; en móvil exige haber iniciado sesión o elegido modo invitado.
  */
 export const requireEntryGuard: CanActivateFn = async () => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
   await authService.waitForInit();
+
+  if (isDesktopViewport()) {
+    return true;
+  }
 
   if (!authService.hasEnteredApp()) {
     return router.createUrlTree(['/welcome']);
@@ -48,10 +58,9 @@ export const requireEntryGuard: CanActivateFn = async () => {
 };
 
 /**
- * Guard para todas las rutas internas de la app:
- * 1. Exige haber iniciado sesión o elegido modo invitado (-> /welcome).
- * 2. Exige haber seleccionado al menos un TCG en /games; si intenta escapar sin elegir,
- *    bloquea la navegación, cierra el drawer y muestra un toast de aviso.
+ * Guard para las rutas internas de la app:
+ * - En escritorio permite navegar libremente sin forzar login ni selección previa en /games.
+ * - En móvil exige haber entrado (-> /welcome) y seleccionado al menos un TCG (-> /games).
  */
 export const requireSelectedGamesGuard: CanActivateFn = async () => {
   const authService = inject(AuthService);
@@ -61,6 +70,10 @@ export const requireSelectedGamesGuard: CanActivateFn = async () => {
   const router = inject(Router);
 
   await authService.waitForInit();
+
+  if (isDesktopViewport()) {
+    return true;
+  }
 
   if (!authService.hasEnteredApp()) {
     return router.createUrlTree(['/welcome']);
@@ -89,9 +102,27 @@ export const onboardingGuard: CanActivateFn = async () => {
 
   await authService.waitForInit();
 
-  if (!authService.hasEnteredApp() && !preferences.onboardingSeen()) {
+  const isMobile = typeof window === 'undefined' || window.matchMedia('(max-width: 767px)').matches;
+
+  if (isMobile && !authService.hasEnteredApp() && !preferences.onboardingSeen()) {
     return router.createUrlTree(['/onboarding']);
   }
 
   return true;
+};
+
+function isDesktopViewport(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+}
+
+/**
+ * Guard de /home: en escritorio actúa como portada pública sin forzar /games;
+ * en móvil aplica el mismo flujo de acceso que el resto de rutas internas.
+ */
+export const homeGuard: CanActivateFn = async (route, state) => {
+  if (isDesktopViewport()) {
+    return true;
+  }
+
+  return (await requireSelectedGamesGuard(route, state)) as GuardResult;
 };

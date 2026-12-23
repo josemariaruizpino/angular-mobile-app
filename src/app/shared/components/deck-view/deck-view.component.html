@@ -1,24 +1,27 @@
 <section class="decklist">
-  <header class="decklist__header">
-    <div>
-      <h2 class="decklist__title">{{ heading() }}</h2>
-      <p class="decklist__summary"><ng-content /></p>
-    </div>
-    @if (event() || parsedVersions().length > 1) {
-      <div class="decklist__header-meta">
-        @if (event(); as name) {
-          <app-deck-event [event]="name" />
-        }
+  <header class="decklist__header decklist__header--compact">
+    <h2 class="visually-hidden">{{ heading() }}</h2>
+    @if (source(); as src) {
+      <div class="list-source">
+        <p class="list-source__text">
+          <app-icon name="trophy" [size]="16" class="list-source__icon" />
+          <span>
+            @if (src.player || src.result) {
+              <strong>{{ src.player }}{{ src.player && src.result ? ' · ' : '' }}{{ src.result }}</strong>
+              {{ 'deck.playedAt' | t }}
+            }
+            {{ src.name }}
+          </span>
+        </p>
         @if (parsedVersions().length > 1) {
           <button
             type="button"
-            class="versions-toggle"
+            class="list-source__change"
             [attr.aria-expanded]="showVersions()"
             (click)="toggleVersions()"
           >
-            <app-icon name="layers" [size]="16" />
-            <span>{{ (showVersions() ? 'magic.hideVersions' : 'magic.exploreVersions') | t }}</span>
-            <span class="versions-toggle__count tabular-nums">{{ parsedVersions().length }}</span>
+            {{ 'deck.changeList' | t }}
+            <app-icon name="chevron-down" [size]="16" class="list-source__chevron" />
           </button>
         }
       </div>
@@ -53,48 +56,86 @@
           <span class="version-card__name">{{ ver.name }}</span>
           <span class="version-card__footer">
             <span class="version-card__meta">{{ ver.meta }}</span>
-            <span class="version-card__counts tabular-nums">{{ ver.sideCount > 0 ? ver.mainCount + '+' + ver.sideCount : ver.mainCount }}</span>
+            <span class="version-card__counts tabular-nums">
+              {{ ver.sideCount > 0 ? ver.mainCount + '+' + ver.sideCount : ver.mainCount }}
+            </span>
           </span>
         </button>
       }
     </div>
   }
 
-  <div class="decklist__views" role="group">
-    <button type="button" class="decklist__view" [attr.aria-pressed]="viewMode() === 'list'" (click)="setViewMode('list')">
-      <app-icon name="list" [size]="16" />
-      {{ 'common.listMode' | t }}
-    </button>
-    <button type="button" class="decklist__view" [attr.aria-pressed]="viewMode() === 'visual'" (click)="setViewMode('visual')">
-      <app-icon name="grid" [size]="16" />
-      {{ 'common.visualMode' | t }}
-    </button>
-  </div>
-
-  <div class="decklist__actions">
-    <button type="button" class="decklist__action decklist__action--primary" (click)="copy()">
-      <app-icon [name]="copied() ? 'check' : 'download'" [size]="16" />
-      {{ (copied() ? copiedKey() : copyKey()) | t }}
-    </button>
-    @if (collectionGame()) {
-      <button type="button" class="decklist__action" [attr.aria-pressed]="compareMode()" (click)="toggleCompareCollection()">
-        <app-icon name="layers" [size]="16" />
-        {{ (compareMode() ? 'riftbound.compareActive' : 'riftbound.compareCollection') | t }}
+  <div class="deck-bar">
+    <div class="deck-bar__views" role="group" [attr.aria-label]="'common.listMode' | t">
+      <button
+        type="button"
+        class="deck-bar__view-btn"
+        [attr.aria-pressed]="viewMode() === 'list'"
+        [attr.aria-label]="'common.listMode' | t"
+        [title]="'common.listMode' | t"
+        (click)="setViewMode('list')"
+      >
+        <app-icon name="list" [size]="20" />
       </button>
-    }
-    @if (sourceUrl(); as url) {
-      <a class="decklist__action" [href]="url" target="_blank" rel="noopener noreferrer">
-        <app-icon name="external-link" [size]="16" />
-        {{ sourceName() }}
-      </a>
-    }
+      <button
+        type="button"
+        class="deck-bar__view-btn"
+        [attr.aria-pressed]="viewMode() === 'visual'"
+        [attr.aria-label]="'common.visualMode' | t"
+        [title]="'common.visualMode' | t"
+        (click)="setViewMode('visual')"
+      >
+        <app-icon name="grid" [size]="20" />
+      </button>
+    </div>
+
+    <div class="deck-bar__actions">
+      <button
+        type="button"
+        class="deck-bar__tool"
+        [class.deck-bar__tool--done]="copied()"
+        [attr.aria-label]="(copied() ? copiedKey() : copyKey()) | t"
+        [title]="(copied() ? copiedKey() : copyKey()) | t"
+        (click)="copy()"
+      >
+        <app-icon [name]="copied() ? 'check' : 'download'" [size]="20" />
+      </button>
+      @if (collectionGame()) {
+        <button
+          type="button"
+          class="deck-bar__tool"
+          [attr.aria-pressed]="compareMode()"
+          [attr.aria-label]="'riftbound.compareCollection' | t"
+          [title]="'riftbound.compareCollection' | t"
+          (click)="toggleCompareCollection()"
+        >
+          <app-icon name="layers" [size]="20" />
+        </button>
+      }
+      @if (sourceUrl(); as url) {
+        <a
+          class="deck-bar__tool"
+          [href]="url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="sourceName()"
+          [title]="sourceName()"
+        >
+          <app-icon name="external-link" [size]="20" />
+        </a>
+      }
+    </div>
   </div>
 
   @if (compareMode()) {
     @let stats = comparisonSummary();
     <div class="compare" role="status">
-      <p class="compare__stat compare__stat--owned">✓ {{ stats.ownedCopies }}/{{ stats.totalCopies }} ({{ stats.pct }}%)</p>
-      <p class="compare__stat compare__stat--missing">✕ {{ 'riftbound.compareMissingCount' | t:{ count: stats.missingCopies } }}</p>
+      <p class="compare__stat compare__stat--owned">
+        ✓ {{ stats.ownedCopies }}/{{ stats.totalCopies }} ({{ stats.pct }}%)
+      </p>
+      <p class="compare__stat compare__stat--missing">
+        ✕ {{ 'riftbound.compareMissingCount' | t:{ count: stats.missingCopies } }}
+      </p>
       @if (stats.missingCostEur > 0) {
         <p class="compare__stat">~€{{ stats.missingCostEur.toFixed(2) }} Cardmarket</p>
       }
@@ -133,7 +174,9 @@
                   }
                   <span class="card-tile__qty">{{ card.quantity }}×</span>
                   @if (compareMode()) {
-                    <span class="card-tile__owned">{{ owned ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}</span>
+                    <span class="card-tile__owned">
+                      {{ owned ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}
+                    </span>
                   }
                 </button>
               </li>
@@ -156,7 +199,9 @@
                   }
                 </button>
                 @if (compareMode()) {
-                  <span class="card-row__owned">{{ owned ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}</span>
+                  <span class="card-row__owned">
+                    {{ owned ? '✓' : '✕' }} {{ getOwnedCount(card.name) }}/{{ card.quantity }}
+                  </span>
                   @if (!owned) {
                     <a
                       class="card-row__market"

@@ -1,31 +1,44 @@
 <section class="section">
-  <h2 class="section__heading">{{ 'settings.accountGroup' | t }}</h2>
-  <div class="panel">
+  <div class="account-panel">
     @if (authService.user(); as currentUser) {
-      <div class="account">
+      <div class="profile-summary">
         @if (currentUser.photoURL) {
           <img
             [src]="currentUser.photoURL"
             [alt]="currentUser.displayName || 'Avatar'"
-            class="account__avatar"
+            class="profile-summary__avatar"
             referrerpolicy="no-referrer"
           />
         } @else {
-          <span class="account__avatar account__avatar--initials">{{ authService.userInitials() }}</span>
+          <span class="profile-summary__avatar profile-summary__avatar--initials" aria-hidden="true">
+            {{ authService.userInitials() }}
+          </span>
         }
-        <div class="row__info">
-          <span class="row__title">{{ currentUser.displayName || currentUser.email || ('auth.defaultUser' | t) }}</span>
-          <span class="row__subtitle">{{ currentUser.email }}</span>
-        </div>
-        <span class="account__provider">
+        <span class="profile-summary__provider">
           {{ currentUser.providerId === 'password' ? ('auth.providerEmail' | t) : 'Google' }}
         </span>
       </div>
 
-      <div class="panel__actions">
+      <div class="profile-fields">
+        <div class="profile-field">
+          <span class="profile-field__label">{{ 'profile.name' | t }}</span>
+          <span class="profile-field__value">
+            {{ currentUser.displayName || currentUser.email || ('auth.defaultUser' | t) }}
+          </span>
+        </div>
+
+        @if (currentUser.email) {
+          <div class="profile-field">
+            <span class="profile-field__label">{{ 'profile.email' | t }}</span>
+            <span class="profile-field__value profile-field__value--muted">{{ currentUser.email }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="account-zone">
         <button
           type="button"
-          class="button"
+          class="account-zone__action"
           [disabled]="authService.isLoading()"
           (click)="onSignOut()"
         >
@@ -36,7 +49,7 @@
         @if (!confirmDeleteOpen()) {
           <button
             type="button"
-            class="button button--danger"
+            class="account-zone__action account-zone__action--danger"
             [disabled]="authService.isLoading()"
             (click)="onRequestDeleteAccount()"
           >
@@ -47,28 +60,28 @@
       </div>
 
       @if (confirmDeleteOpen()) {
-        <div class="confirm" role="alertdialog" [attr.aria-label]="'settings.deleteConfirmTitle' | t">
-          <p class="confirm__title">{{ 'settings.deleteConfirmTitle' | t }}</p>
-          <p class="confirm__text">{{ 'settings.deleteConfirmBody' | t }}</p>
+        <div class="confirm-delete" role="alertdialog" [attr.aria-label]="'settings.deleteConfirmTitle' | t">
+          <p class="confirm-delete__title">{{ 'settings.deleteConfirmTitle' | t }}</p>
+          <p class="confirm-delete__text">{{ 'settings.deleteConfirmBody' | t }}</p>
           @if (authService.isPasswordUser()) {
-            <div class="confirm__field">
-              <label class="confirm__label" for="delete-account-password">
+            <div class="confirm-delete__field">
+              <label class="confirm-delete__label" for="delete-account-password">
                 {{ 'settings.deletePasswordPrompt' | t }}
               </label>
               <input
                 id="delete-account-password"
                 type="password"
-                class="confirm__input"
+                class="confirm-delete__input"
                 autocomplete="current-password"
                 [value]="deletePassword()"
                 (input)="onDeletePasswordInput($event)"
               />
             </div>
           }
-          <div class="confirm__actions">
+          <div class="confirm-delete__actions">
             <button
               type="button"
-              class="button"
+              class="account-btn"
               [disabled]="authService.isLoading()"
               (click)="onCancelDeleteAccount()"
             >
@@ -76,7 +89,7 @@
             </button>
             <button
               type="button"
-              class="button button--danger-solid"
+              class="account-btn account-btn--danger-solid"
               [disabled]="authService.isLoading()"
               (click)="onConfirmDeleteAccount()"
             >
@@ -87,39 +100,35 @@
         </div>
       }
     } @else {
-      <div class="row">
-        <div class="row__info">
-          <span class="row__title">{{ 'settings.guestModeTitle' | t }}</span>
-          <span class="row__subtitle">{{ 'settings.guestModeDesc' | t }}</span>
+      <div class="guest-box">
+        <div class="guest-box__info">
+          <span class="guest-box__title">{{ 'settings.guestModeTitle' | t }}</span>
+          <span class="guest-box__subtitle">{{ 'settings.guestModeDesc' | t }}</span>
         </div>
-      </div>
-      <div class="panel__actions">
-        <button
-          type="button"
-          class="button button--primary"
-          [disabled]="authService.isLoading()"
-          (click)="onSignInWithGoogle()"
-        >
-          <app-icon name="log-in" [size]="16" />
-          <span>{{ 'welcome.continueWithGoogle' | t }}</span>
-        </button>
-        <button
-          type="button"
-          class="button"
-          [disabled]="authService.isLoading()"
-          (click)="onSignInWithEmail()"
-        >
-          <app-icon name="mail" [size]="16" />
-          <span>{{ 'welcome.continueWithEmail' | t }}</span>
-        </button>
-        <button
-          type="button"
-          class="button"
-          (click)="onClearLocalData()"
-        >
-          <app-icon name="trash" [size]="16" />
-          <span>{{ 'settings.clearLocalData' | t }}</span>
-        </button>
+        <div class="guest-box__actions">
+          <button
+            type="button"
+            class="account-btn account-btn--primary"
+            [disabled]="authService.isLoading()"
+            (click)="onSignInWithGoogle()"
+          >
+            <app-icon name="log-in" [size]="16" />
+            <span>{{ 'welcome.continueWithGoogle' | t }}</span>
+          </button>
+          <button
+            type="button"
+            class="account-btn"
+            [disabled]="authService.isLoading()"
+            (click)="onSignInWithEmail()"
+          >
+            <app-icon name="mail" [size]="16" />
+            <span>{{ 'welcome.continueWithEmail' | t }}</span>
+          </button>
+          <button type="button" class="account-btn" (click)="onClearLocalData()">
+            <app-icon name="trash" [size]="16" />
+            <span>{{ 'settings.clearLocalData' | t }}</span>
+          </button>
+        </div>
       </div>
     }
 
@@ -136,21 +145,5 @@
         <span>{{ msgKey | t }}</span>
       </div>
     }
-
-    <a routerLink="/privacy" class="row row--link">
-      <div class="row__info">
-        <span class="row__title">{{ 'legal.privacyLink' | t }}</span>
-        <span class="row__subtitle">{{ 'settings.privacyDesc' | t }}</span>
-      </div>
-      <app-icon name="chevron-right" [size]="18" />
-    </a>
-
-    <a routerLink="/terms" class="row row--link">
-      <div class="row__info">
-        <span class="row__title">{{ 'legal.termsLink' | t }}</span>
-        <span class="row__subtitle">{{ 'settings.termsDesc' | t }}</span>
-      </div>
-      <app-icon name="chevron-right" [size]="18" />
-    </a>
   </div>
 </section>

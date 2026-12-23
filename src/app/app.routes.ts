@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import {
   entryRedirectGuard,
+  homeGuard,
   onboardingGuard,
   requireEntryGuard,
   requireSelectedGamesGuard
@@ -47,6 +48,13 @@ export const routes: Routes = [
     canActivate: [requireEntryGuard],
     loadComponent: () =>
       import('./features/game-select/game-select.component').then((m) => m.GameSelectComponent)
+  },
+  {
+    path: 'home',
+    title: 'Inicio • TCG WORLD',
+    data: { hideGames: true },
+    canActivate: [homeGuard],
+    loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent)
   },
   {
     path: 'my-games',

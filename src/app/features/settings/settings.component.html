@@ -1,26 +1,23 @@
 <div class="mobile-container settings">
   <header class="settings__header">
-    <h1 class="settings__title">{{ 'settings.title' | t }}</h1>
-    <p class="settings__intro">{{ 'settings.description' | t }}</p>
+    <h1 class="settings__title settings__title--mobile">
+      {{ (isProfile() ? 'drawer.profile' : 'drawer.settings') | t }}
+    </h1>
+    <h1 class="settings__title settings__title--desktop">
+      {{ 'drawer.profile' | t }}
+    </h1>
   </header>
 
   <div class="settings__layout">
-    <nav class="settings-nav" [attr.aria-label]="'settings.navLabel' | t">
-      <ul class="settings-nav__list">
-        @for (section of sections; track section.path) {
-          <li>
-            <a
-              class="settings-nav__link"
-              [routerLink]="section.path"
-              routerLinkActive="settings-nav__link--active"
-              ariaCurrentWhenActive="page"
-            >
-              <app-icon [name]="section.icon" [size]="20" />
-              <span>{{ section.labelKey | t }}</span>
-            </a>
-          </li>
-        }
-      </ul>
+    <nav class="profile-index" [attr.aria-label]="'drawer.profile' | t">
+      <a routerLink="/settings/account" routerLinkActive="profile-index__link--active" class="profile-index__link">
+        <app-icon name="user" [size]="20" />
+        <span>{{ 'profile.personalData' | t }}</span>
+      </a>
+      <a routerLink="/settings/appearance" routerLinkActive="profile-index__link--active" class="profile-index__link">
+        <app-icon name="sliders" [size]="20" />
+        <span>{{ 'drawer.settings' | t }}</span>
+      </a>
     </nav>
 
     <div class="settings__content">

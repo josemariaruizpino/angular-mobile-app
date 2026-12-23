@@ -12,11 +12,11 @@ describe('SettingsComponent', () => {
     }).compileComponents();
   });
 
-  it('should link every section in the side menu', () => {
+  it('should link personal details and settings in the profile index', () => {
     const fixture = TestBed.createComponent(SettingsComponent);
     fixture.detectChanges();
-    const links = (fixture.nativeElement as HTMLElement).querySelectorAll('.settings-nav__link');
-    expect(links.length).toBe(SETTINGS_SECTIONS.length);
+    const links = (fixture.nativeElement as HTMLElement).querySelectorAll('.profile-index__link');
+    expect(links.length).toBe(2);
   });
 
   it('should have a route for every section', () => {

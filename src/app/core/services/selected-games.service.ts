@@ -27,20 +27,21 @@ export class SelectedGamesService {
   readonly selectedIds = this._selectedIds.asReadonly();
   readonly hasCompletedSelection = this._hasCompleted.asReadonly();
 
-  /** Juegos visibles en el header y drawer (si aún no eligió ninguno, muestra todos). */
+  /** Juegos visibles en el header y drawer (respeta el orden elegido; el primero es el inicial). */
   readonly selectedGames = computed<readonly Game[]>(() => {
     const ids = this._selectedIds();
     if (ids.length === 0) {
       return GAMES;
     }
-    const idSet = new Set<GameId>(ids);
-    const filtered = GAMES.filter((g) => idSet.has(g.id));
+    const filtered = ids
+      .map((id) => GAMES.find((g) => g.id === id))
+      .filter((g): g is Game => !!g);
     return filtered.length > 0 ? filtered : GAMES;
   });
 
   readonly defaultRoute = computed<string>(() => {
     const list = this.selectedGames();
-    if (this._selectedIds().length === 1 && list[0]) {
+    if (list[0]) {
       return list[0].path;
     }
     return '/my-games';

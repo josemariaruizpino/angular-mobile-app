@@ -1,252 +1,282 @@
 <div class="mobile-container collection-page">
-  <!-- Cabecera -->
-  <header class="section-header">
-    <div class="header-row">
-      <div>
-        <h1 class="section-title">{{ 'collection.title' | t }}</h1>
-      </div>
-
-      <div class="header-actions-group">
-        @if (activeGame() === 'magic') {
-          <button
-            type="button"
-            class="export-btn touch-target"
-            (click)="openImportModal()"
-            [title]="'collection.importCsv' | t"
-          >
-            <app-icon name="upload" [size]="16" />
-            <span>{{ 'collection.importBtn' | t }}</span>
-          </button>
-        }
-
-        @if (activeUniqueOwned() > 0) {
-          <button
-            type="button"
-            class="export-btn touch-target"
-            (click)="onExportCsv()"
-            [title]="'collection.exportCsv' | t"
-          >
-            <app-icon name="download" [size]="16" />
-            <span>Exportar</span>
-          </button>
-        }
-      </div>
-    </div>
-    <p class="section-description">
-      {{ (activeGame() === 'magic' ? 'collection.descMagic' : 'collection.desc') | t }}
-    </p>
-
-    <!-- Selector de juego dentro de Mi Colección (Riftbound / Magic) -->
-    <div class="game-switcher" role="tablist" [attr.aria-label]="'collection.switchGameAria' | t">
+  @if (!gamePicked()) {
+    <!-- Paso 1: elegir de qué juego ver la colección -->
+    <header class="section-header">
+      <h1 class="section-title">{{ 'collection.title' | t }}</h1>
+      <p class="collection-pick__lede">{{ 'collection.pickGame' | t }}</p>
+    </header>
+    <ul class="collection-pick">
       @for (tab of gameTabs; track tab.id) {
-        <button
-          type="button"
-          class="game-tab touch-target"
-          [class.active]="activeGame() === tab.id"
-          role="tab"
-          [attr.aria-selected]="activeGame() === tab.id"
-          (click)="setActiveGame(tab.id)"
-        >
-          <img [src]="tab.icon" alt="" class="game-tab-icon" />
-          <span>{{ tab.label }}</span>
-          <span class="game-tab-count tabular-nums">
-            {{ collectionService.getUniqueOwnedCount(tab.id) }}
-          </span>
-        </button>
+        <li>
+          <button type="button" class="collection-pick__item" (click)="pickGame(tab.id)">
+            <img [src]="tab.icon" alt="" class="collection-pick__icon" />
+            <span class="collection-pick__name">{{ tab.label }}</span>
+            <span class="collection-pick__count tabular-nums">
+              {{ 'collection.ownedCount' | t:{ count: collectionService.getUniqueOwnedCount(tab.id) } }}
+            </span>
+            <app-icon name="chevron-right" [size]="18" />
+          </button>
+        </li>
       }
-    </div>
-
-    <!-- Estado de guardado en perfil -->
-    <div class="sync-strip">
-      @if (authService.isAuthenticated()) {
-        <span class="sync-pill" [class.is-cloud]="activeSyncState() === 'cloud'">
-          <app-icon [name]="activeSyncState() === 'cloud' ? 'check' : 'shield'" [size]="14" />
-          <span>
-            @if (activeSyncState() === 'cloud') {
-              {{ 'collection.syncCloud' | t }}
-            } @else if (activeSyncState() === 'syncing') {
-              {{ 'collection.syncing' | t }}
-            } @else {
-              {{ 'collection.syncAccountLocal' | t }}
-            }
-          </span>
-        </span>
-      } @else {
-        <div class="guest-sync-banner">
-          <span class="sync-pill">
-            <app-icon name="info" [size]="14" />
-            <span>{{ 'collection.syncGuest' | t }}</span>
-          </span>
-          <a routerLink="/welcome" class="signin-inline-link">
-            <app-icon name="log-in" [size]="14" />
-            <span>{{ 'auth.signIn' | t }}</span>
-          </a>
-        </div>
-      }
+    </ul>
+  } @else {
+  <!-- Cabecera con vuelta a la selección de juego -->
+  <header class="section-header">
+    <div class="collection-header">
+      <button
+        type="button"
+        class="collection-header__back"
+        (click)="changeGame()"
+        [attr.aria-label]="'collection.changeGame' | t"
+      >
+        <app-icon name="arrow-left" [size]="24" />
+      </button>
+      <h1 class="section-title collection-header__title">
+        <img [src]="activeTab().icon" alt="" class="collection-header__icon" />
+        <span>{{ activeTab().label }}</span>
+      </h1>
     </div>
   </header>
 
-  <!-- Panel de progreso y estadísticas -->
-  <section class="stats-dashboard" [attr.aria-label]="'collection.statsAria' | t">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-label">{{ 'collection.statUnique' | t }}</span>
-        <span class="stat-value tabular-nums">
-          {{ activeScopeStats().owned }}
-          <span class="stat-sub">/ {{ activeScopeStats().total }}</span>
-        </span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">{{ 'collection.statTotalCopies' | t }}</span>
-        <span class="stat-value tabular-nums">{{ activeTotalCopies() }}</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">{{ 'collection.statFoils' | t }}</span>
-        <span class="stat-value tabular-nums">{{ activeTotalFoils() }}</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">{{ 'collection.statValue' | t }}</span>
-        <span class="stat-value tabular-nums">€{{ estimatedValueEur().toFixed(2) }}</span>
-      </div>
-    </div>
+  <!-- Buscador -->
+  <div class="collection-search">
+    <app-icon name="search" [size]="18" class="collection-search__icon" />
+    <input
+      type="search"
+      class="collection-search__input"
+      [placeholder]="(activeGame() === 'magic' ? 'collection.searchMagicPlaceholder' : 'collection.searchPlaceholder') | t"
+      [value]="searchQuery()"
+      (input)="onSearch($event)"
+      (keydown.enter)="activeGame() === 'magic' ? searchScryfall() : null"
+      [attr.aria-label]="'collection.searchPlaceholder' | t"
+    />
+  </div>
 
-    <div class="progress-wrap">
-      <div class="progress-meta">
-        <span class="progress-scope">
-          {{ selectedSet() === 'all' ? ('collection.allSetsProgress' | t) : selectedSet() }}
-        </span>
-        <span class="progress-pct tabular-nums">{{ activeScopeStats().pct }}%</span>
-      </div>
-      <div class="progress-track" role="progressbar" [attr.aria-valuenow]="activeScopeStats().pct" aria-valuemin="0" aria-valuemax="100">
-        <div class="progress-fill" [style.width.%]="activeScopeStats().pct"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Selector de Sets / Expansiones -->
-  <div class="sets-row" role="tablist" [attr.aria-label]="'collection.filterBySet' | t">
+  <!-- Barra de herramientas: filtros, resumen, importar y exportar -->
+  <div class="collection-toolbar">
     <button
       type="button"
-      class="set-pill touch-target"
-      [class.active]="selectedSet() === 'all'"
-      (click)="setSetFilter('all')"
-      role="tab"
-      [attr.aria-selected]="selectedSet() === 'all'"
+      class="collection-tool"
+      [class.collection-tool--active]="filtersOpen() || activeFilterCount() > 0"
+      [attr.aria-expanded]="filtersOpen()"
+      (click)="toggleFilters()"
     >
-      <span>{{ 'common.all' | t }}</span>
-      <span class="set-count tabular-nums">{{ activeUniqueOwned() }}/{{ activeCatalog().length }}</span>
+      <app-icon name="sliders" [size]="18" />
+      <span>{{ 'collection.filters' | t }}</span>
+      @if (activeFilterCount() > 0) {
+        <span class="collection-tool__badge tabular-nums">{{ activeFilterCount() }}</span>
+      }
     </button>
 
-    @for (s of setSummaries(); track s.name) {
+    <button
+      type="button"
+      class="collection-tool"
+      [class.collection-tool--active]="summaryOpen()"
+      [attr.aria-expanded]="summaryOpen()"
+      (click)="toggleSummary()"
+    >
+      <app-icon name="pulse" [size]="18" />
+      <span>{{ 'collection.summary' | t }}</span>
+    </button>
+
+    @if (activeGame() === 'magic') {
       <button
         type="button"
-        class="set-pill touch-target"
-        [class.active]="selectedSet() === s.name"
-        (click)="setSetFilter(s.name)"
-        role="tab"
-        [attr.aria-selected]="selectedSet() === s.name"
+        class="collection-tool collection-tool--icon"
+        (click)="openImportModal()"
+        [attr.aria-label]="'collection.importCsv' | t"
+        [title]="'collection.importCsv' | t"
       >
-        <span>{{ s.name }}</span>
-        <span class="set-count tabular-nums">{{ s.owned }}/{{ s.total }}</span>
+        <app-icon name="upload" [size]="18" />
+      </button>
+    }
+
+    @if (activeUniqueOwned() > 0) {
+      <button
+        type="button"
+        class="collection-tool collection-tool--icon"
+        (click)="onExportCsv()"
+        [attr.aria-label]="'collection.exportCsv' | t"
+        [title]="'collection.exportCsv' | t"
+      >
+        <app-icon name="download" [size]="18" />
       </button>
     }
   </div>
 
-  <!-- Filtros de propiedad + Buscador + Selects -->
-  <div class="filters-panel">
-    <div class="ownership-tabs" role="tablist" [attr.aria-label]="'collection.ownershipFilter' | t">
-      @for (f of ownershipFilters; track f.id) {
-        <button
-          type="button"
-          class="own-tab"
-          [class.active]="ownershipFilter() === f.id"
-          (click)="setOwnershipFilter(f.id)"
-          role="tab"
-          [attr.aria-selected]="ownershipFilter() === f.id"
-        >
-          {{ f.labelKey | t }}
-        </button>
-      }
-    </div>
+  @if (activeGame() === 'magic' && searchQuery().trim().length >= 2) {
+    <button
+      type="button"
+      class="scryfall-btn touch-target"
+      [disabled]="scryfallLoading()"
+      (click)="searchScryfall()"
+    >
+      {{ (scryfallLoading() ? 'collection.searchingScryfall' : 'collection.searchScryfall') | t }}
+    </button>
+  }
 
-    <div class="search-and-selects">
-      <div class="search-box">
-        <app-icon name="search" [size]="18" class="search-icon" />
-        <input
-          type="search"
-          class="search-input"
-          [placeholder]="(activeGame() === 'magic' ? 'collection.searchMagicPlaceholder' : 'collection.searchPlaceholder') | t"
-          [value]="searchQuery()"
-          (input)="onSearch($event)"
-          (keydown.enter)="activeGame() === 'magic' ? searchScryfall() : null"
-          [attr.aria-label]="'collection.searchPlaceholder' | t"
-        />
+  <!-- Resumen desplegable -->
+  @if (summaryOpen()) {
+    <section class="collection-summary" [attr.aria-label]="'collection.statsAria' | t">
+      <div class="collection-summary__progress">
+        <div class="progress-meta">
+          <span class="progress-scope">
+            {{ selectedSet() === 'all' ? ('collection.allSetsProgress' | t) : selectedSet() }}
+          </span>
+          <span class="progress-pct tabular-nums">{{ activeScopeStats().pct }}%</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          [attr.aria-valuenow]="activeScopeStats().pct"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div class="progress-fill" [style.width.%]="activeScopeStats().pct"></div>
+        </div>
       </div>
 
-      @if (activeGame() === 'magic' && searchQuery().trim().length >= 2) {
-        <button
-          type="button"
-          class="scryfall-btn touch-target"
-          [disabled]="scryfallLoading()"
-          (click)="searchScryfall()"
-        >
-          {{ (scryfallLoading() ? 'collection.searchingScryfall' : 'collection.searchScryfall') | t }}
-        </button>
-      }
+      <dl class="collection-summary__list">
+        <div>
+          <dt class="collection-summary__term">{{ 'collection.sumDifferent' | t }}</dt>
+          <dd class="collection-summary__val tabular-nums">
+            {{ activeScopeStats().owned }} / {{ activeScopeStats().total }}
+          </dd>
+        </div>
+        <div>
+          <dt class="collection-summary__term">{{ 'collection.sumCopies' | t }}</dt>
+          <dd class="collection-summary__val tabular-nums">{{ activeTotalCopies() }}</dd>
+        </div>
+        <div>
+          <dt class="collection-summary__term">Foil</dt>
+          <dd class="collection-summary__val tabular-nums">{{ activeTotalFoils() }}</dd>
+        </div>
+        <div>
+          <dt class="collection-summary__term">{{ 'collection.sumValue' | t }}</dt>
+          <dd class="collection-summary__val tabular-nums">€{{ estimatedValueEur().toFixed(2) }}</dd>
+        </div>
+      </dl>
+    </section>
+  }
 
-      <select
-        class="filter-select"
-        [value]="selectedRarity()"
-        (change)="onRarityChange($event)"
-        [attr.aria-label]="'collection.rarityLabel' | t"
+  <!-- Selector de propiedad (siempre visible) -->
+  <div
+    class="collection-ownership"
+    role="tablist"
+    [attr.aria-label]="'collection.ownershipFilter' | t"
+  >
+    @for (f of ownershipFilters; track f.id) {
+      <button
+        type="button"
+        class="collection-ownership__tab"
+        [class.collection-ownership__tab--active]="ownershipFilter() === f.id"
+        (click)="setOwnershipFilter(f.id)"
+        role="tab"
+        [attr.aria-selected]="ownershipFilter() === f.id"
       >
-        <option value="all">{{ 'collection.allRarities' | t }}</option>
-        @for (r of rarities(); track r) {
-          <option [value]="r">{{ r }}</option>
-        }
-      </select>
-
-      <select
-        class="filter-select"
-        [value]="selectedType()"
-        (change)="onTypeChange($event)"
-        [attr.aria-label]="'collection.typeLabel' | t"
-      >
-        <option value="all">{{ 'collection.allTypes' | t }}</option>
-        @for (ct of cardTypes(); track ct) {
-          <option [value]="ct">{{ ct }}</option>
-        }
-      </select>
-    </div>
-
-    <!-- Dominios (Riftbound) o Colores (Magic) -->
-    <div class="domain-chips">
-      @for (dom of domains(); track dom) {
-        <button
-          type="button"
-          class="domain-chip"
-          [class.active]="selectedDomain() === dom"
-          (click)="setDomainFilter(dom)"
-        >
-          @if (dom !== 'all') {
-            <span class="dom-dot" [style.background]="domainColor(dom)"></span>
-          }
-          <span>{{ dom === 'all' ? ('common.all' | t) : dom }}</span>
-        </button>
-      }
-    </div>
+        {{ f.labelKey | t }}
+      </button>
+    }
   </div>
+
+  <!-- Hoja desplegable de filtros -->
+  @if (filtersOpen()) {
+    <section class="collection-filters">
+      <div class="collection-filters__group">
+        <span class="collection-filters__label">{{ 'collection.set' | t }}</span>
+        <div class="collection-filters__sets" role="tablist" [attr.aria-label]="'collection.filterBySet' | t">
+          <button
+            type="button"
+            class="collection-chip touch-target"
+            [class.collection-chip--active]="selectedSet() === 'all'"
+            (click)="setSetFilter('all')"
+            role="tab"
+            [attr.aria-selected]="selectedSet() === 'all'"
+          >
+            <span>{{ 'common.all' | t }}</span>
+          </button>
+          @for (s of setSummaries(); track s.name) {
+            <button
+              type="button"
+              class="collection-chip touch-target"
+              [class.collection-chip--active]="selectedSet() === s.name"
+              (click)="setSetFilter(s.name)"
+              role="tab"
+              [attr.aria-selected]="selectedSet() === s.name"
+            >
+              <span>{{ s.name }}</span>
+              <span class="collection-chip__count tabular-nums">{{ s.owned }}/{{ s.total }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="collection-filters__group collection-filters__selects">
+        <select
+          class="collection-filters__select"
+          [value]="selectedRarity()"
+          (change)="onRarityChange($event)"
+          [attr.aria-label]="'collection.rarityLabel' | t"
+        >
+          <option value="all">{{ 'collection.allRarities' | t }}</option>
+          @for (r of rarities(); track r) {
+            <option [value]="r">{{ r }}</option>
+          }
+        </select>
+
+        <select
+          class="collection-filters__select"
+          [value]="selectedType()"
+          (change)="onTypeChange($event)"
+          [attr.aria-label]="'collection.typeLabel' | t"
+        >
+          <option value="all">{{ 'collection.allTypes' | t }}</option>
+          @for (ct of cardTypes(); track ct) {
+            <option [value]="ct">{{ ct }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="collection-filters__group">
+        <span class="collection-filters__label">
+          {{ (activeGame() === 'magic' ? 'collection.colors' : 'collection.domains') | t }}
+        </span>
+        <div class="collection-filters__domains">
+          @for (dom of domains(); track dom) {
+            <button
+              type="button"
+              class="collection-chip"
+              [class.collection-chip--active]="selectedDomain() === dom"
+              (click)="setDomainFilter(dom)"
+            >
+              @if (dom !== 'all') {
+                <span class="collection-chip__dot" [style.background]="domainColor(dom)"></span>
+              }
+              <span>{{ dom === 'all' ? ('common.all' | t) : dom }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <button type="button" class="collection-filters__done" (click)="filtersOpen.set(false)">
+        {{ 'collection.seeCards' | t:{ count: filteredCards().length } }}
+      </button>
+    </section>
+  }
+
+  <!-- Limpiar filtros -->
+  @if (selectedSet() !== 'all' || selectedDomain() !== 'all' || selectedRarity() !== 'all' || selectedType() !== 'all' || ownershipFilter() !== 'all' || searchQuery()) {
+    <button type="button" class="collection-clear" (click)="resetFilters()">
+      <app-icon name="close" [size]="16" />
+      <span>{{ 'collection.resetFilters' | t }}</span>
+    </button>
+  }
 
   <!-- Contador de resultados -->
   <div class="results-bar">
     <span class="results-count tabular-nums">
       {{ 'collection.showingCount' | t:{ shown: visibleCards().length, total: filteredCards().length } }}
     </span>
-    @if (selectedSet() !== 'all' || selectedDomain() !== 'all' || selectedRarity() !== 'all' || selectedType() !== 'all' || ownershipFilter() !== 'all' || searchQuery()) {
-      <button type="button" class="reset-btn" (click)="resetFilters()">
-        {{ 'collection.resetFilters' | t }}
-      </button>
-    }
   </div>
 
   <!-- Grid visual de cartas -->
@@ -363,11 +393,12 @@
             {{ (scryfallLoading() ? 'collection.searchingScryfall' : 'collection.searchScryfall') | t }}
           </button>
         }
-        <button type="button" class="export-btn touch-target" (click)="resetFilters()">
+        <button type="button" class="collection-tool touch-target" (click)="resetFilters()">
           {{ 'collection.resetFilters' | t }}
         </button>
       </div>
     </div>
+  }
   }
 </div>
 
@@ -442,11 +473,11 @@
         <h2 class="modal-title">{{ 'collection.importTitle' | t }}</h2>
         <p class="empty-text">{{ 'collection.importDesc' | t }}</p>
 
-        <div class="ownership-tabs" style="grid-template-columns:1fr 1fr;margin-bottom:.8rem" role="radiogroup">
+        <div class="collection-ownership collection-ownership--modal" role="radiogroup">
           <button
             type="button"
-            class="own-tab"
-            [class.active]="importMode() === 'merge'"
+            class="collection-ownership__tab"
+            [class.collection-ownership__tab--active]="importMode() === 'merge'"
             [disabled]="importing()"
             (click)="setImportMode('merge')"
           >
@@ -454,8 +485,8 @@
           </button>
           <button
             type="button"
-            class="own-tab"
-            [class.active]="importMode() === 'replace'"
+            class="collection-ownership__tab"
+            [class.collection-ownership__tab--active]="importMode() === 'replace'"
             [disabled]="importing()"
             (click)="setImportMode('replace')"
           >

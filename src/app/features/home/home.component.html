@@ -1,0 +1,190 @@
+<div class="home">
+  <!-- Portada -->
+  <section class="home-hero">
+    <div class="home-hero__text">
+      <span class="home__eyebrow">{{ 'home.eyebrow' | t }}</span>
+      <h1 class="home-hero__title">{{ 'home.heroTitle' | t }}</h1>
+      <p class="home-hero__lede">{{ 'home.heroLede' | t }}</p>
+      <div class="home-hero__ctas">
+        @if (authService.hasEnteredApp()) {
+          <a class="home-btn home-btn--primary" [routerLink]="firstGamePath()">
+            {{ 'home.ctaMeta' | t }}
+          </a>
+          <a class="home-btn home-btn--ghost" routerLink="/collection">
+            {{ 'nav.collection' | t }}
+          </a>
+        } @else {
+          <a
+            class="home-btn home-btn--primary"
+            routerLink="/welcome"
+            [queryParams]="{ auth: 'email', mode: 'register' }"
+          >
+            {{ 'home.createAccount' | t }}
+          </a>
+          <a class="home-btn home-btn--ghost" routerLink="/welcome">
+            {{ 'home.signIn' | t }}
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="home-hero__art" aria-hidden="true">
+      <div class="home-hand">
+        @for (card of heroCards; track card.game; let i = $index) {
+          <img class="home-hand__card home-card" [style.--i]="i - 2" [src]="card.url" alt="" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Juegos disponibles -->
+  <section class="home-games" [attr.aria-label]="'home.allGames' | t">
+    <h2 class="home-games__title">{{ 'home.allGames' | t }}</h2>
+    <ul class="home-games__list">
+      @for (game of allGames; track game.id) {
+        <li>
+          <button
+            type="button"
+            class="home-game-tile"
+            [class.home-game-tile--missing]="!isAdded(game.id)"
+            [class.home-game-tile--open]="pending()?.id === game.id"
+            (click)="openGame(game)"
+          >
+            <img class="home-game-tile__logo" [src]="game.logo" [alt]="game.name" />
+            @if (!isAdded(game.id)) {
+              <span class="home-game-tile__badge">{{ 'home.notAdded' | t }}</span>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+
+    @if (pending(); as game) {
+      <div class="home-add-banner" role="status">
+        <p class="home-add-banner__text">{{ 'home.notAddedText' | t: { game: game.name } }}</p>
+        <div class="home-add-banner__actions">
+          <button type="button" class="home-btn home-btn--ghost home-btn--compact" (click)="pending.set(null)">
+            {{ 'settings.cancel' | t }}
+          </button>
+          <button type="button" class="home-btn home-btn--primary home-btn--compact" (click)="addAndOpen(game)">
+            {{ 'home.addGame' | t: { game: game.name } }}
+          </button>
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Qué puedes hacer -->
+  <section class="home-feature">
+    <div class="home-feature__text">
+      <span class="home__eyebrow">01</span>
+      <h2 class="home-feature__title">{{ 'onboarding.title1' | t }}</h2>
+      <p class="home-feature__lede">{{ 'home.f1' | t }}</p>
+      <a class="home-feature__link" [routerLink]="firstGamePath()">{{ 'home.ctaMeta' | t }} →</a>
+    </div>
+    <div class="home-feature__art" aria-hidden="true">
+      <div class="home-meta">
+        @for (deck of metaSample; track deck.name) {
+          <div class="home-meta__row">
+            <span class="home-meta__name">{{ deck.name }}</span>
+            <span class="home-meta__share">{{ deck.share }}%</span>
+            <span class="home-meta__bar">
+              <span class="home-meta__fill" [style.width.%]="deck.share * 7"></span>
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="home-feature home-feature--reverse home-feature--alt">
+    <div class="home-feature__text">
+      <span class="home__eyebrow">02</span>
+      <h2 class="home-feature__title">{{ 'onboarding.title2' | t }}</h2>
+      <p class="home-feature__lede">{{ 'home.f2' | t }}</p>
+      <a class="home-feature__link" [routerLink]="firstGamePath()">{{ 'home.ctaGuides' | t }} →</a>
+    </div>
+    <div class="home-feature__art" aria-hidden="true">
+      <div class="home-swap">
+        <figure class="home-swap__card home-swap__card--out">
+          <img class="home-card home-swap__img" [src]="art.jhin" alt="" />
+          <span class="home-pill home-pill--out">− {{ 'onboarding.out' | t }}</span>
+        </figure>
+        <span class="home-swap__icon">
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 8h14l-4-4M20 16H6l4 4" />
+          </svg>
+        </span>
+        <figure class="home-swap__card home-swap__card--in">
+          <img class="home-card home-swap__img" [src]="art.ekko" alt="" />
+          <span class="home-pill home-pill--in">+ {{ 'onboarding.in' | t }}</span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-feature">
+    <div class="home-feature__text">
+      <span class="home__eyebrow">03</span>
+      <h2 class="home-feature__title">{{ 'onboarding.title3' | t }}</h2>
+      <p class="home-feature__lede">{{ 'home.f3' | t }}</p>
+      <a class="home-feature__link" routerLink="/favorites">{{ 'nav.favorites' | t }} →</a>
+    </div>
+    <div class="home-feature__art" aria-hidden="true">
+      <div class="home-winner">
+        <span class="home-pill home-pill--gold">#1 · 9-0</span>
+        <div class="home-winner__fan">
+          <img class="home-card home-winner__card" style="--i:-1" [src]="art.ragavan" alt="" />
+          <img class="home-card home-winner__card" style="--i:1" [src]="art.judy" alt="" />
+          <img class="home-card home-winner__card" style="--i:0" [src]="art.maleficent" alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-feature home-feature--reverse home-feature--alt">
+    <div class="home-feature__text">
+      <span class="home__eyebrow">04</span>
+      <h2 class="home-feature__title">{{ 'onboarding.title4' | t }}</h2>
+      <p class="home-feature__lede">{{ 'home.f4' | t }}</p>
+      <a class="home-feature__link" routerLink="/collection">{{ 'nav.collection' | t }} →</a>
+    </div>
+    <div class="home-feature__art" aria-hidden="true">
+      <div class="home-binder">
+        @for (url of binder; track $index) {
+          <img class="home-card home-binder__card" [src]="url" alt="" />
+        }
+        <span class="home-binder__missing">+</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visitantes: invitación final a crear el perfil -->
+  @if (!authService.hasEnteredApp()) {
+    <section class="home-join">
+      <h2 class="home-feature__title">{{ 'home.guestTitle' | t }}</h2>
+      <p class="home-feature__lede home-join__lede">{{ 'home.guestLede' | t }}</p>
+      <div class="home-hero__ctas home-join__ctas">
+        <a
+          class="home-btn home-btn--primary"
+          routerLink="/welcome"
+          [queryParams]="{ auth: 'email', mode: 'register' }"
+        >
+          {{ 'home.createAccount' | t }}
+        </a>
+        <a class="home-btn home-btn--ghost" routerLink="/welcome">
+          {{ 'home.signIn' | t }}
+        </a>
+      </div>
+    </section>
+  }
+</div>

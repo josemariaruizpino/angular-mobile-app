@@ -1,6 +1,7 @@
 @use '../settings-section' as settings;
 
 @include settings.section;
+@include settings.section-spacing;
 @include settings.panel-rows;
 
 .switch {

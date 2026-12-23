@@ -2,35 +2,6 @@
   <header class="favorites__header">
     <h1 class="favorites__title">{{ 'favorites.title' | t }}</h1>
     <p class="favorites__intro">{{ 'favorites.desc' | t }}</p>
-
-    <!-- Indicador de sincronización de cuenta -->
-    <div class="sync">
-      @if (authService.isAuthenticated()) {
-        <span class="sync__status" [class.sync__status--cloud]="favoritesService.syncState() === 'cloud'">
-          <app-icon [name]="favoritesService.syncState() === 'cloud' ? 'check' : 'shield'" [size]="14" />
-          <span>
-            @if (favoritesService.syncState() === 'cloud') {
-              {{ 'favorites.syncCloud' | t }}
-            } @else if (favoritesService.syncState() === 'syncing') {
-              {{ 'favorites.syncing' | t }}
-            } @else {
-              {{ 'favorites.syncAccountLocal' | t }}
-            }
-          </span>
-        </span>
-      } @else {
-        <div class="sync__guest">
-          <span class="sync__status">
-            <app-icon name="info" [size]="14" />
-            <span>{{ 'favorites.syncGuest' | t }}</span>
-          </span>
-          <a routerLink="/welcome" class="sync__signin">
-            <app-icon name="log-in" [size]="14" />
-            <span>{{ 'auth.signIn' | t }}</span>
-          </a>
-        </div>
-      }
-    </div>
   </header>
 
   @if (favoritesService.count() > 0) {
