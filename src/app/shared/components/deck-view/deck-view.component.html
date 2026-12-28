@@ -9,8 +9,12 @@
             @if (src.player || src.result) {
               <strong>{{ src.player }}{{ src.player && src.result ? ' · ' : '' }}{{ src.result }}</strong>
               {{ 'deck.playedAt' | t }}
+              {{ src.name }}
+            } @else if (src.subtitle) {
+              <strong>{{ src.subtitle }}</strong> · {{ src.name }}
+            } @else {
+              {{ src.name }}
             }
-            {{ src.name }}
           </span>
         </p>
         @if (parsedVersions().length > 1) {

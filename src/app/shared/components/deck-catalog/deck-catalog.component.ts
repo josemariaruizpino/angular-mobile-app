@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslationKey } from '../../../core/data/translations';
 import { GameId } from '../../../core/models/game.model';
@@ -45,7 +44,7 @@ function toStripe(colors: readonly string[]): string {
 @Component({
   selector: 'app-deck-catalog',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, IconComponent, BackLinkComponent, FavoriteButtonComponent, TranslatePipe],
+  imports: [RouterLink, IconComponent, BackLinkComponent, FavoriteButtonComponent, TranslatePipe],
   templateUrl: './deck-catalog.component.html',
   styleUrl: './deck-catalog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -62,7 +61,7 @@ export class DeckCatalogComponent {
   readonly swatches = input<readonly CatalogOption[]>([]);
   readonly swatchesLabel = input('');
   readonly selectedSwatch = input('all');
-  /** Magic: formatos en un selector de una fila y todos los filtros por encima del buscador. */
+  /** Pestañas con subrayado para formatos excluyentes (Magic); si es false, chips de filtro. */
   readonly segmented = input(false);
   readonly styleOptions = input.required<readonly CatalogOption[]>();
   readonly selectedStyle = input('all');
