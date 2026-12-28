@@ -201,6 +201,8 @@
         width: 0.75rem;
         height: 0.75rem;
         margin-right: 0.3125rem;
+        vertical-align: -1px;
+        border: 1px solid var(--border-subtle);
         border-radius: 50%;
         background: var(--swatch);
       }

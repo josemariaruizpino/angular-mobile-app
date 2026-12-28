@@ -31,6 +31,7 @@ export interface DeckVersionOption {
 }
 
 const RESULT_RE = /^(#\d+|\d{1,2}-\d{1,2}(-\d{1,2})?$)/;
+const NON_PLAYER_RE = /^(Night City|Ajuste\b|Configuraci[oó]n\b|Curva\b|Gu[ií]a\b|Top Meta|Tech|Meta Tech)/i;
 
 /** Lista de cartas en modo lista o visual. El resumen del mazo se proyecta en la cabecera. */
 @Component({
@@ -83,14 +84,24 @@ export class DeckViewComponent {
     })
   );
 
-  /** Origen de la lista actual: jugador, resultado y torneo. */
+  /** Origen de la lista actual: jugador/resultado en torneos, o etiqueta editorial/consenso. */
   readonly source = computed(() => {
     const ev = this.event();
     if (!ev) return null;
     const [name, ...rest] = ev.split(' · ');
     const result = rest.find((part) => RESULT_RE.test(part));
     const others = rest.filter((part) => part !== result && !/^\d{4}-\d{2}-\d{2}$/.test(part));
-    return { name, result, player: others[0] ?? null };
+    const first = others[0] ?? null;
+    const isEditorial =
+      !result &&
+      !!first &&
+      (NON_PLAYER_RE.test(first) || others.some((part) => /^(Tech|Meta Tech)$/i.test(part)));
+    return {
+      name,
+      result,
+      player: isEditorial ? null : first,
+      subtitle: isEditorial ? first : null
+    };
   });
 
   toggleVersions(): void {
